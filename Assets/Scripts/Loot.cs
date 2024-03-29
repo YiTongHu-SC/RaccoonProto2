@@ -1,12 +1,36 @@
 using System;
+using System.Collections.Generic;
+using Lean.Pool;
 using Raccoon.Singletons;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Raccoon
 {
     public class Loot : MonoBehaviour
     {
         public LootData LootData;
+        private List<float> _cumulativeProbability;
+
+        private void Awake()
+        {
+            _cumulativeProbability = new List<float>();
+        }
+
+        private void Start()
+        {
+            float current = 0;
+            foreach (var itemWeight in LootData.ItemData)
+            {
+                current += itemWeight.Weight;
+                _cumulativeProbability.Add(current);
+            }
+
+            for (int i = 0; i < _cumulativeProbability.Count; i++)
+            {
+                _cumulativeProbability[i] /= current;
+            }
+        }
 
         private void OnEnable()
         {
@@ -20,7 +44,17 @@ namespace Raccoon
 
         private void SpawnItems()
         {
-            Debug.Log("test SpawnItems");
+            Debug.Log("SpawnItems");
+            var val = Random.value;
+            var index = 0;
+            for (var i = 0; i < _cumulativeProbability.Count; i++)
+            {
+                if (!(val < _cumulativeProbability[i])) continue;
+                index = i;
+                break;
+            }
+
+            LeanPool.Spawn(LootData.ItemData[index].Item);
         }
     }
 }
