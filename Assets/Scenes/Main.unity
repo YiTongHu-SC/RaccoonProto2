@@ -1855,7 +1855,7 @@ GameObject:
   m_Component:
   - component: {fileID: 609956021}
   - component: {fileID: 609956022}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4856,9 +4856,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1500851488}
-  - component: {fileID: 1500851489}
   - component: {fileID: 1500851490}
-  m_Layer: 0
+  - component: {fileID: 1500851491}
+  m_Layer: 6
   m_Name: TestTrashLoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4881,7 +4881,20 @@ Transform:
   - {fileID: 609956021}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &1500851489
+--- !u!114 &1500851490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500851487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78da1239dbe9ab348b9d14f5d743b1e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LootData: {fileID: 11400000, guid: 110dfde4e9406f440bc09dd71602887d, type: 2}
+--- !u!58 &1500851491
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4911,25 +4924,12 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
---- !u!114 &1500851490
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1500851487}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78da1239dbe9ab348b9d14f5d743b1e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LootData: {fileID: 11400000, guid: 110dfde4e9406f440bc09dd71602887d, type: 2}
 --- !u!1001 &1516937908
 PrefabInstance:
   m_ObjectHideFlags: 0
