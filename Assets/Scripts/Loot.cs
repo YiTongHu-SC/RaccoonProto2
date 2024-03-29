@@ -1,18 +1,26 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
+using Raccoon.Singletons;
 using UnityEngine;
 
-public class Loot : MonoBehaviour
+namespace Raccoon
 {
-    // Start is called before the first frame update
-    void Start()
+    public class Loot : MonoBehaviour
     {
-        
-    }
+        public LootData LootData;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        private void OnEnable()
+        {
+            GameEvent.Instance.GetItemEvent.EventRaised += SpawnItems;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.GetItemEvent.EventRaised -= SpawnItems;
+        }
+
+        private void SpawnItems()
+        {
+            Debug.Log("test SpawnItems");
+        }
     }
 }
