@@ -9,7 +9,7 @@ namespace Raccoon
     [RequireComponent(typeof(PawnController))]
     public class Item : MonoBehaviour, IPoolable
     {
-        public PawnController Controller;
+        public PawnController Controller { get; private set; }
         [SerializeField] private float LifeTime = 3;
         private bool _isAlive;
         private float _timer;

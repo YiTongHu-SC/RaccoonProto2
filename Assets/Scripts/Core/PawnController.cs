@@ -3,14 +3,15 @@ using UnityEngine;
 
 namespace Matrix
 {
+    [RequireComponent(typeof(Rigidbody2D))]
     public class PawnController : MonoBehaviour
     {
         // public Vector2 Velocity;
         // public Vector2 VelocityLastFrame;
         // public float Speed;
-        public bool Grounded;
+        public bool Grounded { get; set; }
 
-        public Vector2 CurrentMovement;
+        public Vector2 CurrentMovement { get; private set; }
 
         // public Vector2 CurrentDirection;
         public float Friction;
