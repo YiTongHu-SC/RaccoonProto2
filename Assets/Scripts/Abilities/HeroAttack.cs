@@ -8,10 +8,13 @@ namespace Raccoon.Abilities
     public class HeroAttack : HeroAbility
     {
         [SerializeField] private float CoolDown = 1.0f;
+        [SerializeField] private float HitDuration = 1.0f;
         [SerializeField] private BoxCollider2D HitBox;
-        private float _timer;
+        private float _hitTimer;
+        private float _coolDownTimer;
         private bool _isAttack;
         private bool _onAttack;
+        private bool _onCoolDown;
         private static readonly int TriggerAttack = Animator.StringToHash("Attack");
 
         protected override void HandleInput()
@@ -25,19 +28,20 @@ namespace Raccoon.Abilities
             base.ResetInput();
             _isAttack = false;
             _onAttack = false;
+            _onCoolDown = false;
         }
 
         public override void Initialization()
         {
             base.Initialization();
-            _timer = 0;
-            _onAttack = false;
+            _hitTimer = 0;
+            _coolDownTimer = 0;
         }
 
         public override void ProcessAbility()
         {
             base.ProcessAbility();
-            if (Permitted && !_onAttack && _isAttack)
+            if (Permitted && !_onAttack && !_onCoolDown && _isAttack)
             {
                 Attack();
             }
@@ -47,18 +51,29 @@ namespace Raccoon.Abilities
         {
             Owner.Animator.SetTrigger(TriggerAttack);
             _onAttack = true;
+            _onCoolDown = true;
         }
 
         public override void FixedProcessAbility()
         {
             base.FixedProcessAbility();
+            if (_onCoolDown)
+            {
+                _coolDownTimer += Time.fixedDeltaTime;
+                if (_coolDownTimer > CoolDown)
+                {
+                    _coolDownTimer = 0;
+                    _onCoolDown = false;
+                }
+            }
+
             if (_onAttack)
             {
-                _timer += Time.fixedDeltaTime;
-                if (_timer > CoolDown)
+                _hitTimer += Time.fixedDeltaTime;
+                if (_hitTimer > HitDuration)
                 {
+                    _hitTimer = 0;
                     _onAttack = false;
-                    _timer = 0;
                 }
 
                 var res = new List<Collider2D>();
