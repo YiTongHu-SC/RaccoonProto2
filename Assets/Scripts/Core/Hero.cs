@@ -3,36 +3,59 @@ using System.Collections.Generic;
 using System.Linq;
 using Core;
 using Matrix;
+using Raccoon.Abilities;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Raccoon
 {
+    public enum HeroWalkState
+    {
+        Idle,
+        Walk
+    }
+
     [SelectionBase]
     [RequireComponent(typeof(PawnController))]
     public class Hero : MonoBehaviour
     {
+        [SerializeField] private Transform Model;
         private HeroAbility[] _abilities;
         public PawnController Controller { get; private set; }
+        private Animator _animator;
+        private static readonly int Walking = Animator.StringToHash("Walking");
+        public HeroWalkState HeroWalkState;
+        private Vector3 _modelScale;
+        private Vector3 _currentScale;
+        private Vector3 _flipVecLeft;
+        private Vector3 _flipVecRight;
+        private bool _lastFaceRight;
+        public HeroMovement Movement { get; private set; }
 
         private void Awake()
         {
             Controller = GetComponent<PawnController>();
             _abilities = GetComponents<HeroAbility>();
+            _animator = Model.GetComponent<Animator>();
         }
 
         public void Initialize()
         {
-            for (int i = 0; i < _abilities.Length; i++)
-            {
-                _abilities[i].SetInputManager(GameData.Instance.InputManager);
-            }
-
+            HeroWalkState = HeroWalkState.Idle;
             foreach (var ability in _abilities)
             {
+                ability.SetOwner(this);
+                ability.SetInputManager(GameData.Instance.InputManager);
                 ability.Initialization();
                 ability.ResetInput();
             }
+
+            Movement = FindAbility<HeroMovement>();
+            _modelScale = Model.localScale;
+            _lastFaceRight = true;
+            _flipVecLeft = new Vector3(-1, 1, 1);
+            _flipVecRight = new Vector3(1, 1, 1);
         }
 
         private void Update()
@@ -42,6 +65,46 @@ namespace Raccoon
                 ability.InternalHandleInput();
                 ability.ProcessAbility();
             }
+
+            UpdateModelFace();
+            UpdateAnimators();
+        }
+
+        private void UpdateModelFace()
+        {
+            if (Movement.CurrentInput.x > 0)
+            {
+                if (!_lastFaceRight)
+                {
+                    _currentScale = _modelScale;
+                    _currentScale.Scale(_flipVecRight);
+                    Model.localScale = _currentScale;
+                    _lastFaceRight = true;
+                }
+            }
+            else if (Movement.CurrentInput.x < 0)
+            {
+                if (_lastFaceRight)
+                {
+                    _currentScale = _modelScale;
+                    _currentScale.Scale(_flipVecLeft);
+                    Model.localScale = _currentScale;
+                    _lastFaceRight = false;
+                }
+            }
+        }
+
+        private void UpdateAnimators()
+        {
+            switch (HeroWalkState)
+            {
+                case HeroWalkState.Idle:
+                    _animator.SetBool(Walking, false);
+                    break;
+                case HeroWalkState.Walk:
+                    _animator.SetBool(Walking, true);
+                    break;
+            }
         }
 
         private void FixedUpdate()
@@ -50,6 +113,21 @@ namespace Raccoon
             {
                 ability.FixedProcessAbility();
             }
+        }
+
+        public T FindAbility<T>() where T : HeroAbility
+        {
+            Type searchedAbilityType = typeof(T);
+
+            foreach (HeroAbility ability in _abilities)
+            {
+                if (ability is T characterAbility)
+                {
+                    return characterAbility;
+                }
+            }
+
+            return null;
         }
     }
 }

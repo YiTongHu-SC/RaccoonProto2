@@ -6,8 +6,22 @@ namespace Raccoon.Abilities
     public class HeroMovement : HeroAbility
     {
         public float MoveSpeed;
-        private Vector2 _currentInput;
+        public float MoveThreshold;
         private Vector2 _movementVector;
+
+        protected override void HandleInput()
+        {
+            base.HandleInput();
+            if (CurrentInput.magnitude < MoveThreshold)
+            {
+                CurrentInput = Vector2.zero;
+                Owner.HeroWalkState = HeroWalkState.Idle;
+            }
+            else
+            {
+                Owner.HeroWalkState = HeroWalkState.Walk;
+            }
+        }
 
         public override void ProcessAbility()
         {
@@ -17,13 +31,7 @@ namespace Raccoon.Abilities
 
         private void SetMovement()
         {
-            _movementVector = Vector2.zero;
-            _currentInput = Vector2.zero;
-
-            _currentInput.x = HorizontalInput;
-            _currentInput.y = VerticalInput;
-
-            _movementVector = MoveSpeed * _currentInput.normalized;
+            _movementVector = MoveSpeed * CurrentInput.normalized;
 
             Controller.SetMovement(_movementVector);
         }

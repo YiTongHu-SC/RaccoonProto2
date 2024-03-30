@@ -6,10 +6,16 @@ namespace Core
 {
     public abstract class HeroAbility : MonoBehaviour
     {
+        protected Hero Owner;
         protected PawnController Controller;
         private InputManager _inputManager;
-        protected float HorizontalInput;
-        protected float VerticalInput;
+        protected Vector2 InputVec;
+        public Vector2 CurrentInput { get; protected set; }
+
+        public virtual void SetOwner(Hero owner)
+        {
+            Owner = owner;
+        }
 
         public virtual void SetInputManager(InputManager newInputManager)
         {
@@ -28,15 +34,15 @@ namespace Core
                 return;
             }
 
-            HorizontalInput = _inputManager.PrimaryMovement.x;
-            VerticalInput = _inputManager.PrimaryMovement.y;
+            InputVec.x = _inputManager.PrimaryMovement.x;
+            InputVec.y = _inputManager.PrimaryMovement.y;
+            CurrentInput = InputVec;
             HandleInput();
         }
 
         public virtual void ResetInput()
         {
-            HorizontalInput = 0f;
-            VerticalInput = 0f;
+            InputVec = Vector2.zero;
         }
 
         protected virtual void HandleInput()
@@ -49,7 +55,6 @@ namespace Core
 
         public virtual void FixedProcessAbility()
         {
-            
         }
     }
 }
