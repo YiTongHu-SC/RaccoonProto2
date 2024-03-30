@@ -8,8 +8,9 @@ namespace Core
     {
         protected Hero Owner;
         protected PawnController Controller;
-        private InputManager _inputManager;
+        protected InputManager InputManager;
         protected Vector2 InputVec;
+        protected bool Permitted;
         public Vector2 CurrentInput { get; protected set; }
 
         public virtual void SetOwner(Hero owner)
@@ -19,23 +20,24 @@ namespace Core
 
         public virtual void SetInputManager(InputManager newInputManager)
         {
-            _inputManager = newInputManager;
+            InputManager = newInputManager;
         }
 
         public virtual void Initialization()
         {
             Controller = this.gameObject.GetComponent<PawnController>();
+            Permitted = true;
         }
 
         public virtual void InternalHandleInput()
         {
-            if (_inputManager == null)
+            if (InputManager == null)
             {
                 return;
             }
 
-            InputVec.x = _inputManager.PrimaryMovement.x;
-            InputVec.y = _inputManager.PrimaryMovement.y;
+            InputVec.x = InputManager.PrimaryMovement.x;
+            InputVec.y = InputManager.PrimaryMovement.y;
             CurrentInput = InputVec;
             HandleInput();
         }

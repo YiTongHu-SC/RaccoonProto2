@@ -6,6 +6,7 @@ namespace Raccoon
 {
     public class InputManager : MonoBehaviour
     {
+        public bool Attack;
         public Vector2 PrimaryMovement { get; set; }
 
         private void OnEnable()
@@ -15,6 +16,12 @@ namespace Raccoon
 
         private void Update()
         {
+            Attack = false;
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                Attack = true;
+            }
+
             if (Input.GetKeyDown(KeyCode.E))
             {
                 GameEvent.Instance.GetItemEvent.RaiseEvent();

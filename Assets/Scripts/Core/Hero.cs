@@ -23,7 +23,7 @@ namespace Raccoon
         [SerializeField] private Transform Model;
         private HeroAbility[] _abilities;
         public PawnController Controller { get; private set; }
-        private Animator _animator;
+        public Animator Animator { get; private set; }
         private static readonly int Walking = Animator.StringToHash("Walking");
         public HeroWalkState HeroWalkState;
         private Vector3 _modelScale;
@@ -37,7 +37,7 @@ namespace Raccoon
         {
             Controller = GetComponent<PawnController>();
             _abilities = GetComponents<HeroAbility>();
-            _animator = Model.GetComponent<Animator>();
+            Animator = Model.GetComponent<Animator>();
         }
 
         public void Initialize()
@@ -99,10 +99,10 @@ namespace Raccoon
             switch (HeroWalkState)
             {
                 case HeroWalkState.Idle:
-                    _animator.SetBool(Walking, false);
+                    Animator.SetBool(Walking, false);
                     break;
                 case HeroWalkState.Walk:
-                    _animator.SetBool(Walking, true);
+                    Animator.SetBool(Walking, true);
                     break;
             }
         }

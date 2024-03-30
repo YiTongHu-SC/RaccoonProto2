@@ -42,7 +42,7 @@ namespace Raccoon
             GameEvent.Instance.GetItemEvent.EventRaised -= SpawnItems;
         }
 
-        private void SpawnItems()
+        public void SpawnItems()
         {
             Debug.Log("SpawnItems");
             var val = Random.value;
