@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4299953059041515739}
   - component: {fileID: 374668546164639174}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -98,7 +98,8 @@ GameObject:
   - component: {fileID: 4702514749021442722}
   - component: {fileID: 5049053835988789603}
   - component: {fileID: 7926003459164657589}
-  m_Layer: 0
+  - component: {fileID: 5090518413227800087}
+  m_Layer: 6
   m_Name: Item1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,6 +134,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e035034f45e64cfaa2f6229d6c337300, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Controller: {fileID: 0}
+  LifeTime: 3
 --- !u!61 &5049053835988789603
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -206,3 +209,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &5090518413227800087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8732782397032777084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da2f11bfbb034b9caccfe9d88bb67727, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Grounded: 0
+  CurrentMovement: {x: 0, y: 0}
+  Friction: 2
+  GroundLayerMask:
+    serializedVersion: 2
+    m_Bits: 256

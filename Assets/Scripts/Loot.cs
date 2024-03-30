@@ -54,9 +54,10 @@ namespace Raccoon
                 break;
             }
 
-            var item = LeanPool.Spawn(LootData.ItemData[index].Item);
-            var velocity = new Vector2(Random.value, Random.value);
-            item.GetComponent<Rigidbody2D>().velocity = 3 * velocity.normalized;;
+            var item = LeanPool.Spawn(LootData.ItemData[index].Item).GetComponent<Item>();
+            var velocity = new Vector2(Random.value - 0.5f, Random.value - 0.5f);
+            item.Controller.SetPosition(transform.position);
+            item.Controller.SetMovement(3 * velocity.normalized);
         }
     }
 }
