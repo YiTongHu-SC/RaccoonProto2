@@ -65,10 +65,10 @@ namespace Raccoon.Abilities
                 Physics2D.OverlapCollider(HitBox, results: res);
                 foreach (var otherBox in res)
                 {
-                    var loot = otherBox.GetComponent<Loot>();
-                    if (loot)
+                    var hit = otherBox.GetComponent<HitComponent>();
+                    if (hit)
                     {
-                        loot.SpawnItems();
+                        hit.OnHit();
                     }
                 }
             }

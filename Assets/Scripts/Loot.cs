@@ -7,6 +7,7 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon
 {
+    [RequireComponent(typeof(HitComponent))]
     public class Loot : MonoBehaviour
     {
         public LootData LootData;
