@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Matrix
@@ -22,10 +23,10 @@ namespace Matrix
         private Collider2D _groundedTest;
         public bool JustGotGrounded { get; set; }
         public LayerMask GroundLayerMask;
+        public LayerMask ObstacleMask;
 
         private void Awake()
         {
-            // CurrentDirection = transform.forward;
             _rigidBody = GetComponent<Rigidbody2D>();
             _boxCollider = GetComponent<BoxCollider2D>();
         }
@@ -53,9 +54,84 @@ namespace Matrix
         private void FixedUpdate()
         {
             CurrentMovement = Vector2.MoveTowards(CurrentMovement, Vector2.zero, Time.fixedDeltaTime * Friction);
-            var newPos = _rigidBody.position + (CurrentMovement + AddedForce) * Time.fixedDeltaTime;
+            var move = (CurrentMovement + AddedForce) * Time.fixedDeltaTime;
+            // 射线检测障碍物
+            var center = (Vector2)_boxCollider.transform.position + _boxCollider.offset;
+            var horizontal = _boxCollider.size.x / 2;
+            var vertical = _boxCollider.size.y / 2;
+            var pos = center + move;
+            // right
+            var hitRight = new List<RaycastHit2D>(3)
+            {
+                Physics2D.Raycast(pos, Vector2.right, horizontal, ObstacleMask),
+                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.right, horizontal, ObstacleMask),
+                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.right, horizontal, ObstacleMask)
+            };
+            // left
+            var hitLeft = new List<RaycastHit2D>(3)
+            {
+                Physics2D.Raycast(pos, Vector2.left, horizontal, ObstacleMask),
+                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.left, horizontal, ObstacleMask),
+                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.left, horizontal, ObstacleMask)
+            };
+            // up
+            var hitUp = new List<RaycastHit2D>(3)
+            {
+                Physics2D.Raycast(pos, Vector2.up, vertical, ObstacleMask),
+                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.up, vertical, ObstacleMask),
+                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.up, vertical, ObstacleMask)
+            };
+            // down
+            var hitDown = new List<RaycastHit2D>(3)
+            {
+                Physics2D.Raycast(pos, Vector2.down, vertical, ObstacleMask),
+                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.down, vertical, ObstacleMask),
+                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.down, vertical, ObstacleMask)
+            };
+            // move
+            var rightDistance = horizontal;
+            foreach (var hit in hitRight)
+            {
+                if (hit.collider)
+                {
+                    rightDistance = Mathf.Min(rightDistance, hit.distance);
+                }
+            }
+
+            var leftDistance = horizontal;
+            foreach (var hit in hitLeft)
+            {
+                if (hit.collider)
+                {
+                    leftDistance = Mathf.Min(leftDistance, hit.distance);
+                }
+            }
+
+            var upDistance = vertical;
+            foreach (var hit in hitUp)
+            {
+                if (hit.collider)
+                {
+                    upDistance = Mathf.Min(upDistance, hit.distance);
+                }
+            }
+
+            var downDistance = vertical;
+            foreach (var hit in hitDown)
+            {
+                if (hit.collider)
+                {
+                    downDistance = Mathf.Min(downDistance, hit.distance);
+                }
+            }
+
+            var newPos = _rigidBody.position + move + (horizontal - rightDistance) * Vector2.left
+                         + (horizontal - leftDistance) * Vector2.right
+                         + (vertical - upDistance) * Vector2.down
+                         + (vertical - downDistance) * Vector2.up;
             _rigidBody.MovePosition(newPos);
         }
+
 
         public void SetMovement(Vector2 movement)
         {

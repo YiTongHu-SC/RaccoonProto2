@@ -134,7 +134,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e035034f45e64cfaa2f6229d6c337300, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Controller: {fileID: 0}
   LifeTime: 3
 --- !u!61 &5049053835988789603
 BoxCollider2D:
@@ -221,9 +220,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da2f11bfbb034b9caccfe9d88bb67727, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Grounded: 0
-  CurrentMovement: {x: 0, y: 0}
   Friction: 2
   GroundLayerMask:
     serializedVersion: 2
     m_Bits: 256
+  ObstacleMask:
+    serializedVersion: 2
+    m_Bits: 512

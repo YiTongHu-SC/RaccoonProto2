@@ -12,6 +12,8 @@ namespace Raccoon
     {
         public LootData LootData;
         private List<float> _cumulativeProbability;
+        public float MinSpeed = 2;
+        public float MaxSpeed = 8;
 
         private void Awake()
         {
@@ -58,7 +60,7 @@ namespace Raccoon
             var item = LeanPool.Spawn(LootData.ItemData[index].Item).GetComponent<Item>();
             var velocity = new Vector2(Random.value - 0.5f, Random.value - 0.5f);
             item.Controller.SetPosition(transform.position);
-            item.Controller.SetMovement(3 * velocity.normalized);
+            item.Controller.SetMovement(Random.Range(MinSpeed, MaxSpeed) * velocity.normalized);
         }
     }
 }
