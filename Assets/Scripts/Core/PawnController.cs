@@ -90,41 +90,71 @@ namespace Matrix
             };
             // move
             var rightDistance = horizontal;
+            var isHitRight = false;
             foreach (var hit in hitRight)
             {
                 if (hit.collider)
                 {
                     rightDistance = Mathf.Min(rightDistance, hit.distance);
+                    isHitRight = true;
                 }
             }
 
             var leftDistance = horizontal;
+            var isHitLeft = false;
             foreach (var hit in hitLeft)
             {
                 if (hit.collider)
                 {
                     leftDistance = Mathf.Min(leftDistance, hit.distance);
+                    isHitLeft = true;
                 }
             }
 
             var upDistance = vertical;
+            var isHitUp = false;
             foreach (var hit in hitUp)
             {
                 if (hit.collider)
                 {
                     upDistance = Mathf.Min(upDistance, hit.distance);
+                    isHitUp = true;
                 }
             }
 
             var downDistance = vertical;
+            var isHitDown = false;
             foreach (var hit in hitDown)
             {
                 if (hit.collider)
                 {
                     downDistance = Mathf.Min(downDistance, hit.distance);
+                    isHitDown = true;
                 }
             }
 
+            var newMovement = CurrentMovement;
+            if (isHitRight)
+            {
+                newMovement.x = -CurrentMovement.x;
+            }
+
+            if (isHitLeft)
+            {
+                newMovement.x = -CurrentMovement.x;
+            }
+
+            if (isHitUp)
+            {
+                newMovement.y = -CurrentMovement.y;
+            }
+
+            if (isHitDown)
+            {
+                newMovement.y = -CurrentMovement.y;
+            }
+
+            SetMovement(newMovement);
             var newPos = _rigidBody.position + move + (horizontal - rightDistance) * Vector2.left
                          + (horizontal - leftDistance) * Vector2.right
                          + (vertical - upDistance) * Vector2.down
