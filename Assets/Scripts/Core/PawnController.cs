@@ -22,8 +22,8 @@ namespace Matrix
         private BoxCollider2D _boxCollider;
         private Collider2D _groundedTest;
         public bool JustGotGrounded { get; set; }
-        public LayerMask GroundLayerMask;
-        public LayerMask ObstacleMask;
+        public LayerMask GroundLayer;
+        public LayerMask ObstacleLayer;
 
         private void Awake()
         {
@@ -34,26 +34,24 @@ namespace Matrix
         private void Update()
         {
             CheckIfGrounded();
-            DetermineDirection();
         }
 
         private void CheckIfGrounded()
         {
             var boxCenter = (Vector2)_boxCollider.transform.position + _boxCollider.offset;
-            _groundedTest = Physics2D.OverlapPoint(boxCenter, GroundLayerMask);
+            _groundedTest = Physics2D.OverlapPoint(boxCenter, GroundLayer);
             Grounded = (_groundedTest != null);
             JustGotGrounded = (!_groundedLastFrame && Grounded);
             _groundedLastFrame = Grounded;
         }
 
-
-        private void DetermineDirection()
-        {
-        }
-
         private void FixedUpdate()
         {
-            CurrentMovement = Vector2.MoveTowards(CurrentMovement, Vector2.zero, Time.fixedDeltaTime * Friction);
+            if (Grounded)
+            {
+                CurrentMovement = Vector2.MoveTowards(CurrentMovement, Vector2.zero, Time.fixedDeltaTime * Friction);
+            }
+
             var move = (CurrentMovement + AddedForce) * Time.fixedDeltaTime;
             // 射线检测障碍物
             var center = (Vector2)_boxCollider.transform.position + _boxCollider.offset;
@@ -63,30 +61,30 @@ namespace Matrix
             // right
             var hitRight = new List<RaycastHit2D>(3)
             {
-                Physics2D.Raycast(pos, Vector2.right, horizontal, ObstacleMask),
-                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.right, horizontal, ObstacleMask),
-                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.right, horizontal, ObstacleMask)
+                Physics2D.Raycast(pos, Vector2.right, horizontal, ObstacleLayer),
+                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.right, horizontal, ObstacleLayer),
+                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.right, horizontal, ObstacleLayer)
             };
             // left
             var hitLeft = new List<RaycastHit2D>(3)
             {
-                Physics2D.Raycast(pos, Vector2.left, horizontal, ObstacleMask),
-                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.left, horizontal, ObstacleMask),
-                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.left, horizontal, ObstacleMask)
+                Physics2D.Raycast(pos, Vector2.left, horizontal, ObstacleLayer),
+                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.left, horizontal, ObstacleLayer),
+                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.left, horizontal, ObstacleLayer)
             };
             // up
             var hitUp = new List<RaycastHit2D>(3)
             {
-                Physics2D.Raycast(pos, Vector2.up, vertical, ObstacleMask),
-                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.up, vertical, ObstacleMask),
-                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.up, vertical, ObstacleMask)
+                Physics2D.Raycast(pos, Vector2.up, vertical, ObstacleLayer),
+                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.up, vertical, ObstacleLayer),
+                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.up, vertical, ObstacleLayer)
             };
             // down
             var hitDown = new List<RaycastHit2D>(3)
             {
-                Physics2D.Raycast(pos, Vector2.down, vertical, ObstacleMask),
-                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.down, vertical, ObstacleMask),
-                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.down, vertical, ObstacleMask)
+                Physics2D.Raycast(pos, Vector2.down, vertical, ObstacleLayer),
+                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.down, vertical, ObstacleLayer),
+                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.down, vertical, ObstacleLayer)
             };
             // move
             var rightDistance = horizontal;
