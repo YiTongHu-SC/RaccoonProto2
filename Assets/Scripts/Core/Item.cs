@@ -1,6 +1,7 @@
 ﻿using System;
 using Lean.Pool;
 using Matrix;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon
@@ -9,8 +10,10 @@ namespace Raccoon
     [RequireComponent(typeof(PawnController))]
     public class Item : MonoBehaviour, IPoolable
     {
-        public PawnController Controller { get; private set; }
         [SerializeField] private float LifeTime = 3;
+        [SerializeField] private bool AddCoinsOnDespawn;
+        [SerializeField] private int Coins;
+        public PawnController Controller { get; private set; }
         private bool _isAlive;
         private float _timer;
 
@@ -33,6 +36,10 @@ namespace Raccoon
 
         public void OnDespawn()
         {
+            if (AddCoinsOnDespawn)
+            {
+                GameData.Instance.AddCoins(Coins);
+            }
         }
 
         private void FixedUpdate()
