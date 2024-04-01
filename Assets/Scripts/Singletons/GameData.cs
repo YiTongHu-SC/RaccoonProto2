@@ -12,7 +12,7 @@ namespace Raccoon.Singletons
         public Item ItemPawn;
         public List<ItemData> HeroItemData;
         private Dictionary<int, ItemData> _itemDataDict;
-        private Dictionary<int, Sprite> _itemSpriteDict;
+        public Dictionary<int, Sprite> ItemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
 
@@ -25,7 +25,7 @@ namespace Raccoon.Singletons
             Coins = 0;
             HeroItemData = new List<ItemData>();
             _itemDataDict = new Dictionary<int, ItemData>();
-            _itemSpriteDict = new Dictionary<int, Sprite>();
+            ItemSpriteDict = new Dictionary<int, Sprite>();
             _cumulativeProbability = new List<float>();
             LoadData();
         }
@@ -41,7 +41,7 @@ namespace Raccoon.Singletons
                 var texture = Resources.Load<Texture2D>(itemData.FigurePath.Replace(".png", ""));
                 var sp = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
                     new Vector2(0.5f, 0.5f), 32);
-                _itemSpriteDict.Add(itemData.ItemID, sp);
+                ItemSpriteDict.Add(itemData.ItemID, sp);
             }
 
             // 加载掉落概率
@@ -68,7 +68,7 @@ namespace Raccoon.Singletons
                 _cumulativeProbability[i] /= current;
             }
         }
-        
+
         public void RegisterInputManager(InputManager inputManager)
         {
             InputManager = inputManager;
@@ -88,7 +88,7 @@ namespace Raccoon.Singletons
         {
             HeroItemData.Remove(data);
         }
-        
+
         public ItemData GetRandomItem()
         {
             // 依据掉落概率表

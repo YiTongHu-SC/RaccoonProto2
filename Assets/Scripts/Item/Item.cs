@@ -44,9 +44,10 @@ namespace Raccoon
     [RequireComponent(typeof(PawnController))]
     public class Item : MonoBehaviour, IPoolable
     {
-        private ItemData _gameData;
+        private ItemData _itemData;
         [SerializeField] private bool AutoDespawn = false;
         [SerializeField] private float LifeTime = 3;
+        [SerializeField] private SpriteRenderer SpriteRenderer;
         private ItemComponent[] _components;
         public PawnController Controller { get; private set; }
         private bool _isAlive;
@@ -96,13 +97,15 @@ namespace Raccoon
         {
             if (!_isAlive) return;
             _isAlive = false;
-            GameData.Instance.AddHeroItem(_gameData);
+            GameData.Instance.AddHeroItem(_itemData);
             LeanPool.Despawn(this);
         }
 
-        public void Init(ItemData gameData)
+        public void Init(ItemData itemData)
         {
-            _gameData = gameData;
+            _itemData = itemData;
+            // 设置sprite render
+            SpriteRenderer.sprite = GameData.Instance.ItemSpriteDict[itemData.ItemID];
         }
     }
 }
