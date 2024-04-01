@@ -23,7 +23,7 @@ namespace Raccoon
         private void Start()
         {
             float current = 0;
-            foreach (var itemWeight in LootData.ItemData)
+            foreach (var itemWeight in LootData.ItemWeightData)
             {
                 current += itemWeight.Weight;
                 _cumulativeProbability.Add(current);
@@ -57,7 +57,8 @@ namespace Raccoon
                 break;
             }
 
-            var item = LeanPool.Spawn(LootData.ItemData[index].Item).GetComponent<Item>();
+            var item = LeanPool.Spawn(GameData.Instance.ItemGo).GetComponent<Item>();
+            item.Init(LootData.ItemWeightData[index].ItemData);
             var velocity = new Vector2(Random.value - 0.5f, Random.value - 0.5f);
             item.Controller.SetPosition(transform.position);
             item.Controller.SetMovement(Random.Range(MinSpeed, MaxSpeed) * velocity.normalized);

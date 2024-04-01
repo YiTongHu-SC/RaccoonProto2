@@ -6,14 +6,17 @@ using UnityEngine;
 
 namespace Raccoon
 {
+    [Serializable]
     public class ItemData
     {
+        public int ItemID;
     }
 
     [SelectionBase]
     [RequireComponent(typeof(PawnController))]
     public class Item : MonoBehaviour, IPoolable
     {
+        private ItemData _gameData;
         [SerializeField] private bool AutoDespawn = false;
         [SerializeField] private float LifeTime = 3;
         private ItemComponent[] _components;
@@ -65,7 +68,13 @@ namespace Raccoon
         {
             if (!_isAlive) return;
             _isAlive = false;
+            GameData.Instance.AddHeroItem(_gameData);
             LeanPool.Despawn(this);
+        }
+
+        public void Init(ItemData gameData)
+        {
+            _gameData = gameData;
         }
     }
 }

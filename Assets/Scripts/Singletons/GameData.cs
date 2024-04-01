@@ -8,6 +8,7 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
+        public GameObject ItemGo;
         public List<ItemData> HeroItemData;
         public int Coins { get; private set; }
 
