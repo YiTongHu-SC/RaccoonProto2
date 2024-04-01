@@ -10,6 +10,7 @@ namespace Raccoon
     [RequireComponent(typeof(PawnController))]
     public class Item : MonoBehaviour, IPoolable
     {
+        [SerializeField] private bool AutoDespawn = false;
         [SerializeField] private float LifeTime = 3;
         private ItemComponent[] _components;
         public PawnController Controller { get; private set; }
@@ -45,11 +46,14 @@ namespace Raccoon
         private void FixedUpdate()
         {
             if (!_isAlive) return;
-            _timer += Time.fixedDeltaTime;
-            if (_timer > LifeTime)
+            if (AutoDespawn)
             {
-                _isAlive = false;
-                LeanPool.Despawn(this);
+                _timer += Time.fixedDeltaTime;
+                if (_timer > LifeTime)
+                {
+                    _isAlive = false;
+                    LeanPool.Despawn(this);
+                }
             }
         }
     }
