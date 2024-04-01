@@ -29,14 +29,6 @@ namespace Raccoon
                 Pick = true;
             }
 
-            if (Input.GetKeyDown(KeyCode.G))
-            {
-                // debug get item
-#if UNITY_EDITOR
-                GameEvent.Instance.GetItemEvent.RaiseEvent();
-#endif
-            }
-
             PrimaryMovement = Vector2.zero;
             if (Input.GetKey(KeyCode.A))
             {

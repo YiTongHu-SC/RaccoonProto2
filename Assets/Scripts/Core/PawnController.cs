@@ -19,6 +19,8 @@ namespace Matrix
         public Vector2 AddedForce { get; set; }
         public BoxCollider2D Box { get; private set; }
         public bool JustGotGrounded { get; set; }
+        public Vector2 Position { get; set; }
+
         private bool _groundedLastFrame;
         private Rigidbody2D _rigidBody;
         private Collider2D _groundedTest;
@@ -71,6 +73,7 @@ namespace Matrix
             var horizontal = Box.size.x / 2;
             var vertical = Box.size.y / 2;
             var pos = center + move;
+            Position = pos;
             // right
             var hitRight = new List<RaycastHit2D>(3)
             {

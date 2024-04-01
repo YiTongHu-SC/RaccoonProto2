@@ -39,23 +39,21 @@ namespace Raccoon
         {
 #if UNITY_EDITOR
 
-            GameEvent.Instance.GetItemEvent.EventRaised += SpawnItems;
 #endif
         }
 
         private void OnDisable()
         {
 #if UNITY_EDITOR
-            GameEvent.Instance.GetItemEvent.EventRaised -= SpawnItems;
 #endif
         }
 
-        public void SpawnItems()
+        public void SpawnItems(Vector2 hitDir)
         {
             // Debug.Log("SpawnItems");
             var item = LeanPool.Spawn(GameData.Instance.ItemPawn);
             item.Init(GameData.Instance.GetRandomItem());
-            var velocity = new Vector2(Random.value - 0.5f, Random.value - 0.5f);
+            var velocity = Quaternion.Euler(0, 0, Random.Range(-60, 60)) * hitDir;
             item.Controller.SetPosition(transform.position);
             item.Controller.SetMovement(Random.Range(MinSpeed, MaxSpeed) * velocity.normalized);
             item.Controller.RotatePresentation = true;

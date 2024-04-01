@@ -83,7 +83,7 @@ namespace Raccoon.Abilities
                     var hit = otherBox.GetComponent<HitComponent>();
                     if (hit)
                     {
-                        hit.OnHit();
+                        hit.OnHit(Owner.Controller.Position);
                     }
                 }
             }
