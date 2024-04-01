@@ -6,10 +6,38 @@ using UnityEngine;
 
 namespace Raccoon
 {
+    public enum ItemType
+    {
+        Junk,
+        Equip,
+        Relic
+    }
+
+    public enum ItemRarity
+    {
+        Common,
+        Uncommon,
+        Rare
+    }
+
     [Serializable]
-    public class ItemData
+    public struct ItemData
     {
         public int ItemID;
+        public string Name;
+        public string FigurePath;
+        public string Description;
+        public ItemType ItemType;
+        public ItemRarity ItemRarity;
+        public int CoinsValue;
+    }
+
+    [Serializable]
+    public struct ItemDropRate
+    {
+        public ItemType ItemType;
+        public ItemRarity ItemRarity;
+        public float DropRate;
     }
 
     [SelectionBase]

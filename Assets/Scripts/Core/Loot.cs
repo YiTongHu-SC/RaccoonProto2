@@ -48,17 +48,8 @@ namespace Raccoon
         public void SpawnItems()
         {
             Debug.Log("SpawnItems");
-            var val = Random.value;
-            var index = 0;
-            for (var i = 0; i < _cumulativeProbability.Count; i++)
-            {
-                if (!(val < _cumulativeProbability[i])) continue;
-                index = i;
-                break;
-            }
-
-            var item = LeanPool.Spawn(GameData.Instance.ItemGo).GetComponent<Item>();
-            item.Init(LootData.ItemWeightData[index].ItemData);
+            var item = LeanPool.Spawn(GameData.Instance.ItemPawn);
+            item.Init(GameData.Instance.GetRandomItem());
             var velocity = new Vector2(Random.value - 0.5f, Random.value - 0.5f);
             item.Controller.SetPosition(transform.position);
             item.Controller.SetMovement(Random.Range(MinSpeed, MaxSpeed) * velocity.normalized);

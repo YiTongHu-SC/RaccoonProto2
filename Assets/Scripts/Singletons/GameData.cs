@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Matrix;
 using UnityEditor;
 using UnityEngine;
@@ -8,8 +9,13 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
-        public GameObject ItemGo;
+        public Item ItemPawn;
         public List<ItemData> HeroItemData;
+        private Dictionary<int, ItemData> _itemDataDict;
+        private Dictionary<int, Sprite> _itemSpriteDict;
+        private List<float> _cumulativeProbability;
+        private List<ItemDropRate> _dropRates;
+
         public int Coins { get; private set; }
 
         public InputManager InputManager { get; set; }
@@ -18,8 +24,51 @@ namespace Raccoon.Singletons
         {
             Coins = 0;
             HeroItemData = new List<ItemData>();
+            _itemDataDict = new Dictionary<int, ItemData>();
+            _itemSpriteDict = new Dictionary<int, Sprite>();
+            _cumulativeProbability = new List<float>();
+            LoadData();
         }
 
+        private void LoadData()
+        {
+            // 加载道具表,道具对应sprite
+            var itemTableData = Resources.Load<TextAsset>("Data/道具表");
+            var itemDataList = CSVSerializer.Deserialize<ItemData>(itemTableData.text);
+            foreach (var itemData in itemDataList)
+            {
+                _itemDataDict.Add(itemData.ItemID, itemData);
+                var texture = Resources.Load<Texture2D>(itemData.FigurePath.Replace(".png", ""));
+                var sp = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
+                    new Vector2(0.5f, 0.5f), 32);
+                _itemSpriteDict.Add(itemData.ItemID, sp);
+            }
+
+            // 加载掉落概率
+            var itemDropData = Resources.Load<TextAsset>("Data/掉落表");
+            _dropRates = CSVSerializer.Deserialize<ItemDropRate>(itemDropData.text).ToList();
+            CalculateProbability();
+            // 加载Prefabs
+            ItemPawn = Resources.Load<Item>("Prefabs/ItemPawn");
+            // ItemIcon = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
+            Debug.Log("read data complete");
+        }
+
+        private void CalculateProbability()
+        {
+            float current = 0;
+            foreach (var itemWeight in _dropRates)
+            {
+                current += itemWeight.DropRate;
+                _cumulativeProbability.Add(current);
+            }
+
+            for (int i = 0; i < _cumulativeProbability.Count; i++)
+            {
+                _cumulativeProbability[i] /= current;
+            }
+        }
+        
         public void RegisterInputManager(InputManager inputManager)
         {
             InputManager = inputManager;
@@ -38,6 +87,26 @@ namespace Raccoon.Singletons
         public void RemoveItem(ItemData data)
         {
             HeroItemData.Remove(data);
+        }
+        
+        public ItemData GetRandomItem()
+        {
+            // 依据掉落概率表
+            float val = Random.value;
+            var index = 0;
+            for (var i = 0; i < _cumulativeProbability.Count; i++)
+            {
+                if (!(val < _cumulativeProbability[i])) continue;
+                index = i;
+                break;
+            }
+
+            var itemDataSelect = (from itemDataPair in _itemDataDict
+                where itemDataPair.Value.ItemType == _dropRates[index].ItemType &
+                      itemDataPair.Value.ItemRarity == _dropRates[index].ItemRarity
+                select itemDataPair.Key).ToList();
+            var selectItemIndex = Random.Range(0, itemDataSelect.Count);
+            return _itemDataDict[itemDataSelect[selectItemIndex]];
         }
     }
 }
