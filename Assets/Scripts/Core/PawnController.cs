@@ -17,18 +17,18 @@ namespace Matrix
         // public Vector2 CurrentDirection;
         public float Friction;
         public Vector2 AddedForce { get; set; }
+        public BoxCollider2D Box { get; private set; }
+        public bool JustGotGrounded { get; set; }
         private bool _groundedLastFrame;
         private Rigidbody2D _rigidBody;
-        private BoxCollider2D _boxCollider;
         private Collider2D _groundedTest;
-        public bool JustGotGrounded { get; set; }
         public LayerMask GroundLayer;
         public LayerMask ObstacleLayer;
 
         private void Awake()
         {
             _rigidBody = GetComponent<Rigidbody2D>();
-            _boxCollider = GetComponent<BoxCollider2D>();
+            Box = GetComponent<BoxCollider2D>();
         }
 
         private void Update()
@@ -38,7 +38,7 @@ namespace Matrix
 
         private void CheckIfGrounded()
         {
-            var boxCenter = (Vector2)_boxCollider.transform.position + _boxCollider.offset;
+            var boxCenter = (Vector2)Box.transform.position + Box.offset;
             _groundedTest = Physics2D.OverlapPoint(boxCenter, GroundLayer);
             Grounded = (_groundedTest != null);
             JustGotGrounded = (!_groundedLastFrame && Grounded);
@@ -54,9 +54,9 @@ namespace Matrix
 
             var move = (CurrentMovement + AddedForce) * Time.fixedDeltaTime;
             // 射线检测障碍物
-            var center = (Vector2)_boxCollider.transform.position + _boxCollider.offset;
-            var horizontal = _boxCollider.size.x / 2;
-            var vertical = _boxCollider.size.y / 2;
+            var center = (Vector2)Box.transform.position + Box.offset;
+            var horizontal = Box.size.x / 2;
+            var vertical = Box.size.y / 2;
             var pos = center + move;
             // right
             var hitRight = new List<RaycastHit2D>(3)

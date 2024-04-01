@@ -6,6 +6,10 @@ using UnityEngine;
 
 namespace Raccoon
 {
+    public class ItemData
+    {
+    }
+
     [SelectionBase]
     [RequireComponent(typeof(PawnController))]
     public class Item : MonoBehaviour, IPoolable
@@ -55,6 +59,13 @@ namespace Raccoon
                     LeanPool.Despawn(this);
                 }
             }
+        }
+
+        public void OnPick()
+        {
+            if (!_isAlive) return;
+            _isAlive = false;
+            LeanPool.Despawn(this);
         }
     }
 }
