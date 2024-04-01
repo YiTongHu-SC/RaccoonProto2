@@ -11,8 +11,7 @@ namespace Raccoon
     public class Item : MonoBehaviour, IPoolable
     {
         [SerializeField] private float LifeTime = 3;
-        [SerializeField] private bool AddCoinsOnDespawn;
-        [SerializeField] private int Coins;
+        private ItemComponent[] _components;
         public PawnController Controller { get; private set; }
         private bool _isAlive;
         private float _timer;
@@ -20,6 +19,7 @@ namespace Raccoon
         private void Awake()
         {
             Controller = GetComponent<PawnController>();
+            _components = GetComponents<ItemComponent>();
         }
 
         private void Start()
@@ -36,9 +36,9 @@ namespace Raccoon
 
         public void OnDespawn()
         {
-            if (AddCoinsOnDespawn)
+            foreach (var itemComponent in _components)
             {
-                GameData.Instance.AddCoins(Coins);
+                itemComponent.OnDespawn();
             }
         }
 
