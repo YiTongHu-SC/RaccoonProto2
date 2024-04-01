@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Matrix;
+using UI;
 using UnityEditor;
 using UnityEngine;
 
@@ -10,12 +11,14 @@ namespace Raccoon.Singletons
     public class GameData : SingletonScriptableObject<GameData>
     {
         public Item ItemPawn;
+        public ItemIcon ItemIcon;
+        public ItemSlot ItemSlot;
         public List<ItemData> HeroItemData;
         private Dictionary<int, ItemData> _itemDataDict;
-        public Dictionary<int, Sprite> ItemSpriteDict;
+        private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
-
+        public int MaxSlots = 12;
         public int Coins { get; private set; }
 
         public InputManager InputManager { get; set; }
@@ -25,7 +28,7 @@ namespace Raccoon.Singletons
             Coins = 0;
             HeroItemData = new List<ItemData>();
             _itemDataDict = new Dictionary<int, ItemData>();
-            ItemSpriteDict = new Dictionary<int, Sprite>();
+            _itemSpriteDict = new Dictionary<int, Sprite>();
             _cumulativeProbability = new List<float>();
             LoadData();
         }
@@ -41,7 +44,7 @@ namespace Raccoon.Singletons
                 var texture = Resources.Load<Texture2D>(itemData.FigurePath.Replace(".png", ""));
                 var sp = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
                     new Vector2(0.5f, 0.5f), 32);
-                ItemSpriteDict.Add(itemData.ItemID, sp);
+                _itemSpriteDict.Add(itemData.ItemID, sp);
             }
 
             // 加载掉落概率
@@ -50,7 +53,8 @@ namespace Raccoon.Singletons
             CalculateProbability();
             // 加载Prefabs
             ItemPawn = Resources.Load<Item>("Prefabs/ItemPawn");
-            // ItemIcon = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
+            ItemIcon = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
+            ItemSlot = Resources.Load<ItemSlot>("Prefabs/ItemSlot");
             Debug.Log("read data complete");
         }
 
@@ -79,9 +83,16 @@ namespace Raccoon.Singletons
             Coins += num;
         }
 
-        public void AddHeroItem(ItemData data)
+        public bool TryAddHeroItem(ItemData data)
         {
-            HeroItemData.Add(data);
+            bool addRes = false;
+            if (HeroItemData.Count < MaxSlots)
+            {
+                HeroItemData.Add(data);
+                addRes = true;
+            }
+
+            return addRes;
         }
 
         public void RemoveItem(ItemData data)
@@ -107,6 +118,16 @@ namespace Raccoon.Singletons
                 select itemDataPair.Key).ToList();
             var selectItemIndex = Random.Range(0, itemDataSelect.Count);
             return _itemDataDict[itemDataSelect[selectItemIndex]];
+        }
+
+        public Sprite GetItemSprite(int itemId)
+        {
+            return _itemSpriteDict[itemId];
+        }
+
+        public ItemData GetItemData(int itemID)
+        {
+            return _itemDataDict[itemID];
         }
     }
 }

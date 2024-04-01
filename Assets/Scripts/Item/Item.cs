@@ -97,16 +97,19 @@ namespace Raccoon
         public void OnPick()
         {
             if (!_isAlive) return;
-            _isAlive = false;
-            GameData.Instance.AddHeroItem(_itemData);
-            LeanPool.Despawn(this);
+            if (GameData.Instance.TryAddHeroItem(_itemData))
+            {
+                _isAlive = false;
+                GameEvent.Instance.AddItemDataEvent.RaiseEvent(_itemData.ItemID);
+                LeanPool.Despawn(this);
+            }
         }
 
         public void Init(ItemData itemData)
         {
             _itemData = itemData;
             // 设置sprite render
-            SpriteRenderer.sprite = GameData.Instance.ItemSpriteDict[itemData.ItemID];
+            SpriteRenderer.sprite = GameData.Instance.GetItemSprite(itemData.ItemID);
         }
     }
 }

@@ -8,6 +8,7 @@ namespace Raccoon.Singletons
     public class GameEvent : SingletonScriptableObject<GameEvent>
     {
         public VoidEventChannelSo GetItemEvent;
+        public IntEventChannelSo AddItemDataEvent;
 
         public override void Init()
         {
