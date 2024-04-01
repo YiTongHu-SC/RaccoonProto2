@@ -6,6 +6,7 @@ namespace Raccoon
 {
     public class InputManager : MonoBehaviour
     {
+        public bool Pick;
         public bool Attack;
         public Vector2 PrimaryMovement { get; set; }
 
@@ -17,14 +18,23 @@ namespace Raccoon
         private void Update()
         {
             Attack = false;
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Input.GetKey(KeyCode.E))
             {
                 Attack = true;
             }
 
-            if (Input.GetKeyDown(KeyCode.E))
+            Pick = false;
+            if (Input.GetKey(KeyCode.Space))
             {
+                Pick = true;
+            }
+
+            if (Input.GetKeyDown(KeyCode.G))
+            {
+                // debug get item
+#if UNITY_EDITOR
                 GameEvent.Instance.GetItemEvent.RaiseEvent();
+#endif
             }
 
             PrimaryMovement = Vector2.zero;

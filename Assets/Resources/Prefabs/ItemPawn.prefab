@@ -223,13 +223,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da2f11bfbb034b9caccfe9d88bb67727, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Friction: 2
+  RotatePresentation: 0
+  ShowTrans: {fileID: 4299953059041515739}
   GroundLayer:
     serializedVersion: 2
     m_Bits: 256
   ObstacleLayer:
     serializedVersion: 2
     m_Bits: 512
+  Friction: 3
+  RotateFriction: 30
 --- !u!114 &3271980496607025448
 MonoBehaviour:
   m_ObjectHideFlags: 0

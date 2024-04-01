@@ -7,8 +7,17 @@ namespace Raccoon.Abilities
 {
     public class HeroPickItem : HeroAbility
     {
+        private bool _pick;
+
+        protected override void HandleInput()
+        {
+            base.HandleInput();
+            _pick = InputManager.Pick;
+        }
+
         public override void FixedProcessAbility()
         {
+            if (!_pick) return;
             base.FixedProcessAbility();
             var res = new List<Collider2D> { };
             Owner.Controller.Box.Overlap(results: res);

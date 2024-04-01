@@ -7,23 +7,21 @@ namespace Matrix
     [RequireComponent(typeof(Rigidbody2D))]
     public class PawnController : MonoBehaviour
     {
-        // public Vector2 Velocity;
-        // public Vector2 VelocityLastFrame;
-        // public float Speed;
-        public bool Grounded { get; set; }
-
-        public Vector2 CurrentMovement { get; private set; }
-
-        // public Vector2 CurrentDirection;
+        public bool RotatePresentation = false;
+        [SerializeField] private Transform ShowTrans;
+        public LayerMask GroundLayer;
+        public LayerMask ObstacleLayer;
         public float Friction;
+        public float RotateFriction;
+        public bool Grounded { get; set; }
+        public Vector2 CurrentMovement { get; private set; }
+        public float CurrentRotate { get; private set; }
         public Vector2 AddedForce { get; set; }
         public BoxCollider2D Box { get; private set; }
         public bool JustGotGrounded { get; set; }
         private bool _groundedLastFrame;
         private Rigidbody2D _rigidBody;
         private Collider2D _groundedTest;
-        public LayerMask GroundLayer;
-        public LayerMask ObstacleLayer;
 
         private void Awake()
         {
@@ -34,6 +32,21 @@ namespace Matrix
         private void Update()
         {
             CheckIfGrounded();
+            UpdateShow();
+        }
+
+        private void UpdateShow()
+        {
+            if (RotatePresentation)
+            {
+                if (Grounded)
+                {
+                    CurrentRotate = Mathf.MoveTowards(CurrentRotate, 0, RotateFriction * Time.fixedDeltaTime);
+                }
+
+                var angle = CurrentRotate * Time.deltaTime;
+                ShowTrans.Rotate(Vector3.forward, angle);
+            }
         }
 
         private void CheckIfGrounded()
@@ -164,6 +177,16 @@ namespace Matrix
         public void SetMovement(Vector2 movement)
         {
             CurrentMovement = movement;
+        }
+
+        public void SetRotation(float r)
+        {
+            ShowTrans.localRotation = Quaternion.Euler(0, 0, r);
+        }
+
+        public void SetRotate(float rotate)
+        {
+            CurrentRotate = rotate;
         }
 
         public void SetPosition(Vector2 position)

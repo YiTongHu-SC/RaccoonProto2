@@ -69,6 +69,7 @@ namespace Raccoon
         {
             _timer = 0;
             _isAlive = true;
+            Controller.SetRotation(0);
         }
 
         public void OnDespawn()
