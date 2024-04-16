@@ -1,4 +1,5 @@
 ﻿using System;
+using DefaultNamespace;
 using Lean.Pool;
 using Matrix;
 using Raccoon.Singletons;
@@ -9,7 +10,7 @@ namespace Raccoon
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private Hero Hero;
-        [SerializeField] private Transform HeroSpawnSocket;
+        [SerializeField] private SpawnSocket HeroSpawnSocket;
 
         private void Awake()
         {
@@ -19,7 +20,7 @@ namespace Raccoon
 
         private void Start()
         {
-            var hero = LeanPool.Spawn(Hero, HeroSpawnSocket.position, HeroSpawnSocket.rotation);
+            var hero = LeanPool.Spawn(Hero, HeroSpawnSocket.transform.position, HeroSpawnSocket.transform.rotation);
             hero.Initialize();
         }
     }
