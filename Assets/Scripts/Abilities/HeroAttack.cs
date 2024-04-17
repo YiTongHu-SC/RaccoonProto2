@@ -10,6 +10,7 @@ namespace Raccoon.Abilities
         [SerializeField] private float CoolDown = 1.0f;
         [SerializeField] private float HitDuration = 1.0f;
         [SerializeField] private BoxCollider2D HitBox;
+        [SerializeField] private GameObject AttackArea;
         private float _hitTimer;
         private float _coolDownTimer;
         private bool _isAttack;
@@ -29,6 +30,7 @@ namespace Raccoon.Abilities
             _isAttack = false;
             _onAttack = false;
             _onCoolDown = false;
+            AttackArea.SetActive(false);
         }
 
         public override void Initialization()
@@ -52,6 +54,7 @@ namespace Raccoon.Abilities
             Owner.Animator.SetTrigger(TriggerAttack);
             _onAttack = true;
             _onCoolDown = true;
+            AttackArea.SetActive(true);
         }
 
         public override void FixedProcessAbility()
@@ -74,6 +77,7 @@ namespace Raccoon.Abilities
                 {
                     _hitTimer = 0;
                     _onAttack = false;
+                    AttackArea.SetActive(false);
                 }
 
                 var res = new List<Collider2D>();
