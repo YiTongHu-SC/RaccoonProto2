@@ -66,12 +66,11 @@ namespace Matrix
         {
             _filter = new ContactFilter2D
             {
-                useNormalAngle = false,
+                useNormalAngle = true,
                 useLayerMask = true
             };
 
             _filter.layerMask = ObstacleLayer;
-            // _filter.SetNormalAngle(10, Mathf.Infinity);
         }
 
         private void OnDrawGizmos()
@@ -92,6 +91,9 @@ namespace Matrix
             {
                 CurrentMovement = Vector2.MoveTowards(CurrentMovement, Vector2.zero, Time.fixedDeltaTime * Friction);
             }
+
+            var moveDirAngle = Vector2.SignedAngle(Vector2.right, -CurrentMovement);
+            _filter.SetNormalAngle(moveDirAngle - 90, moveDirAngle + 90);
 
             var move = (CurrentMovement + AddedForce) * Time.fixedDeltaTime;
             // 射线检测障碍物
