@@ -35,6 +35,7 @@ namespace Raccoon
         private bool _lastFaceRight;
         public HeroMovement Movement { get; private set; }
         public HealthComponent Health { get; set; }
+        public HungerComponent Hunger { get; set; }
 
         private void Awake()
         {
@@ -42,6 +43,7 @@ namespace Raccoon
             _abilities = GetComponents<HeroAbility>();
             Animator = Model.GetComponent<Animator>();
             Health = GetComponent<HealthComponent>();
+            Hunger = GetComponent<HungerComponent>();
         }
 
         public void Initialize()

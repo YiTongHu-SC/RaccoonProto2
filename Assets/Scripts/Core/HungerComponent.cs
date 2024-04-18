@@ -15,6 +15,10 @@ namespace Core
         private float _timer;
         private float _healthTimer;
 
+        public delegate void HungerDelegate(float val);
+
+        public HungerDelegate OnHungerUpdate;
+
         public override void Initialization()
         {
             base.Initialization();
@@ -25,7 +29,18 @@ namespace Core
         {
             CurrentHunger += val;
             CurrentHunger = Mathf.Clamp(CurrentHunger, 0, MaxHunger);
-            GameEvent.Instance.UpdateHungerEvent.RaiseEvent((float)CurrentHunger / MaxHunger);
+            // GameEvent.Instance.UpdateHungerEvent.RaiseEvent((float)CurrentHunger / MaxHunger);
+            OnHungerUpdate?.Invoke((float)CurrentHunger / MaxHunger);
+        }
+
+        public void RegisterEvent(HungerDelegate callback)
+        {
+            OnHungerUpdate += callback;
+        }
+        
+        public void DeregisterEvent(HungerDelegate callback)
+        {
+            OnHungerUpdate -= callback;
         }
 
         public override void FixedProcessAbility()

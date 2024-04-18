@@ -1,5 +1,8 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using Lean.Pool;
+using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Core
 {
@@ -7,6 +10,13 @@ namespace Core
     {
         public int MaxHealth;
         public int CurrentHealth;
+
+        public delegate void DeathDelegate();
+
+        public delegate void HealthDelegate(float val);
+
+        public HealthDelegate OnHealthUpdate;
+        public DeathDelegate OnDeath;
 
         public void Init()
         {
@@ -17,8 +27,32 @@ namespace Core
         {
             CurrentHealth += val;
             CurrentHealth = Mathf.Clamp(CurrentHealth, 0, MaxHealth);
+            OnHealthUpdate?.Invoke((float)CurrentHealth / MaxHealth);
+            if (CurrentHealth == 0)
+            {
+                OnDeath?.Invoke();
+                LeanPool.Despawn(this.gameObject);
+            }
+        }
 
-            GameEvent.Instance.UpdateHealthEvent.RaiseEvent((float)CurrentHealth / MaxHealth);
+        public void RegisterDamageEvent(HealthDelegate callback)
+        {
+            OnHealthUpdate += callback;
+        }
+
+        public void DeregisterDamageEvent(HealthDelegate callback)
+        {
+            OnHealthUpdate -= callback;
+        }
+
+        public void RegisterDeathEvent(DeathDelegate callback)
+        {
+            OnDeath += callback;
+        }
+
+        public void DeregisterDeathEvent(DeathDelegate callback)
+        {
+            OnDeath -= callback;
         }
     }
 }

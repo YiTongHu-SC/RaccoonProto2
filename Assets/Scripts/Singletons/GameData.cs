@@ -19,6 +19,7 @@ namespace Raccoon.Singletons
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
         public int MaxSlots = 12;
+        private Hero _hero;
         public int Coins { get; private set; }
 
         public InputManager InputManager { get; set; }
@@ -128,6 +129,31 @@ namespace Raccoon.Singletons
         public ItemData GetItemData(int itemID)
         {
             return _itemDataDict[itemID];
+        }
+
+        public void RegisterHero(Hero hero)
+        {
+            _hero = hero;
+            _hero.Health.RegisterDamageEvent(UpdateHealth);
+            _hero.Health.RegisterDeathEvent(DeregisterHero);
+            _hero.Hunger.RegisterEvent(UpdateHunger);
+        }
+
+        private void DeregisterHero()
+        {
+            _hero.Health.DeregisterDamageEvent(UpdateHealth);
+            _hero.Health.DeregisterDeathEvent(DeregisterHero);
+            _hero.Hunger.DeregisterEvent(UpdateHunger);
+        }
+
+        private void UpdateHunger(float val)
+        {
+            GameEvent.Instance.UpdateHungerEvent.RaiseEvent(val);
+        }
+
+        private void UpdateHealth(float val)
+        {
+            GameEvent.Instance.UpdateHealthEvent.RaiseEvent(val);
         }
     }
 }

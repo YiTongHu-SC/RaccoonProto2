@@ -22,6 +22,8 @@ namespace Raccoon
         {
             var hero = LeanPool.Spawn(Hero, HeroSpawnSocket.transform.position, HeroSpawnSocket.transform.rotation);
             hero.Initialize();
+            GameData.Instance.RegisterHero(hero);
+           
         }
     }
 }
