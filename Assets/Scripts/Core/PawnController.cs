@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Matrix
@@ -24,6 +25,7 @@ namespace Matrix
         private bool _groundedLastFrame;
         private Rigidbody2D _rigidBody;
         private Collider2D _groundedTest;
+        private ContactFilter2D _filter;
 
         private void Awake()
         {
@@ -60,6 +62,30 @@ namespace Matrix
             _groundedLastFrame = Grounded;
         }
 
+        private void Start()
+        {
+            _filter = new ContactFilter2D
+            {
+                useNormalAngle = false,
+                useLayerMask = true
+            };
+
+            _filter.layerMask = ObstacleLayer;
+            // _filter.SetNormalAngle(10, Mathf.Infinity);
+        }
+
+        private void OnDrawGizmos()
+        {
+            var center = (Vector2)Box.transform.position + Box.offset;
+            var horizontal = Box.size.x / 2;
+            var vertical = Box.size.y / 2;
+            var pos = center;
+            Gizmos.DrawLine(pos, pos + horizontal * Vector2.right);
+            Gizmos.DrawLine(pos, pos + horizontal * Vector2.left);
+            Gizmos.DrawLine(pos, pos + vertical * Vector2.up);
+            Gizmos.DrawLine(pos, pos + vertical * Vector2.down);
+        }
+
         private void FixedUpdate()
         {
             if (Grounded)
@@ -72,36 +98,70 @@ namespace Matrix
             var center = (Vector2)Box.transform.position + Box.offset;
             var horizontal = Box.size.x / 2;
             var vertical = Box.size.y / 2;
-            var pos = center + move;
+            var pos = center;
             Position = pos;
+            var angle = 0f;
             // right
-            var hitRight = new List<RaycastHit2D>(3)
+            var hitRight = new List<RaycastHit2D>();
+            angle = Mathf.Abs(Vector2.SignedAngle(CurrentMovement, Vector2.right));
+            if (angle < 90)
             {
-                Physics2D.Raycast(pos, Vector2.right, horizontal, ObstacleLayer),
-                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.right, horizontal, ObstacleLayer),
-                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.right, horizontal, ObstacleLayer)
-            };
-            // left
-            var hitLeft = new List<RaycastHit2D>(3)
+                List<RaycastHit2D> res1 = new List<RaycastHit2D>();
+                Physics2D.Raycast(pos, Vector2.right, _filter, res1, horizontal);
+                hitRight.AddRange(res1);
+            }
+
+            // List<RaycastHit2D> res2 = new List<RaycastHit2D>();
+            // Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.right, _filter, res2, horizontal);
+            // hitRight.AddRange(res2);
+            // List<RaycastHit2D> res3 = new List<RaycastHit2D>();
+            // Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.right, _filter, res3, horizontal);
+            // hitRight.AddRange(res3);
+
+            var hitLeft = new List<RaycastHit2D>();
+            angle = Mathf.Abs(Vector2.SignedAngle(CurrentMovement, Vector2.left));
+            if (angle < 90)
             {
-                Physics2D.Raycast(pos, Vector2.left, horizontal, ObstacleLayer),
-                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.left, horizontal, ObstacleLayer),
-                Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.left, horizontal, ObstacleLayer)
-            };
+                List<RaycastHit2D> res2 = new List<RaycastHit2D>();
+                Physics2D.Raycast(pos, Vector2.left, _filter, res2, horizontal);
+                hitLeft.AddRange(res2);
+            }
+            // {
+            //     Physics2D.Raycast(pos, Vector2.left, horizontal, ObstacleLayer),
+            //     Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.left, horizontal, ObstacleLayer),
+            //     Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.left, horizontal, ObstacleLayer)
+            // };
             // up
-            var hitUp = new List<RaycastHit2D>(3)
+
+            var hitUp = new List<RaycastHit2D>();
+            angle = Mathf.Abs(Vector2.SignedAngle(CurrentMovement, Vector2.up));
+            if (angle < 90)
             {
-                Physics2D.Raycast(pos, Vector2.up, vertical, ObstacleLayer),
-                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.up, vertical, ObstacleLayer),
-                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.up, vertical, ObstacleLayer)
-            };
+                List<RaycastHit2D> res3 = new List<RaycastHit2D>();
+                Physics2D.Raycast(pos, Vector2.up, _filter, res3, vertical);
+                hitUp.AddRange(res3);
+            }
+
+            // {
+            //     Physics2D.Raycast(pos, Vector2.up, vertical, ObstacleLayer),
+            //     Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.up, vertical, ObstacleLayer),
+            //     Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.up, vertical, ObstacleLayer)
+            // };
             // down
-            var hitDown = new List<RaycastHit2D>(3)
+            var hitDown = new List<RaycastHit2D>();
+            angle = Mathf.Abs(Vector2.SignedAngle(CurrentMovement, Vector2.down));
+            if (angle < 90)
             {
-                Physics2D.Raycast(pos, Vector2.down, vertical, ObstacleLayer),
-                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.down, vertical, ObstacleLayer),
-                Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.down, vertical, ObstacleLayer)
-            };
+                List<RaycastHit2D> res4 = new List<RaycastHit2D>();
+                Physics2D.Raycast(pos, Vector2.down, _filter, res4, vertical);
+                hitDown.AddRange(res4);
+            }
+
+            // {
+            //     Physics2D.Raycast(pos, Vector2.down, vertical, ObstacleLayer),
+            //     Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.down, vertical, ObstacleLayer),
+            //     Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.down, vertical, ObstacleLayer)
+            // };
             // move
             var rightDistance = horizontal;
             var isHitRight = false;
