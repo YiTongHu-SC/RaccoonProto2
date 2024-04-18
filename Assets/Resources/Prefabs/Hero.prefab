@@ -259,6 +259,8 @@ GameObject:
   - component: {fileID: 3478647551243935779}
   - component: {fileID: 6667179801678983514}
   - component: {fileID: 1954895760981317039}
+  - component: {fileID: 1069147825665450413}
+  - component: {fileID: 988392369376983913}
   m_Layer: 7
   m_Name: Hero
   m_TagString: Untagged
@@ -419,8 +421,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CoolDown: 0.5
   HitDuration: 0.1
-  HitBox: {fileID: 4803529363398272025}
   AttackArea: {fileID: 4888255609619654741}
+  Damage: 0
 --- !u!114 &1954895760981317039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -433,3 +435,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4800c068c9414448afb2e4f87c0aa797, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1069147825665450413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7206957249683251618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4811a315195c4e1a9f8b9f8515da4852, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MaxHealth: 100
+  CurrentHealth: 0
+--- !u!114 &988392369376983913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7206957249683251618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a05f7a4b116e410f84fe1ab9c23a7153, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MaxHunger: 100
+  LossHunger: 3
+  LossHealth: 1
+  LossDuration: 0.6
