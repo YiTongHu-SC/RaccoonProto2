@@ -18,9 +18,13 @@ namespace Core
         public HealthDelegate OnHealthUpdate;
         public DeathDelegate OnDeath;
 
-        public void Init()
+        private void Awake()
         {
             CurrentHealth = MaxHealth;
+        }
+
+        public void Init()
+        {
         }
 
         public void AddHealth(int val)

@@ -421,8 +421,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CoolDown: 0.5
   HitDuration: 0.1
-  HitBox: {fileID: 4803529363398272025}
   AttackArea: {fileID: 4888255609619654741}
+  Damage: 3
 --- !u!114 &1954895760981317039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -462,6 +462,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MaxHunger: 100
-  LossHunger: 10
-  LossHealth: 10
+  LossHunger: 3
+  LossHealth: 1
   LossDuration: 0.6

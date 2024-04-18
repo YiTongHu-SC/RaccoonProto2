@@ -9,14 +9,16 @@ namespace Raccoon.Abilities
     {
         [SerializeField] private float CoolDown = 1.0f;
         [SerializeField] private float HitDuration = 1.0f;
-        [SerializeField] private BoxCollider2D HitBox;
         [SerializeField] private GameObject AttackArea;
+        [SerializeField] private int Damage;
+        private BoxCollider2D _hitBox;
         private float _hitTimer;
         private float _coolDownTimer;
         private bool _isAttack;
         private bool _onAttack;
         private bool _onCoolDown;
         private static readonly int TriggerAttack = Animator.StringToHash("Attack");
+
 
         protected override void HandleInput()
         {
@@ -38,6 +40,7 @@ namespace Raccoon.Abilities
             base.Initialization();
             _hitTimer = 0;
             _coolDownTimer = 0;
+            _hitBox = AttackArea.GetComponent<BoxCollider2D>();
         }
 
         public override void ProcessAbility()
@@ -81,13 +84,13 @@ namespace Raccoon.Abilities
                 }
 
                 var res = new List<Collider2D>();
-                Physics2D.OverlapCollider(HitBox, results: res);
+                Physics2D.OverlapCollider(_hitBox, res);
                 foreach (var otherBox in res)
                 {
                     var hit = otherBox.GetComponent<HitComponent>();
                     if (hit)
                     {
-                        hit.OnHit(Owner.Controller.Position);
+                        hit.OnHit(Damage, Owner.Controller.Position);
                     }
                 }
             }
