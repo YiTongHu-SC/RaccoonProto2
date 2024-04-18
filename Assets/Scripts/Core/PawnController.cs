@@ -75,6 +75,8 @@ namespace Matrix
 
         private void OnDrawGizmos()
         {
+#if UNITY_EDITOR
+            Box = GetComponent<BoxCollider2D>();
             var center = (Vector2)Box.transform.position + Box.offset;
             var horizontal = Box.size.x / 2;
             var vertical = Box.size.y / 2;
@@ -83,6 +85,7 @@ namespace Matrix
             Gizmos.DrawLine(pos, pos + horizontal * Vector2.left);
             Gizmos.DrawLine(pos, pos + vertical * Vector2.up);
             Gizmos.DrawLine(pos, pos + vertical * Vector2.down);
+#endif
         }
 
         private void FixedUpdate()

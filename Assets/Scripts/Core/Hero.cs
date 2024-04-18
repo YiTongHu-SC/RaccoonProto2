@@ -18,6 +18,8 @@ namespace Raccoon
 
     [SelectionBase]
     [RequireComponent(typeof(PawnController))]
+    [RequireComponent(typeof(HealthComponent))]
+    [RequireComponent(typeof(HungerComponent))]
     public class Hero : MonoBehaviour
     {
         [SerializeField] private Transform Model;
@@ -32,16 +34,19 @@ namespace Raccoon
         private Vector3 _flipVecRight;
         private bool _lastFaceRight;
         public HeroMovement Movement { get; private set; }
+        public HealthComponent Health { get; set; }
 
         private void Awake()
         {
             Controller = GetComponent<PawnController>();
             _abilities = GetComponents<HeroAbility>();
             Animator = Model.GetComponent<Animator>();
+            Health = GetComponent<HealthComponent>();
         }
 
         public void Initialize()
         {
+            Health.Init();
             HeroWalkState = HeroWalkState.Idle;
             foreach (var ability in _abilities)
             {

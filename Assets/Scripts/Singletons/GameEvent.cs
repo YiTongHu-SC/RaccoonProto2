@@ -9,6 +9,8 @@ namespace Raccoon.Singletons
     {
         public VoidEventChannelSo GetItemEvent;
         public IntEventChannelSo AddItemDataEvent;
+        public FloatEventChannelSo UpdateHungerEvent;
+        public FloatEventChannelSo UpdateHealthEvent;
 
         public override void Init()
         {
