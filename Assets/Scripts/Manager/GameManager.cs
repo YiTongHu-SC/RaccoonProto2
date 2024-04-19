@@ -10,6 +10,7 @@ namespace Raccoon
 {
     public class GameManager : MonoBehaviour
     {
+        [SerializeField] private Transform HealthBarSocket;
         private SpawnHeroSocket _spawnHeroSocket;
         private SpawnSocket[] _spawnSockets;
 
@@ -17,6 +18,7 @@ namespace Raccoon
         {
             GameData.Instance.Init();
             GameEvent.Instance.Init();
+            GameData.Instance.HealthBarSocket = HealthBarSocket;
             _spawnHeroSocket = FindAnyObjectByType<SpawnHeroSocket>();
             _spawnSockets = FindObjectsByType<SpawnSocket>(FindObjectsSortMode.None);
         }

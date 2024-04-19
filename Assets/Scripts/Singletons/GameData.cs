@@ -23,6 +23,8 @@ namespace Raccoon.Singletons
         public int MaxSlots = 12;
         private Hero _hero;
         private Loot[] _lootObjects;
+        public HealthBarComponent HealthBar;
+        public Transform HealthBarSocket;
         public int Coins { get; private set; }
 
         public InputManager InputManager { get; set; }
@@ -56,6 +58,7 @@ namespace Raccoon.Singletons
             _dropRates = CSVSerializer.Deserialize<ItemDropRate>(itemDropData.text).ToList();
             CalculateProbability();
             // 加载Prefabs
+            HealthBar = Resources.Load<HealthBarComponent>("Prefabs/HealthBar");
             ItemPawn = Resources.Load<Item>("Prefabs/ItemPawn");
             ItemIcon = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
             ItemSlot = Resources.Load<ItemSlot>("Prefabs/ItemSlot");

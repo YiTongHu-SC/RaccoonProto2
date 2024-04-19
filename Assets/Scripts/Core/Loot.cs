@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Core;
 using Lean.Pool;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -9,16 +10,18 @@ namespace Raccoon
 {
     [SelectionBase]
     [RequireComponent(typeof(HitComponent))]
-    public class Loot : MonoBehaviour
+    public class Loot : MonoBehaviour, IPoolable
     {
         public LootData LootData;
         private List<float> _cumulativeProbability;
         public float MinSpeed = 2;
         public float MaxSpeed = 8;
+        private HealthComponent _healthComponent;
 
         private void Awake()
         {
             _cumulativeProbability = new List<float>();
+            _healthComponent = GetComponent<HealthComponent>();
         }
 
         private void Start()
@@ -36,19 +39,6 @@ namespace Raccoon
             }
         }
 
-        private void OnEnable()
-        {
-#if UNITY_EDITOR
-
-#endif
-        }
-
-        private void OnDisable()
-        {
-#if UNITY_EDITOR
-#endif
-        }
-
         public void SpawnItems(Vector2 hitDir)
         {
             // Debug.Log("SpawnItems");
@@ -61,6 +51,15 @@ namespace Raccoon
             item.Controller.SetRotation(Random.Range(0, 360));
             float dir = 2 * Random.Range(0, 2) - 1;
             item.Controller.SetRotate(dir * Random.Range(80, 100));
+        }
+
+        public void OnSpawn()
+        {
+            _healthComponent.Init();
+        }
+
+        public void OnDespawn()
+        {
         }
     }
 }
