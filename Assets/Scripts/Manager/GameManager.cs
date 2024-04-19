@@ -1,4 +1,5 @@
 ﻿using System;
+using Core;
 using DefaultNamespace;
 using Lean.Pool;
 using Matrix;
@@ -9,21 +10,25 @@ namespace Raccoon
 {
     public class GameManager : MonoBehaviour
     {
-        [SerializeField] private Hero Hero;
-        [SerializeField] private SpawnSocket HeroSpawnSocket;
+        private SpawnHeroSocket _spawnHeroSocket;
+        private SpawnSocket[] _spawnSockets;
 
         private void Awake()
         {
             GameData.Instance.Init();
             GameEvent.Instance.Init();
+            _spawnHeroSocket = FindAnyObjectByType<SpawnHeroSocket>();
+            _spawnSockets = FindObjectsByType<SpawnSocket>(FindObjectsSortMode.None);
         }
 
         private void Start()
         {
-            var hero = LeanPool.Spawn(Hero, HeroSpawnSocket.transform.position, HeroSpawnSocket.transform.rotation);
-            hero.Initialize();
-            GameData.Instance.RegisterHero(hero);
-           
+            GameData.Instance.SpawnHero(_spawnHeroSocket.transform);
+
+            foreach (var spawnSocket in _spawnSockets)
+            {
+                GameData.Instance.SpawnLootObject(spawnSocket.transform);
+            }
         }
     }
 }

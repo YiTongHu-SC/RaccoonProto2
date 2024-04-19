@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Lean.Pool;
 using Matrix;
 using UI;
 using UnityEditor;
@@ -10,6 +11,7 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
+        public Hero Hero;
         public Item ItemPawn;
         public ItemIcon ItemIcon;
         public ItemSlot ItemSlot;
@@ -20,6 +22,7 @@ namespace Raccoon.Singletons
         private List<ItemDropRate> _dropRates;
         public int MaxSlots = 12;
         private Hero _hero;
+        private Loot[] _lootObjects;
         public int Coins { get; private set; }
 
         public InputManager InputManager { get; set; }
@@ -57,6 +60,7 @@ namespace Raccoon.Singletons
             ItemIcon = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
             ItemSlot = Resources.Load<ItemSlot>("Prefabs/ItemSlot");
             Debug.Log("read data complete");
+            _lootObjects = Resources.LoadAll<Loot>("Prefabs/LootObjects");
         }
 
         private void CalculateProbability()
@@ -131,7 +135,7 @@ namespace Raccoon.Singletons
             return _itemDataDict[itemID];
         }
 
-        public void RegisterHero(Hero hero)
+        private void RegisterHero(Hero hero)
         {
             _hero = hero;
             _hero.Health.RegisterDamageEvent(UpdateHealth);
@@ -154,6 +158,19 @@ namespace Raccoon.Singletons
         private void UpdateHealth(float val)
         {
             GameEvent.Instance.UpdateHealthEvent.RaiseEvent(val);
+        }
+
+        public void SpawnHero(Transform t)
+        {
+            var hero = LeanPool.Spawn(Hero, t.position, t.rotation);
+            hero.Initialize();
+            RegisterHero(hero);
+        }
+
+        public void SpawnLootObject(Transform t)
+        {
+            var n = _lootObjects.Length;
+            LeanPool.Spawn(_lootObjects[Random.Range(0, n)], t.position, t.rotation);
         }
     }
 }

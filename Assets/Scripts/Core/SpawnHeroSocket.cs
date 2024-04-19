@@ -2,7 +2,7 @@
 
 namespace DefaultNamespace
 {
-    public class SpawnSocket : MonoBehaviour
+    public class SpawnHeroSocket : MonoBehaviour
     {
         
     }
