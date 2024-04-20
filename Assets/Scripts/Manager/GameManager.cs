@@ -13,9 +13,12 @@ namespace Raccoon
         [SerializeField] private Transform HealthBarSocket;
         private SpawnHeroSocket _spawnHeroSocket;
         private SpawnSocket[] _spawnSockets;
+        private float _timer;
+        private float _totalDuration;
 
         private void Awake()
         {
+            GameConfig.Instance.Init();
             GameData.Instance.Init();
             GameEvent.Instance.Init();
             GameData.Instance.HealthBarSocket = HealthBarSocket;
@@ -31,6 +34,21 @@ namespace Raccoon
             {
                 GameData.Instance.SpawnLootObject(spawnSocket.transform);
             }
+
+            _timer = 0;
+            _totalDuration = GameConfig.Instance.DayDuration * 60;
+        }
+
+        private void FixedUpdate()
+        {
+            _timer += Time.fixedDeltaTime;
+            if (_timer > _totalDuration)
+            {
+                _timer = 0;
+            }
+
+            GameData.Instance.CurrentTimeTick =
+                Mathf.FloorToInt(GameConfig.Instance.TotalTimeLen * _timer / _totalDuration);
         }
     }
 }

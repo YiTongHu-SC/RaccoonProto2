@@ -25,7 +25,10 @@ namespace Raccoon.Singletons
         private Loot[] _lootObjects;
         public HealthBarComponent HealthBar;
         public Transform HealthBarSocket;
+        public int CurrentTimeTick { get; set; }
         public int Coins { get; private set; }
+
+        public float TimeProgress => (float)CurrentTimeTick / GameConfig.Instance.TotalTimeLen;
 
         public InputManager InputManager { get; set; }
 
