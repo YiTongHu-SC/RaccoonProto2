@@ -8,9 +8,39 @@ namespace Raccoon.Singletons
     {
         public int TotalTimeLen = 1000;
         public float DayDuration = 8.0f;
+        public float TimeNode1 = 0.1f;
+        public float TimeNode2 = 0.6f;
+        public float TimeNode3 = 0.8f;
+        public float TimeNode4 = 1f;
+        public float Light0 = 0.6f;
+        public float Light1 = 1.0f;
+        public float Light2 = 0f;
 
         public override void Init()
         {
+        }
+
+        public float TimeToLight(float val)
+        {
+            var light = 0f;
+            if (val < TimeNode1)
+            {
+                light = Mathf.Lerp(Light0, Light1, val / TimeNode1);
+            }
+            else if (val < TimeNode2)
+            {
+                light = Light1;
+            }
+            else if (val < TimeNode3)
+            {
+                light = Mathf.Lerp(Light1, Light2, (val - TimeNode2) / (TimeNode3 - TimeNode2));
+            }
+            else
+            {
+                light = Light2;
+            }
+
+            return light;
         }
     }
 }

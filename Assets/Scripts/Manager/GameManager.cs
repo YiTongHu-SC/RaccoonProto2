@@ -5,12 +5,15 @@ using Lean.Pool;
 using Matrix;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Raccoon
 {
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private Transform HealthBarSocket;
+        [SerializeField] private Light2D GlobalLight;
+
         private SpawnHeroSocket _spawnHeroSocket;
         private SpawnSocket[] _spawnSockets;
         private float _timer;
@@ -37,6 +40,7 @@ namespace Raccoon
 
             _timer = 0;
             _totalDuration = GameConfig.Instance.DayDuration * 60;
+            GlobalLight.intensity = 0;
         }
 
         private void FixedUpdate()
@@ -49,6 +53,11 @@ namespace Raccoon
 
             GameData.Instance.CurrentTimeTick =
                 Mathf.FloorToInt(GameConfig.Instance.TotalTimeLen * _timer / _totalDuration);
+        }
+
+        private void Update()
+        {
+            GlobalLight.intensity = GameConfig.Instance.TimeToLight(GameData.Instance.TimeProgress);
         }
     }
 }
