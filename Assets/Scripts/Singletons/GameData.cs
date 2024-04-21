@@ -15,6 +15,7 @@ namespace Raccoon.Singletons
         public Item ItemPawn;
         public ItemIcon ItemIconGo;
         public ItemSlotUI ItemSlotGo;
+        public ShowItemInfoUI ShowItemInfoGo;
         public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
         private Dictionary<int, ItemData> _itemDataDict;
         private Dictionary<int, Sprite> _itemSpriteDict;
@@ -31,6 +32,9 @@ namespace Raccoon.Singletons
         public float TimeProgress => (float)CurrentTimeTick / GameConfig.Instance.TotalTimeLen;
 
         public InputManager InputManager { get; set; }
+
+        public Vector2 MousePosition => Input.mousePosition;
+        public ItemData CurrentPointerItem { get; set; }
 
         public override void Init()
         {
@@ -70,8 +74,9 @@ namespace Raccoon.Singletons
             ItemPawn = Resources.Load<Item>("Prefabs/ItemPawn");
             ItemIconGo = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
             ItemSlotGo = Resources.Load<ItemSlotUI>("Prefabs/ItemSlot");
-            Debug.Log("read data complete");
+            ShowItemInfoGo = Resources.Load<ShowItemInfoUI>("Prefabs/ShowItemInfo");
             _lootObjects = Resources.LoadAll<Loot>("Prefabs/LootObjects");
+            Debug.Log("read data complete");
         }
 
         private void CalculateProbability()

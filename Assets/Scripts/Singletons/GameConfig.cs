@@ -16,6 +16,7 @@ namespace Raccoon.Singletons
         public float Light1 = 1.0f;
         public float Light2 = 0f;
         public int MaxSlots = 12;
+        public Vector2 Offset;
 
         public override void Init()
         {

@@ -13,6 +13,7 @@ namespace UI
         private Image _image;
         private TextMeshProUGUI _text;
         private int _num;
+        private ItemData _itemData;
 
         private void Awake()
         {
@@ -22,6 +23,7 @@ namespace UI
 
         public void Init(ItemData itemData)
         {
+            _itemData = itemData;
             _image.sprite = GameData.Instance.GetItemSprite(itemData.ItemID);
             ShowNum();
         }
@@ -51,6 +53,22 @@ namespace UI
             {
                 _text.text = string.Empty;
             }
+        }
+
+        public void OnPointerMove()
+        {
+            GameEvent.Instance.OnPointerMoveEvent.RaiseEvent();
+        }
+
+        public void OnPointerEnter()
+        {
+            GameData.Instance.CurrentPointerItem = _itemData;
+            GameEvent.Instance.OnPointerEnterEvent.RaiseEvent();
+        }
+
+        public void OnPointerExit()
+        {
+            GameEvent.Instance.OnPointerExitEvent.RaiseEvent();
         }
     }
 }
