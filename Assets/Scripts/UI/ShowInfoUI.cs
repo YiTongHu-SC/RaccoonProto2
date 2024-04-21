@@ -153,6 +153,7 @@ namespace UI
 
             public override void Act(float deltaTime = 0)
             {
+                Context._activeIcon.SetPos(Input.mousePosition);
             }
         }
 

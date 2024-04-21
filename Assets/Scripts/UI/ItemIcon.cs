@@ -65,14 +65,14 @@ namespace UI
 
         public void SetPos(Vector2 mousePos)
         {
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(_rectTransform, mousePos, Camera.main,
-                out Vector2 local);
-            _rectTransform.position = local;
+            RectTransformUtility.ScreenPointToWorldPointInRectangle(_rectTransform, mousePos, Camera.main,
+                out Vector3 pos);
+            _rectTransform.position = pos;
         }
 
         public void ResetPos()
         {
-            transform.localPosition = _initPos;
+            _rectTransform.localPosition = _initPos;
         }
     }
 }
