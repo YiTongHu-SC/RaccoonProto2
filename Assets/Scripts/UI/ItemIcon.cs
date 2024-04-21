@@ -31,8 +31,8 @@ namespace UI
         {
             _itemData = itemData;
             _image.sprite = GameData.Instance.GetItemSprite(itemData.ItemID);
-            _rectTransform.position = socket.position;
             _slotSocket = socket;
+            ResetHold();
             ShowNum();
         }
 
@@ -70,14 +70,16 @@ namespace UI
             _rectTransform.position = pos;
         }
 
-        public void ResetPos()
+        public void ResetHold()
         {
             _rectTransform.position = _slotSocket.position;
+            _rectTransform.localScale = Vector3.one;
         }
 
         public void SetHold()
         {
             _rectTransform.SetAsLastSibling();
+            _rectTransform.localScale = GameConfig.Instance.HoldScale * Vector3.one;
         }
     }
 }

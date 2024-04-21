@@ -95,7 +95,6 @@ namespace UI
 
             public override void Enter()
             {
-                Context._activeIcon?.ResetPos();
             }
 
             public override void Exit()
@@ -142,6 +141,7 @@ namespace UI
 
             public override void Exit()
             {
+                Context._activeIcon.ResetHold();
             }
 
             public override void Reason(float deltaTime = 0)
