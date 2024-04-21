@@ -11,16 +11,15 @@ namespace UI
 {
     public class PackUI : MonoBehaviour
     {
+        [SerializeField] private RectTransform ItemSocket;
         private List<ItemSlotUI> _slots;
         private Dictionary<int, ItemIcon> _itemIcons;
-        private ShowInfoUI _showInfoUI;
 
         private void Awake()
         {
             // 生成slot
             _slots = new List<ItemSlotUI>();
             _itemIcons = new Dictionary<int, ItemIcon>();
-            _showInfoUI = GetComponentInParent<ShowInfoUI>();
         }
 
         private void Start()
@@ -50,8 +49,8 @@ namespace UI
             }
             else
             {
-                var icon = LeanPool.Spawn(GameData.Instance.ItemIconGo, _slots[slotId].Socket);
-                icon.Init(GameData.Instance.PackData[slotId].HoldItem);
+                var icon = LeanPool.Spawn(GameData.Instance.ItemIconGo, ItemSocket);
+                icon.Init(GameData.Instance.PackData[slotId].HoldItem, _slots[slotId].Socket);
                 _itemIcons.Add(slotId, icon);
             }
         }

@@ -137,6 +137,7 @@ namespace UI
 
             public override void Enter()
             {
+                Context._activeIcon.SetHold();
             }
 
             public override void Exit()

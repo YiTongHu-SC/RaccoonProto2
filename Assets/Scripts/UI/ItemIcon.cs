@@ -17,7 +17,7 @@ namespace UI
         private TextMeshProUGUI _text;
         private int _num;
         private ItemData _itemData;
-        private Vector3 _initPos;
+        private RectTransform _slotSocket;
         public ItemData ItemData => _itemData;
 
         private void Awake()
@@ -27,12 +27,12 @@ namespace UI
             _rectTransform = GetComponent<RectTransform>();
         }
 
-        public void Init(ItemData itemData)
+        public void Init(ItemData itemData, RectTransform socket)
         {
             _itemData = itemData;
             _image.sprite = GameData.Instance.GetItemSprite(itemData.ItemID);
-            transform.localPosition = Vector3.zero;
-            _initPos = transform.localPosition;
+            _rectTransform.position = socket.position;
+            _slotSocket = socket;
             ShowNum();
         }
 
@@ -72,7 +72,12 @@ namespace UI
 
         public void ResetPos()
         {
-            _rectTransform.localPosition = _initPos;
+            _rectTransform.position = _slotSocket.position;
+        }
+
+        public void SetHold()
+        {
+            _rectTransform.SetAsLastSibling();
         }
     }
 }

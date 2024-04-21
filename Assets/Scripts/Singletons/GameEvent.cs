@@ -11,13 +11,7 @@ namespace Raccoon.Singletons
         public IntEventChannelSo AddItemDataEvent;
         public FloatEventChannelSo UpdateHungerEvent;
         public FloatEventChannelSo UpdateHealthEvent;
-
-        public VoidEventChannelSo OnPointerExitEvent;
-        public VoidEventChannelSo OnPointerEnterEvent;
-        public VoidEventChannelSo OnPointerMoveEvent;
-        public VoidEventChannelSo OnPointerHoldEvent;
-        public VoidEventChannelSo OnPointerFreeEvent;
-
+        
         public override void Init()
         {
         }
