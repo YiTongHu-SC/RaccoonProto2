@@ -24,7 +24,7 @@ namespace Raccoon.Singletons
         private Hero _hero;
         private Loot[] _lootObjects;
         public HealthBarComponent HealthBar;
-        public Transform HealthBarSocket;
+        public RectTransform HealthBarSocket { get; set; }
         public int CurrentTimeTick { get; set; }
         public int Coins { get; private set; }
 

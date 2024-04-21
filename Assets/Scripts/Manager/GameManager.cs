@@ -11,7 +11,7 @@ namespace Raccoon
 {
     public class GameManager : MonoBehaviour
     {
-        [SerializeField] private Transform HealthBarSocket;
+        [SerializeField] private RectTransform HealthBarSocket;
         [SerializeField] private Light2D GlobalLight;
 
         private SpawnHeroSocket _spawnHeroSocket;
