@@ -15,7 +15,7 @@ namespace Raccoon.Singletons
         public Item ItemPawn;
         public ItemIcon ItemIconGo;
         public ItemSlotUI ItemSlotGo;
-        public List<ItemData> HeroItemData;
+        public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
         private Dictionary<int, ItemData> _itemDataDict;
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
@@ -35,7 +35,6 @@ namespace Raccoon.Singletons
         public override void Init()
         {
             Coins = 0;
-            HeroItemData = new List<ItemData>();
             _itemDataDict = new Dictionary<int, ItemData>();
             _itemSpriteDict = new Dictionary<int, Sprite>();
             _cumulativeProbability = new List<float>();
@@ -128,7 +127,7 @@ namespace Raccoon.Singletons
         public void RemoveItem(ItemData data)
         {
             // 从背包移除
-            HeroItemData.Remove(data);
+            // HeroItemData.Remove(data);
         }
 
         public ItemData GetRandomItem()

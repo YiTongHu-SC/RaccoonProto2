@@ -12,6 +12,7 @@ namespace Raccoon
     [RequireComponent(typeof(HitComponent))]
     public class Loot : MonoBehaviour, IPoolable
     {
+        public bool UseCustomLootData;
         public LootData LootData;
         private List<float> _cumulativeProbability;
         public float MinSpeed = 2;
@@ -43,7 +44,26 @@ namespace Raccoon
         {
             // Debug.Log("SpawnItems");
             var item = LeanPool.Spawn(GameData.Instance.ItemPawn);
-            item.Init(GameData.Instance.GetRandomItem());
+            if (UseCustomLootData)
+            {
+                var r = Random.value;
+                var findItemIndex = 0;
+                for (int i = 0; i < _cumulativeProbability.Count; i++)
+                {
+                    if (r < _cumulativeProbability[i])
+                    {
+                        findItemIndex = i;
+                        break;
+                    }
+                }
+
+                item.Init(GameData.Instance.ItemDataDict[LootData.ItemWeightData[findItemIndex].ItemId]);
+            }
+            else
+            {
+                item.Init(GameData.Instance.GetRandomItem());
+            }
+
             var velocity = Quaternion.Euler(0, 0, Random.Range(-60, 60)) * hitDir;
             item.Controller.SetPosition(transform.position);
             item.Controller.SetMovement(Random.Range(MinSpeed, MaxSpeed) * velocity.normalized);

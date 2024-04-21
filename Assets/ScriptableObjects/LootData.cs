@@ -9,13 +9,13 @@ namespace Raccoon
     [Serializable]
     public struct ItemWeight
     {
-        public ItemData ItemData;
+        public int ItemId;
         public float Weight;
     }
 
     [CreateAssetMenu(fileName = "LootData", menuName = "LootData", order = 0)]
     public class LootData : ScriptableObject
     {
-        [FormerlySerializedAs("Items")] public List<ItemWeight> ItemWeightData;
+        public List<ItemWeight> ItemWeightData;
     }
 }
