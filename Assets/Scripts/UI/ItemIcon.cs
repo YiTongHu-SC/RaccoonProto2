@@ -10,10 +10,12 @@ namespace UI
 {
     public class ItemIcon : MonoBehaviour, IPoolable
     {
+        private ShowInfoUI _owner;
         private Image _image;
         private TextMeshProUGUI _text;
         private int _num;
         private ItemData _itemData;
+        private Vector3 _initPos;
 
         private void Awake()
         {
@@ -25,6 +27,8 @@ namespace UI
         {
             _itemData = itemData;
             _image.sprite = GameData.Instance.GetItemSprite(itemData.ItemID);
+            transform.localPosition = Vector3.zero;
+            _initPos = transform.localPosition;
             ShowNum();
         }
 
@@ -69,6 +73,32 @@ namespace UI
         public void OnPointerExit()
         {
             GameEvent.Instance.OnPointerExitEvent.RaiseEvent();
+        }
+
+        public void OnHoldItem()
+        {
+            _owner.SetActiveIcon(this);
+            GameEvent.Instance.OnPointerHoldEvent.RaiseEvent();
+        }
+
+        public void OnDropItem()
+        {
+            GameEvent.Instance.OnPointerFreeEvent.RaiseEvent();
+        }
+
+        public void SetPos(Vector2 pos)
+        {
+            transform.position = pos;
+        }
+
+        public void SetOwner(ShowInfoUI showInfoUI)
+        {
+            _owner = showInfoUI;
+        }
+
+        public void ResetPos()
+        {
+            transform.localPosition = _initPos;
         }
     }
 }

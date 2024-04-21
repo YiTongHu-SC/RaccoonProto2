@@ -13,12 +13,14 @@ namespace UI
     {
         private List<ItemSlotUI> _slots;
         private Dictionary<int, ItemIcon> _itemIcons;
+        private ShowInfoUI _showInfoUI;
 
         private void Awake()
         {
             // 生成slot
             _slots = new List<ItemSlotUI>();
             _itemIcons = new Dictionary<int, ItemIcon>();
+            _showInfoUI = GetComponentInParent<ShowInfoUI>();
         }
 
         private void Start()
@@ -50,6 +52,7 @@ namespace UI
             {
                 var icon = LeanPool.Spawn(GameData.Instance.ItemIconGo, _slots[slotId].Socket);
                 icon.Init(GameData.Instance.PackData[slotId].HoldItem);
+                icon.SetOwner(_showInfoUI);
                 _itemIcons.Add(slotId, icon);
             }
         }

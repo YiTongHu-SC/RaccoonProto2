@@ -15,6 +15,8 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo OnPointerExitEvent;
         public VoidEventChannelSo OnPointerEnterEvent;
         public VoidEventChannelSo OnPointerMoveEvent;
+        public VoidEventChannelSo OnPointerHoldEvent;
+        public VoidEventChannelSo OnPointerFreeEvent;
 
         public override void Init()
         {
