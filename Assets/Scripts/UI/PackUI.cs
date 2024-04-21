@@ -9,64 +9,48 @@ using UnityEngine.Events;
 
 namespace UI
 {
-    public class PackUnit
-    {
-        public bool HasItem;
-        public ItemSlot Socket;
-        public ItemData HoldItem;
-    }
-
     public class PackUI : MonoBehaviour
     {
-        private List<ItemSlot> _initSlots;
-        private List<PackUnit> _packUnits;
+        private List<ItemSlotUI> _slots;
+        private Dictionary<int, ItemIcon> _itemIcons;
 
         private void Awake()
         {
-            _packUnits = new List<PackUnit>();
-            for (int i = 0; i < GameData.Instance.MaxSlots; i++)
-            {
-                LeanPool.Spawn(GameData.Instance.ItemSlot, this.transform);
-            }
-
-            _initSlots = GetComponentsInChildren<ItemSlot>().ToList();
+            // 生成slot
+            _slots = new List<ItemSlotUI>();
+            _itemIcons = new Dictionary<int, ItemIcon>();
         }
 
         private void Start()
         {
-            foreach (var socket in _initSlots)
+            for (int i = 0; i < GameConfig.Instance.MaxSlots; i++)
             {
-                _packUnits.Add(new PackUnit()
-                {
-                    HasItem = false,
-                    Socket = socket,
-                    HoldItem = new ItemData(),
-                });
+                var slot = LeanPool.Spawn(GameData.Instance.ItemSlotGo, this.transform);
+                _slots.Add(slot);
             }
         }
 
         private void OnEnable()
         {
-            GameEvent.Instance.AddItemDataEvent.EventRaised += AddItem;
+            GameEvent.Instance.AddItemDataEvent.EventRaised += OnAddItem;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.AddItemDataEvent.EventRaised -= AddItem;
+            GameEvent.Instance.AddItemDataEvent.EventRaised -= OnAddItem;
         }
 
-        private void AddItem(int itemID)
+        private void OnAddItem(int slotId)
         {
-            foreach (var pack in _packUnits)
+            if (_itemIcons.ContainsKey(slotId))
             {
-                if (!pack.HasItem)
-                {
-                    pack.HoldItem = GameData.Instance.GetItemData(itemID);
-                    pack.HasItem = true;
-                    var icon = LeanPool.Spawn(GameData.Instance.ItemIcon, pack.Socket.transform);
-                    icon.Init(GameData.Instance.GetItemData(itemID));
-                    break;
-                }
+                _itemIcons[slotId].SetNum(GameData.Instance.PackData[slotId].Num);
+            }
+            else
+            {
+                var icon = LeanPool.Spawn(GameData.Instance.ItemIconGo, _slots[slotId].Socket);
+                icon.Init(GameData.Instance.PackData[slotId].HoldItem);
+                _itemIcons.Add(slotId, icon);
             }
         }
     }

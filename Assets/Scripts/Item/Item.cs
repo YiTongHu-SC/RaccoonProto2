@@ -30,6 +30,7 @@ namespace Raccoon
         public ItemType ItemType;
         public ItemRarity ItemRarity;
         public int CoinsValue;
+        public bool StackAble;
     }
 
     [Serializable]
@@ -97,10 +98,11 @@ namespace Raccoon
         public void OnPick()
         {
             if (!_isAlive) return;
-            if (GameData.Instance.TryAddHeroItem(_itemData))
+            int slotId = GameData.Instance.TryAddHeroItem(_itemData);
+            if (slotId != -1)
             {
                 _isAlive = false;
-                GameEvent.Instance.AddItemDataEvent.RaiseEvent(_itemData.ItemID);
+                GameEvent.Instance.AddItemDataEvent.RaiseEvent(slotId);
                 LeanPool.Despawn(this);
             }
         }

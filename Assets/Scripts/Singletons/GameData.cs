@@ -13,16 +13,16 @@ namespace Raccoon.Singletons
     {
         public Hero Hero;
         public Item ItemPawn;
-        public ItemIcon ItemIcon;
-        public ItemSlot ItemSlot;
+        public ItemIcon ItemIconGo;
+        public ItemSlotUI ItemSlotGo;
         public List<ItemData> HeroItemData;
         private Dictionary<int, ItemData> _itemDataDict;
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
-        public int MaxSlots = 12;
         private Hero _hero;
         private Loot[] _lootObjects;
+        public List<ItemSlot> PackData;
         public HealthBarComponent HealthBar;
         public RectTransform HealthBarSocket { get; set; }
         public int CurrentTimeTick { get; set; }
@@ -39,6 +39,12 @@ namespace Raccoon.Singletons
             _itemDataDict = new Dictionary<int, ItemData>();
             _itemSpriteDict = new Dictionary<int, Sprite>();
             _cumulativeProbability = new List<float>();
+            PackData = new List<ItemSlot>();
+            for (int i = 0; i < GameConfig.Instance.MaxSlots; i++)
+            {
+                PackData.Add(new ItemSlot(slotId: i));
+            }
+
             LoadData();
         }
 
@@ -63,8 +69,8 @@ namespace Raccoon.Singletons
             // 加载Prefabs
             HealthBar = Resources.Load<HealthBarComponent>("Prefabs/HealthBar");
             ItemPawn = Resources.Load<Item>("Prefabs/ItemPawn");
-            ItemIcon = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
-            ItemSlot = Resources.Load<ItemSlot>("Prefabs/ItemSlot");
+            ItemIconGo = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
+            ItemSlotGo = Resources.Load<ItemSlotUI>("Prefabs/ItemSlot");
             Debug.Log("read data complete");
             _lootObjects = Resources.LoadAll<Loot>("Prefabs/LootObjects");
         }
@@ -94,26 +100,37 @@ namespace Raccoon.Singletons
             Coins += num;
         }
 
-        public bool TryAddHeroItem(ItemData data)
+        public int TryAddHeroItem(ItemData item)
         {
-            bool addRes = false;
-            if (HeroItemData.Count < MaxSlots)
+            // 检查是否在背包中
+            foreach (var itemSlot in PackData.Where(itemSlot =>
+                         itemSlot.HasItem && itemSlot.HoldItem.ItemID == item.ItemID))
             {
-                HeroItemData.Add(data);
-                addRes = true;
+                itemSlot.Num += 1;
+                return itemSlot.SlotId;
             }
 
-            return addRes;
+            // 如果不在背包中，尝试添加进背包
+            foreach (var itemSlot in PackData.Where(itemSlot => !itemSlot.HasItem))
+            {
+                itemSlot.SetItem(item);
+                return itemSlot.SlotId;
+            }
+
+            // 背包满了，返回false
+            return -1;
         }
 
         public void RemoveItem(ItemData data)
         {
+            // 从背包移除
             HeroItemData.Remove(data);
         }
 
         public ItemData GetRandomItem()
         {
             // 依据掉落概率表
+            // todo: 掉落有概率出bug，超出数组范围
             float val = Random.value;
             var index = 0;
             for (var i = 0; i < _cumulativeProbability.Count; i++)
