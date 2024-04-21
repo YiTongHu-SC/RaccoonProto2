@@ -102,12 +102,16 @@ namespace Raccoon.Singletons
 
         public int TryAddHeroItem(ItemData item)
         {
-            // 检查是否在背包中
-            foreach (var itemSlot in PackData.Where(itemSlot =>
-                         itemSlot.HasItem && itemSlot.HoldItem.ItemID == item.ItemID))
+            if (item.StackAble)
             {
-                itemSlot.Num += 1;
-                return itemSlot.SlotId;
+                // 可叠加物品
+                // 检查是否在背包中
+                foreach (var itemSlot in PackData.Where(itemSlot =>
+                             itemSlot.HasItem && itemSlot.HoldItem.ItemID == item.ItemID))
+                {
+                    itemSlot.Num += 1;
+                    return itemSlot.SlotId;
+                }
             }
 
             // 如果不在背包中，尝试添加进背包
