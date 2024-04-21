@@ -52,7 +52,6 @@ namespace UI
             {
                 var icon = LeanPool.Spawn(GameData.Instance.ItemIconGo, _slots[slotId].Socket);
                 icon.Init(GameData.Instance.PackData[slotId].HoldItem);
-                icon.SetOwner(_showInfoUI);
                 _itemIcons.Add(slotId, icon);
             }
         }

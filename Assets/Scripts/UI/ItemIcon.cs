@@ -1,26 +1,30 @@
 ﻿using System;
+using System.Collections.Generic;
 using Lean.Pool;
 using Raccoon;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace UI
 {
     public class ItemIcon : MonoBehaviour, IPoolable
     {
-        private ShowInfoUI _owner;
+        private RectTransform _rectTransform;
         private Image _image;
         private TextMeshProUGUI _text;
         private int _num;
         private ItemData _itemData;
         private Vector3 _initPos;
+        public ItemData ItemData => _itemData;
 
         private void Awake()
         {
             _image = GetComponent<Image>();
             _text = GetComponentInChildren<TextMeshProUGUI>();
+            _rectTransform = GetComponent<RectTransform>();
         }
 
         public void Init(ItemData itemData)
@@ -59,41 +63,11 @@ namespace UI
             }
         }
 
-        public void OnPointerMove()
+        public void SetPos(Vector2 mousePos)
         {
-            GameEvent.Instance.OnPointerMoveEvent.RaiseEvent();
-        }
-
-        public void OnPointerEnter()
-        {
-            GameData.Instance.CurrentPointerItem = _itemData;
-            GameEvent.Instance.OnPointerEnterEvent.RaiseEvent();
-        }
-
-        public void OnPointerExit()
-        {
-            GameEvent.Instance.OnPointerExitEvent.RaiseEvent();
-        }
-
-        public void OnHoldItem()
-        {
-            _owner.SetActiveIcon(this);
-            GameEvent.Instance.OnPointerHoldEvent.RaiseEvent();
-        }
-
-        public void OnDropItem()
-        {
-            GameEvent.Instance.OnPointerFreeEvent.RaiseEvent();
-        }
-
-        public void SetPos(Vector2 pos)
-        {
-            transform.position = pos;
-        }
-
-        public void SetOwner(ShowInfoUI showInfoUI)
-        {
-            _owner = showInfoUI;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_rectTransform, mousePos, Camera.main,
+                out Vector2 local);
+            _rectTransform.position = local;
         }
 
         public void ResetPos()

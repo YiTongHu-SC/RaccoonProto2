@@ -1,132 +1,211 @@
 ﻿using System;
+using System.Collections.Generic;
 using Lean.Pool;
+using Matrix.Tools;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace UI
 {
+    public enum PointerState
+    {
+        Free,
+        Hover,
+        Hold
+    }
+
+    public enum PointerTrans
+    {
+        HoverItem,
+        HoldItem,
+        FreeItem
+    }
+
     public class ShowInfoUI : MonoBehaviour
     {
         [SerializeField] private RectTransform UISocket;
+        public PointerState DebugPointerState;
         private ShowItemInfoUI _showItemInfo;
         private PointerState _currentPointerState;
         private ItemIcon _activeIcon;
 
-        public enum PointerState
+        private StateMachine<ShowInfoUI, PointerState, PointerTrans> _stateMachine;
+
+        private void Awake()
         {
-            Free,
-            Hover,
-            Hold
+            _stateMachine = new StateMachine<ShowInfoUI, PointerState, PointerTrans>(this);
         }
 
         private void Start()
         {
             _currentPointerState = PointerState.Free;
-        }
-
-        private void OnEnable()
-        {
-            GameEvent.Instance.OnPointerEnterEvent.EventRaised += PointerEnterItem;
-            GameEvent.Instance.OnPointerExitEvent.EventRaised += PointerExitItem;
-            GameEvent.Instance.OnPointerMoveEvent.EventRaised += PointerMoveItem;
-            GameEvent.Instance.OnPointerHoldEvent.EventRaised += PointerHoldItem;
-            GameEvent.Instance.OnPointerFreeEvent.EventRaised += PointerFreeItem;
-        }
-
-        private void OnDisable()
-        {
-            GameEvent.Instance.OnPointerEnterEvent.EventRaised -= PointerEnterItem;
-            GameEvent.Instance.OnPointerExitEvent.EventRaised -= PointerExitItem;
-            GameEvent.Instance.OnPointerMoveEvent.EventRaised -= PointerMoveItem;
-            GameEvent.Instance.OnPointerHoldEvent.EventRaised -= PointerHoldItem;
-            GameEvent.Instance.OnPointerFreeEvent.EventRaised -= PointerFreeItem;
-        }
-
-        private void PointerEnterItem()
-        {
-            ChangeToHoverState();
-            if (_currentPointerState == PointerState.Hover)
-            {
-                _showItemInfo = LeanPool.Spawn(GameData.Instance.ShowItemInfoGo, UISocket);
-                _showItemInfo.SetInfo(GameData.Instance.CurrentPointerItem);
-                Debug.Log("PointerEnterItem");
-            }
-        }
-
-        private void PointerExitItem()
-        {
-            if (_currentPointerState == PointerState.Hover)
-            {
-                LeanPool.Despawn(_showItemInfo);
-                Debug.Log("PointerExitItem");
-            }
-
-            ExitHoverState();
-        }
-
-        private void PointerMoveItem()
-        {
-        }
-
-        private void PointerHoldItem()
-        {
-            PointerExitItem();
-            ChangeToHoldState();
-        }
-
-        private void PointerFreeItem()
-        {
-            ChangeToFreeState();
-            _activeIcon.ResetPos();
+            var freeState = new FreeState(PointerState.Free);
+            var hoverState = new HoverState(PointerState.Hover);
+            var holdState = new HoldState(PointerState.Hold);
+            freeState.AddTransition(PointerTrans.HoverItem, PointerState.Hover);
+            freeState.AddTransition(PointerTrans.HoldItem, PointerState.Hold);
+            hoverState.AddTransition(PointerTrans.FreeItem, PointerState.Free);
+            hoverState.AddTransition(PointerTrans.HoldItem, PointerState.Hold);
+            holdState.AddTransition(PointerTrans.FreeItem, PointerState.Free);
+            _stateMachine.AddState(freeState);
+            _stateMachine.AddState(hoverState);
+            _stateMachine.AddState(holdState);
+            _stateMachine.SetCurrent(PointerState.Free);
         }
 
         private void Update()
         {
-            switch (_currentPointerState)
+            _stateMachine.Tick(Time.deltaTime);
+            DebugPointerState = _stateMachine.CurrentStateID;
+        }
+
+        /// <summary>
+        /// 获取鼠标停留处UI,canvas必须有GraphicRaycaster
+        /// </summary>
+        /// <param name="canvas"></param>
+        /// <param name="res"></param>
+        /// <returns></returns>
+        private void GetOverUI(GameObject canvas, out List<GameObject> res)
+        {
+            res = new List<GameObject>();
+            PointerEventData pointerEventData = new PointerEventData(EventSystem.current);
+            pointerEventData.position = Input.mousePosition;
+            GraphicRaycaster gr = canvas.GetComponent<GraphicRaycaster>();
+            List<RaycastResult> results = new List<RaycastResult>();
+            gr.Raycast(pointerEventData, results);
+            foreach (var result in results)
             {
-                case PointerState.Free:
-                    break;
-                case PointerState.Hover:
-                    _showItemInfo.SetPos(GameData.Instance.MousePosition);
-                    break;
-                case PointerState.Hold:
-                    _activeIcon.SetPos(GameData.Instance.MousePosition);
-                    break;
+                res.Add(result.gameObject);
             }
         }
 
         public void SetActiveIcon(ItemIcon icon)
         {
             _activeIcon = icon;
+            GameData.Instance.CurrentPointerItem = icon.ItemData;
         }
 
-        private void ChangeToHoverState()
+        private class FreeState : FsmState<ShowInfoUI, PointerState, PointerTrans>
         {
-            if (_currentPointerState == PointerState.Free)
+            public FreeState(PointerState stateId) : base(stateId)
             {
-                _currentPointerState = PointerState.Hover;
+            }
+
+            public override void Enter()
+            {
+                Context._activeIcon?.ResetPos();
+            }
+
+            public override void Exit()
+            {
+            }
+
+            public override void Reason(float deltaTime = 0)
+            {
+                var findIcon = false;
+                Context.GetOverUI(Context.gameObject, out List<GameObject> results);
+                foreach (var res in results)
+                {
+                    if (res.TryGetComponent(out ItemIcon icon))
+                    {
+                        findIcon = true;
+                        Context.SetActiveIcon(icon);
+                        break;
+                    }
+                }
+
+                if (findIcon)
+                {
+                    Context._stateMachine.PerformTransition(Input.GetMouseButtonDown(0)
+                        ? PointerTrans.HoldItem
+                        : PointerTrans.HoverItem);
+                }
+            }
+
+            public override void Act(float deltaTime = 0)
+            {
             }
         }
 
-        private void ExitHoverState()
+        private class HoldState : FsmState<ShowInfoUI, PointerState, PointerTrans>
         {
-            if (_currentPointerState == PointerState.Hover)
+            public HoldState(PointerState stateId) : base(stateId)
             {
-                _currentPointerState = PointerState.Free;
+            }
+
+            public override void Enter()
+            {
+            }
+
+            public override void Exit()
+            {
+            }
+
+            public override void Reason(float deltaTime = 0)
+            {
+                if (Input.GetMouseButtonUp(0))
+                {
+                    Context._stateMachine.PerformTransition(PointerTrans.FreeItem);
+                }
+            }
+
+            public override void Act(float deltaTime = 0)
+            {
             }
         }
 
-        private void ChangeToHoldState()
+        private class HoverState : FsmState<ShowInfoUI, PointerState, PointerTrans>
         {
-            if (_currentPointerState == PointerState.Free)
+            public HoverState(PointerState stateId) : base(stateId)
             {
-                _currentPointerState = PointerState.Hold;
             }
-        }
 
-        private void ChangeToFreeState()
-        {
-            _currentPointerState = PointerState.Free;
+            public override void Enter()
+            {
+                Context._showItemInfo = LeanPool.Spawn(GameData.Instance.ShowItemInfoGo, Context.UISocket);
+                Context._showItemInfo.SetInfo(GameData.Instance.CurrentPointerItem);
+                Debug.Log("PointerEnterItem");
+            }
+
+            public override void Exit()
+            {
+                LeanPool.Despawn(Context._showItemInfo);
+                Debug.Log("PointerExitItem");
+            }
+
+            public override void Reason(float deltaTime = 0)
+            {
+                var findIcon = false;
+                Context.GetOverUI(Context.gameObject, out List<GameObject> results);
+                foreach (var res in results)
+                {
+                    if (res.TryGetComponent(out ItemIcon icon))
+                    {
+                        findIcon = true;
+                        Context.SetActiveIcon(icon);
+                        break;
+                    }
+                }
+
+                if (findIcon)
+                {
+                    if (Input.GetMouseButtonDown(0))
+                    {
+                        Context._stateMachine.PerformTransition(PointerTrans.HoldItem);
+                    }
+                }
+                else
+                {
+                    Context._stateMachine.PerformTransition(PointerTrans.FreeItem);
+                }
+            }
+
+            public override void Act(float deltaTime = 0)
+            {
+                Context._showItemInfo.SetPos(Input.mousePosition);
+            }
         }
     }
 }
