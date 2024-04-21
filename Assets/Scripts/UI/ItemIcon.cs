@@ -2,6 +2,7 @@
 using Lean.Pool;
 using Raccoon;
 using Raccoon.Singletons;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,11 +11,13 @@ namespace UI
     public class ItemIcon : MonoBehaviour, IPoolable
     {
         private Image _image;
+        private TextMeshProUGUI _text;
         private int _num;
 
         private void Awake()
         {
             _image = GetComponent<Image>();
+            _text = GetComponentInChildren<TextMeshProUGUI>();
         }
 
         public void Init(ItemData itemData)
@@ -25,7 +28,7 @@ namespace UI
 
         public void OnSpawn()
         {
-            _num = -1;
+            _num = 0;
         }
 
         public void OnDespawn()
@@ -40,6 +43,14 @@ namespace UI
 
         private void ShowNum()
         {
+            if (_num > 0)
+            {
+                _text.text = _num.ToString();
+            }
+            else
+            {
+                _text.text = string.Empty;
+            }
         }
     }
 }
