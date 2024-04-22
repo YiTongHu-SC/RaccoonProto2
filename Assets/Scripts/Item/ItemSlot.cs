@@ -22,10 +22,10 @@ namespace Raccoon
             Num = 0;
         }
 
-        public void SetItem(ItemData itemData)
+        public void SetItem(ItemData itemData, int num = 1)
         {
             HasItem = true;
-            Num = 1;
+            Num = num;
             HoldItem = itemData;
         }
     }

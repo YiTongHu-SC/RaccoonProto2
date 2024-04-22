@@ -185,11 +185,12 @@ namespace UI
                     else if (findSlot && !findIcon)
                     {
                         // 放入slot
-                        GameData.Instance.AddItem(Context.CheckSlot.SlotID, Context._activeIcon.ItemData,
-                            Context._activeIcon.CurrentSlot.ItemSlot.Num);
+                        var num = Context._activeIcon.CurrentSlot.ItemSlot.Num;
+                        var itemId = Context._activeIcon.ItemData.ItemID;
                         GameData.Instance.RemoveItem(Context._activeIcon.CurrentSlot.SlotID);
                         Context.PackUI.RemoveIcon(Context._activeIcon.CurrentSlot.SlotID);
                         LeanPool.Despawn(Context._activeIcon);
+                        GameData.Instance.AddItem(Context.CheckSlot.SlotID, GameData.Instance.GetItemData(itemId), num);
                         var newIcon = Context.PackUI.SpawnItemIcon();
                         newIcon.Init(GameData.Instance.GetSlotData(Context.CheckSlot.SlotID), Context.CheckSlot);
                         Context.PackUI.AddIcon(newIcon);
@@ -198,26 +199,30 @@ namespace UI
                     else if (findSlot && findIcon)
                     {
                         // 交换Icon 或者 Num+1
-                        // 取出
+
                         var targetSlotId = Context.CheckIcon.CurrentSlot.SlotID;
                         var targetNum = Context.CheckIcon.CurrentSlot.ItemSlot.Num;
                         var originSlotId = Context._activeIcon.CurrentSlot.SlotID;
                         var originNum = Context._activeIcon.CurrentSlot.ItemSlot.Num;
-
-                        GameData.Instance.RemoveItem(originSlotId);
-                        Context.PackUI.RemoveIcon(originSlotId);
-                        Context.CheckIcon.SetSlot(Context.PackUI.GetSlot(originSlotId));
-                        Context.CheckIcon.ResetPosition();
-                        GameData.Instance.AddItem(originSlotId, Context.CheckIcon.ItemData, targetNum);
-                        Context.PackUI.AddIcon(Context.CheckIcon);
-                        // 放入
-                        GameData.Instance.RemoveItem(targetSlotId);
-                        Context.PackUI.RemoveIcon(targetSlotId);
-                        Context._activeIcon.SetSlot(Context.PackUI.GetSlot(targetSlotId));
-                        Context._activeIcon.ResetPosition();
-                        GameData.Instance.AddItem(targetSlotId, Context._activeIcon.ItemData, originNum);
-                        Context.PackUI.AddIcon(Context._activeIcon);
-                        Context._stateMachine.PerformTransition(PointerTrans.FreeItem);
+                        if (!Context.CheckIcon.ItemData.StackAble ||
+                            Context.CheckIcon.ItemData.ItemID != Context._activeIcon.ItemData.ItemID)
+                        {
+                            // 取出
+                            GameData.Instance.RemoveItem(originSlotId);
+                            Context.PackUI.RemoveIcon(originSlotId);
+                            Context.CheckIcon.SetSlot(Context.PackUI.GetSlot(originSlotId));
+                            Context.CheckIcon.ResetPosition();
+                            GameData.Instance.AddItem(originSlotId, Context.CheckIcon.ItemData, targetNum);
+                            Context.PackUI.AddIcon(Context.CheckIcon);
+                            // 放入
+                            GameData.Instance.RemoveItem(targetSlotId);
+                            Context.PackUI.RemoveIcon(targetSlotId);
+                            Context._activeIcon.SetSlot(Context.PackUI.GetSlot(targetSlotId));
+                            Context._activeIcon.ResetPosition();
+                            GameData.Instance.AddItem(targetSlotId, Context._activeIcon.ItemData, originNum);
+                            Context.PackUI.AddIcon(Context._activeIcon);
+                            Context._stateMachine.PerformTransition(PointerTrans.FreeItem);
+                        }
                     }
                 }
             }

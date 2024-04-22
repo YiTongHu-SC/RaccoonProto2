@@ -140,7 +140,7 @@ namespace Raccoon.Singletons
                 }
                 else
                 {
-                    PackData[slotId].SetItem(itemData);
+                    PackData[slotId].SetItem(itemData, num);
                 }
             }
             else
