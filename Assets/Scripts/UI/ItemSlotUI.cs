@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Raccoon;
+using UnityEngine;
 
 namespace UI
 {
@@ -6,5 +7,6 @@ namespace UI
     {
         public int SlotID;
         public RectTransform Socket;
+        public ItemSlot ItemSlot;
     }
 }

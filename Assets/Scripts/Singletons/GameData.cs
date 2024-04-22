@@ -104,14 +104,14 @@ namespace Raccoon.Singletons
             Coins += num;
         }
 
-        public int TryAddHeroItem(ItemData item)
+        public int TryAddHeroItem(ItemData itemData)
         {
-            if (item.StackAble)
+            if (itemData.StackAble)
             {
                 // 可叠加物品
                 // 检查是否在背包中
                 foreach (var itemSlot in PackData.Where(itemSlot =>
-                             itemSlot.HasItem && itemSlot.HoldItem.ItemID == item.ItemID))
+                             itemSlot.HasItem && itemSlot.HoldItem.ItemID == itemData.ItemID))
                 {
                     itemSlot.Num += 1;
                     return itemSlot.SlotId;
@@ -121,7 +121,7 @@ namespace Raccoon.Singletons
             // 如果不在背包中，尝试添加进背包
             foreach (var itemSlot in PackData.Where(itemSlot => !itemSlot.HasItem))
             {
-                itemSlot.SetItem(item);
+                itemSlot.SetItem(itemData);
                 return itemSlot.SlotId;
             }
 
@@ -129,10 +129,29 @@ namespace Raccoon.Singletons
             return -1;
         }
 
-        public void RemoveItem(ItemData data)
+        public void AddItem(int slotId, ItemData itemData, int num)
         {
-            // 从背包移除
-            // HeroItemData.Remove(data);
+            if (itemData.StackAble)
+            {
+                // 可叠加物品
+                if (PackData[slotId].HasItem)
+                {
+                    PackData[slotId].Num += num;
+                }
+                else
+                {
+                    PackData[slotId].SetItem(itemData);
+                }
+            }
+            else
+            {
+                PackData[slotId].SetItem(itemData);
+            }
+        }
+
+        public void RemoveItem(int slotId)
+        {
+            PackData[slotId].ResetSlot();
         }
 
         public ItemData GetRandomItem()
@@ -202,6 +221,11 @@ namespace Raccoon.Singletons
         {
             var n = _lootObjects.Length;
             LeanPool.Spawn(_lootObjects[Random.Range(0, n)], t.position, t.rotation);
+        }
+
+        public ItemSlot GetSlotData(int i)
+        {
+            return PackData[i];
         }
     }
 }

@@ -19,7 +19,7 @@ namespace UI
         private ItemData _itemData;
         private RectTransform _slotSocket;
         public ItemData ItemData => _itemData;
-        public int CurrentSlotId { get; set; }
+        public ItemSlotUI CurrentSlot { get; set; }
 
         private void Awake()
         {
@@ -28,14 +28,20 @@ namespace UI
             _rectTransform = GetComponent<RectTransform>();
         }
 
-        public void Init(ItemData itemData, ItemSlotUI slot)
+        public void Init(ItemSlot slotData, ItemSlotUI slot)
         {
-            CurrentSlotId = slot.SlotID;
-            _itemData = itemData;
-            _image.sprite = GameData.Instance.GetItemSprite(itemData.ItemID);
-            _slotSocket = slot.Socket;
-            ResetHold();
+            _itemData = slotData.HoldItem;
+            _num = slotData.Num;
+            _image.sprite = GameData.Instance.GetItemSprite(_itemData.ItemID);
+            SetSlot(slot);
+            ResetPosition();
             ShowNum();
+        }
+
+        public void SetSlot(ItemSlotUI slot)
+        {
+            CurrentSlot = slot;
+            _slotSocket = slot.Socket;
         }
 
         public void OnSpawn()
@@ -55,14 +61,7 @@ namespace UI
 
         private void ShowNum()
         {
-            if (_num > 0)
-            {
-                _text.text = _num.ToString();
-            }
-            else
-            {
-                _text.text = string.Empty;
-            }
+            _text.text = _num > 1 ? _num.ToString() : string.Empty;
         }
 
         public void SetPos(Vector2 mousePos)
@@ -72,7 +71,7 @@ namespace UI
             _rectTransform.position = pos;
         }
 
-        public void ResetHold()
+        public void ResetPosition()
         {
             _rectTransform.position = _slotSocket.position;
             _rectTransform.localScale = Vector3.one;

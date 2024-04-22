@@ -29,6 +29,7 @@ namespace UI
             {
                 var slot = LeanPool.Spawn(GameData.Instance.ItemSlotGo, this.transform);
                 slot.SlotID = i;
+                slot.ItemSlot = GameData.Instance.GetSlotData(i);
                 _slots.Add(slot);
             }
         }
@@ -52,19 +53,29 @@ namespace UI
             else
             {
                 var icon = LeanPool.Spawn(GameData.Instance.ItemIconGo, ItemSocket);
-                icon.Init(GameData.Instance.PackData[slotId].HoldItem, _slots[slotId]);
-                AddIcon(slotId, icon);
+                icon.Init(GameData.Instance.GetSlotData(slotId), _slots[slotId]);
+                AddIcon(icon);
             }
         }
 
-        public void AddIcon(int slotId, ItemIcon icon)
+        public void AddIcon(ItemIcon icon)
         {
-            _itemIcons.Add(slotId, icon);
+            _itemIcons.Add(icon.CurrentSlot.SlotID, icon);
         }
 
         public void RemoveIcon(int slotId)
         {
             _itemIcons.Remove(slotId);
+        }
+
+        public ItemSlotUI GetSlot(int slotId)
+        {
+            return _slots[slotId];
+        }
+
+        public ItemIcon SpawnItemIcon()
+        {
+            return LeanPool.Spawn(GameData.Instance.ItemIconGo, ItemSocketTrans);
         }
     }
 }
