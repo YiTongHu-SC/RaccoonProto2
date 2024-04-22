@@ -14,6 +14,7 @@ namespace UI
         [SerializeField] private RectTransform ItemSocket;
         private List<ItemSlotUI> _slots;
         private Dictionary<int, ItemIcon> _itemIcons;
+        public RectTransform ItemSocketTrans => ItemSocket;
 
         private void Awake()
         {
@@ -27,6 +28,7 @@ namespace UI
             for (int i = 0; i < GameConfig.Instance.MaxSlots; i++)
             {
                 var slot = LeanPool.Spawn(GameData.Instance.ItemSlotGo, this.transform);
+                slot.SlotID = i;
                 _slots.Add(slot);
             }
         }
@@ -50,9 +52,19 @@ namespace UI
             else
             {
                 var icon = LeanPool.Spawn(GameData.Instance.ItemIconGo, ItemSocket);
-                icon.Init(GameData.Instance.PackData[slotId].HoldItem, _slots[slotId].Socket);
-                _itemIcons.Add(slotId, icon);
+                icon.Init(GameData.Instance.PackData[slotId].HoldItem, _slots[slotId]);
+                AddIcon(slotId, icon);
             }
+        }
+
+        public void AddIcon(int slotId, ItemIcon icon)
+        {
+            _itemIcons.Add(slotId, icon);
+        }
+
+        public void RemoveIcon(int slotId)
+        {
+            _itemIcons.Remove(slotId);
         }
     }
 }

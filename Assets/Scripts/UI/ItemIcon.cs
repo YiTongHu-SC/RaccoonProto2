@@ -19,6 +19,7 @@ namespace UI
         private ItemData _itemData;
         private RectTransform _slotSocket;
         public ItemData ItemData => _itemData;
+        public int CurrentSlotId { get; set; }
 
         private void Awake()
         {
@@ -27,11 +28,12 @@ namespace UI
             _rectTransform = GetComponent<RectTransform>();
         }
 
-        public void Init(ItemData itemData, RectTransform socket)
+        public void Init(ItemData itemData, ItemSlotUI slot)
         {
+            CurrentSlotId = slot.SlotID;
             _itemData = itemData;
             _image.sprite = GameData.Instance.GetItemSprite(itemData.ItemID);
-            _slotSocket = socket;
+            _slotSocket = slot.Socket;
             ResetHold();
             ShowNum();
         }

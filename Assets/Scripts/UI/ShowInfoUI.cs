@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Lean.Pool;
 using Matrix.Tools;
+using Raccoon;
 using Raccoon.Singletons;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -25,17 +26,21 @@ namespace UI
 
     public class ShowInfoUI : MonoBehaviour
     {
+        [SerializeField] private GameObject RaycastSocket;
         [SerializeField] private RectTransform UISocket;
         public PointerState DebugPointerState;
         private ShowItemInfoUI _showItemInfo;
         private PointerState _currentPointerState;
         private ItemIcon _activeIcon;
-
         private StateMachine<ShowInfoUI, PointerState, PointerTrans> _stateMachine;
+        private PackUI PackUI { get; set; }
+        private ItemSlotUI CheckSlot { get; set; }
+        private ItemIcon CheckIcon { get; set; }
 
         private void Awake()
         {
             _stateMachine = new StateMachine<ShowInfoUI, PointerState, PointerTrans>(this);
+            PackUI = GetComponentInChildren<PackUI>();
         }
 
         private void Start()
@@ -104,7 +109,7 @@ namespace UI
             public override void Reason(float deltaTime = 0)
             {
                 var findIcon = false;
-                Context.GetOverUI(Context.gameObject, out List<GameObject> results);
+                Context.GetOverUI(Context.RaycastSocket, out List<GameObject> results);
                 foreach (var res in results)
                 {
                     if (res.TryGetComponent(out ItemIcon icon))
@@ -141,14 +146,56 @@ namespace UI
 
             public override void Exit()
             {
-                Context._activeIcon.ResetHold();
             }
 
             public override void Reason(float deltaTime = 0)
             {
                 if (Input.GetMouseButtonUp(0))
                 {
-                    Context._stateMachine.PerformTransition(PointerTrans.FreeItem);
+                    var findIcon = false;
+                    var findSlot = false;
+                    Context.GetOverUI(Context.RaycastSocket, out List<GameObject> results);
+                    foreach (var res in results)
+                    {
+                        if (!findIcon && res.TryGetComponent(out ItemIcon icon))
+                        {
+                            if (icon != Context._activeIcon)
+                            {
+                                Context.CheckIcon = icon;
+                                findIcon = true;
+                            }
+                        }
+
+                        if (!findSlot && res.TryGetComponent(out ItemSlotUI slot))
+                        {
+                            Context.CheckSlot = slot;
+                            findSlot = true;
+                        }
+                    }
+
+                    // 检测松开状态
+                    // 1 - 空状态 ， Free
+                    // 2 - 有槽位，无物品Icon 放入slot
+                    // 3 - 有槽位，有物品Icon 交换Icon 或者 Num+1
+                    if (!findSlot && !findIcon)
+                    {
+                        Context._activeIcon.ResetHold();
+                        Context._stateMachine.PerformTransition(PointerTrans.FreeItem);
+                    }
+                    else if (findSlot && !findIcon)
+                    {
+                        // 放入slot
+                        Context.PackUI.RemoveIcon(Context._activeIcon.CurrentSlotId);
+                        LeanPool.Despawn(Context._activeIcon);
+                        var newIcon = LeanPool.Spawn(GameData.Instance.ItemIconGo, Context.PackUI.ItemSocketTrans);
+                        newIcon.Init(GameData.Instance.CurrentPointerItem, Context.CheckSlot);
+                        Context.PackUI.AddIcon(Context.CheckSlot.SlotID, newIcon);
+                        Context._stateMachine.PerformTransition(PointerTrans.FreeItem);
+                    }
+                    else if (findSlot && findIcon)
+                    {
+                        // 交换Icon 或者 Num+1
+                    }
                 }
             }
 
@@ -180,7 +227,7 @@ namespace UI
             public override void Reason(float deltaTime = 0)
             {
                 var findIcon = false;
-                Context.GetOverUI(Context.gameObject, out List<GameObject> results);
+                Context.GetOverUI(Context.RaycastSocket, out List<GameObject> results);
                 foreach (var res in results)
                 {
                     if (res.TryGetComponent(out ItemIcon icon))
