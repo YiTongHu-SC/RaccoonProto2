@@ -12,70 +12,63 @@ namespace UI
     public class PackUI : MonoBehaviour
     {
         [SerializeField] private RectTransform ItemSocket;
-        private List<ItemSlotUI> _slots;
-        private Dictionary<int, ItemIcon> _itemIcons;
+        private List<SlotUI> _slots;
         public RectTransform ItemSocketTrans => ItemSocket;
 
         private void Awake()
         {
             // 生成slot
-            _slots = new List<ItemSlotUI>();
-            _itemIcons = new Dictionary<int, ItemIcon>();
+            _slots = new List<SlotUI>();
         }
 
         private void Start()
         {
+            GameData.Instance.ItemSocket = ItemSocket;
             for (int i = 0; i < GameConfig.Instance.MaxSlots; i++)
             {
-                var slot = LeanPool.Spawn(GameData.Instance.ItemSlotGo, this.transform);
-                slot.SlotID = i;
-                slot.ItemSlot = GameData.Instance.GetSlotData(i);
+                var slot = LeanPool.Spawn(GameData.Instance.SlotUIGo, this.transform);
+                slot.Init(i);
                 _slots.Add(slot);
             }
         }
 
         private void OnEnable()
         {
-            GameEvent.Instance.AddItemDataEvent.EventRaised += OnAddItem;
+            GameEvent.Instance.AddItemDataEvent.EventRaised += SetItem;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.AddItemDataEvent.EventRaised -= OnAddItem;
+            GameEvent.Instance.AddItemDataEvent.EventRaised -= SetItem;
         }
 
-        private void OnAddItem(int slotId)
+        private void SetItem(int slotId)
         {
-            if (_itemIcons.ContainsKey(slotId))
+            if (_slots[slotId].IsHoldItem)
             {
-                _itemIcons[slotId].SetNum(GameData.Instance.PackData[slotId].Num);
+                _slots[slotId].CurrentIcon.ResetData(GameData.Instance.Pack.GetSlot(slotId));
             }
             else
             {
-                var icon = LeanPool.Spawn(GameData.Instance.ItemIconGo, ItemSocket);
-                icon.Init(GameData.Instance.GetSlotData(slotId), _slots[slotId]);
-                AddIcon(icon);
+                _slots[slotId].IsHoldItem = true;
+                _slots[slotId].CurrentIcon = GameData.Instance.SpawnItemIcon();
+                _slots[slotId].CurrentIcon.Init(GameData.Instance.Pack.GetSlot(slotId), _slots[slotId]);
             }
         }
 
-        public void AddIcon(ItemIcon icon)
+        public void RemoveSlotIcon(int slotId)
         {
-            _itemIcons.Add(icon.CurrentSlot.SlotID, icon);
+            _slots[slotId].IsHoldItem = false;
+            _slots[slotId].CurrentIcon.DespawnSelf();
+            GameData.Instance.Pack.RemoveAt(slotId);
         }
 
-        public void RemoveIcon(int slotId)
+        public void SetSlotIcon(int slotId, ItemData itemData, int num = 1)
         {
-            _itemIcons.Remove(slotId);
-        }
-
-        public ItemSlotUI GetSlot(int slotId)
-        {
-            return _slots[slotId];
-        }
-
-        public ItemIcon SpawnItemIcon()
-        {
-            return LeanPool.Spawn(GameData.Instance.ItemIconGo, ItemSocketTrans);
+            GameData.Instance.Pack.TryAddItemAt(slotId, itemData, num);
+            _slots[slotId].IsHoldItem = true;
+            _slots[slotId].CurrentIcon = GameData.Instance.SpawnItemIcon();
+            _slots[slotId].CurrentIcon.Init(GameData.Instance.Pack.GetSlot(slotId), _slots[slotId]);
         }
     }
 }

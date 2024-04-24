@@ -51,7 +51,7 @@ namespace Raccoon
         [SerializeField] private SpriteRenderer SpriteRenderer;
         private ItemComponent[] _components;
         public PawnController Controller { get; private set; }
-        private bool _isAlive;
+        private bool _isActive;
         private float _timer;
 
         private void Awake()
@@ -63,13 +63,13 @@ namespace Raccoon
         private void Start()
         {
             _timer = 0;
-            _isAlive = true;
+            _isActive = true;
         }
 
         public void OnSpawn()
         {
             _timer = 0;
-            _isAlive = true;
+            _isActive = true;
             Controller.SetRotation(0);
         }
 
@@ -83,13 +83,13 @@ namespace Raccoon
 
         private void FixedUpdate()
         {
-            if (!_isAlive) return;
+            if (!_isActive) return;
             if (AutoDespawn)
             {
                 _timer += Time.fixedDeltaTime;
                 if (_timer > LifeTime)
                 {
-                    _isAlive = false;
+                    _isActive = false;
                     LeanPool.Despawn(this);
                 }
             }
@@ -97,13 +97,12 @@ namespace Raccoon
 
         public void OnPick()
         {
-            if (!_isAlive) return;
-            int slotId = GameData.Instance.TryAddHeroItem(_itemData);
+            if (!_isActive) return;
+            int slotId = GameData.Instance.Pack.TryAddItem(_itemData);
             if (slotId != -1)
             {
-                _isAlive = false;
                 GameEvent.Instance.AddItemDataEvent.RaiseEvent(slotId);
-                LeanPool.Despawn(this);
+                DespawnItem();
             }
         }
 
@@ -112,6 +111,13 @@ namespace Raccoon
             _itemData = itemData;
             // 设置sprite render
             SpriteRenderer.sprite = GameData.Instance.GetItemSprite(itemData.ItemID);
+        }
+
+        private void DespawnItem()
+        {
+            if (!_isActive) return;
+            _isActive = false;
+            LeanPool.Despawn(this);
         }
     }
 }

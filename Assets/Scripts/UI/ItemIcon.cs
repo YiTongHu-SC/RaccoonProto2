@@ -12,14 +12,15 @@ namespace UI
 {
     public class ItemIcon : MonoBehaviour, IPoolable
     {
-        private RectTransform _rectTransform;
         private Image _image;
         private TextMeshProUGUI _text;
-        private int _num;
-        private ItemData _itemData;
-        private RectTransform _slotSocket;
-        public ItemData ItemData => _itemData;
-        public ItemSlotUI CurrentSlot { get; set; }
+        private RectTransform _rectTransform;
+        private SlotUI SlotUI { get; set; }
+        private SlotData SlotData { get; set; }
+        public ItemData ItemData => SlotData.ItemData;
+        public int ItemNum => SlotData.ItemNum;
+        public int ItemID => ItemData.ItemID;
+        public int SlotId => SlotUI.SlotID;
 
         private void Awake()
         {
@@ -28,40 +29,39 @@ namespace UI
             _rectTransform = GetComponent<RectTransform>();
         }
 
-        public void Init(ItemSlot slotData, ItemSlotUI slot)
+        public void Init(SlotData slotData, SlotUI slotUI)
         {
-            _itemData = slotData.HoldItem;
-            _num = slotData.Num;
-            _image.sprite = GameData.Instance.GetItemSprite(_itemData.ItemID);
-            SetSlot(slot);
+            SlotData = slotData;
+            SlotUI = slotUI;
+            _image.sprite = GameData.Instance.GetItemSprite(ItemID);
             ResetPosition();
             ShowNum();
         }
 
-        public void SetSlot(ItemSlotUI slot)
+        public void ResetData(SlotData slotData)
         {
-            CurrentSlot = slot;
-            _slotSocket = slot.Socket;
+            SlotData = slotData;
+            _image.sprite = GameData.Instance.GetItemSprite(ItemID);
+            ShowNum();
+        }
+
+        public void ResetUI(SlotUI slotUI)
+        {
+            SlotUI = slotUI;
+            ResetPosition();
         }
 
         public void OnSpawn()
         {
-            _num = 0;
         }
 
         public void OnDespawn()
         {
         }
 
-        public void SetNum(int n)
-        {
-            _num = n;
-            ShowNum();
-        }
-
         private void ShowNum()
         {
-            _text.text = _num > 1 ? _num.ToString() : string.Empty;
+            _text.text = ItemNum > 1 ? ItemNum.ToString() : string.Empty;
         }
 
         public void SetPos(Vector2 mousePos)
@@ -73,7 +73,7 @@ namespace UI
 
         public void ResetPosition()
         {
-            _rectTransform.position = _slotSocket.position;
+            _rectTransform.position = SlotUI.Socket.position;
             _rectTransform.localScale = Vector3.one;
         }
 
@@ -81,6 +81,11 @@ namespace UI
         {
             _rectTransform.SetAsLastSibling();
             _rectTransform.localScale = GameConfig.Instance.HoldScale * Vector3.one;
+        }
+
+        public void DespawnSelf()
+        {
+            LeanPool.Despawn(this);
         }
     }
 }

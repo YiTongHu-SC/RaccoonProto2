@@ -11,23 +11,24 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
-        public Hero Hero;
-        public Item ItemPawn;
-        public ItemIcon ItemIconGo;
-        public ItemSlotUI ItemSlotGo;
-        public ShowItemInfoUI ShowItemInfoGo;
-        public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
+        [SerializeField] public Hero Hero;
         private Dictionary<int, ItemData> _itemDataDict;
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
+        public Item ItemPawn { get; private set; }
+        public ItemIcon ItemIconGo { get; private set; }
+        public SlotUI SlotUIGo { get; private set; }
+        public ShowItemInfoUI ShowItemInfoGo { get; private set; }
+        public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
         private Hero _hero;
         private Loot[] _lootObjects;
-        public List<ItemSlot> PackData;
-        public HealthBarComponent HealthBar;
+        public PackData Pack { get; private set; }
+        public HealthBarComponent HealthBar { get; private set; }
         public RectTransform HealthBarSocket { get; set; }
         public int CurrentTimeTick { get; set; }
         public int Coins { get; private set; }
+        public RectTransform ItemSocket { get; set; }
 
         public float TimeProgress => (float)CurrentTimeTick / GameConfig.Instance.TotalTimeLen;
 
@@ -42,11 +43,7 @@ namespace Raccoon.Singletons
             _itemDataDict = new Dictionary<int, ItemData>();
             _itemSpriteDict = new Dictionary<int, Sprite>();
             _cumulativeProbability = new List<float>();
-            PackData = new List<ItemSlot>();
-            for (int i = 0; i < GameConfig.Instance.MaxSlots; i++)
-            {
-                PackData.Add(new ItemSlot(slotId: i));
-            }
+            Pack = new PackData(GameConfig.Instance.MaxSlots);
 
             LoadData();
         }
@@ -73,7 +70,7 @@ namespace Raccoon.Singletons
             HealthBar = Resources.Load<HealthBarComponent>("Prefabs/HealthBar");
             ItemPawn = Resources.Load<Item>("Prefabs/ItemPawn");
             ItemIconGo = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
-            ItemSlotGo = Resources.Load<ItemSlotUI>("Prefabs/ItemSlot");
+            SlotUIGo = Resources.Load<SlotUI>("Prefabs/ItemSlotUI");
             ShowItemInfoGo = Resources.Load<ShowItemInfoUI>("Prefabs/ShowItemInfo");
             _lootObjects = Resources.LoadAll<Loot>("Prefabs/LootObjects");
             Debug.Log("read data complete");
@@ -104,56 +101,6 @@ namespace Raccoon.Singletons
             Coins += num;
         }
 
-        public int TryAddHeroItem(ItemData itemData)
-        {
-            if (itemData.StackAble)
-            {
-                // 可叠加物品
-                // 检查是否在背包中
-                foreach (var itemSlot in PackData.Where(itemSlot =>
-                             itemSlot.HasItem && itemSlot.HoldItem.ItemID == itemData.ItemID))
-                {
-                    itemSlot.Num += 1;
-                    return itemSlot.SlotId;
-                }
-            }
-
-            // 如果不在背包中，尝试添加进背包
-            foreach (var itemSlot in PackData.Where(itemSlot => !itemSlot.HasItem))
-            {
-                itemSlot.SetItem(itemData);
-                return itemSlot.SlotId;
-            }
-
-            // 背包满了，返回false
-            return -1;
-        }
-
-        public void AddItem(int slotId, ItemData itemData, int num)
-        {
-            if (itemData.StackAble)
-            {
-                // 可叠加物品
-                if (PackData[slotId].HasItem)
-                {
-                    PackData[slotId].Num += num;
-                }
-                else
-                {
-                    PackData[slotId].SetItem(itemData, num);
-                }
-            }
-            else
-            {
-                PackData[slotId].SetItem(itemData);
-            }
-        }
-
-        public void RemoveItem(int slotId)
-        {
-            PackData[slotId].ResetSlot();
-        }
-
         public ItemData GetRandomItem()
         {
             // 依据掉落概率表
@@ -178,11 +125,6 @@ namespace Raccoon.Singletons
         public Sprite GetItemSprite(int itemId)
         {
             return _itemSpriteDict[itemId];
-        }
-
-        public ItemData GetItemData(int itemID)
-        {
-            return _itemDataDict[itemID];
         }
 
         private void RegisterHero(Hero hero)
@@ -223,9 +165,9 @@ namespace Raccoon.Singletons
             LeanPool.Spawn(_lootObjects[Random.Range(0, n)], t.position, t.rotation);
         }
 
-        public ItemSlot GetSlotData(int i)
+        public ItemIcon SpawnItemIcon()
         {
-            return PackData[i];
+            return LeanPool.Spawn(ItemIconGo, ItemSocket);
         }
     }
 }
