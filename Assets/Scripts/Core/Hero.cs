@@ -6,7 +6,7 @@ using Matrix;
 using Raccoon.Abilities;
 using Raccoon.Singletons;
 using UnityEngine;
-using UnityEngine.Serialization;
+using UnityEngine.Rendering.Universal;
 
 namespace Raccoon
 {
@@ -33,6 +33,7 @@ namespace Raccoon
         private Vector3 _flipVecLeft;
         private Vector3 _flipVecRight;
         private bool _lastFaceRight;
+        private ShadowCaster2D _shadowCaster2D;
         public HeroMovement Movement { get; private set; }
         public HealthComponent Health { get; set; }
         public HungerComponent Hunger { get; set; }
