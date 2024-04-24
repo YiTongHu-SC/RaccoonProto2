@@ -187,12 +187,12 @@ namespace UI
                     else if (findSlot && !findIcon)
                     {
                         // 放入slot
+                        var item = Context.ActiveIcon.ItemData;
+                        var num = Context.ActiveIcon.ItemNum;
                         var originSlotId = Context.ActiveIcon.SlotId;
                         var targetSlotId = CheckSlot.SlotID;
                         Context.PackUI.RemoveSlotIcon(originSlotId);
-                        Context.PackUI.SetSlotIcon(targetSlotId, Context.ActiveIcon.ItemData,
-                            Context.ActiveIcon.ItemNum);
-                        //
+                        Context.PackUI.SetSlotIcon(targetSlotId, item, num);
                         Context.StateMachine.PerformTransition(PointerTrans.FreeItem);
                     }
                     // else if (findSlot && findIcon)
