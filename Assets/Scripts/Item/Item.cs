@@ -119,5 +119,10 @@ namespace Raccoon
             _isActive = false;
             LeanPool.Despawn(this);
         }
+
+        public void OnUse()
+        {
+            // transform.position.do
+        }
     }
 }
