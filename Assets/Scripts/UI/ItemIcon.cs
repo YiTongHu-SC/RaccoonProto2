@@ -1,11 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections;
+using DG.Tweening;
 using Lean.Pool;
 using Raccoon;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace UI
@@ -21,6 +21,9 @@ namespace UI
         public int ItemNum => SlotData.ItemNum;
         public int ItemID => ItemData.ItemID;
         public int SlotId => SlotUI.SlotID;
+        private bool _onSlot;
+
+        delegate void CallBack();
 
         private void Awake()
         {
@@ -31,6 +34,7 @@ namespace UI
 
         public void Init(SlotData slotData, SlotUI slotUI)
         {
+            _onSlot = true;
             SlotData = slotData;
             SlotUI = slotUI;
             _image.sprite = GameData.Instance.GetItemSprite(ItemID);
@@ -45,6 +49,12 @@ namespace UI
             ShowNum();
         }
 
+        public void SetIconByData(int itemId)
+        {
+            _image.sprite = GameData.Instance.GetItemSprite(itemId);
+            ShowNum();
+        }
+
         public void ResetUI(SlotUI slotUI)
         {
             SlotUI = slotUI;
@@ -53,6 +63,7 @@ namespace UI
 
         public void OnSpawn()
         {
+            _onSlot = false;
         }
 
         public void OnDespawn()
@@ -61,7 +72,14 @@ namespace UI
 
         private void ShowNum()
         {
-            _text.text = ItemNum > 1 ? ItemNum.ToString() : string.Empty;
+            if (_onSlot)
+            {
+                _text.text = ItemNum > 1 ? ItemNum.ToString() : string.Empty;
+            }
+            else
+            {
+                _text.text = string.Empty;
+            }
         }
 
         public void SetPos(Vector2 mousePos)
@@ -86,6 +104,36 @@ namespace UI
         public void DespawnSelf()
         {
             LeanPool.Despawn(this);
+        }
+
+        public void OnUseClick()
+        {
+            var item = GameData.Instance.SpawnItemIcon();
+            item.SetIconByData(ItemData.ItemID);
+            var heroPos = GameData.Instance.Hero.Position;
+            var heroScreenPos = RectTransformUtility.WorldToScreenPoint(Camera.main, heroPos);
+            item.SetPos(heroScreenPos);
+            item.OnUse();
+        }
+
+        private void OnUse()
+        {
+            var target = _rectTransform.position.y + 1;
+            _rectTransform.localScale = GameConfig.Instance.HoldScale * Vector3.one;
+            _rectTransform.DOMoveY(target, 0.5f);
+            StartCoroutine(DoDelay(DoOnUse, 0.5f));
+        }
+
+        IEnumerator DoDelay(CallBack callBack, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            callBack();
+        }
+
+        private void DoOnUse()
+        {
+            Debug.Log("DoOnUse");
+            DespawnSelf();
         }
     }
 }

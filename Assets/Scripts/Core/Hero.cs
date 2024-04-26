@@ -37,6 +37,7 @@ namespace Raccoon
         public HeroMovement Movement { get; private set; }
         public HealthComponent Health { get; set; }
         public HungerComponent Hunger { get; set; }
+        public Vector3 Position => transform.position;
 
         private void Awake()
         {

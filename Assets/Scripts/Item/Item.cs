@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections;
+using DG.Tweening;
 using Lean.Pool;
 using Matrix;
 using Raccoon.Singletons;
@@ -118,11 +120,6 @@ namespace Raccoon
             if (!_isActive) return;
             _isActive = false;
             LeanPool.Despawn(this);
-        }
-
-        public void OnUse()
-        {
-            // transform.position.do
         }
     }
 }

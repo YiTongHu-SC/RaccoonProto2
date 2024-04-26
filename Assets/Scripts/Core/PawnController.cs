@@ -2,11 +2,12 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using IPoolable = Lean.Pool.IPoolable;
 
 namespace Matrix
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public class PawnController : MonoBehaviour
+    public class PawnController : MonoBehaviour, IPoolable
     {
         public bool RotatePresentation = false;
         [SerializeField] private Transform ShowTrans;
@@ -26,6 +27,7 @@ namespace Matrix
         private Rigidbody2D _rigidBody;
         private Collider2D _groundedTest;
         private ContactFilter2D _filter;
+        private bool _isActive;
 
         private void Awake()
         {
@@ -71,6 +73,7 @@ namespace Matrix
             };
 
             _filter.layerMask = ObstacleLayer;
+            _isActive = true;
         }
 
         private void OnDrawGizmos()
@@ -90,6 +93,7 @@ namespace Matrix
 
         private void FixedUpdate()
         {
+            if (!_isActive) return;
             if (Grounded)
             {
                 CurrentMovement = Vector2.MoveTowards(CurrentMovement, Vector2.zero, Time.fixedDeltaTime * Friction);
@@ -260,6 +264,20 @@ namespace Matrix
         public void SetPosition(Vector2 position)
         {
             _rigidBody.MovePosition(position);
+        }
+
+        public void SetActive(bool b)
+        {
+            _isActive = false;
+        }
+
+        public void OnSpawn()
+        {
+            _isActive = true;
+        }
+
+        public void OnDespawn()
+        {
         }
     }
 }

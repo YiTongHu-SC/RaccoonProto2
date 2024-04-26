@@ -11,7 +11,8 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
-        [SerializeField] public Hero Hero;
+        [SerializeField] private string HeroPrefabName;
+        private Hero _heroGo;
         private Dictionary<int, ItemData> _itemDataDict;
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
@@ -21,7 +22,7 @@ namespace Raccoon.Singletons
         public SlotUI SlotUIGo { get; private set; }
         public ShowItemInfoUI ShowItemInfoGo { get; private set; }
         public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
-        private Hero _hero;
+        public Hero Hero { get; private set; }
         private Loot[] _lootObjects;
         public PackData Pack { get; private set; }
         public HealthBarComponent HealthBar { get; private set; }
@@ -67,6 +68,7 @@ namespace Raccoon.Singletons
             _dropRates = CSVSerializer.Deserialize<ItemDropRate>(itemDropData.text).ToList();
             CalculateProbability();
             // 加载Prefabs
+            _heroGo = Resources.Load<Hero>("Prefabs/" + HeroPrefabName);
             HealthBar = Resources.Load<HealthBarComponent>("Prefabs/HealthBar");
             ItemPawn = Resources.Load<Item>("Prefabs/ItemPawn");
             ItemIconGo = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
@@ -129,17 +131,17 @@ namespace Raccoon.Singletons
 
         private void RegisterHero(Hero hero)
         {
-            _hero = hero;
-            _hero.Health.RegisterDamageEvent(UpdateHealth);
-            _hero.Health.RegisterDeathEvent(DeregisterHero);
-            _hero.Hunger.RegisterEvent(UpdateHunger);
+            Hero = hero;
+            Hero.Health.RegisterDamageEvent(UpdateHealth);
+            Hero.Health.RegisterDeathEvent(DeregisterHero);
+            Hero.Hunger.RegisterEvent(UpdateHunger);
         }
 
         private void DeregisterHero()
         {
-            _hero.Health.DeregisterDamageEvent(UpdateHealth);
-            _hero.Health.DeregisterDeathEvent(DeregisterHero);
-            _hero.Hunger.DeregisterEvent(UpdateHunger);
+            Hero.Health.DeregisterDamageEvent(UpdateHealth);
+            Hero.Health.DeregisterDeathEvent(DeregisterHero);
+            Hero.Hunger.DeregisterEvent(UpdateHunger);
         }
 
         private void UpdateHunger(float val)
@@ -154,7 +156,7 @@ namespace Raccoon.Singletons
 
         public void SpawnHero(Transform t)
         {
-            var hero = LeanPool.Spawn(Hero, t.position, t.rotation);
+            var hero = LeanPool.Spawn(_heroGo, t.position, t.rotation);
             hero.Initialize();
             RegisterHero(hero);
         }
@@ -168,6 +170,13 @@ namespace Raccoon.Singletons
         public ItemIcon SpawnItemIcon()
         {
             return LeanPool.Spawn(ItemIconGo, ItemSocket);
+        }
+
+        public Item SpawnItem(ItemData itemData)
+        {
+            var item = LeanPool.Spawn(ItemPawn);
+            item.Init(itemData);
+            return item;
         }
     }
 }

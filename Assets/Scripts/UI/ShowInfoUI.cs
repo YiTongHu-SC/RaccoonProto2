@@ -119,9 +119,18 @@ namespace UI
 
                 if (findIcon)
                 {
-                    Context._stateMachine.PerformTransition(Input.GetMouseButtonDown(0)
-                        ? PointerTrans.HoldItem
-                        : PointerTrans.HoverItem);
+                    if (Input.GetMouseButtonDown(0))
+                    {
+                        Context._stateMachine.PerformTransition(PointerTrans.HoldItem);
+                    }
+                    else if (Input.GetMouseButtonDown(1))
+                    {
+                        Context.ActiveIcon.OnUseClick();
+                    }
+                    else
+                    {
+                        Context._stateMachine.PerformTransition(PointerTrans.HoverItem);
+                    }
                 }
             }
 
@@ -214,7 +223,6 @@ namespace UI
                     }
 
                     Context._stateMachine.PerformTransition(PointerTrans.FreeItem);
-
                 }
             }
 
@@ -262,6 +270,10 @@ namespace UI
                     if (Input.GetMouseButtonDown(0))
                     {
                         Context.StateMachine.PerformTransition(PointerTrans.HoldItem);
+                    }
+                    else if (Input.GetMouseButtonDown(1))
+                    {
+                        Context.ActiveIcon.OnUseClick();
                     }
                 }
                 else
