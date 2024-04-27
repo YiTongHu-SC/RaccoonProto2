@@ -12,9 +12,10 @@ namespace Raccoon
         [SerializeField] private RectTransform HealthBarSocket;
         [SerializeField] private Light2D GlobalLight;
         private SpawnSocket _spawnHeroSocket;
-        private SpawnSocket[] _spawnSockets;
+        public SpawnSocket[] SpawnSockets;
         private float _timer;
         private float _totalDuration;
+        private LevelDirector LevelDirector { get; set; }
 
         private void Awake()
         {
@@ -22,30 +23,30 @@ namespace Raccoon
             GameData.Instance.Init();
             GameEvent.Instance.Init();
             GameData.Instance.HealthBarSocket = HealthBarSocket;
-            _spawnSockets = FindObjectsByType<SpawnSocket>(FindObjectsSortMode.None);
-            foreach (var socket in _spawnSockets)
+            SpawnSockets = FindObjectsByType<SpawnSocket>(FindObjectsSortMode.None);
+            foreach (var socket in SpawnSockets)
             {
                 if (socket.SpawnType == SpawnType.Hero)
                 {
                     _spawnHeroSocket = socket;
                 }
             }
+
+            LevelDirector = GetComponent<LevelDirector>();
         }
 
         private void Start()
         {
+            GameData.Instance.GameManager = this;
             GameData.Instance.Camera = Camera.main;
             GameData.Instance.SpawnHero(_spawnHeroSocket.transform);
 
-            foreach (var socket in _spawnSockets)
+            foreach (var socket in SpawnSockets)
             {
                 switch (socket.SpawnType)
                 {
                     case SpawnType.WorkAble:
                         GameData.Instance.SpawnWorkAble(socket.transform);
-                        break;
-                    case SpawnType.Enemy:
-                        GameData.Instance.SpawnLootObject(socket.transform);
                         break;
                     case SpawnType.Loot:
                         GameData.Instance.SpawnLootObject(socket.transform);
@@ -56,6 +57,8 @@ namespace Raccoon
             _timer = 0;
             _totalDuration = GameConfig.Instance.DayDuration * 60;
             GlobalLight.intensity = 0;
+
+            LevelDirector.Init();
         }
 
         private void FixedUpdate()
@@ -64,10 +67,12 @@ namespace Raccoon
             if (_timer > _totalDuration)
             {
                 _timer = 0;
+                LevelDirector.ResetDirector();
             }
 
             GameData.Instance.CurrentTimeTick =
                 Mathf.FloorToInt(GameConfig.Instance.TotalTimeLen * _timer / _totalDuration);
+            LevelDirector.Tick();
         }
 
         private void Update()

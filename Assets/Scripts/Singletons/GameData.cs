@@ -29,6 +29,7 @@ namespace Raccoon.Singletons
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
+        public GameManager GameManager { get; set; }
         public Dictionary<int, List<BuffData>> BuffDict { get; set; }
         public Item ItemPawn { get; private set; }
         public ItemIcon ItemIconGo { get; private set; }
@@ -203,6 +204,12 @@ namespace Raccoon.Singletons
         public WorkObj SpawnWorkAble(Transform socket)
         {
             return LeanPool.Spawn(WorkObjGo, socket.position, socket.rotation);
+        }
+
+        public void SpawnEnemy(Transform socket)
+        {
+            // TODO: spawn enemy
+            Debug.Log("SpawnEnemy");
         }
     }
 }
