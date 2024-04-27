@@ -314,6 +314,7 @@ GameObject:
   - component: {fileID: 1954895760981317039}
   - component: {fileID: 1069147825665450413}
   - component: {fileID: 5284770668880495082}
+  - component: {fileID: 7022493192966537373}
   m_Layer: 7
   m_Name: Hero
   m_TagString: Untagged
@@ -352,8 +353,8 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_AngularDrag: 0
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -518,8 +519,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxHunger: 100
   LossHunger: 3
-  LossHealth: 1
+  LossHealth: 0
   LossDuration: 0.6
+--- !u!114 &7022493192966537373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7206957249683251618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ea158b895547b7a7184cb473f2fe75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  WorkSize: {x: 2, y: 2}
+  CoolDown: 2
+  WorkAfter: 1
+  WorkLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &7871695220699676622
 GameObject:
   m_ObjectHideFlags: 0

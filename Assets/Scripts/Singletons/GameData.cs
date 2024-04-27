@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Core;
 using Data;
 using Lean.Pool;
 using Matrix;
@@ -33,6 +34,7 @@ namespace Raccoon.Singletons
         public ItemIcon ItemIconGo { get; private set; }
         public SlotUI SlotUIGo { get; private set; }
         public ShowItemInfoUI ShowItemInfoGo { get; private set; }
+        public WorkObj WorkObjGo { get; private set; }
         public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
         public Hero Hero { get; private set; }
         private Loot[] _lootObjects;
@@ -91,6 +93,7 @@ namespace Raccoon.Singletons
             ItemIconGo = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
             SlotUIGo = Resources.Load<SlotUI>("Prefabs/ItemSlotUI");
             ShowItemInfoGo = Resources.Load<ShowItemInfoUI>("Prefabs/ShowItemInfo");
+            WorkObjGo = Resources.Load<WorkObj>("Prefabs/WorkObj");
             _lootObjects = Resources.LoadAll<Loot>("Prefabs/LootObjects");
             Debug.Log("read data complete");
         }
@@ -194,6 +197,11 @@ namespace Raccoon.Singletons
             var item = LeanPool.Spawn(ItemPawn);
             item.Init(itemData);
             return item;
+        }
+
+        public WorkObj SpawnWorkAble(Transform socket)
+        {
+            return LeanPool.Spawn(WorkObjGo, socket.position, socket.rotation);
         }
     }
 }

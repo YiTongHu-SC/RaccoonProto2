@@ -1,9 +1,5 @@
 ﻿using System;
 using Core;
-using DefaultNamespace;
-using Lean.Pool;
-using Matrix;
-using Matrix.Tools;
 using Raccoon.Singletons;
 using UI;
 using UnityEngine;
@@ -15,7 +11,7 @@ namespace Raccoon
     {
         [SerializeField] private RectTransform HealthBarSocket;
         [SerializeField] private Light2D GlobalLight;
-        private SpawnHeroSocket _spawnHeroSocket;
+        private SpawnSocket _spawnHeroSocket;
         private SpawnSocket[] _spawnSockets;
         private float _timer;
         private float _totalDuration;
@@ -26,17 +22,34 @@ namespace Raccoon
             GameData.Instance.Init();
             GameEvent.Instance.Init();
             GameData.Instance.HealthBarSocket = HealthBarSocket;
-            _spawnHeroSocket = FindAnyObjectByType<SpawnHeroSocket>();
             _spawnSockets = FindObjectsByType<SpawnSocket>(FindObjectsSortMode.None);
+            foreach (var socket in _spawnSockets)
+            {
+                if (socket.SpawnType == SpawnType.Hero)
+                {
+                    _spawnHeroSocket = socket;
+                }
+            }
         }
 
         private void Start()
         {
             GameData.Instance.SpawnHero(_spawnHeroSocket.transform);
 
-            foreach (var spawnSocket in _spawnSockets)
+            foreach (var socket in _spawnSockets)
             {
-                GameData.Instance.SpawnLootObject(spawnSocket.transform);
+                switch (socket.SpawnType)
+                {
+                    case SpawnType.WorkAble:
+                        GameData.Instance.SpawnWorkAble(socket.transform);
+                        break;
+                    case SpawnType.Enemy:
+                        GameData.Instance.SpawnLootObject(socket.transform);
+                        break;
+                    case SpawnType.Loot:
+                        GameData.Instance.SpawnLootObject(socket.transform);
+                        break;
+                }
             }
 
             _timer = 0;

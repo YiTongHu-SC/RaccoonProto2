@@ -9,12 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7962766529678799504}
-  - component: {fileID: 5665349526334093559}
-  - component: {fileID: 6384252766934752993}
+  - component: {fileID: -6865512047214926856}
   - component: {fileID: 5562905357103834147}
-  - component: {fileID: 7915081952912847892}
-  m_Layer: 6
-  m_Name: TrashLoot
+  - component: {fileID: 6384252766934752993}
+  - component: {fileID: 1885316259040687583}
+  m_Layer: 7
+  m_Name: WorkObj
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36,36 +36,33 @@ Transform:
   - {fileID: 5180827562128580692}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5665349526334093559
-MonoBehaviour:
+--- !u!50 &-6865512047214926856
+Rigidbody2D:
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 338487261973459526}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 835e97a62c7b41039ada8702b9a7bbbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LootOutOnHit: 1
-  InvincibleDuration: 0.2
-  LootOutOnDeath: 1
---- !u!114 &6384252766934752993
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 338487261973459526}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78da1239dbe9ab348b9d14f5d743b1e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LootData: {fileID: 11400000, guid: 110dfde4e9406f440bc09dd71602887d, type: 2}
-  MinSpeed: 3
-  MaxSpeed: 5
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!61 &5562905357103834147
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -100,7 +97,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.5}
+  m_Offset: {x: 0, y: 0.26551488}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -110,9 +107,9 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.76, y: 0.53}
   m_EdgeRadius: 0
---- !u!114 &7915081952912847892
+--- !u!114 &6384252766934752993
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -121,11 +118,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 338487261973459526}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4811a315195c4e1a9f8b9f8515da4852, type: 3}
+  m_Script: {fileID: 11500000, guid: 78da1239dbe9ab348b9d14f5d743b1e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MaxHealth: 10
-  CurrentHealth: 0
+  UseCustomLootData: 1
+  LootData: {fileID: 11400000, guid: 110dfde4e9406f440bc09dd71602887d, type: 2}
+  MinSpeed: 2
+  MaxSpeed: 4
+--- !u!114 &1885316259040687583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 338487261973459526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3bad4eada934a76bf1b56d55fa5fe97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8223764191950369029
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,13 +147,13 @@ GameObject:
   m_Component:
   - component: {fileID: 5180827562128580692}
   - component: {fileID: 288913003999881732}
-  m_Layer: 6
-  m_Name: Circle
+  m_Layer: 7
+  m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5180827562128580692
 Transform:
   m_ObjectHideFlags: 0
@@ -198,11 +209,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1150937045
-  m_SortingLayer: 2
+  m_SortingLayerID: 2078880245
+  m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.466641, g: 0.823, b: 0.48903, a: 1}
+  m_Sprite: {fileID: -1348297886304518959, guid: 5444f61247ca0be41aa76ad55bfd58b4, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

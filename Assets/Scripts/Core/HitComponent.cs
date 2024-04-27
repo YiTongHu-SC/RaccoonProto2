@@ -1,11 +1,12 @@
 ﻿using System;
 using Core;
+using Lean.Pool;
 using UnityEngine;
 
 namespace Raccoon
 {
     [RequireComponent(typeof(HealthComponent))]
-    public class HitComponent : MonoBehaviour
+    public class HitComponent : MonoBehaviour, IPoolable
     {
         [SerializeField] private bool LootOutOnHit;
         [SerializeField] private float InvincibleDuration = 0.2f;
@@ -48,7 +49,7 @@ namespace Raccoon
 
         private void LootOnDeath()
         {
-            _lootObject.SpawnItems(Vector2.zero);
+            _lootObject.SpawnItems();
         }
 
         public void OnHit(int damage, Vector2 hitPosition)
@@ -57,8 +58,8 @@ namespace Raccoon
             _health.AddHealth(-damage);
             if (LootOutOnHit && _lootObject)
             {
-                Vector2 dir = (Vector2)_hitbox.transform.position + _hitbox.offset - hitPosition;
-                _lootObject.SpawnItems(dir);
+                // Vector2 dir = (Vector2)_hitbox.transform.position + _hitbox.offset - hitPosition;
+                _lootObject.SpawnItems();
                 _onInvincible = true;
             }
         }
@@ -74,6 +75,15 @@ namespace Raccoon
                     _onInvincible = false;
                 }
             }
+        }
+
+        public void OnSpawn()
+        {
+            _health.Init();
+        }
+
+        public void OnDespawn()
+        {
         }
     }
 }

@@ -9,9 +9,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7962766529678799504}
+  - component: {fileID: -3328943641649318041}
+  - component: {fileID: 5562905357103834147}
   - component: {fileID: 5665349526334093559}
   - component: {fileID: 6384252766934752993}
-  - component: {fileID: 5562905357103834147}
+  - component: {fileID: 1350776764373909081}
   m_Layer: 6
   m_Name: TestTrashLoot
   m_TagString: Untagged
@@ -35,36 +37,33 @@ Transform:
   - {fileID: 5180827562128580692}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5665349526334093559
-MonoBehaviour:
+--- !u!50 &-3328943641649318041
+Rigidbody2D:
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 338487261973459526}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 835e97a62c7b41039ada8702b9a7bbbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LootOutOnHit: 1
-  LootObject: {fileID: 6384252766934752993}
-  InvincibleDuration: 0.2
---- !u!114 &6384252766934752993
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 338487261973459526}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78da1239dbe9ab348b9d14f5d743b1e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  LootData: {fileID: 11400000, guid: 110dfde4e9406f440bc09dd71602887d, type: 2}
-  MinSpeed: 3
-  MaxSpeed: 5
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
 --- !u!61 &5562905357103834147
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -95,7 +94,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -111,6 +110,52 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &5665349526334093559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 338487261973459526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 835e97a62c7b41039ada8702b9a7bbbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LootOutOnHit: 1
+  InvincibleDuration: 0.2
+  LootOutOnDeath: 0
+--- !u!114 &6384252766934752993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 338487261973459526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78da1239dbe9ab348b9d14f5d743b1e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  UseCustomLootData: 0
+  LootData: {fileID: 11400000, guid: 110dfde4e9406f440bc09dd71602887d, type: 2}
+  MinSpeed: 3
+  MaxSpeed: 5
+--- !u!114 &1350776764373909081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 338487261973459526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4811a315195c4e1a9f8b9f8515da4852, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShowHealthBar: 0
+  MaxHealth: 0
+  CurrentHealth: 0
 --- !u!1 &8223764191950369029
 GameObject:
   m_ObjectHideFlags: 0

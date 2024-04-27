@@ -9,7 +9,6 @@ using Random = UnityEngine.Random;
 namespace Raccoon
 {
     [SelectionBase]
-    [RequireComponent(typeof(HitComponent))]
     public class Loot : MonoBehaviour, IPoolable
     {
         public bool UseCustomLootData;
@@ -17,12 +16,10 @@ namespace Raccoon
         private List<float> _cumulativeProbability;
         public float MinSpeed = 2;
         public float MaxSpeed = 8;
-        private HealthComponent _healthComponent;
 
         private void Awake()
         {
             _cumulativeProbability = new List<float>();
-            _healthComponent = GetComponent<HealthComponent>();
         }
 
         private void Start()
@@ -40,7 +37,7 @@ namespace Raccoon
             }
         }
 
-        public void SpawnItems(Vector2 hitDir)
+        public void SpawnItems()
         {
             // Debug.Log("SpawnItems");
             var item = LeanPool.Spawn(GameData.Instance.ItemPawn);
@@ -64,18 +61,17 @@ namespace Raccoon
                 item.Init(GameData.Instance.GetRandomItem());
             }
 
-            var velocity = Quaternion.Euler(0, 0, Random.Range(-60, 60)) * hitDir;
+            var dir = Quaternion.Euler(0, 0, Random.Range(0, 360)) * Vector2.right;
             item.Controller.SetPosition(transform.position);
-            item.Controller.SetMovement(Random.Range(MinSpeed, MaxSpeed) * velocity.normalized);
+            item.Controller.SetMovement(Random.Range(MinSpeed, MaxSpeed) * dir.normalized);
             item.Controller.RotatePresentation = true;
             item.Controller.SetRotation(Random.Range(0, 360));
-            float dir = 2 * Random.Range(0, 2) - 1;
-            item.Controller.SetRotate(dir * Random.Range(80, 100));
+            float rotate = 2 * Random.Range(0, 2) - 1;
+            item.Controller.SetRotate(rotate * Random.Range(80, 100));
         }
 
         public void OnSpawn()
         {
-            _healthComponent.Init();
         }
 
         public void OnDespawn()

@@ -69,7 +69,8 @@ namespace Matrix
             _filter = new ContactFilter2D
             {
                 useNormalAngle = true,
-                useLayerMask = true
+                useLayerMask = true,
+                useTriggers = true
             };
 
             _filter.layerMask = ObstacleLayer;
@@ -176,7 +177,7 @@ namespace Matrix
             var isHitRight = false;
             foreach (var hit in hitRight)
             {
-                if (hit.collider)
+                if (hit.collider != Box)
                 {
                     rightDistance = Mathf.Min(rightDistance, hit.distance);
                     isHitRight = true;
@@ -187,7 +188,7 @@ namespace Matrix
             var isHitLeft = false;
             foreach (var hit in hitLeft)
             {
-                if (hit.collider)
+                if (hit.collider != Box)
                 {
                     leftDistance = Mathf.Min(leftDistance, hit.distance);
                     isHitLeft = true;
@@ -198,7 +199,7 @@ namespace Matrix
             var isHitUp = false;
             foreach (var hit in hitUp)
             {
-                if (hit.collider)
+                if (hit.collider != Box)
                 {
                     upDistance = Mathf.Min(upDistance, hit.distance);
                     isHitUp = true;
@@ -209,7 +210,7 @@ namespace Matrix
             var isHitDown = false;
             foreach (var hit in hitDown)
             {
-                if (hit.collider)
+                if (hit.collider != Box)
                 {
                     downDistance = Mathf.Min(downDistance, hit.distance);
                     isHitDown = true;

@@ -1,0 +1,109 @@
+﻿using System;
+using System.Collections.Generic;
+using Core;
+using UnityEngine;
+
+namespace Raccoon.Abilities
+{
+    public class Work : Ability
+    {
+        [SerializeField] private Vector2 WorkSize;
+        [SerializeField] private float CoolDown = 2.0f;
+        [SerializeField] private float WorkAfter = 1.0f;
+        public LayerMask WorkLayer;
+        private BoxCollider2D _hitBox;
+        private WorkObj _currentWork;
+        private float _hitTimer;
+        private float _coolDownTimer;
+        private bool _isActive;
+        private bool _onAbility;
+        private bool _onCoolDown;
+        private ContactFilter2D _filter;
+
+        private void Start()
+        {
+            _filter = new ContactFilter2D
+            {
+                useNormalAngle = false,
+                useLayerMask = true,
+                useTriggers = true
+            };
+
+            _filter.layerMask = WorkLayer;
+        }
+
+        protected override void HandleInput()
+        {
+            base.HandleInput();
+            _isActive = InputManager.Attack;
+        }
+
+        public override void ResetInput()
+        {
+            base.ResetInput();
+            _isActive = false;
+            _onAbility = false;
+            _onCoolDown = false;
+        }
+
+        public override void InitAbility()
+        {
+            base.InitAbility();
+            _hitTimer = 0;
+            _coolDownTimer = 0;
+        }
+
+        public override void ProcessAbility()
+        {
+            base.ProcessAbility();
+            if (Permitted && !_onAbility && !_onCoolDown && _isActive)
+            {
+                DoWork();
+            }
+        }
+
+        private void DoWork()
+        {
+            var colliders = new List<Collider2D>();
+            Physics2D.OverlapBox(Owner.Position, WorkSize, 0, _filter, colliders);
+            foreach (var col in colliders)
+            {
+                if (col.gameObject.TryGetComponent(out WorkObj workObj))
+                {
+                    if (workObj.IsWorkAble)
+                    {
+                        _currentWork = workObj;
+                        _onAbility = true;
+                        _onCoolDown = true;
+                        return;
+                    }
+                }
+            }
+        }
+
+        public override void FixedProcessAbility()
+        {
+            base.FixedProcessAbility();
+            if (_onCoolDown)
+            {
+                _coolDownTimer += Time.fixedDeltaTime;
+                if (_coolDownTimer > CoolDown)
+                {
+                    _coolDownTimer = 0;
+                    _onCoolDown = false;
+                }
+            }
+
+            if (_onAbility)
+            {
+                _hitTimer += Time.fixedDeltaTime;
+                if (_hitTimer > WorkAfter)
+                {
+                    _hitTimer = 0;
+                    _onAbility = false;
+                    _currentWork.Perform();
+                }
+            }
+        }
+    }
+}
