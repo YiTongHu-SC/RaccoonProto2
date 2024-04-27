@@ -16,6 +16,7 @@ namespace Core
         public PawnController Controller { get; private set; }
         public Movement Movement { get; private set; }
         public HealthComponent Health { get; set; }
+        public BuffObject BuffObject { get; set; }
         public Vector3 Position => transform.position;
         protected Ability[] Abilities;
         private Vector3 _modelScale;
@@ -30,11 +31,12 @@ namespace Core
             Abilities = GetComponents<Ability>();
             Health = GetComponent<HealthComponent>();
             Animator = Model.GetComponent<Animator>();
+            BuffObject = GetComponentInChildren<BuffObject>();
+            Movement = FindAbility<Movement>();
         }
 
         protected virtual void Start()
         {
-            Movement = FindAbility<Movement>();
         }
 
         public virtual void Init()
@@ -52,6 +54,8 @@ namespace Core
                 ability.InitAbility();
                 ability.ResetInput();
             }
+
+            BuffObject.Init(this);
         }
 
         public virtual void OnSpawn()
@@ -68,6 +72,8 @@ namespace Core
             {
                 ability.FixedProcessAbility();
             }
+
+            BuffObject.TickBuff();
         }
 
         protected virtual void Update()

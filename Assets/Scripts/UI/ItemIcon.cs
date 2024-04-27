@@ -15,9 +15,10 @@ namespace UI
         private Image _image;
         private TextMeshProUGUI _text;
         private RectTransform _rectTransform;
+        private ItemData _itemData;
         private SlotUI SlotUI { get; set; }
         private SlotData SlotData { get; set; }
-        public ItemData ItemData => SlotData.ItemData;
+        public ItemData ItemData => _itemData;
         public int ItemNum => SlotData.ItemNum;
         public int ItemID => ItemData.ItemID;
         public int SlotId => SlotUI.SlotID;
@@ -37,6 +38,7 @@ namespace UI
             _onSlot = true;
             SlotData = slotData;
             SlotUI = slotUI;
+            _itemData = slotData.ItemData;
             _image.sprite = GameData.Instance.GetItemSprite(ItemID);
             ResetPosition();
             ShowNum();
@@ -49,9 +51,10 @@ namespace UI
             ShowNum();
         }
 
-        public void SetIconByData(int itemId)
+        private void SetIconByData(ItemData itemData)
         {
-            _image.sprite = GameData.Instance.GetItemSprite(itemId);
+            _itemData = itemData;
+            _image.sprite = GameData.Instance.GetItemSprite(ItemID);
             ShowNum();
         }
 
@@ -109,7 +112,7 @@ namespace UI
         public void OnUseClick()
         {
             var item = GameData.Instance.SpawnItemIcon();
-            item.SetIconByData(ItemData.ItemID);
+            item.SetIconByData(ItemData);
             var heroPos = GameData.Instance.Hero.Position;
             var heroScreenPos = RectTransformUtility.WorldToScreenPoint(Camera.main, heroPos);
             item.SetPos(heroScreenPos);
@@ -133,6 +136,11 @@ namespace UI
         private void DoOnUse()
         {
             Debug.Log("DoOnUse");
+            foreach (var buffData in GameData.Instance.BuffDict[ItemData.ItemID])
+            {
+                GameData.Instance.Hero.BuffObject.AddBuff(buffData);
+            }
+
             DespawnSelf();
         }
     }

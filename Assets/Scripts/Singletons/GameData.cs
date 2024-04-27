@@ -1,22 +1,34 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using Data;
 using Lean.Pool;
 using Matrix;
 using UI;
 using UnityEditor;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Raccoon.Singletons
 {
+    [Serializable]
+    public struct ItemBuff
+    {
+        public int ItemID;
+        public List<BuffData> BuffData;
+    }
+
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
         [SerializeField] private string HeroPrefabName;
+        [SerializeField] private List<ItemBuff> _itemBuffs;
         private Hero _heroGo;
         private Dictionary<int, ItemData> _itemDataDict;
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
+        public Dictionary<int, List<BuffData>> BuffDict { get; set; }
         public Item ItemPawn { get; private set; }
         public ItemIcon ItemIconGo { get; private set; }
         public SlotUI SlotUIGo { get; private set; }
@@ -44,7 +56,12 @@ namespace Raccoon.Singletons
             _itemDataDict = new Dictionary<int, ItemData>();
             _itemSpriteDict = new Dictionary<int, Sprite>();
             _cumulativeProbability = new List<float>();
+            BuffDict = new Dictionary<int, List<BuffData>>();
             Pack = new PackData(GameConfig.Instance.MaxSlots);
+            foreach (var itemBuff in _itemBuffs)
+            {
+                BuffDict.Add(itemBuff.ItemID, itemBuff.BuffData);
+            }
 
             LoadData();
         }
