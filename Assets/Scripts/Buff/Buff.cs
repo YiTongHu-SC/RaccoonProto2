@@ -1,4 +1,5 @@
 ﻿using System;
+using Core;
 using Data;
 using UnityEngine;
 
@@ -28,11 +29,12 @@ namespace Buff
         private float _timerCoolDown;
         private float _timerLife;
         public bool IsActive { get; set; }
-        private BuffObject Owner { get; set; }
+        public BuffObject BuffObj { get; private set; }
+        public Pawn Owner => BuffObj.Owner;
 
         public virtual void Register(BuffObject owner)
         {
-            Owner = owner;
+            BuffObj = owner;
         }
 
         public virtual void Init()
@@ -92,7 +94,7 @@ namespace Buff
         private void RemoveSelf()
         {
             IsActive = false;
-            Owner.RemoveBuff(this);
+            BuffObj.RemoveBuff(this);
             Debug.Log($"remove buff {BuffName}");
         }
     }

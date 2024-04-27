@@ -10,7 +10,7 @@ namespace Buff
 {
     public class BuffObject : MonoBehaviour
     {
-        private Pawn Owner { get; set; }
+        public Pawn Owner { get; private set; }
         private List<Buff> _buffs;
 
         private List<BuffData> _addBuffBuffer;
