@@ -76,7 +76,7 @@ namespace Core
 
                     break;
                 case InputMethod.AI:
-                    var input = GetComponent<PawnInputManager>();
+                    var input = GetComponent<AIInputManager>();
                     foreach (var ability in Abilities)
                     {
                         ability.SetInputManager(input);
