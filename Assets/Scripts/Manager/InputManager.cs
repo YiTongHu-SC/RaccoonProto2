@@ -4,51 +4,14 @@ using UnityEngine;
 
 namespace Raccoon
 {
-    public class InputManager : MonoBehaviour
+    public abstract class InputManager : MonoBehaviour
     {
-        public bool Pick;
-        public bool Attack;
+        public bool Pick { get; set; }
+        public bool Attack { get; set; }
         public Vector2 PrimaryMovement { get; set; }
 
-        private void OnEnable()
+        protected virtual void Update()
         {
-            GameData.Instance.RegisterInputManager(this);
-        }
-
-        private void Update()
-        {
-            Attack = false;
-            if (Input.GetKey(KeyCode.E))
-            {
-                Attack = true;
-            }
-
-            Pick = false;
-            if (Input.GetKey(KeyCode.Space))
-            {
-                Pick = true;
-            }
-
-            PrimaryMovement = Vector2.zero;
-            if (Input.GetKey(KeyCode.A))
-            {
-                PrimaryMovement += Vector2.left;
-            }
-
-            if (Input.GetKey(KeyCode.D))
-            {
-                PrimaryMovement += Vector2.right;
-            }
-
-            if (Input.GetKey(KeyCode.W))
-            {
-                PrimaryMovement += Vector2.up;
-            }
-
-            if (Input.GetKey(KeyCode.S))
-            {
-                PrimaryMovement += Vector2.down;
-            }
         }
     }
 }

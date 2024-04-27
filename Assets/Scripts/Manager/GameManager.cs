@@ -16,6 +16,7 @@ namespace Raccoon
         private float _timer;
         private float _totalDuration;
         private LevelDirector LevelDirector { get; set; }
+        private InputManager _inputManager;
 
         private void Awake()
         {
@@ -33,12 +34,14 @@ namespace Raccoon
             }
 
             LevelDirector = GetComponent<LevelDirector>();
+            _inputManager = GetComponent<InputManager>();
+            GameData.Instance.RegisterInputManager(_inputManager);
         }
 
         private void Start()
         {
-            GameData.Instance.GameManager = this;
             GameData.Instance.Camera = Camera.main;
+            GameData.Instance.GameManager = this;
             GameData.Instance.SpawnHero(_spawnHeroSocket.transform);
 
             foreach (var socket in SpawnSockets)

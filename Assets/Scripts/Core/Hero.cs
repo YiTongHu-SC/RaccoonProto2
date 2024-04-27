@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Core;
-using Matrix;
-using Raccoon.Abilities;
-using Raccoon.Singletons;
+﻿using Core;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 namespace Raccoon
 {

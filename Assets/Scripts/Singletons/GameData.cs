@@ -24,6 +24,7 @@ namespace Raccoon.Singletons
     {
         [SerializeField] private string HeroPrefabName;
         [SerializeField] private List<ItemBuff> _itemBuffs;
+        private Character EnemyGo;
         private Hero _heroGo;
         private Dictionary<int, ItemData> _itemDataDict;
         private Dictionary<int, Sprite> _itemSpriteDict;
@@ -97,6 +98,7 @@ namespace Raccoon.Singletons
             ShowItemInfoGo = Resources.Load<ShowItemInfoUI>("Prefabs/ShowItemInfo");
             WorkObjGo = Resources.Load<WorkObj>("Prefabs/WorkObj");
             _lootObjects = Resources.LoadAll<Loot>("Prefabs/LootObjects");
+            EnemyGo = Resources.Load<Character>("Prefabs/Enemy");
             Debug.Log("read data complete");
         }
 
@@ -206,10 +208,12 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(WorkObjGo, socket.position, socket.rotation);
         }
 
-        public void SpawnEnemy(Transform socket)
+        public Character SpawnEnemy(Transform socket)
         {
-            // TODO: spawn enemy
             Debug.Log("SpawnEnemy");
+            var enemy = LeanPool.Spawn(EnemyGo, socket.position, socket.rotation);
+            enemy.Init();
+            return enemy;
         }
     }
 }

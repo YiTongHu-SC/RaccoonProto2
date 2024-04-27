@@ -1330,52 +1330,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 804606478}
   m_CullTransparentMesh: 1
---- !u!1 &946740545
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 946740547}
-  - component: {fileID: 946740546}
-  m_Layer: 0
-  m_Name: InputManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &946740546
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946740545}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e5f4d74bc2748edac4dce8c10935219, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Pick: 0
-  Attack: 1
---- !u!4 &946740547
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 946740545}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &969483263
 GameObject:
   m_ObjectHideFlags: 0
@@ -2196,6 +2150,7 @@ GameObject:
   - component: {fileID: 1447676553}
   - component: {fileID: 1447676552}
   - component: {fileID: 1447676554}
+  - component: {fileID: 1447676555}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -2250,6 +2205,18 @@ MonoBehaviour:
     Time2: 0.6
   - Time1: 0.7
     Time2: 0.8
+--- !u!114 &1447676555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447676551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34c1d2431cf0468f8a1596b66236cc2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1459437132
 GameObject:
   m_ObjectHideFlags: 0
@@ -4682,7 +4649,6 @@ SceneRoots:
   - {fileID: 1520259177}
   - {fileID: 2022237212}
   - {fileID: 1447676553}
-  - {fileID: 946740547}
   - {fileID: 803182050}
   - {fileID: 790544223}
   - {fileID: 2109217307}

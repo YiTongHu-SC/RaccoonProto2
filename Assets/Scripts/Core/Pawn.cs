@@ -4,15 +4,26 @@ using System.Linq;
 using Buff;
 using Lean.Pool;
 using Matrix;
+using Raccoon;
 using Raccoon.Abilities;
 using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Core
 {
+    public enum InputMethod
+    {
+        None,
+        Input,
+        AI
+    }
+
+    [SelectionBase]
     [RequireComponent(typeof(PawnController))]
+    [RequireComponent(typeof(HealthComponent))]
     public abstract class Pawn : MonoBehaviour, IPoolable
     {
+        [SerializeField] public InputMethod InputMethod = InputMethod.None;
         [SerializeField] protected Transform Model;
         public Animator Animator { get; private set; }
         public PawnController Controller { get; private set; }
@@ -54,11 +65,30 @@ namespace Core
             _flipVecLeft = new Vector3(-1, 1, 1);
             _flipVecRight = new Vector3(1, 1, 1);
             Health.Init();
+
+            switch (InputMethod)
+            {
+                case InputMethod.Input:
+                    foreach (var ability in Abilities)
+                    {
+                        ability.SetInputManager(GameData.Instance.InputManager);
+                    }
+
+                    break;
+                case InputMethod.AI:
+                    var input = GetComponent<PawnInputManager>();
+                    foreach (var ability in Abilities)
+                    {
+                        ability.SetInputManager(input);
+                    }
+
+                    break;
+            }
+
             // ability
             foreach (var ability in Abilities)
             {
                 ability.SetOwner(this);
-                ability.SetInputManager(GameData.Instance.InputManager);
                 ability.InitAbility();
                 ability.ResetInput();
             }
