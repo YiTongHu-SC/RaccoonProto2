@@ -157,7 +157,7 @@ namespace Raccoon.Singletons
         public void SpawnHero(Transform t)
         {
             var hero = LeanPool.Spawn(_heroGo, t.position, t.rotation);
-            hero.Initialize();
+            hero.Init();
             RegisterHero(hero);
         }
 

@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 
 namespace Raccoon.Abilities
 {
-    public class HeroAttack : HeroAbility
+    public class Attack : Ability
     {
         [SerializeField] private float CoolDown = 1.0f;
         [SerializeField] private float HitDuration = 1.0f;
@@ -35,9 +35,9 @@ namespace Raccoon.Abilities
             AttackArea.SetActive(false);
         }
 
-        public override void Initialization()
+        public override void InitAbility()
         {
-            base.Initialization();
+            base.InitAbility();
             _hitTimer = 0;
             _coolDownTimer = 0;
             _hitBox = AttackArea.GetComponent<BoxCollider2D>();
@@ -48,11 +48,11 @@ namespace Raccoon.Abilities
             base.ProcessAbility();
             if (Permitted && !_onAttack && !_onCoolDown && _isAttack)
             {
-                Attack();
+                DoAttack();
             }
         }
 
-        private void Attack()
+        private void DoAttack()
         {
             Owner.Animator.SetTrigger(TriggerAttack);
             _onAttack = true;

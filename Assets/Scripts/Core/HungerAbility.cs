@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Core
 {
-    public class HungerComponent : HeroAbility
+    public class HungerAbility : Ability
     {
         public int MaxHunger;
         public int CurrentHunger { get; private set; }
@@ -19,9 +19,9 @@ namespace Core
 
         public HungerDelegate OnHungerUpdate;
 
-        public override void Initialization()
+        public override void InitAbility()
         {
-            base.Initialization();
+            base.InitAbility();
             CurrentHunger = MaxHunger;
         }
 

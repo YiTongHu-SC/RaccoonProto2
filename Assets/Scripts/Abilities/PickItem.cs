@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Raccoon.Abilities
 {
-    public class HeroPickItem : HeroAbility
+    public class PickItem : Ability
     {
         private bool _pick;
 

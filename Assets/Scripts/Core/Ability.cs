@@ -4,16 +4,16 @@ using UnityEngine;
 
 namespace Core
 {
-    public abstract class HeroAbility : MonoBehaviour
+    public abstract class Ability : MonoBehaviour
     {
-        protected Hero Owner;
+        protected Pawn Owner;
         protected PawnController Controller;
         protected InputManager InputManager;
         protected Vector2 InputVec;
         protected bool Permitted;
         public Vector2 CurrentInput { get; protected set; }
 
-        public virtual void SetOwner(Hero owner)
+        public virtual void SetOwner(Pawn owner)
         {
             Owner = owner;
         }
@@ -23,7 +23,7 @@ namespace Core
             InputManager = newInputManager;
         }
 
-        public virtual void Initialization()
+        public virtual void InitAbility()
         {
             Controller = this.gameObject.GetComponent<PawnController>();
             Permitted = true;
