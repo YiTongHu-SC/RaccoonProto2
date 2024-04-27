@@ -13,11 +13,12 @@ namespace Raccoon.Abilities
         public LayerMask WorkLayer;
         private BoxCollider2D _hitBox;
         private WorkObj _currentWork;
+        // Ability
         private float _hitTimer;
         private float _coolDownTimer;
         private bool _isActive;
-        private bool _onAbility;
-        private bool _onCoolDown;
+        public bool OnAbility { get; private set; }
+        public bool OnCoolDown { get; private set; }
         private ContactFilter2D _filter;
 
         private void Start()
@@ -42,8 +43,8 @@ namespace Raccoon.Abilities
         {
             base.ResetInput();
             _isActive = false;
-            _onAbility = false;
-            _onCoolDown = false;
+            OnAbility = false;
+            OnCoolDown = false;
         }
 
         public override void InitAbility()
@@ -56,7 +57,7 @@ namespace Raccoon.Abilities
         public override void ProcessAbility()
         {
             base.ProcessAbility();
-            if (Permitted && !_onAbility && !_onCoolDown && _isActive)
+            if (Permitted && !OnAbility && !OnCoolDown && _isActive)
             {
                 DoWork();
             }
@@ -73,8 +74,8 @@ namespace Raccoon.Abilities
                     if (workObj.IsWorkAble)
                     {
                         _currentWork = workObj;
-                        _onAbility = true;
-                        _onCoolDown = true;
+                        OnAbility = true;
+                        OnCoolDown = true;
                         return;
                     }
                 }
@@ -84,23 +85,23 @@ namespace Raccoon.Abilities
         public override void FixedProcessAbility()
         {
             base.FixedProcessAbility();
-            if (_onCoolDown)
+            if (OnCoolDown)
             {
                 _coolDownTimer += Time.fixedDeltaTime;
                 if (_coolDownTimer > CoolDown)
                 {
                     _coolDownTimer = 0;
-                    _onCoolDown = false;
+                    OnCoolDown = false;
                 }
             }
 
-            if (_onAbility)
+            if (OnAbility)
             {
                 _hitTimer += Time.fixedDeltaTime;
                 if (_hitTimer > WorkAfter)
                 {
                     _hitTimer = 0;
-                    _onAbility = false;
+                    OnAbility = false;
                     _currentWork.Perform();
                 }
             }

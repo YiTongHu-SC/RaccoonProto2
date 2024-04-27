@@ -6,6 +6,7 @@ namespace Core
 {
     public abstract class Ability : MonoBehaviour
     {
+        [SerializeField] public int Order = 0;
         protected Pawn Owner;
         protected PawnController Controller;
         protected InputManager InputManager;
@@ -58,5 +59,6 @@ namespace Core
         public virtual void FixedProcessAbility()
         {
         }
+        
     }
 }

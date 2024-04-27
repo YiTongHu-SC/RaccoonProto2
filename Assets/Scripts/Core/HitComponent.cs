@@ -55,12 +55,12 @@ namespace Raccoon
         public void OnHit(int damage, Vector2 hitPosition)
         {
             if (_onInvincible) return;
+            _onInvincible = true;
             _health.AddHealth(-damage);
             if (LootOutOnHit && _lootObject)
             {
                 // Vector2 dir = (Vector2)_hitbox.transform.position + _hitbox.offset - hitPosition;
                 _lootObject.SpawnItems();
-                _onInvincible = true;
             }
         }
 

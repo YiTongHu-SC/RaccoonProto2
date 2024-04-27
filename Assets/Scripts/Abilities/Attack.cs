@@ -7,31 +7,39 @@ namespace Raccoon.Abilities
 {
     public class Attack : Ability
     {
+        [SerializeField] private GameObject AttackArea;
         [SerializeField] private float CoolDown = 1.0f;
         [SerializeField] private float HitDuration = 1.0f;
-        [SerializeField] private GameObject AttackArea;
         [SerializeField] private int Damage;
-        private BoxCollider2D _hitBox;
+        // Ability
         private float _hitTimer;
         private float _coolDownTimer;
-        private bool _isAttack;
-        private bool _onAttack;
-        private bool _onCoolDown;
+        private bool _isActive;
+        private bool OnAbility { get; set; }
+        private bool OnCoolDown { get; set; }
+        private Work _work;
+        private BoxCollider2D _hitBox;
         private static readonly int TriggerAttack = Animator.StringToHash("Attack");
-
 
         protected override void HandleInput()
         {
             base.HandleInput();
-            _isAttack = InputManager.Attack;
+            if (_work && (_work.OnAbility || _work.OnCoolDown))
+            {
+                _isActive = false;
+            }
+            else
+            {
+                _isActive = InputManager.Attack;
+            }
         }
 
         public override void ResetInput()
         {
             base.ResetInput();
-            _isAttack = false;
-            _onAttack = false;
-            _onCoolDown = false;
+            _isActive = false;
+            OnAbility = false;
+            OnCoolDown = false;
             AttackArea.SetActive(false);
         }
 
@@ -41,12 +49,13 @@ namespace Raccoon.Abilities
             _hitTimer = 0;
             _coolDownTimer = 0;
             _hitBox = AttackArea.GetComponent<BoxCollider2D>();
+            _work = Owner.FindAbility<Work>();
         }
 
         public override void ProcessAbility()
         {
             base.ProcessAbility();
-            if (Permitted && !_onAttack && !_onCoolDown && _isAttack)
+            if (Permitted && !OnAbility && !OnCoolDown && _isActive)
             {
                 DoAttack();
             }
@@ -55,31 +64,31 @@ namespace Raccoon.Abilities
         private void DoAttack()
         {
             Owner.Animator.SetTrigger(TriggerAttack);
-            _onAttack = true;
-            _onCoolDown = true;
+            OnAbility = true;
+            OnCoolDown = true;
             AttackArea.SetActive(true);
         }
 
         public override void FixedProcessAbility()
         {
             base.FixedProcessAbility();
-            if (_onCoolDown)
+            if (OnCoolDown)
             {
                 _coolDownTimer += Time.fixedDeltaTime;
                 if (_coolDownTimer > CoolDown)
                 {
                     _coolDownTimer = 0;
-                    _onCoolDown = false;
+                    OnCoolDown = false;
                 }
             }
 
-            if (_onAttack)
+            if (OnAbility)
             {
                 _hitTimer += Time.fixedDeltaTime;
                 if (_hitTimer > HitDuration)
                 {
                     _hitTimer = 0;
-                    _onAttack = false;
+                    OnAbility = false;
                     AttackArea.SetActive(false);
                 }
 

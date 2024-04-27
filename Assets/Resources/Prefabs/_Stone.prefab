@@ -122,8 +122,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 835e97a62c7b41039ada8702b9a7bbbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LootOutOnHit: 1
-  InvincibleDuration: 0.2
+  LootOutOnHit: 0
+  InvincibleDuration: 0.5
   LootOutOnDeath: 1
 --- !u!114 &6384252766934752993
 MonoBehaviour:
@@ -140,7 +140,7 @@ MonoBehaviour:
   UseCustomLootData: 1
   LootData: {fileID: 11400000, guid: 110dfde4e9406f440bc09dd71602887d, type: 2}
   MinSpeed: 2
-  MaxSpeed: 4
+  MaxSpeed: 3
 --- !u!114 &7915081952912847892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowHealthBar: 1
-  MaxHealth: 10
+  MaxHealth: 5
   CurrentHealth: 0
 --- !u!1 &8223764191950369029
 GameObject:

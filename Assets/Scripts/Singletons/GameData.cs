@@ -51,6 +51,7 @@ namespace Raccoon.Singletons
 
         public Vector2 MousePosition => Input.mousePosition;
         public ItemData CurrentPointerItem { get; set; }
+        public Camera Camera { get; set; }
 
         public override void Init()
         {

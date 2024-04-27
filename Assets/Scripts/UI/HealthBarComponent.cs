@@ -1,5 +1,6 @@
 ﻿using System;
 using Lean.Pool;
+using Raccoon.Singletons;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -50,7 +51,11 @@ namespace UI
                 Disappear();
             }
 
-            if (Camera.main != null) _rectTransform.position = Camera.main.WorldToScreenPoint(_follow.position);
+            var followScreen = GameData.Instance.Camera.WorldToScreenPoint(_follow.position);
+            RectTransformUtility.ScreenPointToWorldPointInRectangle(_rectTransform, followScreen,
+                GameData.Instance.Camera,
+                out Vector3 pos);
+            _rectTransform.position = pos;
         }
 
         public void DoSomeOnDisappear(Delegate callback)

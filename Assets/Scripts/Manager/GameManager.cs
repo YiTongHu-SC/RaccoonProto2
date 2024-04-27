@@ -34,6 +34,7 @@ namespace Raccoon
 
         private void Start()
         {
+            GameData.Instance.Camera = Camera.main;
             GameData.Instance.SpawnHero(_spawnHeroSocket.transform);
 
             foreach (var socket in _spawnSockets)

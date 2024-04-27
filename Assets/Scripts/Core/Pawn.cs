@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Buff;
 using Lean.Pool;
 using Matrix;
@@ -18,7 +20,7 @@ namespace Core
         public HealthComponent Health { get; set; }
         public BuffObject BuffObject { get; set; }
         public Vector3 Position => transform.position;
-        protected Ability[] Abilities;
+        protected List<Ability> Abilities;
         private Vector3 _modelScale;
         private Vector3 _currentScale;
         private Vector3 _flipVecLeft;
@@ -28,7 +30,7 @@ namespace Core
         protected virtual void Awake()
         {
             Controller = GetComponent<PawnController>();
-            Abilities = GetComponents<Ability>();
+            Abilities = GetComponents<Ability>().ToList();
             Health = GetComponent<HealthComponent>();
             Animator = Model.GetComponent<Animator>();
             BuffObject = GetComponentInChildren<BuffObject>();
@@ -37,6 +39,12 @@ namespace Core
 
         protected virtual void Start()
         {
+            Abilities.Sort(Comparison);
+        }
+
+        private static int Comparison(Ability x, Ability y)
+        {
+            return y.Order - x.Order;
         }
 
         public virtual void Init()
