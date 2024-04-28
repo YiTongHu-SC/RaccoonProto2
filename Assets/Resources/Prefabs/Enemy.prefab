@@ -175,7 +175,8 @@ GameObject:
   - component: {fileID: 4413581165252449671}
   - component: {fileID: 7629901685054418311}
   - component: {fileID: 4803529363398272025}
-  m_Layer: 7
+  - component: {fileID: 4465145337975536209}
+  m_Layer: 10
   m_Name: AttackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -297,6 +298,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.3333334, y: 1.3333334}
   m_EdgeRadius: 0
+--- !u!114 &4465145337975536209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4888255609619654741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be66940994c64930ae6e6100dbee7144, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Damage: 1
 --- !u!1 &6874800140204574574
 GameObject:
   m_ObjectHideFlags: 0
@@ -401,6 +415,7 @@ GameObject:
   - component: {fileID: 2907079946875954776}
   - component: {fileID: 3118063129003502603}
   - component: {fileID: 5389411978847922784}
+  - component: {fileID: 1986272642118296544}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -531,7 +546,7 @@ MonoBehaviour:
     m_Bits: 256
   ObstacleLayer:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 2560
   Friction: 0
   RotateFriction: 0
 --- !u!114 &3478647551243935779
@@ -562,7 +577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4811a315195c4e1a9f8b9f8515da4852, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowHealthBar: 0
+  ShowHealthBar: 1
   MaxHealth: 100
   CurrentHealth: 0
 --- !u!114 &6667179801678983514
@@ -578,7 +593,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Order: 1
-  AttackArea: {fileID: 4888255609619654741}
   CoolDown: 0.5
   HitDuration: 0.4
   Damage: 1
@@ -661,6 +675,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7018b581bb074d7fb09ce6f500bc74f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1986272642118296544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7206957249683251618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 835e97a62c7b41039ada8702b9a7bbbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LootOutOnHit: 0
+  InvincibleDuration: 0.2
+  LootOutOnDeath: 0
 --- !u!1 &7871695220699676622
 GameObject:
   m_ObjectHideFlags: 0

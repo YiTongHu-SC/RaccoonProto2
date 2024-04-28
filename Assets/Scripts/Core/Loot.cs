@@ -62,7 +62,7 @@ namespace Raccoon
             }
 
             var dir = Quaternion.Euler(0, 0, Random.Range(0, 360)) * Vector2.right;
-            item.Controller.SetPosition(transform.position);
+            item.transform.position = this.transform.position;
             item.Controller.SetMovement(Random.Range(MinSpeed, MaxSpeed) * dir.normalized);
             item.Controller.RotatePresentation = true;
             item.Controller.SetRotation(Random.Range(0, 360));

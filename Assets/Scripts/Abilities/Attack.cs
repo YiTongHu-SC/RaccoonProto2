@@ -7,18 +7,19 @@ namespace Raccoon.Abilities
 {
     public class Attack : Ability
     {
-        [SerializeField] private GameObject AttackArea;
         [SerializeField] private float CoolDown = 1.0f;
         [SerializeField] private float HitDuration = 1.0f;
+
         [SerializeField] private int Damage;
+
         // Ability
+        private HitBox _hitBox;
+        private Work _work;
         private float _hitTimer;
         private float _coolDownTimer;
         private bool _isActive;
         private bool OnAbility { get; set; }
         private bool OnCoolDown { get; set; }
-        private Work _work;
-        private BoxCollider2D _hitBox;
         private static readonly int TriggerAttack = Animator.StringToHash("Attack");
 
         protected override void HandleInput()
@@ -40,7 +41,7 @@ namespace Raccoon.Abilities
             _isActive = false;
             OnAbility = false;
             OnCoolDown = false;
-            AttackArea.SetActive(false);
+            _hitBox.gameObject.SetActive(false);
         }
 
         public override void InitAbility()
@@ -48,8 +49,9 @@ namespace Raccoon.Abilities
             base.InitAbility();
             _hitTimer = 0;
             _coolDownTimer = 0;
-            _hitBox = AttackArea.GetComponent<BoxCollider2D>();
             _work = Owner.FindAbility<Work>();
+            _hitBox = GetComponentInChildren<HitBox>();
+            _hitBox.Damage = Damage;
         }
 
         public override void ProcessAbility()
@@ -66,7 +68,7 @@ namespace Raccoon.Abilities
             Owner.Animator.SetTrigger(TriggerAttack);
             OnAbility = true;
             OnCoolDown = true;
-            AttackArea.SetActive(true);
+            _hitBox.gameObject.SetActive(true);
         }
 
         public override void FixedProcessAbility()
@@ -89,18 +91,7 @@ namespace Raccoon.Abilities
                 {
                     _hitTimer = 0;
                     OnAbility = false;
-                    AttackArea.SetActive(false);
-                }
-
-                var res = new List<Collider2D>();
-                Physics2D.OverlapCollider(_hitBox, res);
-                foreach (var otherBox in res)
-                {
-                    var hit = otherBox.GetComponent<HitComponent>();
-                    if (hit)
-                    {
-                        hit.OnHit(Damage, Owner.Controller.Position);
-                    }
+                    _hitBox.gameObject.SetActive(false);
                 }
             }
         }
