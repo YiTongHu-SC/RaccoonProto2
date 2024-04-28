@@ -121,13 +121,6 @@ namespace Matrix
                 hitRight.AddRange(res1);
             }
 
-            // List<RaycastHit2D> res2 = new List<RaycastHit2D>();
-            // Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.right, _filter, res2, horizontal);
-            // hitRight.AddRange(res2);
-            // List<RaycastHit2D> res3 = new List<RaycastHit2D>();
-            // Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.right, _filter, res3, horizontal);
-            // hitRight.AddRange(res3);
-
             var hitLeft = new List<RaycastHit2D>();
             angle = Mathf.Abs(Vector2.SignedAngle(CurrentMovement, Vector2.left));
             if (angle < 90)
@@ -136,12 +129,6 @@ namespace Matrix
                 Physics2D.Raycast(pos, Vector2.left, _filter, res2, horizontal);
                 hitLeft.AddRange(res2);
             }
-            // {
-            //     Physics2D.Raycast(pos, Vector2.left, horizontal, ObstacleLayer),
-            //     Physics2D.Raycast(pos + 0.8f * vertical * Vector2.down, Vector2.left, horizontal, ObstacleLayer),
-            //     Physics2D.Raycast(pos + 0.8f * vertical * Vector2.up, Vector2.left, horizontal, ObstacleLayer)
-            // };
-            // up
 
             var hitUp = new List<RaycastHit2D>();
             angle = Mathf.Abs(Vector2.SignedAngle(CurrentMovement, Vector2.up));
@@ -152,12 +139,6 @@ namespace Matrix
                 hitUp.AddRange(res3);
             }
 
-            // {
-            //     Physics2D.Raycast(pos, Vector2.up, vertical, ObstacleLayer),
-            //     Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.up, vertical, ObstacleLayer),
-            //     Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.up, vertical, ObstacleLayer)
-            // };
-            // down
             var hitDown = new List<RaycastHit2D>();
             angle = Mathf.Abs(Vector2.SignedAngle(CurrentMovement, Vector2.down));
             if (angle < 90)
@@ -167,12 +148,7 @@ namespace Matrix
                 hitDown.AddRange(res4);
             }
 
-            // {
-            //     Physics2D.Raycast(pos, Vector2.down, vertical, ObstacleLayer),
-            //     Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.left, Vector2.down, vertical, ObstacleLayer),
-            //     Physics2D.Raycast(pos + 0.8f * horizontal * Vector2.right, Vector2.down, vertical, ObstacleLayer)
-            // };
-            // move
+            // rightCorrection
             var rightDistance = horizontal;
             var isHitRight = false;
             foreach (var hit in hitRight)
@@ -184,6 +160,10 @@ namespace Matrix
                 }
             }
 
+            if (rightDistance < 1e-3) isHitRight = false;
+            var rightCorrection = isHitRight ? rightDistance - horizontal : 0;
+
+            // leftCorrection
             var leftDistance = horizontal;
             var isHitLeft = false;
             foreach (var hit in hitLeft)
@@ -195,6 +175,10 @@ namespace Matrix
                 }
             }
 
+            if (leftDistance < 1e-3) isHitLeft = false;
+            var leftCorrection = isHitLeft ? leftDistance - horizontal : 0;
+
+            // upCorrection
             var upDistance = vertical;
             var isHitUp = false;
             foreach (var hit in hitUp)
@@ -206,6 +190,10 @@ namespace Matrix
                 }
             }
 
+            if (upDistance < 1e-3) isHitUp = false;
+            var upCorrection = isHitUp ? upDistance - vertical : 0;
+
+            // downCorrection
             var downDistance = vertical;
             var isHitDown = false;
             foreach (var hit in hitDown)
@@ -217,6 +205,10 @@ namespace Matrix
                 }
             }
 
+            if (downDistance < 1e-3) isHitDown = false;
+            var downCorrection = isHitDown ? downDistance - vertical : 0;
+
+            //
             var newMovement = CurrentMovement;
             if (isHitRight)
             {
@@ -239,13 +231,13 @@ namespace Matrix
             }
 
             SetMovement(newMovement);
-            var newPos = _rigidBody.position + move + (horizontal - rightDistance) * Vector2.left
-                         + (horizontal - leftDistance) * Vector2.right
-                         + (vertical - upDistance) * Vector2.down
-                         + (vertical - downDistance) * Vector2.up;
+            var newPos = _rigidBody.position + move
+                                             + rightCorrection * Vector2.right
+                                             + leftCorrection * Vector2.left
+                                             + upCorrection * Vector2.up
+                                             + downCorrection * Vector2.down;
             _rigidBody.MovePosition(newPos);
         }
-
 
         public void SetMovement(Vector2 movement)
         {
