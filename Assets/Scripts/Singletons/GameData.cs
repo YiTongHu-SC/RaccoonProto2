@@ -24,8 +24,8 @@ namespace Raccoon.Singletons
     {
         [SerializeField] private string HeroPrefabName;
         [SerializeField] private List<ItemBuff> _itemBuffs;
-        private Character EnemyGo;
-        private Hero _heroGo;
+        private Pawn EnemyGo;
+        private Character _heroGo;
         private Dictionary<int, ItemData> _itemDataDict;
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
@@ -38,8 +38,8 @@ namespace Raccoon.Singletons
         public ShowItemInfoUI ShowItemInfoGo { get; private set; }
         public WorkObj WorkObjGo { get; private set; }
         public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
-        public Hero Hero { get; private set; }
-        private Loot[] _lootObjects;
+        public Character Hero { get; private set; }
+        private Pawn[] _lootObjects;
         public PackData Pack { get; private set; }
         public HealthBarComponent HealthBar { get; private set; }
         public RectTransform HealthBarSocket { get; set; }
@@ -90,15 +90,15 @@ namespace Raccoon.Singletons
             _dropRates = CSVSerializer.Deserialize<ItemDropRate>(itemDropData.text).ToList();
             CalculateProbability();
             // 加载Prefabs
-            _heroGo = Resources.Load<Hero>("Prefabs/" + HeroPrefabName);
+            _heroGo = Resources.Load<Character>("Prefabs/" + HeroPrefabName);
             HealthBar = Resources.Load<HealthBarComponent>("Prefabs/HealthBar");
             ItemPawn = Resources.Load<Item>("Prefabs/ItemPawn");
             ItemIconGo = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
             SlotUIGo = Resources.Load<SlotUI>("Prefabs/ItemSlotUI");
             ShowItemInfoGo = Resources.Load<ShowItemInfoUI>("Prefabs/ShowItemInfo");
             WorkObjGo = Resources.Load<WorkObj>("Prefabs/WorkObj");
-            _lootObjects = Resources.LoadAll<Loot>("Prefabs/LootObjects");
-            EnemyGo = Resources.Load<Character>("Prefabs/Enemy");
+            _lootObjects = Resources.LoadAll<Pawn>("Prefabs/LootObjects");
+            EnemyGo = Resources.Load<Pawn>("Prefabs/Enemy");
             Debug.Log("read data complete");
         }
 
@@ -153,7 +153,7 @@ namespace Raccoon.Singletons
             return _itemSpriteDict[itemId];
         }
 
-        private void RegisterHero(Hero hero)
+        private void RegisterHero(Character hero)
         {
             Hero = hero;
             Hero.Health.RegisterDamageEvent(UpdateHealth);
@@ -188,7 +188,8 @@ namespace Raccoon.Singletons
         public void SpawnLootObject(Transform t)
         {
             var n = _lootObjects.Length;
-            LeanPool.Spawn(_lootObjects[Random.Range(0, n)], t.position, t.rotation);
+            var pawn = LeanPool.Spawn(_lootObjects[Random.Range(0, n)], t.position, t.rotation);
+            pawn.Init();
         }
 
         public ItemIcon SpawnItemIcon()
@@ -208,7 +209,7 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(WorkObjGo, socket.position, socket.rotation);
         }
 
-        public Character SpawnEnemy(Transform socket)
+        public Pawn SpawnEnemy(Transform socket)
         {
             Debug.Log("SpawnEnemy");
             var enemy = LeanPool.Spawn(EnemyGo, socket.position, socket.rotation);

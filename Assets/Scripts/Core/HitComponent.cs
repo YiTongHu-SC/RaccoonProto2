@@ -13,6 +13,7 @@ namespace Raccoon
         [SerializeField] private float InvincibleDuration = 0.2f;
         [SerializeField] private bool LootOutOnDeath;
 
+        public AbstractPawn Owner { get; set; }
         private PawnController _controller;
         private Loot _lootObject;
         private BoxCollider2D _hitbox;
@@ -26,6 +27,7 @@ namespace Raccoon
             _hitbox = GetComponent<BoxCollider2D>();
             _health = GetComponent<HealthComponent>();
             _controller = GetComponent<PawnController>();
+            Owner = GetComponent<AbstractPawn>();
             TryGetComponent<Loot>(out _lootObject);
         }
 

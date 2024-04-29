@@ -9,19 +9,22 @@ namespace Core
     {
         public int Damage;
         private BoxCollider2D _box;
-        private Pawn _owner;
+        private AbstractPawn _owner;
 
         private void Awake()
         {
             _box = GetComponent<BoxCollider2D>();
-            _owner = GetComponentInParent<Pawn>();
+            _owner = GetComponentInParent<AbstractPawn>();
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.TryGetComponent(out HitComponent hitComponent))
             {
-                hitComponent.OnHit(Damage, _owner.Position);
+                if (_owner.Group != hitComponent.Owner.Group)
+                {
+                    hitComponent.OnHit(Damage, _owner.Position);
+                }
             }
         }
     }

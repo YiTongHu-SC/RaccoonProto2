@@ -8,11 +8,11 @@ namespace Raccoon
 {
     public class AIInputManager : InputManager
     {
-        private Pawn Owner;
+        private AbstractPawn Owner;
 
         private void Awake()
         {
-            Owner = GetComponent<Pawn>();
+            Owner = GetComponent<AbstractPawn>();
         }
 
         public Vector2 HeroDir => (GameData.Instance.Hero.Position - Owner.Position).normalized;

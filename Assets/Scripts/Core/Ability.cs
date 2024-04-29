@@ -7,14 +7,14 @@ namespace Core
     public abstract class Ability : MonoBehaviour
     {
         [SerializeField] public int Order = 0;
-        protected Pawn Owner;
+        protected AbstractPawn Owner;
         protected PawnController Controller;
         protected InputManager InputManager;
         protected Vector2 InputVec;
         protected bool Permitted;
         public Vector2 CurrentInput { get; protected set; }
 
-        public virtual void SetOwner(Pawn owner)
+        public virtual void SetOwner(AbstractPawn owner)
         {
             Owner = owner;
         }

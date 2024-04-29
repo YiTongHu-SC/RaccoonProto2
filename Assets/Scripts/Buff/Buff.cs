@@ -30,7 +30,7 @@ namespace Buff
         private float _timerLife;
         public bool IsActive { get; set; }
         public BuffObject BuffObj { get; private set; }
-        public Pawn Owner => BuffObj.Owner;
+        public AbstractPawn Owner => BuffObj.Owner;
 
         public virtual void Register(BuffObject owner)
         {
