@@ -20,7 +20,6 @@ namespace Core
         private List<float> _timeFlags;
         private int _currentIndex;
         private List<SpawnSocket> _spawnSockets;
-
         private void Awake()
         {
             _timeFlags = new List<float>();

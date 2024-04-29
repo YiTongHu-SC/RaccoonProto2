@@ -188,7 +188,10 @@ namespace Raccoon
             {
                 if (Context.DayTimer > Context.DayTotalDuration)
                 {
-                    Context.StateMachine.PerformTransition(GameTransition.Next);
+                    if (GameData.Instance.GetEnemyNum() == 0)
+                    {
+                        Context.StateMachine.PerformTransition(GameTransition.Next);
+                    }
                 }
             }
 

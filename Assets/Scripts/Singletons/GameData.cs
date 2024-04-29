@@ -46,8 +46,8 @@ namespace Raccoon.Singletons
         public int CurrentTimeTick { get; set; }
         public int Coins { get; private set; }
         public RectTransform ItemSocket { get; set; }
-
-        public float TimeProgress => (float)CurrentTimeTick / GameConfig.Instance.TotalTimeLen;
+        private List<Pawn> Enemies { get; set; }
+        public float TimeProgress => Mathf.Clamp01((float)CurrentTimeTick / GameConfig.Instance.TotalTimeLen);
 
         public InputManager InputManager { get; set; }
 
@@ -63,6 +63,7 @@ namespace Raccoon.Singletons
             _cumulativeProbability = new List<float>();
             BuffDict = new Dictionary<int, List<BuffData>>();
             Pack = new PackData(GameConfig.Instance.MaxSlots);
+            Enemies = new List<Pawn>();
             foreach (var itemBuff in _itemBuffs)
             {
                 BuffDict.Add(itemBuff.ItemID, itemBuff.BuffData);
@@ -214,7 +215,21 @@ namespace Raccoon.Singletons
             Debug.Log("SpawnEnemy");
             var enemy = LeanPool.Spawn(EnemyGo, socket.position, socket.rotation);
             enemy.Init();
+            Enemies.Add(enemy);
             return enemy;
+        }
+
+        public void TryRemoveEnemy(Pawn enemy)
+        {
+            if (Enemies.Contains(enemy))
+            {
+                Enemies.Remove(enemy);
+            }
+        }
+
+        public int GetEnemyNum()
+        {
+            return Enemies.Count;
         }
     }
 }
