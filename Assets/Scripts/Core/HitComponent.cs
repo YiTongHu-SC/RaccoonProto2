@@ -1,6 +1,7 @@
 ﻿using System;
 using Core;
 using Lean.Pool;
+using Matrix;
 using UnityEngine;
 
 namespace Raccoon
@@ -12,6 +13,7 @@ namespace Raccoon
         [SerializeField] private float InvincibleDuration = 0.2f;
         [SerializeField] private bool LootOutOnDeath;
 
+        private PawnController _controller;
         private Loot _lootObject;
         private BoxCollider2D _hitbox;
         private HealthComponent _health;
@@ -23,6 +25,7 @@ namespace Raccoon
         {
             _hitbox = GetComponent<BoxCollider2D>();
             _health = GetComponent<HealthComponent>();
+            _controller = GetComponent<PawnController>();
             TryGetComponent<Loot>(out _lootObject);
         }
 
@@ -57,9 +60,14 @@ namespace Raccoon
             if (_onInvincible) return;
             _onInvincible = true;
             _health.AddHealth(-damage);
+            if (_controller)
+            {
+                var hitDir = (Vector2)_hitbox.bounds.center - hitPosition;
+                _controller.AddForce(5 * hitDir);
+            }
+
             if (LootOutOnHit && _lootObject)
             {
-                // Vector2 dir = (Vector2)_hitbox.transform.position + _hitbox.offset - hitPosition;
                 _lootObject.SpawnItems();
             }
         }

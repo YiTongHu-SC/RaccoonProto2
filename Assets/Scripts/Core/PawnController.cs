@@ -18,7 +18,7 @@ namespace Matrix
         public bool Grounded { get; set; }
         public Vector2 CurrentMovement { get; private set; }
         public float CurrentRotate { get; private set; }
-        public Vector2 AddedForce { get; set; }
+        public Vector2 AddedForce { get; private set; }
         public BoxCollider2D Box { get; private set; }
         public bool JustGotGrounded { get; set; }
         public Vector2 Position { get; set; }
@@ -28,6 +28,8 @@ namespace Matrix
         private Collider2D _groundedTest;
         private ContactFilter2D _filter;
         private bool _isActive;
+        private bool _isAddForce;
+        private float _forceTimer;
 
         private void Awake()
         {
@@ -100,10 +102,26 @@ namespace Matrix
                 CurrentMovement = Vector2.MoveTowards(CurrentMovement, Vector2.zero, Time.fixedDeltaTime * Friction);
             }
 
+            Vector2 move;
+            if (_isAddForce)
+            {
+                move = (CurrentMovement + AddedForce) * Time.fixedDeltaTime;
+                _forceTimer += Time.fixedDeltaTime;
+                if (_forceTimer > 0.2f)
+                {
+                    _forceTimer = 0;
+                    _isAddForce = false;
+                    AddedForce = Vector2.zero;
+                }
+            }
+            else
+            {
+                move = CurrentMovement * Time.fixedDeltaTime;
+            }
+
             var moveDirAngle = Vector2.SignedAngle(Vector2.right, -CurrentMovement);
             _filter.SetNormalAngle(moveDirAngle - 90, moveDirAngle + 90);
 
-            var move = (CurrentMovement + AddedForce) * Time.fixedDeltaTime;
             // 射线检测障碍物
             var center = (Vector2)Box.transform.position + Box.offset;
             var horizontal = Box.size.x / 2;
@@ -267,10 +285,20 @@ namespace Matrix
         public void OnSpawn()
         {
             _isActive = true;
+            _forceTimer = 0;
+            _isAddForce = false;
+            AddedForce = Vector2.zero;
         }
 
         public void OnDespawn()
         {
+        }
+
+        public void AddForce(Vector2 force)
+        {
+            AddedForce += force;
+            _isAddForce = true;
+            _forceTimer = 0;
         }
     }
 }
