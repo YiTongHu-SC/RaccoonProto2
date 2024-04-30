@@ -31,22 +31,6 @@ namespace Raccoon
             TryGetComponent<Loot>(out _lootObject);
         }
 
-        private void OnEnable()
-        {
-            if (LootOutOnDeath)
-            {
-                _health.RegisterDeathEvent(LootOnDeath);
-            }
-        }
-
-        private void OnDisable()
-        {
-            if (LootOutOnDeath)
-            {
-                _health.DeregisterDeathEvent(LootOnDeath);
-            }
-        }
-
         private void Start()
         {
             _timer = 0;
@@ -89,11 +73,18 @@ namespace Raccoon
 
         public void OnSpawn()
         {
-            _health.Init();
+            if (LootOutOnDeath)
+            {
+                _health.RegisterDeathEvent(LootOnDeath);
+            }
         }
 
         public void OnDespawn()
         {
+            if (LootOutOnDeath)
+            {
+                _health.DeregisterDeathEvent(LootOnDeath);
+            }
         }
     }
 }

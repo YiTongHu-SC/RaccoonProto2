@@ -182,7 +182,7 @@ namespace Raccoon.Singletons
         public void SpawnHero(Transform t)
         {
             var hero = LeanPool.Spawn(_heroGo, t.position, t.rotation);
-            hero.Init();
+            // hero.Init();
             RegisterHero(hero);
         }
 
@@ -190,7 +190,7 @@ namespace Raccoon.Singletons
         {
             var n = _lootObjects.Length;
             var pawn = LeanPool.Spawn(_lootObjects[Random.Range(0, n)], t.position, t.rotation);
-            pawn.Init();
+            // pawn.Init();
         }
 
         public ItemIcon SpawnItemIcon()
@@ -214,7 +214,7 @@ namespace Raccoon.Singletons
         {
             Debug.Log("SpawnEnemy");
             var enemy = LeanPool.Spawn(EnemyGo, socket.position, socket.rotation);
-            enemy.Init();
+            // enemy.Init();
             Enemies.Add(enemy);
             return enemy;
         }

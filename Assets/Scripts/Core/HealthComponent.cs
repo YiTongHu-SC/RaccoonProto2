@@ -24,12 +24,12 @@ namespace Core
 
         private void Awake()
         {
-            CurrentHealth = MaxHealth;
         }
 
         public void Init()
         {
             _onShowHealthBar = false;
+            CurrentHealth = MaxHealth;
         }
 
         public void AddHealth(int val)

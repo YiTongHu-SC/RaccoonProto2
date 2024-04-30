@@ -95,6 +95,7 @@ namespace Core
 
         public virtual void OnSpawn()
         {
+            Init();
         }
 
         public virtual void OnDespawn()
