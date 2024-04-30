@@ -20,6 +20,7 @@ namespace Core
         private List<float> _timeFlags;
         private int _currentIndex;
         private List<SpawnSocket> _spawnSockets;
+
         private void Awake()
         {
             _timeFlags = new List<float>();
@@ -42,6 +43,7 @@ namespace Core
         public void ResetDirector()
         {
             _currentIndex = 0;
+            _timeFlags.Clear();
             foreach (var wave in Waves)
             {
                 _timeFlags.Add(Random.Range(wave.Time1, wave.Time2));
