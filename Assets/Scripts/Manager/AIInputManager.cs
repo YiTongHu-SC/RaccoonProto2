@@ -10,7 +10,6 @@ namespace Raccoon
     {
         private AbstractPawn Owner;
         public bool OnWork;
-        public bool HasWorkable => CheckHasWorkable();
         public Vector2 HeroPos => GameData.Instance.Hero.Position;
         public Vector2 WorkPos => GameData.Instance.CurrentWorkable.Position;
         public Vector2 HeroDir => (GameData.Instance.Hero.Position - Owner.Position).normalized;

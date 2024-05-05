@@ -172,7 +172,7 @@ namespace Raccoon.Singletons
             _cumulativeProbability = new List<float>();
             Pack = new PackData(GameConfig.Instance.MaxSlots);
             Enemies = new List<Pawn>();
-
+            WorkAbleObjects = new List<WorkAbleObject>();
 
             // 初始化Buff
             BuffDict = new Dictionary<int, List<BuffData>>();
