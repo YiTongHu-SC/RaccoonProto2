@@ -112,9 +112,12 @@ namespace Raccoon
             var pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             var blockPos = new Vector2Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.y));
             _currentBlock.SetHighLight(false);
-            _currentBlock = GameData.Instance.BlockUnits[blockPos];
-            _currentBlock.SetHighLight(true);
-
+            if (GameData.Instance.BlockUnits.ContainsKey(blockPos))
+            {
+                _currentBlock = GameData.Instance.BlockUnits[blockPos];
+                _currentBlock.SetHighLight(true);
+            }
+  
             if (_currentBlock.IsHighLight && Input.GetMouseButtonDown(0))
             {
                 _currentBlock.SetBlock(GameData.Instance.CurrentBrush);

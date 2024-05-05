@@ -36,7 +36,7 @@ namespace Core
         public PawnController Controller { get; private set; }
         public HealthComponent Health { get; set; }
         public BuffObject BuffObject { get; set; }
-        public Vector3 Position => transform.position;
+        public Vector2 Position => transform.position;
         protected List<Ability> Abilities;
 
 

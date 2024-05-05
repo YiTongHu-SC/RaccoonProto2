@@ -132,7 +132,7 @@ namespace Raccoon.Singletons
         public ItemIcon ItemIconGo { get; private set; }
         public SlotUI SlotUIGo { get; private set; }
         public ShowItemInfoUI ShowItemInfoGo { get; private set; }
-        public WorkObj WorkObjGo { get; private set; }
+        public WorkAbleObject WorkAbleObjectGo { get; private set; }
         public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
         public Character Hero { get; private set; }
         private Pawn[] _lootObjects;
@@ -151,6 +151,8 @@ namespace Raccoon.Singletons
         public ItemData CurrentPointerItem { get; set; }
         public Camera Camera { get; set; }
         public BlockType CurrentBrush { get; set; }
+        public List<WorkAbleObject> WorkAbleObjects { get; set; }
+        public WorkAbleObject CurrentWorkable { get; set; }
 
         public override void Init()
         {
@@ -213,7 +215,7 @@ namespace Raccoon.Singletons
             ItemIconGo = Resources.Load<ItemIcon>("Prefabs/ItemIcon");
             SlotUIGo = Resources.Load<SlotUI>("Prefabs/ItemSlotUI");
             ShowItemInfoGo = Resources.Load<ShowItemInfoUI>("Prefabs/ShowItemInfo");
-            WorkObjGo = Resources.Load<WorkObj>("Prefabs/WorkObj");
+            WorkAbleObjectGo = Resources.Load<WorkAbleObject>("Prefabs/WorkObj");
             _lootObjects = Resources.LoadAll<Pawn>("Prefabs/LootObjects");
             EnemyGo = Resources.Load<Pawn>("Prefabs/Enemy");
             BlockShowGo = Resources.Load<BlockShow>("Prefabs/BlockShow");
@@ -325,9 +327,9 @@ namespace Raccoon.Singletons
             return item;
         }
 
-        public WorkObj SpawnWorkAble(Transform socket)
+        public WorkAbleObject SpawnWorkAble(Transform socket)
         {
-            return LeanPool.Spawn(WorkObjGo, socket.position, socket.rotation);
+            return LeanPool.Spawn(WorkAbleObjectGo, socket.position, socket.rotation);
         }
 
         public Pawn SpawnEnemy(Transform socket)
@@ -350,6 +352,11 @@ namespace Raccoon.Singletons
         public int GetEnemyNum()
         {
             return Enemies.Count;
+        }
+
+        public void AddWorkAble(WorkAbleObject workAbleObject)
+        {
+            WorkAbleObjects.Add(workAbleObject);
         }
     }
 }

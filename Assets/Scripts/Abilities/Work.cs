@@ -12,7 +12,7 @@ namespace Raccoon.Abilities
         [SerializeField] private float WorkAfter = 1.0f;
         public LayerMask WorkLayer;
         private BoxCollider2D _hitBox;
-        private WorkObj _currentWork;
+        private WorkAbleObject _currentWork;
         // Ability
         private float _hitTimer;
         private float _coolDownTimer;
@@ -69,7 +69,7 @@ namespace Raccoon.Abilities
             Physics2D.OverlapBox(Owner.Position, WorkSize, 0, _filter, colliders);
             foreach (var col in colliders)
             {
-                if (col.gameObject.TryGetComponent(out WorkObj workObj))
+                if (col.gameObject.TryGetComponent(out WorkAbleObject workObj))
                 {
                     if (workObj.IsWorkAble)
                     {
