@@ -24,7 +24,7 @@ namespace Raccoon
     {
         [SerializeField] private RectTransform HealthBarSocket;
         [SerializeField] private Light2D GlobalLight;
-        [SerializeField] private GameObject SettlementPannel;
+        [SerializeField] private GameObject SettlementPanel;
         public GameState CurrentState;
         private SpawnSocket _spawnHeroSocket;
         public SpawnSocket[] SpawnSockets;
@@ -59,7 +59,7 @@ namespace Raccoon
 
         private void Start()
         {
-            SettlementPannel.SetActive(false);
+            SettlementPanel.SetActive(false);
             DayTotalDuration = GameConfig.Instance.DayDuration * 60;
             NightTime = GameConfig.Instance.NightTime * 60;
             GameData.Instance.Camera = Camera.main;
@@ -212,12 +212,12 @@ namespace Raccoon
 
             public override void Enter()
             {
-                Context.SettlementPannel.SetActive(true);
+                Context.SettlementPanel.SetActive(true);
             }
 
             public override void Exit()
             {
-                Context.SettlementPannel.SetActive(false);
+                Context.SettlementPanel.SetActive(false);
             }
 
             public override void Reason(float deltaTime = 0)
