@@ -1,10 +1,12 @@
 ﻿using Lean.Pool;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Core
 {
     public class BlockShow : MonoBehaviour, IPoolable
     {
+        private BlockUnit Owner { get; set; }
         public BlockType BlockType;
         public bool IsActive { get; set; }
         public Vector2 Position { get; set; }
@@ -16,6 +18,8 @@ namespace Core
 
         public void OnDespawn()
         {
+            this.transform.SetParent(null);
+            Owner.RemoveBlock(this);
             IsActive = false;
         }
 
@@ -28,6 +32,11 @@ namespace Core
         public void DespawnSelf()
         {
             LeanPool.Despawn(this);
+        }
+
+        public void SetOwner(BlockUnit blockUnit)
+        {
+            Owner = blockUnit;
         }
     }
 }

@@ -37,6 +37,7 @@ namespace Raccoon.Singletons
         public void Init()
         {
             _blockSocket = LeanPool.Spawn(GameData.Instance.BlockShowSocketGo);
+            _blockSocket.SetOwner(this);
             _blockSocket.SetPos(Position);
         }
 
@@ -52,6 +53,7 @@ namespace Raccoon.Singletons
                 if (!_blockShow || !_blockShow.IsActive)
                 {
                     _blockShow = LeanPool.Spawn(GameData.Instance.BlockShowGo, _blockSocket.transform);
+                    _blockShow.SetOwner(this);
                     _blockShow.SetPos(Position);
                 }
             }
@@ -80,6 +82,7 @@ namespace Raccoon.Singletons
                     if (!CheckHas(BlockType.FarmLand))
                     {
                         var farmLand = LeanPool.Spawn(GameData.Instance.FarmLandGo, _blockSocket.transform);
+                        farmLand.SetOwner(this);
                         farmLand.SetPos(Position);
                         _blockShows.Add(farmLand);
                     }
@@ -89,6 +92,7 @@ namespace Raccoon.Singletons
                     if (!CheckHas(BlockType.Seed) && CheckHas(BlockType.FarmLand))
                     {
                         var seed = LeanPool.Spawn(GameData.Instance.SeedGo, _blockSocket.transform);
+                        seed.SetOwner(this);
                         seed.SetPos(Position);
                         _blockShows.Add(seed);
                     }
@@ -101,13 +105,18 @@ namespace Raccoon.Singletons
         {
             foreach (var block in _blockShows)
             {
-                if (block.BlockType == blockType)
+                if (block.IsActive && block.BlockType == blockType)
                 {
                     return true;
                 }
             }
 
             return false;
+        }
+
+        public void RemoveBlock(BlockShow blockShow)
+        {
+            _blockShows.Remove(blockShow);
         }
     }
 

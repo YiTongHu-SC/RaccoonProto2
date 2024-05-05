@@ -30,7 +30,7 @@ namespace Raccoon
         {
             foreach (var workAble in GameData.Instance.WorkAbleObjects)
             {
-                if (workAble.IsWorkAble)
+                if (workAble.IsActive && workAble.IsWorkAble)
                 {
                     GameData.Instance.CurrentWorkable = workAble;
                     return true;
