@@ -23,6 +23,7 @@ namespace Raccoon.Singletons
     public class BlockUnit
     {
         public bool IsHighLight { get; private set; }
+        private BlockShow _blockSocket;
         private BlockShow _blockShow;
         private Vector2 Position { get; set; }
         private List<BlockShow> _blockShows;
@@ -31,6 +32,12 @@ namespace Raccoon.Singletons
         {
             Position = pos;
             _blockShows = new List<BlockShow>();
+        }
+
+        public void Init()
+        {
+            _blockSocket = LeanPool.Spawn(GameData.Instance.BlockShowSocketGo);
+            _blockSocket.SetPos(Position);
         }
 
         public void Reset()
@@ -44,7 +51,7 @@ namespace Raccoon.Singletons
             {
                 if (!_blockShow || !_blockShow.IsActive)
                 {
-                    _blockShow = LeanPool.Spawn(GameData.Instance.BlockShowGo);
+                    _blockShow = LeanPool.Spawn(GameData.Instance.BlockShowGo, _blockSocket.transform);
                     _blockShow.SetPos(Position);
                 }
             }
@@ -72,7 +79,7 @@ namespace Raccoon.Singletons
                 case BlockType.FarmLand:
                     if (!CheckHas(BlockType.FarmLand))
                     {
-                        var farmLand = LeanPool.Spawn(GameData.Instance.FarmLandGo);
+                        var farmLand = LeanPool.Spawn(GameData.Instance.FarmLandGo, _blockSocket.transform);
                         farmLand.SetPos(Position);
                         _blockShows.Add(farmLand);
                     }
@@ -81,7 +88,7 @@ namespace Raccoon.Singletons
                 case BlockType.Seed:
                     if (!CheckHas(BlockType.Seed) && CheckHas(BlockType.FarmLand))
                     {
-                        var seed = LeanPool.Spawn(GameData.Instance.SeedGo);
+                        var seed = LeanPool.Spawn(GameData.Instance.SeedGo, _blockSocket.transform);
                         seed.SetPos(Position);
                         _blockShows.Add(seed);
                     }
@@ -115,6 +122,7 @@ namespace Raccoon.Singletons
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
+        public BlockShow BlockShowSocketGo;
         public BlockShow BlockShowGo { get; set; }
         public BlockShow FarmLandGo { get; set; }
         public BlockShow SeedGo { get; set; }
@@ -153,6 +161,16 @@ namespace Raccoon.Singletons
             _cumulativeProbability = new List<float>();
             Pack = new PackData(GameConfig.Instance.MaxSlots);
             Enemies = new List<Pawn>();
+
+
+            // 初始化Buff
+            BuffDict = new Dictionary<int, List<BuffData>>();
+            foreach (var itemBuff in _itemBuffs)
+            {
+                BuffDict.Add(itemBuff.ItemID, itemBuff.BuffData);
+            }
+
+            LoadData();
             // 初始化地块
             BlockUnits = new Dictionary<Vector2Int, BlockUnit>();
             for (int i = -GameConfig.Instance.PlanetSize[0]; i < GameConfig.Instance.PlanetSize[0]; i++)
@@ -164,14 +182,10 @@ namespace Raccoon.Singletons
                 }
             }
 
-            // 初始化Buff
-            BuffDict = new Dictionary<int, List<BuffData>>();
-            foreach (var itemBuff in _itemBuffs)
+            foreach (var blockUnit in BlockUnits.Values)
             {
-                BuffDict.Add(itemBuff.ItemID, itemBuff.BuffData);
+                blockUnit.Init();
             }
-
-            LoadData();
         }
 
         private void LoadData()
@@ -205,6 +219,7 @@ namespace Raccoon.Singletons
             BlockShowGo = Resources.Load<BlockShow>("Prefabs/BlockShow");
             FarmLandGo = Resources.Load<BlockShow>("Prefabs/FarmLand");
             SeedGo = Resources.Load<BlockShow>("Prefabs/Seed");
+            BlockShowSocketGo = Resources.Load<BlockShow>("Prefabs/BlockSocket");
             Debug.Log("read data complete");
         }
 

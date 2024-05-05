@@ -69,6 +69,7 @@ namespace Core
         /// </summary>
         private void Perform()
         {
+            if (_spawnSockets.Count == 0) return;
             var r = Random.Range(0, _spawnSockets.Count);
             GameData.Instance.SpawnEnemy(_spawnSockets[r].transform);
         }
