@@ -1,4 +1,5 @@
 ﻿using Core;
+using Lean.Pool;
 using Matrix.Tools;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -34,6 +35,8 @@ namespace Raccoon
         private LevelDirector LevelDirector { get; set; }
         private InputManager _inputManager;
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
+        private float _timer;
+        private BlockUnit _currentBlock;
 
         private void Awake()
         {
@@ -59,6 +62,7 @@ namespace Raccoon
 
         private void Start()
         {
+            _currentBlock = GameData.Instance.BlockUnits[new Vector2Int(0, 0)];
             SettlementPanel.SetActive(false);
             DayTotalDuration = GameConfig.Instance.DayDuration * 60;
             NightTime = GameConfig.Instance.NightTime * 60;
@@ -104,6 +108,18 @@ namespace Raccoon
         private void Update()
         {
             GlobalLight.intensity = GameConfig.Instance.TimeToLight(GameData.Instance.TimeProgress);
+
+            // TODO: 检测鼠标位置，高亮显示地块
+            _timer += Time.deltaTime;
+            if (_timer > 0.02f)
+            {
+                _timer = 0;
+                var pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                var blockPos = new Vector2Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.y));
+                _currentBlock.SetHighLight(false);
+                _currentBlock = GameData.Instance.BlockUnits[blockPos];
+                _currentBlock.SetHighLight(true);
+            }
         }
 
         public void SetGameNext()

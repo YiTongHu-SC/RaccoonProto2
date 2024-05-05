@@ -19,6 +19,43 @@ namespace Raccoon.Singletons
         public List<BuffData> BuffData;
     }
 
+    [Serializable]
+    public class BlockUnit
+    {
+        public bool IsHighLight { get; private set; }
+        private BlockShow _blockShow;
+        private Vector2 Position { get; set; }
+
+        public BlockUnit(Vector2Int pos)
+        {
+            Position = pos;
+        }
+
+        public void Reset()
+        {
+        }
+
+        public void SetHighLight(bool highlight)
+        {
+            IsHighLight = highlight;
+            if (IsHighLight)
+            {
+                if (!_blockShow || !_blockShow.IsActive)
+                {
+                    _blockShow = LeanPool.Spawn(GameData.Instance.BlockShowGo);
+                    _blockShow.SetPos(Position);
+                }
+            }
+            else
+            {
+                if (_blockShow && _blockShow.IsActive)
+                {
+                    _blockShow.DespawnSelf();
+                }
+            }
+        }
+    }
+
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
@@ -30,6 +67,7 @@ namespace Raccoon.Singletons
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
+        public BlockShow BlockShowGo { get; set; }
         public GameManager GameManager { get; set; }
         public Dictionary<int, List<BuffData>> BuffDict { get; set; }
         public Item ItemPawn { get; private set; }
@@ -48,7 +86,7 @@ namespace Raccoon.Singletons
         public RectTransform ItemSocket { get; set; }
         private List<Pawn> Enemies { get; set; }
         public float TimeProgress => Mathf.Clamp01((float)CurrentTimeTick / GameConfig.Instance.TotalTimeLen);
-
+        public Dictionary<Vector2Int, BlockUnit> BlockUnits { get; set; }
         public InputManager InputManager { get; set; }
 
         public Vector2 MousePosition => Input.mousePosition;
@@ -61,9 +99,21 @@ namespace Raccoon.Singletons
             _itemDataDict = new Dictionary<int, ItemData>();
             _itemSpriteDict = new Dictionary<int, Sprite>();
             _cumulativeProbability = new List<float>();
-            BuffDict = new Dictionary<int, List<BuffData>>();
             Pack = new PackData(GameConfig.Instance.MaxSlots);
             Enemies = new List<Pawn>();
+            // 初始化地块
+            BlockUnits = new Dictionary<Vector2Int, BlockUnit>();
+            for (int i = -GameConfig.Instance.PlanetSize[0]; i < GameConfig.Instance.PlanetSize[0]; i++)
+            {
+                for (int j = -GameConfig.Instance.PlanetSize[1]; j < GameConfig.Instance.PlanetSize[1]; j++)
+                {
+                    var pos = new Vector2Int(i, j);
+                    BlockUnits.Add(pos, new BlockUnit(pos));
+                }
+            }
+
+            // 初始化Buff
+            BuffDict = new Dictionary<int, List<BuffData>>();
             foreach (var itemBuff in _itemBuffs)
             {
                 BuffDict.Add(itemBuff.ItemID, itemBuff.BuffData);
@@ -100,6 +150,7 @@ namespace Raccoon.Singletons
             WorkObjGo = Resources.Load<WorkObj>("Prefabs/WorkObj");
             _lootObjects = Resources.LoadAll<Pawn>("Prefabs/LootObjects");
             EnemyGo = Resources.Load<Pawn>("Prefabs/Enemy");
+            BlockShowGo = Resources.Load<BlockShow>("Prefabs/BlockShow");
             Debug.Log("read data complete");
         }
 

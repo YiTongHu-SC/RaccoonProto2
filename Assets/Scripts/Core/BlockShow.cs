@@ -1,0 +1,30 @@
+﻿using Lean.Pool;
+using UnityEngine;
+
+namespace Core
+{
+    public class BlockShow : MonoBehaviour, IPoolable
+    {
+        public bool IsActive { get; set; }
+
+        public void OnSpawn()
+        {
+            IsActive = true;
+        }
+
+        public void OnDespawn()
+        {
+            IsActive = false;
+        }
+
+        public void SetPos(Vector2 pos)
+        {
+            transform.position = pos;
+        }
+
+        public void DespawnSelf()
+        {
+            LeanPool.Despawn(this);
+        }
+    }
+}
