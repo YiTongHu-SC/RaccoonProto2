@@ -25,10 +25,12 @@ namespace Raccoon.Singletons
         public bool IsHighLight { get; private set; }
         private BlockShow _blockShow;
         private Vector2 Position { get; set; }
+        private List<BlockShow> _blockShows;
 
         public BlockUnit(Vector2Int pos)
         {
             Position = pos;
+            _blockShows = new List<BlockShow>();
         }
 
         public void Reset()
@@ -54,6 +56,52 @@ namespace Raccoon.Singletons
                 }
             }
         }
+
+        public void SetBlock(BlockType blockType)
+        {
+            switch (blockType)
+            {
+                case BlockType.None:
+                    foreach (var block in _blockShows)
+                    {
+                        block.DespawnSelf();
+                    }
+
+                    _blockShows.Clear();
+                    break;
+                case BlockType.FarmLand:
+                    if (!CheckHas(BlockType.FarmLand))
+                    {
+                        var farmLand = LeanPool.Spawn(GameData.Instance.FarmLandGo);
+                        farmLand.SetPos(Position);
+                        _blockShows.Add(farmLand);
+                    }
+
+                    break;
+                case BlockType.Seed:
+                    if (!CheckHas(BlockType.Seed) && CheckHas(BlockType.FarmLand))
+                    {
+                        var seed = LeanPool.Spawn(GameData.Instance.SeedGo);
+                        seed.SetPos(Position);
+                        _blockShows.Add(seed);
+                    }
+
+                    break;
+            }
+        }
+
+        public bool CheckHas(BlockType blockType)
+        {
+            foreach (var block in _blockShows)
+            {
+                if (block.BlockType == blockType)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
@@ -68,6 +116,8 @@ namespace Raccoon.Singletons
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
         public BlockShow BlockShowGo { get; set; }
+        public BlockShow FarmLandGo { get; set; }
+        public BlockShow SeedGo { get; set; }
         public GameManager GameManager { get; set; }
         public Dictionary<int, List<BuffData>> BuffDict { get; set; }
         public Item ItemPawn { get; private set; }
@@ -92,10 +142,12 @@ namespace Raccoon.Singletons
         public Vector2 MousePosition => Input.mousePosition;
         public ItemData CurrentPointerItem { get; set; }
         public Camera Camera { get; set; }
+        public BlockType CurrentBrush { get; set; }
 
         public override void Init()
         {
             Coins = 0;
+            CurrentBrush = BlockType.None;
             _itemDataDict = new Dictionary<int, ItemData>();
             _itemSpriteDict = new Dictionary<int, Sprite>();
             _cumulativeProbability = new List<float>();
@@ -151,6 +203,8 @@ namespace Raccoon.Singletons
             _lootObjects = Resources.LoadAll<Pawn>("Prefabs/LootObjects");
             EnemyGo = Resources.Load<Pawn>("Prefabs/Enemy");
             BlockShowGo = Resources.Load<BlockShow>("Prefabs/BlockShow");
+            FarmLandGo = Resources.Load<BlockShow>("Prefabs/FarmLand");
+            SeedGo = Resources.Load<BlockShow>("Prefabs/Seed");
             Debug.Log("read data complete");
         }
 

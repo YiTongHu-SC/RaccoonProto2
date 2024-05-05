@@ -109,16 +109,15 @@ namespace Raccoon
         {
             GlobalLight.intensity = GameConfig.Instance.TimeToLight(GameData.Instance.TimeProgress);
 
-            // TODO: 检测鼠标位置，高亮显示地块
-            _timer += Time.deltaTime;
-            if (_timer > 0.02f)
+            var pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            var blockPos = new Vector2Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.y));
+            _currentBlock.SetHighLight(false);
+            _currentBlock = GameData.Instance.BlockUnits[blockPos];
+            _currentBlock.SetHighLight(true);
+
+            if (_currentBlock.IsHighLight && Input.GetMouseButtonDown(0))
             {
-                _timer = 0;
-                var pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                var blockPos = new Vector2Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.y));
-                _currentBlock.SetHighLight(false);
-                _currentBlock = GameData.Instance.BlockUnits[blockPos];
-                _currentBlock.SetHighLight(true);
+                _currentBlock.SetBlock(GameData.Instance.CurrentBrush);
             }
         }
 

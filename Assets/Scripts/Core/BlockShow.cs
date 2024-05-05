@@ -5,6 +5,7 @@ namespace Core
 {
     public class BlockShow : MonoBehaviour, IPoolable
     {
+        public BlockType BlockType;
         public bool IsActive { get; set; }
 
         public void OnSpawn()
