@@ -39,6 +39,7 @@ namespace Core
         public Vector2 Position => transform.position;
         protected List<Ability> Abilities;
         public EnergyComponent EnergyComponent { get; set; }
+        public HungerAbility Hunger { get; set; }
 
         protected virtual void Awake()
         {
@@ -48,6 +49,7 @@ namespace Core
             Animator = Model.GetComponent<Animator>();
             BuffObject = GetComponentInChildren<BuffObject>();
             EnergyComponent = GetComponent<EnergyComponent>();
+            Hunger = GetComponent<HungerAbility>();
         }
 
         protected virtual void Start()

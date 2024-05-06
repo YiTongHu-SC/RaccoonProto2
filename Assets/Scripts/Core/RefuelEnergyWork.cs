@@ -5,18 +5,18 @@ namespace Core
 {
     public class RefuelEnergyWork : WorkAbleObject
     {
-        public int AddEnergy = 100;
+        public int AddHunger = 10;
 
         public override void Awake()
         {
             base.Awake();
-            GameData.Instance.RefuelEnergyWork = this;
+            GameData.Instance.CampFire = this;
         }
 
         public override void Perform()
         {
             base.Perform();
-            Owner.EnergyComponent.AddEnergy(AddEnergy);
+            Owner.Hunger.AddSatiety(AddHunger);
         }
     }
 }

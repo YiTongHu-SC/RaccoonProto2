@@ -8,6 +8,7 @@ namespace Raccoon
     {
         public bool Pick { get; set; }
         public bool Attack { get; set; }
+        public bool Work { get; set; }
         public Vector2 PrimaryMovement { get; set; }
 
         protected virtual void Update()

@@ -131,6 +131,7 @@ namespace Raccoon.Singletons
         private Dictionary<int, Sprite> _itemSpriteDict;
         private List<float> _cumulativeProbability;
         private List<ItemDropRate> _dropRates;
+
         public BlockShow BlockShowSocketGo;
         public BlockShow BlockShowGo { get; set; }
         public BlockShow FarmLandGo { get; set; }
@@ -162,7 +163,7 @@ namespace Raccoon.Singletons
         public BlockType CurrentBrush { get; set; }
         public List<WorkAbleObject> WorkAbleObjects { get; set; }
         public WorkAbleObject CurrentWorkable { get; set; }
-        public RefuelEnergyWork RefuelEnergyWork { get; set; }
+        public RefuelEnergyWork CampFire { get; set; }
 
         public override void Init()
         {

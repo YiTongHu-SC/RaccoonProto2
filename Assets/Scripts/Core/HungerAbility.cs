@@ -7,7 +7,7 @@ namespace Core
     public class HungerAbility : Ability
     {
         public int MaxHunger;
-        public int CurrentHunger { get; private set; }
+        public int CurrentHunger;
         public int LossHunger;
         public int LossHealth;
 

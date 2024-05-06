@@ -13,6 +13,7 @@ namespace Raccoon.Abilities
         public LayerMask WorkLayer;
         private BoxCollider2D _hitBox;
         private WorkAbleObject _currentWork;
+
         // Ability
         private float _hitTimer;
         private float _coolDownTimer;
@@ -36,7 +37,7 @@ namespace Raccoon.Abilities
         protected override void HandleInput()
         {
             base.HandleInput();
-            _isActive = InputManager.Attack;
+            _isActive = InputManager.Work;
         }
 
         public override void ResetInput()
@@ -73,6 +74,7 @@ namespace Raccoon.Abilities
                 {
                     if (workObj.IsWorkAble)
                     {
+                        workObj.SetOwner(this.Owner);
                         _currentWork = workObj;
                         OnAbility = true;
                         OnCoolDown = true;

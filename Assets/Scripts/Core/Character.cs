@@ -9,7 +9,7 @@ namespace Raccoon
     [RequireComponent(typeof(HungerAbility))]
     public class Character : AbstractPawn
     {
-        public HungerAbility Hunger { get; set; }
+        // public HungerAbility Hunger { get; set; }
         public Movement Movement { get; private set; }
         private Vector3 _modelScale;
         private Vector3 _currentScale;
@@ -20,7 +20,7 @@ namespace Raccoon
         protected override void Awake()
         {
             base.Awake();
-            Hunger = FindAbility<HungerAbility>();
+            // Hunger = FindAbility<HungerAbility>();
             Movement = FindAbility<Movement>();
         }
 

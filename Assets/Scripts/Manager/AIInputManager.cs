@@ -38,5 +38,10 @@ namespace Raccoon
 
             return false;
         }
+
+        public void FindCampFire()
+        {
+            GameData.Instance.CurrentWorkable = GameData.Instance.CampFire;
+        }
     }
 }

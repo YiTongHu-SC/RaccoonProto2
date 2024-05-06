@@ -1,4 +1,5 @@
-﻿using Lean.Pool;
+﻿using System;
+using Lean.Pool;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -10,6 +11,12 @@ namespace Core
         public BlockType BlockType;
         public bool IsActive { get; set; }
         public Vector2 Position { get; set; }
+
+        private void Awake()
+        {
+            IsActive = true;
+            Position = this.transform.position;
+        }
 
         public void OnSpawn()
         {
