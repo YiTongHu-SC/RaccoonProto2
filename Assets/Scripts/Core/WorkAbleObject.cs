@@ -7,6 +7,7 @@ namespace Core
 {
     public abstract class WorkAbleObject : MonoBehaviour, IPoolable
     {
+        public AbstractPawn Owner;
         public BlockShow BlockShow { get; private set; }
         public bool IsWorkAble { get; protected set; }
         public Vector2 Position => BlockShow.Position;
@@ -15,6 +16,11 @@ namespace Core
         public virtual void Awake()
         {
             BlockShow = GetComponent<BlockShow>();
+        }
+
+        public void SetOwner(AbstractPawn pawn)
+        {
+            Owner = pawn;
         }
 
         private void Start()

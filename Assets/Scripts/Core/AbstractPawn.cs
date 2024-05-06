@@ -38,7 +38,7 @@ namespace Core
         public BuffObject BuffObject { get; set; }
         public Vector2 Position => transform.position;
         protected List<Ability> Abilities;
-
+        public EnergyComponent EnergyComponent { get; set; }
 
         protected virtual void Awake()
         {
@@ -47,6 +47,7 @@ namespace Core
             Health = GetComponent<HealthComponent>();
             Animator = Model.GetComponent<Animator>();
             BuffObject = GetComponentInChildren<BuffObject>();
+            EnergyComponent = GetComponent<EnergyComponent>();
         }
 
         protected virtual void Start()

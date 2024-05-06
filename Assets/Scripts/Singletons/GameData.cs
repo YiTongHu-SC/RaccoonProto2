@@ -162,6 +162,7 @@ namespace Raccoon.Singletons
         public BlockType CurrentBrush { get; set; }
         public List<WorkAbleObject> WorkAbleObjects { get; set; }
         public WorkAbleObject CurrentWorkable { get; set; }
+        public RefuelEnergyWork RefuelEnergyWork { get; set; }
 
         public override void Init()
         {
