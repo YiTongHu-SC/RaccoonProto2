@@ -1,5 +1,6 @@
 ﻿using Matrix;
 using Matrix.Events;
+using Matrix.Tools;
 using UnityEngine;
 
 namespace Raccoon.Singletons
@@ -11,7 +12,7 @@ namespace Raccoon.Singletons
         public IntEventChannelSo AddItemDataEvent;
         public FloatEventChannelSo UpdateHungerEvent;
         public FloatEventChannelSo UpdateHealthEvent;
-        
+
         public override void Init()
         {
         }

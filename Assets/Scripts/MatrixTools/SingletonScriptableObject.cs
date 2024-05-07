@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-namespace Matrix
+namespace Matrix.Tools
 {
     public abstract class SingletonScriptableObject<T> : ScriptableObject where T : SingletonScriptableObject<T>
     {
