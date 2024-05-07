@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Core
+namespace Raccoon.Core
 {
     [RequireComponent(typeof(Rigidbody2D))]
     public class PawnController : MonoBehaviour
@@ -18,7 +18,7 @@ namespace Core
         {
         }
 
-        public void Tick(float deltaTime)
+        public void FixedTick(float deltaTime)
         {
             var pos = Rigidbody.position + deltaTime * Movement;
             Rigidbody.MovePosition(pos);

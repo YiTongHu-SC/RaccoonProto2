@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Core
+namespace Raccoon.Core
 {
     public class SpawnSocket : MonoBehaviour
     {

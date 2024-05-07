@@ -2,7 +2,7 @@
 using Lean.Pool;
 using UnityEngine;
 
-namespace Core
+namespace Raccoon.Core
 {
     [SelectionBase]
     [RequireComponent(typeof(PawnController))]
@@ -17,7 +17,7 @@ namespace Core
         private static Vector3 _left = new Vector3(-1, 1, 1);
         private static Vector3 _right = new Vector3(1, 1, 1);
 
-        private void Awake()
+        protected virtual void Awake()
         {
             _modelScale = Model.localScale;
             Controller = GetComponent<PawnController>();
@@ -46,7 +46,7 @@ namespace Core
             InputManager = inputManager;
         }
 
-        private void Update()
+        protected virtual void Update()
         {
             if (FlipWhenMove)
             {
@@ -61,15 +61,17 @@ namespace Core
                     _faceRight = true;
                 }
             }
-
-            // DEBUG: 角色移动
-            Controller.Movement = 3.0f * InputManager.Move;
         }
 
         protected virtual void FixedUpdate()
         {
+            FixedTick(Time.fixedDeltaTime);
+        }
+
+        protected virtual void FixedTick(float deltaTime)
+        {
             // TODO: 在GameController 中 Tick
-            Controller.Tick(Time.fixedDeltaTime);
+            Controller.FixedTick(deltaTime);
         }
 
         public virtual void OnSpawn()

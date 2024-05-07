@@ -2,7 +2,7 @@
 using Raccoon.Singletons;
 using UnityEngine;
 
-namespace Core
+namespace Raccoon.Core
 {
     public class GameManager : MonoBehaviour
     {
