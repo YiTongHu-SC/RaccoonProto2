@@ -1,5 +1,6 @@
 ﻿using System;
 using Lean.Pool;
+using NodeCanvas.BehaviourTrees;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -16,6 +17,7 @@ namespace Raccoon.Core
         private bool _faceRight;
         public PawnController Controller { get; private set; }
         public InputManager InputManager { get; private set; }
+        public BehaviourTreeOwner BehaviourTreeOwner { get; private set; }
         public Vector2 Position => Controller.Position;
 
         private static Vector3 _left = new Vector3(-1, 1, 1);
@@ -25,6 +27,7 @@ namespace Raccoon.Core
         {
             _modelScale = Model.localScale;
             Controller = GetComponent<PawnController>();
+            BehaviourTreeOwner = GetComponent<BehaviourTreeOwner>();
         }
 
         private void Start()
@@ -87,6 +90,7 @@ namespace Raccoon.Core
 
         public virtual void Tick(float deltaTime)
         {
+            BehaviourTreeOwner.Tick();
         }
 
         public virtual void FixedTick(float deltaTime)
