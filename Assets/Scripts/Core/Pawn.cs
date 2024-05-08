@@ -1,5 +1,6 @@
 ﻿using System;
 using Lean.Pool;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -10,10 +11,13 @@ namespace Raccoon.Core
     {
         [SerializeField] private Transform Model;
         [SerializeField] private bool FlipWhenMove;
+        [SerializeField] private InputMode InputMode;
         private Vector3 _modelScale;
         private bool _faceRight;
         public PawnController Controller { get; private set; }
         public InputManager InputManager { get; private set; }
+        public Vector2 Position => Controller.Position;
+
         private static Vector3 _left = new Vector3(-1, 1, 1);
         private static Vector3 _right = new Vector3(1, 1, 1);
 
@@ -26,12 +30,21 @@ namespace Raccoon.Core
         private void Start()
         {
             Controller.Init();
-            Init();
         }
 
         protected virtual void Init()
         {
             _faceRight = true;
+            switch (InputMode)
+            {
+                case InputMode.Player:
+                    SetInput(GameData.Instance.InputManager);
+                    break;
+                case InputMode.Game:
+                    var input = GetComponent<InputManager>();
+                    SetInput(input);
+                    break;
+            }
         }
 
         public void SetModelFace(Vector3 face)
@@ -76,6 +89,7 @@ namespace Raccoon.Core
 
         public virtual void OnSpawn()
         {
+            Init();
         }
 
         public virtual void OnDespawn()

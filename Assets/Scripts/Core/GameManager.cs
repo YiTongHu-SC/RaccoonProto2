@@ -24,7 +24,6 @@ namespace Raccoon.Core
 
             GameData.Instance.InputManager = _inputManager;
             var hero = GameData.Instance.SpawnHero(_heroSocket.transform);
-            hero.SetInput(_inputManager);
         }
     }
 }

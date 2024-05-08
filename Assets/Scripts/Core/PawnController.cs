@@ -8,6 +8,7 @@ namespace Raccoon.Core
     {
         public Rigidbody2D Rigidbody { get; set; }
         public Vector2 Movement { get; set; }
+        public Vector2 Position => transform.position;
 
         private void Awake()
         {
