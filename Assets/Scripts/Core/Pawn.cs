@@ -95,7 +95,6 @@ namespace Raccoon.Core
 
         public virtual void FixedTick(float deltaTime)
         {
-            // TODO: 在GameController 中 Tick
             Controller.FixedTick(deltaTime);
         }
     }
