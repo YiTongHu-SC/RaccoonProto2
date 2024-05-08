@@ -76,17 +76,6 @@ namespace Raccoon.Core
             }
         }
 
-        protected virtual void FixedUpdate()
-        {
-            FixedTick(Time.fixedDeltaTime);
-        }
-
-        protected virtual void FixedTick(float deltaTime)
-        {
-            // TODO: 在GameController 中 Tick
-            Controller.FixedTick(deltaTime);
-        }
-
         public virtual void OnSpawn()
         {
             Init();
@@ -94,6 +83,16 @@ namespace Raccoon.Core
 
         public virtual void OnDespawn()
         {
+        }
+
+        public virtual void Tick(float deltaTime)
+        {
+        }
+
+        public virtual void FixedTick(float deltaTime)
+        {
+            // TODO: 在GameController 中 Tick
+            Controller.FixedTick(deltaTime);
         }
     }
 }

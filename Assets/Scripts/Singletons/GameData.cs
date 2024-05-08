@@ -1,4 +1,5 @@
-﻿using Lean.Pool;
+﻿using System.Collections.Generic;
+using Lean.Pool;
 using Matrix;
 using Matrix.Tools;
 using Raccoon.Core;
@@ -11,9 +12,11 @@ namespace Raccoon.Singletons
     {
         private Character HeroGo { get; set; }
         public InputManager InputManager { get; set; }
+        public List<Pawn> Pawns { get; set; }
 
         public override void Init()
         {
+            Pawns = new List<Pawn>();
             LoadData();
         }
 
@@ -24,7 +27,25 @@ namespace Raccoon.Singletons
 
         public Character SpawnHero(Transform socket)
         {
-            return LeanPool.Spawn(HeroGo, socket.position, socket.rotation);
+            var hero = LeanPool.Spawn(HeroGo, socket.position, socket.rotation);
+            Pawns.Add(hero);
+            return hero;
+        }
+
+        public void Tick(float deltaTime)
+        {
+            foreach (var pawn in Pawns)
+            {
+                pawn.Tick(deltaTime);
+            }
+        }
+
+        public void FixedTick(float deltaTime)
+        {
+            foreach (var pawn in Pawns)
+            {
+                pawn.FixedTick(deltaTime);
+            }
         }
     }
 }

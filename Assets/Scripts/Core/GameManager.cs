@@ -57,6 +57,16 @@ namespace Raccoon.Core
             StateMachine.Tick(Time.deltaTime);
         }
 
+        private void FixedUpdate()
+        {
+            switch (StateMachine.CurrentStateID)
+            {
+                case GameState.Start:
+                    GameData.Instance.FixedTick(Time.fixedDeltaTime);
+                    break;
+            }
+        }
+
         private void OnEnable()
         {
             GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
@@ -128,6 +138,7 @@ namespace Raccoon.Core
 
             public override void Act(float deltaTime = 0)
             {
+                GameData.Instance.Tick(deltaTime);
             }
         }
 

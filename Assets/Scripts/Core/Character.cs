@@ -26,7 +26,7 @@ namespace Raccoon.Core
             }
         }
 
-        protected override void FixedTick(float deltaTime)
+        public override void FixedTick(float deltaTime)
         {
             base.FixedTick(deltaTime);
             foreach (var ability in Abilities)
