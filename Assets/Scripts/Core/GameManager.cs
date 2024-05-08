@@ -41,8 +41,8 @@ namespace Raccoon.Core
         {
             // StateMachine
             var init = new InitState(GameState.Init);
-            var start = new InitState(GameState.Start);
-            var settle = new InitState(GameState.Settle);
+            var start = new StartState(GameState.Start);
+            var settle = new SettleState(GameState.Settle);
             init.AddTransition(GameTransition.Start, GameState.Start);
             start.AddTransition(GameTransition.Pause, GameState.Settle);
             settle.AddTransition(GameTransition.Next, GameState.Start);
@@ -50,12 +50,26 @@ namespace Raccoon.Core
             StateMachine.AddState(start);
             StateMachine.AddState(settle);
             StateMachine.SetCurrent(GameState.Init);
-            // Init
         }
 
         private void Update()
         {
             StateMachine.Tick(Time.deltaTime);
+        }
+
+        private void OnEnable()
+        {
+            GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
+        }
+
+        private void Continue()
+        {
+            StateMachine.PerformTransition(GameTransition.Next);
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.GameContinueEvent.EventRaised -= Continue;
         }
 
         private class InitState : FsmState<GameManager, GameState, GameTransition>
@@ -76,6 +90,7 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
+                Context.StateMachine.PerformTransition(GameTransition.Start);
             }
 
             public override void Act(float deltaTime = 0)
@@ -85,12 +100,17 @@ namespace Raccoon.Core
 
         private class StartState : FsmState<GameManager, GameState, GameTransition>
         {
+            private float _timer;
+            private float _timeThreshold;
+
             public StartState(GameState stateId) : base(stateId)
             {
             }
 
             public override void Enter()
             {
+                _timer = 0;
+                _timeThreshold = GameConfig.Instance.DayDuration * 60;
             }
 
             public override void Exit()
@@ -99,6 +119,11 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
+                _timer += deltaTime;
+                if (_timer > _timeThreshold)
+                {
+                    Context.StateMachine.PerformTransition(GameTransition.Pause);
+                }
             }
 
             public override void Act(float deltaTime = 0)
@@ -114,6 +139,7 @@ namespace Raccoon.Core
 
             public override void Enter()
             {
+                GameEvent.Instance.GameSettleEvent.RaiseEvent();
             }
 
             public override void Exit()

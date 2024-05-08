@@ -7,9 +7,7 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameConfig", menuName = "Singleton/GameConfig", order = 0)]
     public class GameConfig : SingletonScriptableObject<GameConfig>
     {
-        [Header("一天时间Tick数量")] public int TotalTimeLen = 1000;
         [Header("一天时长（分钟）")] public float DayDuration = 8.0f;
-        [Header("夜晚时间点（分钟）")] public float NightTime = 4.0f;
         public float TimeNode1 = 0.1f;
         public float TimeNode2 = 0.6f;
         public float TimeNode3 = 0.8f;

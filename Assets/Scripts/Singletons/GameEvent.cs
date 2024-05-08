@@ -8,10 +8,8 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameEvent", menuName = "Singleton/GameEvent", order = 0)]
     public class GameEvent : SingletonScriptableObject<GameEvent>
     {
-        public VoidEventChannelSo GetItemEvent;
-        public IntEventChannelSo AddItemDataEvent;
-        public FloatEventChannelSo UpdateHungerEvent;
-        public FloatEventChannelSo UpdateHealthEvent;
+        public VoidEventChannelSo GameSettleEvent;
+        public VoidEventChannelSo GameContinueEvent;
 
         public override void Init()
         {
