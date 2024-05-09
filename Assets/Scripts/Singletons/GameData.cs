@@ -13,11 +13,14 @@ namespace Raccoon.Singletons
         private Character HeroGo { get; set; }
         public InputManager InputManager { get; set; }
         public List<Pawn> Pawns { get; set; }
+        public GameCoord GameCoord { get; private set; }
 
         public override void Init()
         {
-            Pawns = new List<Pawn>();
             LoadData();
+            Pawns = new List<Pawn>();
+            GameCoord = new GameCoord(GameConfig.Instance.CoordScale);
+            GameCoord.InitCells(GameConfig.Instance.CoordH, GameConfig.Instance.CoordV);
         }
 
         private void LoadData()
