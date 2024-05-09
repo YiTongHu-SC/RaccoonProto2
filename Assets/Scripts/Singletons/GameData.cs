@@ -14,6 +14,7 @@ namespace Raccoon.Singletons
         public InputManager InputManager { get; set; }
         public List<Pawn> Pawns { get; set; }
         public GameCoord GameCoord { get; private set; }
+        public WorkShow WorkShowGo { get; set; }
 
         public override void Init()
         {
@@ -26,6 +27,7 @@ namespace Raccoon.Singletons
         private void LoadData()
         {
             HeroGo = Resources.Load<Character>("Prefab/Hero");
+            WorkShowGo = Resources.Load<WorkShow>("Prefab/WorkShow");
         }
 
         public Character SpawnHero(Transform socket)

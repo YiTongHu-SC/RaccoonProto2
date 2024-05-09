@@ -50,5 +50,10 @@ namespace Raccoon.Core
         public void RemoveWork(Work work)
         {
         }
+
+        public Int2Cell GetCell(Vector2Int coord)
+        {
+            return Cells[coord];
+        }
     }
 }
