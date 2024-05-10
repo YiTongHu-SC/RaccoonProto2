@@ -75,5 +75,26 @@ namespace Raccoon.Core
 
             return false;
         }
+
+        public bool TryGetWorks(Vector2Int coord, out List<Work> works)
+        {
+            if (!Cells.ContainsKey(coord))
+            {
+                works = new List<Work>();
+                return false;
+            }
+
+            var cell = Cells[coord];
+            if (!CoordWorkDict.ContainsKey(cell))
+            {
+                works = new List<Work>();
+                return false;
+            }
+            else
+            {
+                works = CoordWorkDict[cell];
+                return true;
+            }
+        }
     }
 }

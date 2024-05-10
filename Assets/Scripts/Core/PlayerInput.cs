@@ -29,6 +29,12 @@ namespace Raccoon.Core
             }
 
             Move.Normalize();
+
+            Work = false;
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                Work = true;
+            }
         }
     }
 }

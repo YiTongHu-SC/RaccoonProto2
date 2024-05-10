@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7547035170427241168}
   - component: {fileID: 8353908955498774283}
   - component: {fileID: 2020205646663994835}
+  - component: {fileID: 5263534747770235860}
   m_Layer: 6
   m_Name: Hero
   m_TagString: Untagged
@@ -139,7 +140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Model: {fileID: 297096979877448507}
   FlipWhenMove: 1
-  InputMode: 1
+  InputMode: 0
 --- !u!114 &8781898819487099004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,6 +233,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fe9b4f4f5b7493bb7610858b00f0764, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5263534747770235860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788382148508199756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be45bce61d444dde929e9bbbe152c860, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Startup: 0.5
+  Cooldown: 0.2
+  WorkForce: 50
 --- !u!1 &2910020419769034995
 GameObject:
   m_ObjectHideFlags: 0

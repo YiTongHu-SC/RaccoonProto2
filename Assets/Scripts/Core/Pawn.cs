@@ -1,5 +1,6 @@
 ﻿using System;
 using Lean.Pool;
+using MatrixTools;
 using NodeCanvas.BehaviourTrees;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -96,6 +97,11 @@ namespace Raccoon.Core
         public virtual void FixedTick(float deltaTime)
         {
             Controller.FixedTick(deltaTime);
+        }
+
+        public Vector2Int GetCurrentCoord()
+        {
+            return Int2Coordinate.Vector2ToCoord(Position);
         }
     }
 }
