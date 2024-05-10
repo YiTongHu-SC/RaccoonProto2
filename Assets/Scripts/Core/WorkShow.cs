@@ -24,7 +24,18 @@ namespace Raccoon.Core
         {
             var pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             var coord = Int2Coordinate.Vector2ToCoord(pos);
-            SetCell(GameData.Instance.GameCoord.GetCell(coord));
+            var cell = GameData.Instance.GameCoord.GetCell(coord);
+            SetCell(cell);
+            if (Input.GetMouseButtonDown(0))
+            {
+                if (GameData.Instance.GameCoord.CheckValid(cell))
+                {
+                    var work = GameData.Instance.SpawnWork();
+                    work.SetCurrent(cell);
+                    work.SetPos();
+                    GameData.Instance.GameCoord.AddWork(work);
+                }
+            }
         }
     }
 }

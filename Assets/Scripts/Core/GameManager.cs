@@ -21,6 +21,7 @@ namespace Raccoon.Core
 
     public class GameManager : MonoBehaviour
     {
+        [SerializeField] private Transform WorldSocket;
         private SpawnSocket HeroSocket { get; set; }
         private InputManager InputManager { get; set; }
 
@@ -91,6 +92,7 @@ namespace Raccoon.Core
             public override void Enter()
             {
                 GameData.Instance.InputManager = Context.InputManager;
+                GameData.Instance.WorldSocket = Context.WorldSocket;
                 var hero = GameData.Instance.SpawnHero(Context.HeroSocket.transform);
             }
 

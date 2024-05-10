@@ -6,11 +6,11 @@ namespace Raccoon.Core
 {
     public class GameCoord
     {
-        private float _scale;
+        private int _scale;
         public Dictionary<Vector2Int, Int2Cell> Cells;
         public Dictionary<Int2Cell, List<Work>> CoordWorkDict;
 
-        public GameCoord(float scale)
+        public GameCoord(int scale)
         {
             _scale = scale;
             Cells = new Dictionary<Vector2Int, Int2Cell>();
@@ -19,9 +19,9 @@ namespace Raccoon.Core
 
         public void InitCells(int horizontal, int vertical)
         {
-            for (int i = -horizontal; i < horizontal; i++)
+            for (int i = -horizontal; i < horizontal + 1; i++)
             {
-                for (int j = -vertical; j < vertical; j++)
+                for (int j = -vertical; j < vertical + 1; j++)
                 {
                     var coord = new Vector2Int(i, j);
                     var cell = new Int2Cell()
@@ -54,6 +54,26 @@ namespace Raccoon.Core
         public Int2Cell GetCell(Vector2Int coord)
         {
             return Cells[coord];
+        }
+
+        public bool CheckValid(Int2Cell cell)
+        {
+            if (!Cells.ContainsValue(cell))
+            {
+                return false;
+            }
+
+            if (!CoordWorkDict.ContainsKey(cell))
+            {
+                return true;
+            }
+
+            if (CoordWorkDict[cell].Count == 0)
+            {
+                return true;
+            }
+
+            return false;
         }
     }
 }

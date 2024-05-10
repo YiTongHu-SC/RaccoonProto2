@@ -2,6 +2,7 @@
 using Lean.Pool;
 using Matrix;
 using Matrix.Tools;
+using MatrixTools;
 using Raccoon.Core;
 using UnityEngine;
 
@@ -14,7 +15,9 @@ namespace Raccoon.Singletons
         public InputManager InputManager { get; set; }
         public List<Pawn> Pawns { get; set; }
         public GameCoord GameCoord { get; private set; }
-        public WorkShow WorkShowGo { get; set; }
+        public WorkShow WorkShowGo { get; private set; }
+        public Work WorkGo { get; private set; }
+        public Transform WorldSocket { get; set; }
 
         public override void Init()
         {
@@ -22,12 +25,14 @@ namespace Raccoon.Singletons
             Pawns = new List<Pawn>();
             GameCoord = new GameCoord(GameConfig.Instance.CoordScale);
             GameCoord.InitCells(GameConfig.Instance.CoordH, GameConfig.Instance.CoordV);
+            Int2Coordinate.SetScale(GameConfig.Instance.CoordScale, GameConfig.Instance.CoordH, GameConfig.Instance.CoordV);
         }
 
         private void LoadData()
         {
             HeroGo = Resources.Load<Character>("Prefab/Hero");
             WorkShowGo = Resources.Load<WorkShow>("Prefab/WorkShow");
+            WorkGo = Resources.Load<Work>("Prefab/Work");
         }
 
         public Character SpawnHero(Transform socket)
@@ -51,6 +56,12 @@ namespace Raccoon.Singletons
             {
                 pawn.FixedTick(deltaTime);
             }
+        }
+
+        public Work SpawnWork()
+        {
+            var work = LeanPool.Spawn(WorkGo, WorldSocket);
+            return work;
         }
     }
 }

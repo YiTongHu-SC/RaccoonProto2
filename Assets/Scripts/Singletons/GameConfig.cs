@@ -18,8 +18,7 @@ namespace Raccoon.Singletons
         public int MaxSlots = 12;
         public Vector2 Offset;
         public float HoldScale = 2.0f;
-        public Vector2Int PlanetSize;
-        public float CoordScale = 1;
+        public int CoordScale = 1;
         public int CoordH = 10;
         public int CoordV = 10;
 
