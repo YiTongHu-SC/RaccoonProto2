@@ -1,4 +1,5 @@
-﻿using Raccoon.Core;
+﻿using System;
+using Raccoon.Core;
 using UnityEngine;
 
 namespace Raccoon.Ability
@@ -7,6 +8,7 @@ namespace Raccoon.Ability
     {
         public Character Owner { get; private set; }
         public bool IsEnabled { get; protected set; }
+        public Animator Animator;
 
         public void SetOwner(Character character)
         {

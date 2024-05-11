@@ -11,7 +11,7 @@ namespace Raccoon.Core
 
     public class InputManager : MonoBehaviour
     {
-        public Vector2 Move { get; set; }
-        public bool Work { get; set; }
+        public Vector2 Move;
+        public bool Work;
     }
 }

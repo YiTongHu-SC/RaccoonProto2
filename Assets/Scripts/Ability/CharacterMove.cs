@@ -2,27 +2,62 @@
 
 namespace Raccoon.Ability
 {
+    public enum MoveState
+    {
+        Idle,
+        Move
+    }
+
     public class CharacterMove : CharacterAbility
     {
         [SerializeField] private float MoveSpeed = 3;
         private Vector2 _moveVector;
+        private MoveState _currentMoveState;
+        private static readonly int Walking = Animator.StringToHash("Walking");
 
         public override void Init()
         {
+            _currentMoveState = MoveState.Idle;
         }
 
         public override void HandleInput()
         {
-            _moveVector = MoveSpeed * Owner.InputManager.Move;
+            _moveVector = MoveSpeed * Owner.InputManager.Move.normalized;
+            if (_currentMoveState == MoveState.Idle && _moveVector.magnitude > 0.1f)
+            {
+                SetMoveState(MoveState.Move);
+            }
+            else if (_currentMoveState == MoveState.Move && _moveVector.magnitude < 0.1f)
+            {
+                Owner.Controller.Movement = Vector2.zero;
+                SetMoveState(MoveState.Idle);
+            }
         }
 
         public override void Tick(float deltaTime)
         {
-            Owner.Controller.Movement = _moveVector;
+            if (_currentMoveState == MoveState.Move)
+            {
+                Owner.Controller.Movement = _moveVector;
+            }
         }
 
         public override void FixedTick(float deltaTime)
         {
+        }
+
+        private void SetMoveState(MoveState moveState)
+        {
+            _currentMoveState = moveState;
+            switch (moveState)
+            {
+                case MoveState.Idle:
+                    Animator.SetBool(Walking, false);
+                    break;
+                case MoveState.Move:
+                    Animator.SetBool(Walking, true);
+                    break;
+            }
         }
     }
 }

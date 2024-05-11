@@ -28,8 +28,6 @@ namespace Raccoon.Core
                 Move += Vector2.right;
             }
 
-            Move.Normalize();
-
             Work = false;
             if (Input.GetKeyDown(KeyCode.E))
             {
