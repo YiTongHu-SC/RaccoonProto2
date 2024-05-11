@@ -13,5 +13,7 @@ namespace Raccoon.Core
     {
         public Vector2 Move;
         public bool Work;
+        public Work CurrentWork { get; protected set; }
+        public Pawn Owner { get; set; }
     }
 }

@@ -12,11 +12,11 @@ GameObject:
   - component: {fileID: 1939133805533344701}
   - component: {fileID: 4098146688703592875}
   - component: {fileID: 4497167207346013785}
-  - component: {fileID: 3901475583253890163}
-  - component: {fileID: 8781898819487099004}
   - component: {fileID: 7547035170427241168}
   - component: {fileID: 8353908955498774283}
   - component: {fileID: 2020205646663994835}
+  - component: {fileID: 3901475583253890163}
+  - component: {fileID: 8781898819487099004}
   - component: {fileID: 5263534747770235860}
   m_Layer: 6
   m_Name: Hero
@@ -126,6 +126,78 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8081f6cd5fa4bb3af5a3115c5221750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &7547035170427241168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788382148508199756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aad115aca74ce3c4891b3f6de0b4aae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _serializedExposedParameters: []
+  _boundGraphSerialization: '{"type":"NodeCanvas.BehaviourTrees.BehaviourTree","nodes":[{"_position":{"x":2130.0,"y":-469.0},"$type":"NodeCanvas.BehaviourTrees.Selector","$id":"0"},{"_position":{"x":791.0,"y":228.0},"$type":"NodeCanvas.BehaviourTrees.Selector","$id":"1"},{"_position":{"x":445.0,"y":416.0},"$type":"NodeCanvas.BehaviourTrees.Sequencer","$id":"2"},{"_condition":{"valueA":{"_name":"ArriveTarget","_targetVariableID":"e2e6f4c6-847c-4f20-9b56-9428cde181e4"},"valueB":{"_value":true},"$type":"NodeCanvas.Tasks.Conditions.CheckBoolean"},"_position":{"x":284.0,"y":529.0},"$type":"NodeCanvas.BehaviourTrees.ConditionNode","$id":"3"},{"_action":{"actions":[{"targetList":{"_value":[{"x":5.0},{"y":5.0},{"x":-5.0},{"y":-5.0}]},"saveAs":{"_name":"TargetPos","_targetVariableID":"ee2b1c31-e538-41d2-972a-79722de575df"},"$type":"NodeCanvas.Tasks.Actions.PickRandomListElement`1[[UnityEngine.Vector2,
+    UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},{"boolVariable":{"_name":"ArriveTarget","_targetVariableID":"e2e6f4c6-847c-4f20-9b56-9428cde181e4"},"setTo":0,"$type":"NodeCanvas.Tasks.Actions.SetBoolean"},{"method":{"_baseInfo":"Raccoon.Core.CharacterInput|SetTarget|System.Void","_paramsInfo":"UnityEngine.Vector2"},"parameters":[{"_type":"UnityEngine.Vector2","_name":"TargetPos","_targetVariableID":"ee2b1c31-e538-41d2-972a-79722de575df"}],"returnValue":{},"$type":"NodeCanvas.Tasks.Actions.ExecuteFunction_Multiplatform"}],"$type":"NodeCanvas.Framework.ActionList"},"_position":{"x":463.0,"y":531.0},"$type":"NodeCanvas.BehaviourTrees.ActionNode","$id":"4"},{"_position":{"x":1086.0,"y":422.0},"$type":"NodeCanvas.BehaviourTrees.Sequencer","$id":"5"},{"_condition":{"valueA":{"_name":"ArriveTarget","_targetVariableID":"e2e6f4c6-847c-4f20-9b56-9428cde181e4"},"valueB":{},"$type":"NodeCanvas.Tasks.Conditions.CheckBoolean"},"_position":{"x":781.0,"y":535.0},"$type":"NodeCanvas.BehaviourTrees.ConditionNode","$id":"6"},{"_action":{"method":{"_baseInfo":"Raccoon.Core.CharacterInput|UpdateMoveVec|System.Void","_paramsInfo":""},"parameters":[],"returnValue":{},"$type":"NodeCanvas.Tasks.Actions.ExecuteFunction_Multiplatform"},"_position":{"x":964.0,"y":536.0},"$type":"NodeCanvas.BehaviourTrees.ActionNode","$id":"7"},{"_condition":{"valueA":{"_name":"TargetDistance","_targetVariableID":"25cc4d48-08b5-4021-8f91-c70edc53dd24"},"valueB":{},"$type":"NodeCanvas.Tasks.Conditions.CheckFloat"},"_position":{"x":1123.0,"y":539.0},"$type":"NodeCanvas.BehaviourTrees.ConditionNode","$id":"8"},{"_action":{"boolVariable":{"_name":"ArriveTarget","_targetVariableID":"e2e6f4c6-847c-4f20-9b56-9428cde181e4"},"$type":"NodeCanvas.Tasks.Actions.SetBoolean"},"_position":{"x":1302.0,"y":541.0},"$type":"NodeCanvas.BehaviourTrees.ActionNode","$id":"9"}],"connections":[{"_sourceNode":{"$ref":"0"},"_targetNode":{"$ref":"1"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"1"},"_targetNode":{"$ref":"2"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"1"},"_targetNode":{"$ref":"5"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"2"},"_targetNode":{"$ref":"3"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"2"},"_targetNode":{"$ref":"4"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"5"},"_targetNode":{"$ref":"6"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"5"},"_targetNode":{"$ref":"7"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"5"},"_targetNode":{"$ref":"8"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"5"},"_targetNode":{"$ref":"9"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"}],"canvasGroups":[],"localBlackboard":{"_variables":{}},"derivedData":{"repeat":true,"$type":"NodeCanvas.BehaviourTrees.BehaviourTree+DerivedSerializationData"}}'
+  _boundGraphObjectReferences: []
+  _boundGraphSource:
+    _version: 3.3
+    _category: 
+    _comments: 
+    _translation: {x: -78, y: 481}
+    _zoomFactor: 1
+  _firstActivation: 0
+  _enableAction: 0
+  _disableAction: 0
+  _lockBoundGraphPrefabOverrides: 1
+  _preInitializeSubGraphs: 0
+  _updateMode: 3
+  _graph: {fileID: 0}
+  _blackboard: {fileID: 8353908955498774283}
+--- !u!114 &8353908955498774283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788382148508199756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b98a6db0b653f764eac834f85857a9dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _parentBlackboard: {fileID: 0}
+  _serializedBlackboard: '{"_variables":{"TargetPos":{"_name":"TargetPos","_id":"ee2b1c31-e538-41d2-972a-79722de575df","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
+    UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},"ArriveTarget":{"_name":"ArriveTarget","_id":"e2e6f4c6-847c-4f20-9b56-9428cde181e4","$type":"NodeCanvas.Framework.Variable`1[[System.Boolean,
+    mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]"},"TargetDistance":{"_propertyPath":"Raccoon.Core.CharacterInput.TargetDistance","_name":"TargetDistance","_id":"25cc4d48-08b5-4021-8f91-c70edc53dd24","$type":"NodeCanvas.Framework.Variable`1[[System.Single,
+    mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]"}}}'
+  _objectReferences: []
+  _serializedVariables:
+  - _json: '{"_name":"TargetPos","_id":"ee2b1c31-e538-41d2-972a-79722de575df","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
+      UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"}'
+    _references: []
+  - _json: '{"_name":"ArriveTarget","_id":"e2e6f4c6-847c-4f20-9b56-9428cde181e4","$type":"NodeCanvas.Framework.Variable`1[[System.Boolean,
+      mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]"}'
+    _references: []
+  - _json: '{"_propertyPath":"Raccoon.Core.CharacterInput.TargetDistance","_name":"TargetDistance","_id":"25cc4d48-08b5-4021-8f91-c70edc53dd24","$type":"NodeCanvas.Framework.Variable`1[[System.Single,
+      mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]"}'
+    _references: []
+--- !u!114 &2020205646663994835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788382148508199756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fe9b4f4f5b7493bb7610858b00f0764, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Move: {x: 0, y: 0}
+  Work: 0
 --- !u!114 &3901475583253890163
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,87 +227,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
   MoveSpeed: 1
---- !u!114 &7547035170427241168
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2788382148508199756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aad115aca74ce3c4891b3f6de0b4aae8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _serializedExposedParameters: []
-  _boundGraphSerialization: '{"type":"NodeCanvas.BehaviourTrees.BehaviourTree","nodes":[{"_position":{"x":756.0,"y":212.0},"$type":"NodeCanvas.BehaviourTrees.Selector","$id":"0"},{"_position":{"x":453.0,"y":417.0},"$type":"NodeCanvas.BehaviourTrees.Sequencer","$id":"1"},{"_condition":{"valueA":{"_name":"OnMove","_targetVariableID":"56254162-3243-4247-be61-62d48fa24fc6"},"valueB":{},"$type":"NodeCanvas.Tasks.Conditions.CheckBoolean"},"_position":{"x":276.0,"y":528.0},"$type":"NodeCanvas.BehaviourTrees.ConditionNode","$id":"2"},{"_action":{"actions":[{"targetList":{"_value":[{},{"x":3.0},{"y":3.0},{"x":-3.0},{"y":-3.0}]},"saveAs":{"_name":"TargetPos","_targetVariableID":"dfcd4f56-aff9-4515-b0fa-d6ffa6b3351c"},"$type":"NodeCanvas.Tasks.Actions.PickRandomListElement`1[[UnityEngine.Vector2,
-    UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},{"boolVariable":{"_name":"OnMove","_targetVariableID":"56254162-3243-4247-be61-62d48fa24fc6"},"$type":"NodeCanvas.Tasks.Actions.SetBoolean"}],"$type":"NodeCanvas.Framework.ActionList"},"_position":{"x":449.0,"y":532.0},"$type":"NodeCanvas.BehaviourTrees.ActionNode","$id":"3"},{"_position":{"x":1151.0,"y":426.0},"$type":"NodeCanvas.BehaviourTrees.Sequencer","$id":"4"},{"_condition":{"valueA":{"_name":"OnMove","_targetVariableID":"56254162-3243-4247-be61-62d48fa24fc6"},"valueB":{"_value":true},"$type":"NodeCanvas.Tasks.Conditions.CheckBoolean"},"_position":{"x":964.0,"y":537.0},"$type":"NodeCanvas.BehaviourTrees.ConditionNode","$id":"5"},{"_action":{"actions":[{"valueA":{"_name":"TargetPos","_targetVariableID":"dfcd4f56-aff9-4515-b0fa-d6ffa6b3351c"},"valueB":{"_name":"Position","_targetVariableID":"6aa7b3e4-eb4b-4fea-b058-6a5780da0357"},"valueC":{"_name":"MoveDir","_targetVariableID":"69ac5074-4b83-478d-a712-e8cb042ab88d"},"$type":"NodeCanvas.Tasks.Actions.SubtractVector2"},{"targetVector":{"_name":"MoveDir","_targetVariableID":"69ac5074-4b83-478d-a712-e8cb042ab88d"},"multiply":{"_value":1.0},"$type":"NodeCanvas.Tasks.Actions.NormalizeVector"},{"valueA":{"_name":"MoveVec","_targetVariableID":"7f3d7fc6-cd4e-4ee1-a99c-2d37f301e9ce"},"valueB":{"_name":"MoveDir","_targetVariableID":"69ac5074-4b83-478d-a712-e8cb042ab88d"},"$type":"NodeCanvas.Tasks.Actions.SetVariable`1[[UnityEngine.Vector2,
-    UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"}],"$type":"NodeCanvas.Framework.ActionList"},"_position":{"x":1124.0,"y":535.0},"$type":"NodeCanvas.BehaviourTrees.ActionNode","$id":"6"},{"_condition":{"vectorA":{"_name":"TargetPos","_targetVariableID":"dfcd4f56-aff9-4515-b0fa-d6ffa6b3351c"},"vectorB":{"_name":"Position","_targetVariableID":"6aa7b3e4-eb4b-4fea-b058-6a5780da0357"},"comparison":2,"distance":{"_value":0.2},"$type":"NodeCanvas.Tasks.Conditions.CheckVectorDistance"},"_position":{"x":1392.0,"y":536.0},"$type":"NodeCanvas.BehaviourTrees.ConditionNode","$id":"7"},{"_action":{"boolVariable":{"_name":"OnMove","_targetVariableID":"56254162-3243-4247-be61-62d48fa24fc6"},"setTo":0,"$type":"NodeCanvas.Tasks.Actions.SetBoolean"},"_position":{"x":1683.0,"y":540.0},"$type":"NodeCanvas.BehaviourTrees.ActionNode","$id":"8"}],"connections":[{"_sourceNode":{"$ref":"0"},"_targetNode":{"$ref":"1"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"0"},"_targetNode":{"$ref":"4"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"1"},"_targetNode":{"$ref":"2"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"1"},"_targetNode":{"$ref":"3"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"4"},"_targetNode":{"$ref":"5"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"4"},"_targetNode":{"$ref":"6"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"4"},"_targetNode":{"$ref":"7"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"},{"_sourceNode":{"$ref":"4"},"_targetNode":{"$ref":"8"},"$type":"NodeCanvas.BehaviourTrees.BTConnection"}],"canvasGroups":[],"localBlackboard":{"_variables":{}},"derivedData":{"repeat":true,"$type":"NodeCanvas.BehaviourTrees.BehaviourTree+DerivedSerializationData"}}'
-  _boundGraphObjectReferences: []
-  _boundGraphSource:
-    _version: 3.3
-    _category: 
-    _comments: 
-    _translation: {x: 0, y: 0}
-    _zoomFactor: 1
-  _firstActivation: 0
-  _enableAction: 0
-  _disableAction: 0
-  _lockBoundGraphPrefabOverrides: 1
-  _preInitializeSubGraphs: 0
-  _updateMode: 3
-  _graph: {fileID: 0}
-  _blackboard: {fileID: 8353908955498774283}
---- !u!114 &8353908955498774283
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2788382148508199756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b98a6db0b653f764eac834f85857a9dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _parentBlackboard: {fileID: 0}
-  _serializedBlackboard: '{"_variables":{"MoveVec":{"_propertyPath":"Raccoon.Core.CharacterInput.Move","_name":"MoveVec","_id":"7f3d7fc6-cd4e-4ee1-a99c-2d37f301e9ce","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
-    UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},"OnMove":{"_name":"OnMove","_id":"56254162-3243-4247-be61-62d48fa24fc6","$type":"NodeCanvas.Framework.Variable`1[[System.Boolean,
-    mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]"},"TargetPos":{"_name":"TargetPos","_id":"dfcd4f56-aff9-4515-b0fa-d6ffa6b3351c","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
-    UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},"Position":{"_propertyPath":"Raccoon.Core.Character.Position","_name":"Position","_id":"6aa7b3e4-eb4b-4fea-b058-6a5780da0357","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
-    UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"},"MoveDir":{"_name":"MoveDir","_id":"69ac5074-4b83-478d-a712-e8cb042ab88d","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
-    UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"}}}'
-  _objectReferences: []
-  _serializedVariables:
-  - _json: '{"_propertyPath":"Raccoon.Core.CharacterInput.Move","_name":"MoveVec","_id":"7f3d7fc6-cd4e-4ee1-a99c-2d37f301e9ce","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
-      UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"}'
-    _references: []
-  - _json: '{"_name":"OnMove","_id":"56254162-3243-4247-be61-62d48fa24fc6","$type":"NodeCanvas.Framework.Variable`1[[System.Boolean,
-      mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]"}'
-    _references: []
-  - _json: '{"_name":"TargetPos","_id":"dfcd4f56-aff9-4515-b0fa-d6ffa6b3351c","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
-      UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"}'
-    _references: []
-  - _json: '{"_propertyPath":"Raccoon.Core.Character.Position","_name":"Position","_id":"6aa7b3e4-eb4b-4fea-b058-6a5780da0357","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
-      UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"}'
-    _references: []
-  - _json: '{"_name":"MoveDir","_id":"69ac5074-4b83-478d-a712-e8cb042ab88d","$type":"NodeCanvas.Framework.Variable`1[[UnityEngine.Vector2,
-      UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]"}'
-    _references: []
---- !u!114 &2020205646663994835
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2788382148508199756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fe9b4f4f5b7493bb7610858b00f0764, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Move: {x: 0, y: 0}
-  Work: 0
 --- !u!114 &5263534747770235860
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -42,7 +42,7 @@ namespace Raccoon.Core
             _spriteRenderer.color = Color.green;
             WorkEnabled = true;
             CurrentWork = 0;
-            WorkState = WorkState.Idle;
+            SetState(WorkState.Idle);
         }
 
         public void OnDespawn()
@@ -59,7 +59,6 @@ namespace Raccoon.Core
 
             CurrentWork += val;
             CurrentWork = Mathf.Clamp(CurrentWork, 0, WorkAmount);
-            WorkState = WorkState.Process;
             if (CurrentWork == WorkAmount)
             {
                 WorkDone();
@@ -69,7 +68,12 @@ namespace Raccoon.Core
         private void WorkDone()
         {
             _spriteRenderer.color = Color.magenta;
-            WorkState = WorkState.Done;
+            SetState(WorkState.Done);
+        }
+
+        public void SetState(WorkState w)
+        {
+            WorkState = w;
         }
     }
 }

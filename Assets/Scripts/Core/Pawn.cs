@@ -49,6 +49,8 @@ namespace Raccoon.Core
                     SetInput(input);
                     break;
             }
+
+            InputManager.Owner = this;
         }
 
         public void SetModelFace(Vector3 face)
