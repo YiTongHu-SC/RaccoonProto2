@@ -21,6 +21,7 @@ namespace Raccoon.Singletons
         public int CoordScale = 1;
         public int CoordH = 10;
         public int CoordV = 10;
+        public float GrowInterval = 0.5f;
 
         public override void Init()
         {

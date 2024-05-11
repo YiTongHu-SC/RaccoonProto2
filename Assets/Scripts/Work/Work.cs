@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Lean.Pool;
 using MatrixTools;
 using UnityEngine;
@@ -21,10 +23,25 @@ namespace Raccoon.Core
         public int CurrentProgress { get; private set; }
         public InputManager OwnerInput { get; set; }
         public Int2Cell CurrentCell { get; private set; }
+        private List<WorkComponent> _workComponents;
+
+        public delegate void CallBack();
+
+        public CallBack OnWorkDone;
 
         private void Awake()
         {
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+            _workComponents = GetComponents<WorkComponent>().ToList();
+        }
+
+        private void Start()
+        {
+            foreach (var workComponent in _workComponents)
+            {
+                workComponent.SetOwner(this);
+                workComponent.Init();
+            }
         }
 
         public void SetPos()
@@ -48,6 +65,10 @@ namespace Raccoon.Core
             WorkEnabled = true;
             CurrentProgress = 0;
             SetState(WorkState.Idle);
+            foreach (var workComponent in _workComponents)
+            {
+                workComponent.ResetComponent();
+            }
         }
 
         public void OnDespawn()
@@ -74,11 +95,17 @@ namespace Raccoon.Core
         {
             _spriteRenderer.color = Color.magenta;
             SetState(WorkState.Done);
+            OnWorkDone.Invoke();
         }
 
         public void SetState(WorkState w)
         {
             WorkState = w;
+        }
+
+        public void DespawnSelf()
+        {
+            LeanPool.Despawn(this);
         }
     }
 }

@@ -26,6 +26,7 @@ namespace Raccoon.Core
 
         protected virtual void Awake()
         {
+            Debug.Log("Pawn Awake");
             _modelScale = Model.localScale;
             Controller = GetComponent<PawnController>();
             BehaviourTreeOwner = GetComponent<BehaviourTreeOwner>();
@@ -33,6 +34,7 @@ namespace Raccoon.Core
 
         private void Start()
         {
+            Debug.Log("Pawn Start");
             Controller.Init();
         }
 
@@ -84,6 +86,7 @@ namespace Raccoon.Core
 
         public virtual void OnSpawn()
         {
+            Debug.Log("Pawn OnSpawn");
             Init();
         }
 
