@@ -14,22 +14,27 @@ namespace Raccoon.Core
 
     public class Work : MonoBehaviour, IPoolable
     {
-        public int WorkAmount = 100;
+        public int WorkLoad = 100;
         private SpriteRenderer _spriteRenderer;
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
-        public int CurrentWork { get; private set; }
+        public int CurrentProgress { get; private set; }
+        public InputManager OwnerInput { get; set; }
+        public Int2Cell CurrentCell { get; private set; }
 
         private void Awake()
         {
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
 
-        public Int2Cell CurrentCell { get; private set; }
-
         public void SetPos()
         {
             transform.position = CurrentCell.Center;
+        }
+
+        public void SetInput(InputManager inputManager)
+        {
+            OwnerInput = inputManager;
         }
 
         public void SetCurrent(Int2Cell cell)
@@ -41,7 +46,7 @@ namespace Raccoon.Core
         {
             _spriteRenderer.color = Color.green;
             WorkEnabled = true;
-            CurrentWork = 0;
+            CurrentProgress = 0;
             SetState(WorkState.Idle);
         }
 
@@ -57,9 +62,9 @@ namespace Raccoon.Core
                 return;
             }
 
-            CurrentWork += val;
-            CurrentWork = Mathf.Clamp(CurrentWork, 0, WorkAmount);
-            if (CurrentWork == WorkAmount)
+            CurrentProgress += val;
+            CurrentProgress = Mathf.Clamp(CurrentProgress, 0, WorkLoad);
+            if (CurrentProgress == WorkLoad)
             {
                 WorkDone();
             }

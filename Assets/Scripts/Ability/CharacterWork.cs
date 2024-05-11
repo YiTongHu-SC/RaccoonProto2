@@ -17,9 +17,7 @@ namespace Raccoon.Ability
         {
             base.Init();
             IsWork = false;
-            IsCooldown = false;
-            _timer = 0;
-            OnWork = false;
+            ResetAbility();
         }
 
         public override void HandleInput()
@@ -84,6 +82,7 @@ namespace Raccoon.Ability
         public override void ResetAbility()
         {
             base.ResetAbility();
+            _timer = 0;
             IsCooldown = false;
             OnWork = false;
         }

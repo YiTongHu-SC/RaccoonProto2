@@ -1,12 +1,27 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
 {
+    public enum InputWorkStatus
+    {
+        None,
+        FindWork,
+        OnWork,
+        WorkDone
+    }
+
     public class CharacterInput : InputManager
     {
         private Vector2 _target;
+        public Vector2 WorkPos => CurrentWork.CurrentCell.Center;
         public float TargetDistance => (_target - Owner.Position).magnitude;
+
+        private void Awake()
+        {
+            InputWorkStatus = InputWorkStatus.None;
+        }
 
         public bool TryFindWork()
         {
@@ -18,6 +33,8 @@ namespace Raccoon.Core
                     {
                         CurrentWork = work;
                         CurrentWork.SetState(WorkState.Process);
+                        CurrentWork.SetInput(this);
+                        InputWorkStatus = InputWorkStatus.FindWork;
                         return true;
                     }
                 }
