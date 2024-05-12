@@ -13,13 +13,13 @@ namespace HexGrid
         {
             Corners = new[]
             {
-                new Vector3(0f, 0f, OUTER_RADIUS),
-                new Vector3(INNER_RADIUS, 0f, 0.5f * OUTER_RADIUS),
-                new Vector3(INNER_RADIUS, 0f, -0.5f * OUTER_RADIUS),
-                new Vector3(0f, 0f, -OUTER_RADIUS),
-                new Vector3(-INNER_RADIUS, 0f, -0.5f * OUTER_RADIUS),
-                new Vector3(-INNER_RADIUS, 0f, 0.5f * OUTER_RADIUS),
-                new Vector3(0f, 0f, OUTER_RADIUS)
+                new Vector3(0f, OUTER_RADIUS, 0),
+                new Vector3(INNER_RADIUS, 0.5f * OUTER_RADIUS, 0),
+                new Vector3(INNER_RADIUS, -0.5f * OUTER_RADIUS, 0),
+                new Vector3(0f, -OUTER_RADIUS, 0),
+                new Vector3(-INNER_RADIUS, -0.5f * OUTER_RADIUS, 0),
+                new Vector3(-INNER_RADIUS, 0.5f * OUTER_RADIUS, 0),
+                new Vector3(0f, OUTER_RADIUS, 0)
             };
         }
     }

@@ -6,7 +6,7 @@ namespace HexGrid
     [Serializable]
     public struct HexCoordinates
     {
-        [SerializeField] private int x, z;
+        [SerializeField] private int x, y;
         public Vector3 Position { get; set; }
 
         public Vector3Int PosInt3
@@ -19,30 +19,30 @@ namespace HexGrid
             get { return x; }
         }
 
-        public int Z
-        {
-            get { return z; }
-        }
-
         public int Y
         {
-            get { return -X - Z; }
+            get { return y; }
         }
 
-        public HexCoordinates(int x, int z)
+        public int Z
+        {
+            get { return -X - Y; }
+        }
+
+        public HexCoordinates(int x, int y)
         {
             this.x = x;
-            this.z = z;
+            this.y = y;
             Position = new Vector3(
-                (x + z * 0.5f) * (HexMetrics.INNER_RADIUS * 2f),
-                0,
-                z * (HexMetrics.OUTER_RADIUS * 1.5f)
+                (x + y * 0.5f) * (HexMetrics.INNER_RADIUS * 2f),
+                y * (HexMetrics.OUTER_RADIUS * 1.5f),
+                0
             );
         }
 
-        public static HexCoordinates FromOffsetCoordinates(int x, int z)
+        public static HexCoordinates FromOffsetCoordinates(int x, int y)
         {
-            return new HexCoordinates(x - z / 2, z);
+            return new HexCoordinates(x - y / 2, y);
         }
 
         public override string ToString()
@@ -58,31 +58,31 @@ namespace HexGrid
         public static HexCoordinates FromPosition(Vector3 position)
         {
             var x = position.x / (HexMetrics.INNER_RADIUS * 2f);
-            var y = -x;
-            var offset = position.z / (HexMetrics.OUTER_RADIUS * 3f);
+            var z = -x;
+            var offset = position.y / (HexMetrics.OUTER_RADIUS * 3f);
             x -= offset;
-            y -= offset;
+            z -= offset;
 
             var iX = Mathf.RoundToInt(x);
-            var iY = Mathf.RoundToInt(y);
-            var iZ = Mathf.RoundToInt(-x - y);
+            var iZ = Mathf.RoundToInt(z);
+            var iY = Mathf.RoundToInt(-x - z);
 
-            if (iX + iY + iZ == 0) return new HexCoordinates(iX, iZ);
+            if (iX + iY + iZ == 0) return new HexCoordinates(iX, iY);
 
             var dX = Mathf.Abs(x - iX);
-            var dY = Mathf.Abs(y - iY);
-            var dZ = Mathf.Abs(-x - y - iZ);
+            var dZ = Mathf.Abs(z - iZ);
+            var dY = Mathf.Abs(-x - z - iY);
 
-            if (dX > dY && dX > dZ)
+            if (dX > dZ && dX > dY)
             {
                 iX = -iY - iZ;
             }
-            else if (dZ > dY)
+            else if (dY > dZ)
             {
-                iZ = -iX - iY;
+                iY = -iX - iZ;
             }
 
-            return new HexCoordinates(iX, iZ);
+            return new HexCoordinates(iX, iY);
         }
     }
 }

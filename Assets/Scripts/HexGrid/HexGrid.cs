@@ -37,11 +37,11 @@ namespace HexGrid
         void Start()
         {
             _cells = new HexCell[4 * Height * Width];
-            for (int z = -Height, i = 0; z < Height; z++)
+            for (int y = -Height, i = 0; y < Height; y++)
             {
                 for (int x = -Width; x < Width; x++)
                 {
-                    CreateCell(x, z, i++);
+                    CreateCell(x, y, i++);
                 }
             }
 
@@ -76,18 +76,18 @@ namespace HexGrid
             // Debug.Log("touched at " + coordinates.ToString());
         }
 
-        private void CreateCell(int x, int z, int i)
+        private void CreateCell(int x, int y, int i)
         {
             var cell = LeanPool.Spawn(CellPrefab);
             cell.transform.SetParent(transform, false);
-            cell.Coordinates = HexCoordinates.FromOffsetCoordinates(x, z);
+            cell.Coordinates = HexCoordinates.FromOffsetCoordinates(x, y);
             cell.transform.localPosition = cell.Coordinates.Position;
             cell.Color = DefaultColor;
             _cells[i] = cell;
             // show cell label
             var label = LeanPool.Spawn(CellLabelPrefab, _gridCanvas.transform, false);
             label.rectTransform.anchoredPosition =
-            new Vector2(cell.Coordinates.Position.x, cell.Coordinates.Position.z);
+                new Vector2(cell.Coordinates.Position.x, cell.Coordinates.Position.y);
             label.text = cell.Coordinates.ToStringOnSeparateLines();
         }
     }
