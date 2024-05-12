@@ -95,7 +95,7 @@ namespace Raccoon.Core
         {
             _spriteRenderer.color = Color.magenta;
             SetState(WorkState.Done);
-            OnWorkDone.Invoke();
+            OnWorkDone?.Invoke();
         }
 
         public void SetState(WorkState w)
