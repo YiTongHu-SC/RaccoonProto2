@@ -1,4 +1,5 @@
-﻿using Lean.Pool;
+﻿using System;
+using Lean.Pool;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -24,16 +25,6 @@ namespace HexGrid
             _gridCanvas = GetComponentInChildren<Canvas>();
         }
 
-        private void OnEnable()
-        {
-            // GameEvent.Instance.MouseLeftPressEvent.OnEventRaised += HandleInput;
-        }
-
-        private void OnDisable()
-        {
-            // GameEvent.Instance.MouseLeftPressEvent.OnEventRaised -= HandleInput;
-        }
-
         void Start()
         {
             _cells = new HexCell[4 * Height * Width];
@@ -47,6 +38,14 @@ namespace HexGrid
 
             _hexMesh.Triangulate(_cells);
             _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
+        }
+
+        private void Update()
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                HandleInput();
+            }
         }
 
         private void HandleInput()
@@ -64,16 +63,21 @@ namespace HexGrid
             position = transform.InverseTransformPoint(position);
             HexCoordinates coordinates = HexCoordinates.FromPosition(position);
 
-            int index = Width + coordinates.X + 2 * (coordinates.Z + Height) * Width + coordinates.Z / 2;
             foreach (var cell in _cells)
             {
                 cell.Color = DefaultColor;
             }
 
+            int index = GetIndex(coordinates);
             _cells[index].Color = TouchedColor;
             _hexMesh.Triangulate(_cells);
 
-            // Debug.Log("touched at " + coordinates.ToString());
+            Debug.Log("touched at " + coordinates.ToString());
+        }
+
+        private int GetIndex(HexCoordinates coordinates)
+        {
+            return Width + coordinates.X + 2 * (coordinates.Y + Height) * Width + coordinates.Y / 2;
         }
 
         private void CreateCell(int x, int y, int i)
