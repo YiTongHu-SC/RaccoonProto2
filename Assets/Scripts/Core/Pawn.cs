@@ -2,6 +2,7 @@
 using Lean.Pool;
 using MatrixTools;
 using NodeCanvas.BehaviourTrees;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -104,9 +105,9 @@ namespace Raccoon.Core
             Controller.FixedTick(deltaTime);
         }
 
-        public Vector2Int GetCurrentCoord()
+        public HexCoordinates GetCurrentCoord()
         {
-            return Int2Coordinate.Vector2ToCoord(Position);
+            return HexCoordinates.FromPosition(Position);
         }
     }
 }

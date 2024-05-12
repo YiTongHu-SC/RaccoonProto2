@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace HexGrid
+namespace Raccoon.Grid
 {
     public static class HexMetrics
     {

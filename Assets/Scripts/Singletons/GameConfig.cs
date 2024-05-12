@@ -19,8 +19,8 @@ namespace Raccoon.Singletons
         public Vector2 Offset;
         public float HoldScale = 2.0f;
         public int CoordScale = 1;
+        public int CoordW = 10;
         public int CoordH = 10;
-        public int CoordV = 10;
         public float GrowInterval = 0.5f;
 
         public override void Init()

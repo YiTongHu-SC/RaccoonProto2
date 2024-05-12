@@ -5,6 +5,7 @@ using Matrix.Tools;
 using MatrixTools;
 using Raccoon.Core;
 using UnityEngine;
+using Raccoon.Grid;
 
 namespace Raccoon.Singletons
 {
@@ -14,7 +15,8 @@ namespace Raccoon.Singletons
         private Character HeroGo { get; set; }
         public InputManager InputManager { get; set; }
         public List<Pawn> Pawns { get; set; }
-        public GameCoord GameCoord { get; private set; }
+        public GridWorkManager GridWorkManager { get; private set; }
+        public HexGrid GameGrid { get; private set; }
         public WorkShow WorkShowGo { get; private set; }
         public Work WorkGo { get; private set; }
         public Transform WorldSocket { get; set; }
@@ -23,9 +25,7 @@ namespace Raccoon.Singletons
         {
             LoadData();
             Pawns = new List<Pawn>();
-            GameCoord = new GameCoord(GameConfig.Instance.CoordScale);
-            GameCoord.InitCells(GameConfig.Instance.CoordH, GameConfig.Instance.CoordV);
-            Int2Coordinate.SetScale(GameConfig.Instance.CoordScale, GameConfig.Instance.CoordH, GameConfig.Instance.CoordV);
+            GridWorkManager = new GridWorkManager();
         }
 
         private void LoadData()
@@ -62,6 +62,12 @@ namespace Raccoon.Singletons
         {
             var work = LeanPool.Spawn(WorkGo, WorldSocket);
             return work;
+        }
+
+        public void SetGameGrid(HexGrid hexGrid)
+        {
+            GameGrid = hexGrid;
+            GridWorkManager.Init();
         }
     }
 }

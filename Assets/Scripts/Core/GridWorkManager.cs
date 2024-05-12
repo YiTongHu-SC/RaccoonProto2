@@ -1,0 +1,78 @@
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using MatrixTools;
+using Raccoon.Grid;
+using Raccoon.Singletons;
+using UnityEngine;
+
+namespace Raccoon.Core
+{
+    public class CellWork
+    {
+        public HexCell HoldCell;
+        public Work CurrentWork;
+        public bool HasWork { get; private set; }
+
+        public void SetWork(Work work)
+        {
+            work.SetCurrent(HoldCell);
+            CurrentWork = work;
+            HasWork = true;
+        }
+    }
+
+    public class GridWorkManager
+    {
+        public Dictionary<HexCell, CellWork> CellWorks;
+
+        public GridWorkManager()
+        {
+            CellWorks = new Dictionary<HexCell, CellWork>();
+        }
+
+        public void Init()
+        {
+            foreach (var cell in GameData.Instance.GameGrid.Cells)
+            {
+                CellWorks.Add(cell, new CellWork() { HoldCell = cell });
+            }
+        }
+
+        public void RemoveWork(Work work)
+        {
+        }
+
+        public bool TryGetWorks(HexCoordinates coord, out Work current)
+        {
+            var cell = GameData.Instance.GameGrid.GetCell(coord);
+            if (CellWorks.ContainsKey(cell) && CellWorks[cell].HasWork)
+            {
+                current = CellWorks[cell].CurrentWork;
+                return true;
+            }
+
+            current = null;
+            return false;
+        }
+
+        public void TrySetWork(HexCoordinates coord)
+        {
+            var cell = GameData.Instance.GameGrid.GetCell(coord);
+            if (CellWorks.ContainsKey(cell))
+            {
+                if (!CellWorks[cell].HasWork)
+                {
+                    var work = GameData.Instance.SpawnWork();
+                    CellWorks[cell].SetWork(work);
+                }
+            }
+            else
+            {
+                var work = GameData.Instance.SpawnWork();
+                CellWorks.Add(cell, new CellWork());
+                CellWorks[cell].SetWork(work);
+            }
+        }
+    }
+}

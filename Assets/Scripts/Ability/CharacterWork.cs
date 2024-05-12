@@ -70,12 +70,9 @@ namespace Raccoon.Ability
         {
             IsCooldown = true;
             var coord = Owner.GetCurrentCoord();
-            if (GameData.Instance.GameCoord.TryGetWorks(coord, out var works))
+            if (GameData.Instance.GridWorkManager.TryGetWorks(coord, out var work))
             {
-                foreach (var work in works)
-                {
-                    work.DoWork(WorkForce);
-                }
+                work.DoWork(WorkForce);
             }
         }
 

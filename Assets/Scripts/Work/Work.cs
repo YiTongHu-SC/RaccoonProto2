@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
 using MatrixTools;
+using Raccoon.Grid;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -16,13 +17,14 @@ namespace Raccoon.Core
 
     public class Work : MonoBehaviour, IPoolable
     {
+        public bool Occupy = true;
         public int WorkLoad = 100;
         private SpriteRenderer _spriteRenderer;
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
         public int CurrentProgress { get; private set; }
         public InputManager OwnerInput { get; set; }
-        public Int2Cell CurrentCell { get; private set; }
+        public HexCell CurrentCell { get; private set; }
         private List<WorkComponent> _workComponents;
 
         public delegate void CallBack();
@@ -44,9 +46,9 @@ namespace Raccoon.Core
             }
         }
 
-        public void SetPos()
+        private void SetPos()
         {
-            transform.position = CurrentCell.Center;
+            transform.position = CurrentCell.Coordinates.Position;
         }
 
         public void SetInput(InputManager inputManager)
@@ -54,9 +56,10 @@ namespace Raccoon.Core
             OwnerInput = inputManager;
         }
 
-        public void SetCurrent(Int2Cell cell)
+        public void SetCurrent(HexCell cell)
         {
             CurrentCell = cell;
+            SetPos();
         }
 
         public void OnSpawn()

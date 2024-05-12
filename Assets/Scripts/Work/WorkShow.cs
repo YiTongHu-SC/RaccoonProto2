@@ -1,5 +1,6 @@
 ﻿using Lean.Pool;
 using MatrixTools;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -7,11 +8,6 @@ namespace Raccoon.Core
 {
     public class WorkShow : MonoBehaviour, IPoolable
     {
-        public void SetCell(Int2Cell cell)
-        {
-            transform.position = cell.Center;
-        }
-
         public void OnSpawn()
         {
         }
@@ -23,19 +19,17 @@ namespace Raccoon.Core
         private void Update()
         {
             var pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            var coord = Int2Coordinate.Vector2ToCoord(pos);
-            var cell = GameData.Instance.GameCoord.GetCell(coord);
-            SetCell(cell);
+            HexCoordinates coordinates = HexCoordinates.FromPosition(pos);
+            UpdateShow(coordinates);
             if (Input.GetMouseButtonDown(0))
             {
-                if (GameData.Instance.GameCoord.CheckValid(cell))
-                {
-                    var work = GameData.Instance.SpawnWork();
-                    work.SetCurrent(cell);
-                    work.SetPos();
-                    GameData.Instance.GameCoord.AddWork(work);
-                }
+                GameData.Instance.GridWorkManager.TrySetWork(coordinates);
             }
+        }
+
+        private void UpdateShow(HexCoordinates coordinates)
+        {
+            transform.position = coordinates.Position;
         }
     }
 }

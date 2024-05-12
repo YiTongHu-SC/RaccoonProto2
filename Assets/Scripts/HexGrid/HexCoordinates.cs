@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace HexGrid
+namespace Raccoon.Grid
 {
     [Serializable]
     public struct HexCoordinates
