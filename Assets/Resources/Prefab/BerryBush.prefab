@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7252437696850683618}
   - component: {fileID: 3531874904594060114}
   - component: {fileID: 98801884742329128}
+  - component: {fileID: 5211850547775112489}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -77,7 +78,7 @@ SpriteRenderer:
   m_SortingLayerID: 2078880245
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 4077246109159988655, guid: 24792cfac5970744c878f975556c1560, type: 3}
+  m_Sprite: {fileID: 6951661590223633072, guid: 24792cfac5970744c878f975556c1560, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -126,6 +127,20 @@ MonoBehaviour:
   normalStrength: 5
   normalSmoothing: 1
   computingNormal: 0
+--- !u!114 &5211850547775112489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2003630340344560089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1625263d85e5d554284989eb9052e863, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  updateEveryFrame: 1
+  useMaterialInstanceIfPossible: 1
 --- !u!1 &6948387460050985647
 GameObject:
   m_ObjectHideFlags: 0
@@ -189,4 +204,4 @@ MonoBehaviour:
   GrowSpeed: 1
   SeedVal: 3
   GrowVal: 10
-  HarvestVal: 5
+  HarvestVal: 20
