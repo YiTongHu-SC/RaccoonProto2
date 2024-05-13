@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5877333743907234845}
   - component: {fileID: 7252437696850683618}
   - component: {fileID: 3531874904594060114}
+  - component: {fileID: 98801884742329128}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -55,7 +56,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 90f22831b79b443499143aae28d32c56, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -73,11 +74,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 1393784331
-  m_SortingLayer: 1
-  m_SortingOrder: 10
-  m_Sprite: {fileID: 6951661590223633072, guid: 24792cfac5970744c878f975556c1560, type: 3}
-  m_Color: {r: 1, g: 0.8021962, b: 0.4009434, a: 1}
+  m_SortingLayerID: 2078880245
+  m_SortingLayer: 2
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 4077246109159988655, guid: 24792cfac5970744c878f975556c1560, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -86,7 +87,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!95 &3531874904594060114
 Animator:
   serializedVersion: 7
@@ -97,7 +98,7 @@ Animator:
   m_GameObject: {fileID: 2003630340344560089}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cddac536a47df7b40adb2a57005afcd3, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -109,6 +110,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &98801884742329128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2003630340344560089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee158225ee1e59f4791627785501d950, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shaderTypes: 0
+  normalStrength: 5
+  normalSmoothing: 1
+  computingNormal: 0
 --- !u!1 &6948387460050985647
 GameObject:
   m_ObjectHideFlags: 0
@@ -119,6 +136,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2949729493374708028}
   - component: {fileID: -121764377449086912}
+  - component: {fileID: 4971863182651761517}
   m_Layer: 0
   m_Name: BerryBush
   m_TagString: Untagged
@@ -156,3 +174,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Occupy: 1
   WorkLoad: 100
+--- !u!114 &4971863182651761517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6948387460050985647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c30d11e8d14426487709c33875a720e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GrowSpeed: 1
+  SeedVal: 3
+  GrowVal: 10
+  HarvestVal: 5

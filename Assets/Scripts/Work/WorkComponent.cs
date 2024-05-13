@@ -18,5 +18,9 @@ namespace Raccoon.Core
         public virtual void ResetComponent()
         {
         }
+
+        public virtual void FixedTick(float deltaTime)
+        {
+        }
     }
 }

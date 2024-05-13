@@ -69,5 +69,11 @@ namespace Raccoon.Singletons
             GameGrid = hexGrid;
             GridWorkManager.Init();
         }
+
+        public Work SpawnWork(Work workGo)
+        {
+            var work = LeanPool.Spawn(workGo, WorldSocket);
+            return work;
+        }
     }
 }

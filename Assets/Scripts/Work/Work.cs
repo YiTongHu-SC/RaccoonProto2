@@ -19,7 +19,6 @@ namespace Raccoon.Core
     {
         public bool Occupy = true;
         public int WorkLoad = 100;
-        private SpriteRenderer _spriteRenderer;
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
         public int CurrentProgress { get; private set; }
@@ -33,15 +32,17 @@ namespace Raccoon.Core
 
         private void Awake()
         {
-            _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             _workComponents = GetComponents<WorkComponent>().ToList();
+            foreach (var workComponent in _workComponents)
+            {
+                workComponent.SetOwner(this);
+            }
         }
 
         private void Start()
         {
             foreach (var workComponent in _workComponents)
             {
-                workComponent.SetOwner(this);
                 workComponent.Init();
             }
         }
@@ -56,7 +57,7 @@ namespace Raccoon.Core
             OwnerInput = inputManager;
         }
 
-        public void SetCurrent(HexCell cell)
+        public void SetCurrentCell(HexCell cell)
         {
             CurrentCell = cell;
             SetPos();
@@ -64,7 +65,6 @@ namespace Raccoon.Core
 
         public void OnSpawn()
         {
-            _spriteRenderer.color = Color.green;
             WorkEnabled = true;
             CurrentProgress = 0;
             SetState(WorkState.Idle);
@@ -96,7 +96,6 @@ namespace Raccoon.Core
 
         private void WorkDone()
         {
-            _spriteRenderer.color = Color.magenta;
             SetState(WorkState.Done);
             OnWorkDone?.Invoke();
         }
@@ -109,6 +108,14 @@ namespace Raccoon.Core
         public void DespawnSelf()
         {
             LeanPool.Despawn(this);
+        }
+
+        private void FixedUpdate()
+        {
+            foreach (var workComponent in _workComponents)
+            {
+                workComponent.FixedTick(Time.fixedDeltaTime);
+            }
         }
     }
 }

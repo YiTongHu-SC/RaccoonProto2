@@ -16,7 +16,7 @@ namespace Raccoon.Core
 
         public void SetWork(Work work)
         {
-            work.SetCurrent(HoldCell);
+            work.SetCurrentCell(HoldCell);
             CurrentWork = work;
             HasWork = true;
         }
@@ -56,20 +56,20 @@ namespace Raccoon.Core
             return false;
         }
 
-        public void TrySetWork(HexCoordinates coord)
+        public void TrySetWork(HexCoordinates coord,Work workGo)
         {
             var cell = GameData.Instance.GameGrid.GetCell(coord);
             if (CellWorks.ContainsKey(cell))
             {
                 if (!CellWorks[cell].HasWork)
                 {
-                    var work = GameData.Instance.SpawnWork();
+                    var work = GameData.Instance.SpawnWork(workGo);
                     CellWorks[cell].SetWork(work);
                 }
             }
             else
             {
-                var work = GameData.Instance.SpawnWork();
+                var work = GameData.Instance.SpawnWork(workGo);
                 CellWorks.Add(cell, new CellWork());
                 CellWorks[cell].SetWork(work);
             }

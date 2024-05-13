@@ -1,23 +1,36 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
 {
     public enum PlantStatus
     {
-        Seed,
+        Idle,
         Grow,
-        Ripe,
-        Done
+        Mature,
+        Harvest
     }
 
     public class Plantable : WorkComponent
     {
         public float GrowSpeed;
-        public float SeedTime;
-        public float GrowTime;
+        public float SeedVal;
+        public float GrowVal;
+        public float HarvestVal;
+
         public PlantStatus PlantState { get; set; }
         private float Progress { get; set; }
+        private Animator _animator;
+        private static readonly int Grow = Animator.StringToHash("Grow");
+        private static readonly int StartGrow = Animator.StringToHash("StartGrow");
+        private static readonly int StartHarvest = Animator.StringToHash("StartHarvest");
+        private static readonly int EndHarvest = Animator.StringToHash("EndHarvest");
+
+        private void Awake()
+        {
+            _animator = GetComponentInChildren<Animator>();
+        }
 
         public override void SetOwner(Work owner)
         {
@@ -28,43 +41,61 @@ namespace Raccoon.Core
         public override void ResetComponent()
         {
             base.ResetComponent();
-            SetState(PlantStatus.Seed);
+            SetState(PlantStatus.Idle);
+            Owner.SetState(WorkState.Done);
+            _animator.SetFloat(Grow, 0);
         }
 
-        public void FixedTick(float deltaTime)
+        public override void FixedTick(float deltaTime)
         {
+            base.FixedTick(deltaTime);
             switch (PlantState)
             {
-                case PlantStatus.Seed:
+                case PlantStatus.Idle:
                     Progress += deltaTime * GrowSpeed;
-                    if (Progress > SeedTime)
+                    if (Progress > SeedVal)
                     {
-                        PlantState = PlantStatus.Grow;
-                        Progress = 0;
+                        SetState(PlantStatus.Grow);
                     }
 
                     break;
                 case PlantStatus.Grow:
                     Progress += deltaTime * GrowSpeed;
-                    if (Progress > GrowTime)
+                    if (Progress > GrowVal)
                     {
-                        PlantState = PlantStatus.Ripe;
+                        SetState(PlantStatus.Mature);
+                    }
+
+                    break;
+                case PlantStatus.Mature:
+                    Progress += deltaTime * GrowSpeed;
+                    if (Progress > HarvestVal)
+                    {
+                        SetState(PlantStatus.Harvest);
                     }
 
                     break;
             }
         }
 
+
         private void SetState(PlantStatus status)
         {
             PlantState = status;
             switch (status)
             {
-                case PlantStatus.Seed:
-                case PlantStatus.Grow:
+                case PlantStatus.Idle:
                     Progress = 0;
                     break;
-                case PlantStatus.Ripe:
+                case PlantStatus.Grow:
+                    _animator.SetTrigger(StartGrow);
+                    Progress = 0;
+                    break;
+                case PlantStatus.Mature:
+                    Progress = 0;
+                    break;
+                case PlantStatus.Harvest:
+                    _animator.SetTrigger(StartHarvest);
                     Owner.SetState(WorkState.Idle);
                     break;
             }
@@ -73,7 +104,19 @@ namespace Raccoon.Core
         private void OnWorkDone()
         {
             Debug.Log("OnWorkDone");
-            Owner.DespawnSelf();
+            _animator.SetTrigger(EndHarvest);
+            SetState(PlantStatus.Mature);
+        }
+
+        private void Update()
+        {
+            switch (PlantState)
+            {
+                case PlantStatus.Grow:
+                    var grow = Progress / GrowVal;
+                    _animator.SetFloat(Grow, grow);
+                    break;
+            }
         }
     }
 }

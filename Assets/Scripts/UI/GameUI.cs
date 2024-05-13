@@ -41,11 +41,12 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void SetBuildingActive(bool active)
+        public void SetBuildingActive(WorkUI workUI, bool active)
         {
             if (active && !_buildingActive)
             {
                 _workShow = LeanPool.Spawn(GameData.Instance.WorkShowGo);
+                _workShow.SetWork(workUI.WorkGameGo);
                 _buildingActive = true;
             }
             else if (!active && _buildingActive)

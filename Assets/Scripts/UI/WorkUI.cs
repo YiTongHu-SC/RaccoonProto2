@@ -6,7 +6,7 @@ namespace UI
 {
     public class WorkUI : MonoBehaviour
     {
-        [SerializeField] private Work WorkGameGo;
+        [SerializeField] public Work WorkGameGo;
 
         private GameUI _gameUI;
 
@@ -17,7 +17,7 @@ namespace UI
 
         public void Choose()
         {
-            _gameUI.SetBuildingActive(true);
+            _gameUI.SetBuildingActive(this, true);
         }
     }
 }

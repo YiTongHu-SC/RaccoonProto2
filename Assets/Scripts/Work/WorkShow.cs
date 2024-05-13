@@ -8,6 +8,8 @@ namespace Raccoon.Core
 {
     public class WorkShow : MonoBehaviour, IPoolable
     {
+        public Work CurrentWorkGo { get; private set; }
+
         public void OnSpawn()
         {
         }
@@ -23,13 +25,18 @@ namespace Raccoon.Core
             UpdateShow(coordinates);
             if (Input.GetMouseButtonDown(0))
             {
-                GameData.Instance.GridWorkManager.TrySetWork(coordinates);
+                GameData.Instance.GridWorkManager.TrySetWork(coordinates, CurrentWorkGo);
             }
         }
 
         private void UpdateShow(HexCoordinates coordinates)
         {
             transform.position = coordinates.Position;
+        }
+
+        public void SetWork(Work work)
+        {
+            CurrentWorkGo = work;
         }
     }
 }
