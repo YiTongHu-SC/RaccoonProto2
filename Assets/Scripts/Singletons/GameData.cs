@@ -20,12 +20,15 @@ namespace Raccoon.Singletons
         public WorkShow WorkShowGo { get; private set; }
         public Work WorkGo { get; private set; }
         public Transform WorldSocket { get; set; }
+        public ItemDataManager ItemDataManager { get; private set; }
 
         public override void Init()
         {
             LoadData();
             Pawns = new List<Pawn>();
             GridWorkManager = new GridWorkManager();
+            ItemDataManager = new ItemDataManager();
+            ItemDataManager.Init();
         }
 
         private void LoadData()
@@ -74,6 +77,21 @@ namespace Raccoon.Singletons
         {
             var work = LeanPool.Spawn(workGo, WorldSocket);
             return work;
+        }
+
+        public void GetRandomItem()
+        {
+            var r = Random.value;
+            foreach (var itemId in ItemDataManager.ItemIDs)
+            {
+                if (r < ItemDataManager.ItemWeights[itemId])
+                {
+                    Debug.Log($"GetRandomItem: {itemId}");
+                    return;
+                }
+            }
+
+            Debug.Log($"GetRandomItem: {ItemDataManager.ItemIDs[-1]}");
         }
     }
 }
