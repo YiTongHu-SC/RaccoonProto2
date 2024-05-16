@@ -10,7 +10,8 @@ namespace Raccoon.Core
     {
         public int ItemID;
         public string Name;
-        public string Sprite;
+        public string SpritePath;
+        public string GameObjectPath;
         public string Description;
         public float Weight;
     }
@@ -20,6 +21,7 @@ namespace Raccoon.Core
         public List<int> ItemIDs { get; set; }
         private readonly Dictionary<int, ItemData> _itemDataDict;
         private readonly Dictionary<int, Sprite> _itemSpriteDict;
+        private readonly Dictionary<int, GameObject> _itemGo;
         private readonly Dictionary<int, float> _itemWeights;
         public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
         public Dictionary<int, float> ItemWeights => _itemWeights;
@@ -29,6 +31,7 @@ namespace Raccoon.Core
             _itemSpriteDict = new Dictionary<int, Sprite>();
             _itemDataDict = new Dictionary<int, ItemData>();
             _itemWeights = new Dictionary<int, float>();
+            _itemGo = new Dictionary<int, GameObject>();
             ItemIDs = new List<int>();
         }
 
@@ -40,8 +43,10 @@ namespace Raccoon.Core
             foreach (var itemData in itemDataList)
             {
                 _itemDataDict.Add(itemData.ItemID, itemData);
-                var sp = Resources.Load<Sprite>(itemData.Sprite);
+                var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 _itemSpriteDict.Add(itemData.ItemID, sp);
+                var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
+                _itemGo.Add(itemData.ItemID, itemGo);
             }
 
             ItemIDs = _itemDataDict.Keys.ToList();
@@ -67,6 +72,11 @@ namespace Raccoon.Core
         public Sprite GetSprite(int itemID)
         {
             return _itemSpriteDict[itemID];
+        }
+
+        public GameObject GetItemGo(int itemID)
+        {
+            return _itemGo[itemID];
         }
     }
 }

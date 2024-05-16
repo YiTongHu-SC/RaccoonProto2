@@ -41,7 +41,7 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void SetBuildingActive(WorkUI workUI, bool active)
+        public void SetBuildingActive(ItemIcon workUI, bool active)
         {
             if (active && !_buildingActive)
             {

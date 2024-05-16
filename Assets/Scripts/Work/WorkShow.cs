@@ -34,6 +34,11 @@ namespace Raccoon.Core
             transform.position = coordinates.Position;
         }
 
+        public void SetWork(GameObject work)
+        {
+            CurrentWorkGo = work.GetComponent<Work>();
+        }
+
         public void SetWork(Work work)
         {
             CurrentWorkGo = work;
