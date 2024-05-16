@@ -23,6 +23,7 @@ namespace Raccoon.Singletons
         public Transform WorldSocket { get; set; }
         public ItemDataManager ItemDataManager { get; private set; }
         public ItemIcon ItemIconGo { get; private set; }
+        public Dictionary<int, int> AllItemNum { get; private set; }
 
         public override void Init()
         {
@@ -31,6 +32,11 @@ namespace Raccoon.Singletons
             GridWorkManager = new GridWorkManager();
             ItemDataManager = new ItemDataManager();
             ItemDataManager.Init();
+            AllItemNum = new Dictionary<int, int>();
+            foreach (var itemID in ItemDataManager.ItemIDs)
+            {
+                AllItemNum.Add(itemID, 0);
+            }
         }
 
         private void LoadData()
@@ -90,11 +96,13 @@ namespace Raccoon.Singletons
                 if (r < ItemDataManager.ItemWeights[itemId])
                 {
                     Debug.Log($"GetRandomItem: {itemId}");
+                    AllItemNum[itemId] += 1;
                     return;
                 }
             }
 
             Debug.Log($"GetRandomItem: {ItemDataManager.ItemIDs[-1]}");
+            AllItemNum[ItemDataManager.ItemIDs[-1]] += 1;
         }
 
         public ItemIcon SpawnItemIcon(Transform socket)
