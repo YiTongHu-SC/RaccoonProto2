@@ -132,10 +132,11 @@ namespace Raccoon.Core
             public override void Reason(float deltaTime = 0)
             {
                 _timer += deltaTime;
-                if (_timer > _timeThreshold)
-                {
-                    Context.StateMachine.PerformTransition(GameTransition.Pause);
-                }
+                // TODO: 切状态
+                // if (_timer > _timeThreshold)
+                // {
+                //     Context.StateMachine.PerformTransition(GameTransition.Pause);
+                // }
             }
 
             public override void Act(float deltaTime = 0)
