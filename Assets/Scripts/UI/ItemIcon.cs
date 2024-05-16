@@ -47,7 +47,7 @@ namespace UI
 
         public void OnChooseItem()
         {
-            _gameUI.SetBuildingActive(this, true);
+            _gameUI.BuildingActive(this);
         }
     }
 }

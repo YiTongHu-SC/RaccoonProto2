@@ -41,18 +41,30 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void SetBuildingActive(ItemIcon workUI, bool active)
+        public void BuildingActive(ItemIcon workUI)
         {
-            if (active && !_buildingActive)
+            if (!_buildingActive)
             {
                 _workShow = LeanPool.Spawn(GameData.Instance.WorkShowGo);
                 _workShow.SetWork(workUI.WorkGameGo);
                 _buildingActive = true;
             }
-            else if (!active && _buildingActive)
+        }
+
+        private void CloseBuildingActive()
+        {
+            if (_buildingActive)
             {
-                LeanPool.Despawn(_workShow);
                 _buildingActive = false;
+                LeanPool.Despawn(_workShow);
+            }
+        }
+
+        private void Update()
+        {
+            if (Input.GetMouseButtonDown(1))
+            {
+                CloseBuildingActive();
             }
         }
     }
