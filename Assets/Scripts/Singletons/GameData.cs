@@ -6,6 +6,7 @@ using MatrixTools;
 using Raccoon.Core;
 using UnityEngine;
 using Raccoon.Grid;
+using UI;
 
 namespace Raccoon.Singletons
 {
@@ -21,6 +22,7 @@ namespace Raccoon.Singletons
         public Work WorkGo { get; private set; }
         public Transform WorldSocket { get; set; }
         public ItemDataManager ItemDataManager { get; private set; }
+        public ItemIcon ItemIconGo { get; private set; }
 
         public override void Init()
         {
@@ -36,6 +38,7 @@ namespace Raccoon.Singletons
             HeroGo = Resources.Load<Character>("Prefab/Hero");
             WorkShowGo = Resources.Load<WorkShow>("Prefab/WorkShow");
             WorkGo = Resources.Load<Work>("Prefab/Work");
+            ItemIconGo = Resources.Load<ItemIcon>("Prefab/ItemIcon");
         }
 
         public Character SpawnHero(Transform socket)
@@ -92,6 +95,11 @@ namespace Raccoon.Singletons
             }
 
             Debug.Log($"GetRandomItem: {ItemDataManager.ItemIDs[-1]}");
+        }
+
+        public ItemIcon SpawnItemIcon(Transform socket)
+        {
+            return LeanPool.Spawn(ItemIconGo, socket, false);
         }
     }
 }

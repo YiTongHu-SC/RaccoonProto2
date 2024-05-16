@@ -63,5 +63,10 @@ namespace Raccoon.Core
         {
             return ItemDataDict[itemId];
         }
+
+        public Sprite GetSprite(int itemID)
+        {
+            return _itemSpriteDict[itemID];
+        }
     }
 }

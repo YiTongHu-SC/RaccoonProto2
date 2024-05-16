@@ -8,6 +8,7 @@ namespace Raccoon.Grid
 {
     public class HexGrid : MonoBehaviour
     {
+        public bool ShowCellLabel;
         public Color DefaultColor = Color.white;
         public Color TouchedColor = Color.magenta;
         private LayerMask _backLayerMask;
@@ -29,18 +30,10 @@ namespace Raccoon.Grid
         {
             Width = GameConfig.Instance.CoordW;
             Height = GameConfig.Instance.CoordH;
-            Cells = new HexCell[4 * Height * Width];
-            for (int y = -Height, i = 0; y < Height; y++)
-            {
-                for (int x = -Width; x < Width; x++)
-                {
-                    CreateCell(x, y, i++);
-                }
-            }
-
-            _hexMesh.Triangulate(Cells);
+            InitCells();
             _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
             GameData.Instance.SetGameGrid(this);
+            _gridCanvas.gameObject.SetActive(ShowCellLabel);
         }
 
         private void InitCells()
@@ -105,11 +98,14 @@ namespace Raccoon.Grid
             cell.transform.localPosition = cell.Coordinates.Position;
             cell.Color = DefaultColor;
             Cells[i] = cell;
-            // show cell label
-            var label = LeanPool.Spawn(CellLabelPrefab, _gridCanvas.transform, false);
-            label.rectTransform.anchoredPosition =
-                new Vector2(cell.Coordinates.Position.x, cell.Coordinates.Position.y);
-            label.text = cell.Coordinates.ToStringOnSeparateLines();
+            if (ShowCellLabel)
+            {
+                // show cell label
+                var label = LeanPool.Spawn(CellLabelPrefab, _gridCanvas.transform, false);
+                label.rectTransform.anchoredPosition =
+                    new Vector2(cell.Coordinates.Position.x, cell.Coordinates.Position.y);
+                label.text = cell.Coordinates.ToStringOnSeparateLines();
+            }
         }
 
         public HexCell GetCell(HexCoordinates coordinates)
