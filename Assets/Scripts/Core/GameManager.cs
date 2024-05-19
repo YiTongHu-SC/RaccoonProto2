@@ -9,7 +9,8 @@ namespace Raccoon.Core
     {
         Init,
         Start,
-        Settle
+        Settle,
+        Idle
     }
 
     public enum GameTransition
@@ -42,16 +43,19 @@ namespace Raccoon.Core
         private void Start()
         {
             // StateMachine
+            var idle = new IdleState(GameState.Idle);
             var init = new InitState(GameState.Init);
             var start = new StartState(GameState.Start);
             var settle = new SettleState(GameState.Settle);
+            idle.AddTransition(GameTransition.Start, GameState.Init);
             init.AddTransition(GameTransition.Start, GameState.Start);
             start.AddTransition(GameTransition.Pause, GameState.Settle);
             settle.AddTransition(GameTransition.Next, GameState.Start);
+            StateMachine.AddState(idle);
             StateMachine.AddState(init);
             StateMachine.AddState(start);
             StateMachine.AddState(settle);
-            StateMachine.SetCurrent(GameState.Init);
+            StateMachine.SetCurrent(GameState.Idle);
         }
 
         private void Update()
@@ -84,9 +88,9 @@ namespace Raccoon.Core
             GameEvent.Instance.GameContinueEvent.EventRaised -= Continue;
         }
 
-        private class InitState : FsmState<GameManager, GameState, GameTransition>
+        private class IdleState : FsmState<GameManager, GameState, GameTransition>
         {
-            public InitState(GameState stateId) : base(stateId)
+            public IdleState(GameState stateId) : base(stateId)
             {
             }
 
@@ -103,11 +107,48 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
+                if (GameData.Instance.LoadDataSuccess)
+                {
+                    Context.StateMachine.PerformTransition(GameTransition.Start);
+                }
+            }
+
+            public override void Act(float deltaTime = 0)
+            {
+            }
+        }
+
+        private class InitState : FsmState<GameManager, GameState, GameTransition>
+        {
+            public InitState(GameState stateId) : base(stateId)
+            {
+            }
+
+            public override void Enter()
+            {
+                // 初始化游戏
+                Context.InitGrid();
+            }
+
+            public override void Exit()
+            {
+            }
+
+            public override void Reason(float deltaTime = 0)
+            {
                 Context.StateMachine.PerformTransition(GameTransition.Start);
             }
 
             public override void Act(float deltaTime = 0)
             {
+            }
+        }
+
+        private void InitGrid()
+        {
+            foreach (var cell in GameData.Instance.GridWorkManager.CellWorks.Keys)
+            {
+                
             }
         }
 

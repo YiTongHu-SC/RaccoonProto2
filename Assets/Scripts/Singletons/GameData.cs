@@ -26,9 +26,11 @@ namespace Raccoon.Singletons
         public Dictionary<int, int> AllItemNum { get; private set; }
         public HexShow HexShowGo { get; private set; }
         public GameManager GameManager { get; set; }
+        public bool LoadDataSuccess { get; set; }
 
         public override void Init()
         {
+            LoadDataSuccess = false;
             LoadData();
             Pawns = new List<Pawn>();
             GridWorkManager = new GridWorkManager();
@@ -90,6 +92,8 @@ namespace Raccoon.Singletons
                 GridWorkManager.CellWorks[cell].HexShow.SetHexState(HexCellState.Locked);
                 GridWorkManager.CellWorks[cell].HexShow.SetPosition(cell.Coordinates);
             }
+
+            LoadDataSuccess = true;
         }
 
         public Work SpawnWork(Work workGo)
