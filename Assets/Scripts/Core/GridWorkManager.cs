@@ -27,16 +27,23 @@ namespace Raccoon.Core
     {
         public Dictionary<HexCell, CellWork> CellWorks;
 
+        public HexCell OriginCell { get; private set; }
+
         public GridWorkManager()
         {
             CellWorks = new Dictionary<HexCell, CellWork>();
         }
+
 
         public void Init()
         {
             foreach (var cell in GameData.Instance.GameGrid.Cells)
             {
                 CellWorks.Add(cell, new CellWork() { HoldCell = cell });
+                if (HexMath.Length(cell.Coordinates) == 0)
+                {
+                    OriginCell = cell;
+                }
             }
         }
 

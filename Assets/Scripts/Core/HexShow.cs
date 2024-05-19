@@ -1,7 +1,6 @@
-﻿using System;
-using Lean.Pool;
+﻿using Lean.Pool;
 using Raccoon.Grid;
-using TMPro;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -27,6 +26,18 @@ namespace Raccoon.Core
         public void SetHexState(HexCellState hexCellState)
         {
             _hexCellState = hexCellState;
+            switch (hexCellState)
+            {
+                case HexCellState.UnLocked:
+                    _spriteRenderer.color = GameConfig.Instance.ColorUnLocked;
+                    break;
+                case HexCellState.Locked:
+                    _spriteRenderer.color = GameConfig.Instance.ColorLocked;
+                    break;
+                case HexCellState.UnLockAble:
+                    _spriteRenderer.color = GameConfig.Instance.ColorUnLockable;
+                    break;
+            }
         }
 
         public void SetPrice(int price)

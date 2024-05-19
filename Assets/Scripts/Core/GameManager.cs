@@ -1,5 +1,6 @@
 ﻿using System;
 using Matrix.Tools;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -148,7 +149,15 @@ namespace Raccoon.Core
         {
             foreach (var cell in GameData.Instance.GridWorkManager.CellWorks.Keys)
             {
-                
+                var dist = HexMath.Distance(cell.Coordinates, GameData.Instance.GridWorkManager.OriginCell.Coordinates);
+                if (dist <= GameConfig.Instance.InitCellRange)
+                {
+                    GameData.Instance.GridWorkManager.CellWorks[cell].HexShow.SetHexState(HexCellState.UnLocked);
+                }
+                else if (dist == GameConfig.Instance.InitCellRange + 1)
+                {
+                    GameData.Instance.GridWorkManager.CellWorks[cell].HexShow.SetHexState(HexCellState.UnLockAble);
+                }
             }
         }
 

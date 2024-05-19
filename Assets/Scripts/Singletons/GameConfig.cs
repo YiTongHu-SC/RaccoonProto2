@@ -22,6 +22,10 @@ namespace Raccoon.Singletons
         public int CoordW = 10;
         public int CoordH = 10;
         public float GrowInterval = 0.5f;
+        public Color ColorLocked;
+        public Color ColorUnLocked;
+        public Color ColorUnLockable;
+        public int InitCellRange = 3;
 
         public override void Init()
         {
