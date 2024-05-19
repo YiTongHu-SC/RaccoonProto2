@@ -10,6 +10,7 @@ namespace Raccoon.Core
 {
     public class CellWork
     {
+        public HexShow HexShow { get; set; }
         public HexCell HoldCell;
         public Work CurrentWork;
         public bool HasWork { get; private set; }
@@ -56,7 +57,7 @@ namespace Raccoon.Core
             return false;
         }
 
-        public void TrySetWork(HexCoordinates coord,Work workGo)
+        public void TrySetWork(HexCoordinates coord, Work workGo)
         {
             var cell = GameData.Instance.GameGrid.GetCell(coord);
             if (CellWorks.ContainsKey(cell))

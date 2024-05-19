@@ -24,6 +24,8 @@ namespace Raccoon.Singletons
         public ItemDataManager ItemDataManager { get; private set; }
         public ItemIcon ItemIconGo { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
+        public HexShow HexShowGo { get; private set; }
+        public GameManager GameManager { get; set; }
 
         public override void Init()
         {
@@ -45,6 +47,7 @@ namespace Raccoon.Singletons
             WorkShowGo = Resources.Load<WorkShow>("Prefab/WorkShow");
             WorkGo = Resources.Load<Work>("Prefab/Work");
             ItemIconGo = Resources.Load<ItemIcon>("Prefab/ItemIcon");
+            HexShowGo = Resources.Load<HexShow>("Prefab/HexShow");
         }
 
         public Character SpawnHero(Transform socket)
@@ -80,6 +83,13 @@ namespace Raccoon.Singletons
         {
             GameGrid = hexGrid;
             GridWorkManager.Init();
+
+            foreach (var cell in GridWorkManager.CellWorks.Keys)
+            {
+                GridWorkManager.CellWorks[cell].HexShow = SpawnHexShow();
+                GridWorkManager.CellWorks[cell].HexShow.SetHexState(HexCellState.Locked);
+                GridWorkManager.CellWorks[cell].HexShow.SetPosition(cell.Coordinates);
+            }
         }
 
         public Work SpawnWork(Work workGo)
@@ -108,6 +118,12 @@ namespace Raccoon.Singletons
         public ItemIcon SpawnItemIcon(Transform socket)
         {
             return LeanPool.Spawn(ItemIconGo, socket, false);
+        }
+
+        public HexShow SpawnHexShow()
+        {
+            var hexShow = LeanPool.Spawn(HexShowGo);
+            return hexShow;
         }
     }
 }

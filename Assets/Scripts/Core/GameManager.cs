@@ -36,6 +36,7 @@ namespace Raccoon.Core
             InputManager = GetComponent<InputManager>();
             HeroSocket = FindFirstObjectByType<SpawnSocket>();
             StateMachine = new StateMachine<GameManager, GameState, GameTransition>(this);
+            GameData.Instance.GameManager = this;
         }
 
         private void Start()
