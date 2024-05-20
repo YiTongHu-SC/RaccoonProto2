@@ -117,13 +117,13 @@ namespace Raccoon.Singletons
                 if (r < ItemDataManager.ItemWeights[itemId])
                 {
                     Debug.Log($"GetRandomItem: {itemId}");
-                    AllItemNum[itemId] += 1;
+                    AddItem(itemId, 1);
                     return;
                 }
             }
 
             Debug.Log($"GetRandomItem: {ItemDataManager.BuildingIDs[-1]}");
-            AllItemNum[ItemDataManager.BuildingIDs[-1]] += 1;
+            AddItem(ItemDataManager.BuildingIDs[-1], 1);
         }
 
         public BuildingItemIcon SpawnBuildingItemIcon(Transform socket)
@@ -140,6 +140,11 @@ namespace Raccoon.Singletons
         {
             var hexShow = LeanPool.Spawn(HexShowGo);
             return hexShow;
+        }
+
+        public void AddItem(int itemId, int num)
+        {
+            AllItemNum[itemId] += 1;
         }
     }
 }
