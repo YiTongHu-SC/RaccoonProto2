@@ -8,12 +8,12 @@ namespace UI
     public class ItemResUI : MonoBehaviour
     {
         [SerializeField] private Transform Socket;
-        private List<ItemIcon> _itemIcons;
+        private List<BuildingItemIcon> _itemIcons;
         private GameUI _gameUI;
 
         private void Awake()
         {
-            _itemIcons = new List<ItemIcon>();
+            _itemIcons = new List<BuildingItemIcon>();
             _gameUI = GetComponentInParent<GameUI>();
         }
 
@@ -26,7 +26,7 @@ namespace UI
         {
             foreach (var itemID in GameData.Instance.ItemDataManager.BuildingIDs)
             {
-                var item = GameData.Instance.SpawnItemIcon(Socket);
+                var item = GameData.Instance.SpawnBuildingItemIcon(Socket);
                 item.SetItemData(itemID);
                 item.SetGameUI(_gameUI);
                 _itemIcons.Add(item);

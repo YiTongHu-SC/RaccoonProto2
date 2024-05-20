@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Raccoon.Core
 {
 
-    public class Item : MonoBehaviour, IPoolable
+    public class BuildingItem : MonoBehaviour, IPoolable
     {
         private GameBuildingData _gameBuildingData;
 

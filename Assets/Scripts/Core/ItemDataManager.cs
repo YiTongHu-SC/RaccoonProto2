@@ -30,6 +30,7 @@ namespace Raccoon.Core
     public class ItemDataManager
     {
         public List<int> BuildingIDs { get; set; }
+        public List<int> ResIDs { get; set; }
         private readonly Dictionary<int, GameBuildingData> _gameBuildingDataDict;
         private readonly Dictionary<int, GameResData> _gameResDataDict;
         private readonly Dictionary<int, Sprite> _itemSpriteDict;
@@ -47,6 +48,7 @@ namespace Raccoon.Core
             _itemWeights = new Dictionary<int, float>();
             _itemGo = new Dictionary<int, GameObject>();
             BuildingIDs = new List<int>();
+            ResIDs = new List<int>();
         }
 
         public void Init()
@@ -65,6 +67,7 @@ namespace Raccoon.Core
 
             BuildingIDs = _gameBuildingDataDict.Keys.ToList();
             BuildingIDs.Sort();
+            // 归一化权重
             float totalWeight = 0;
             foreach (var itemId in BuildingIDs)
             {
@@ -88,11 +91,19 @@ namespace Raccoon.Core
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 _itemGo.Add(itemData.ItemID, itemGo);
             }
+
+            ResIDs = _gameResDataDict.Keys.ToList();
+            ResIDs.Sort();
         }
 
-        public GameBuildingData GetData(int itemId)
+        public GameBuildingData GetBuildingData(int itemId)
         {
             return GameBuildingDataDict[itemId];
+        }
+
+        public GameResData GetResData(int itemId)
+        {
+            return GameResDataDict[itemId];
         }
 
         public Sprite GetSprite(int itemID)

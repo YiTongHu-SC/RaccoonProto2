@@ -1,5 +1,4 @@
-﻿using System;
-using Lean.Pool;
+﻿using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
@@ -8,19 +7,19 @@ using UnityEngine.UI;
 
 namespace UI
 {
-    public class ItemIcon : MonoBehaviour, IPoolable
+    public class ResItemIcon : MonoBehaviour, IPoolable
     {
         [SerializeField] private Image Image;
         [SerializeField] private TextMeshProUGUI Text;
-        private GameBuildingData _gameBuildingData;
+        private GameResData _itemData;
         private int _itemNum;
         private GameUI _gameUI;
-        public int ItemID => _gameBuildingData.ItemID;
+        public int ItemID => _itemData.ItemID;
         public GameObject WorkGameGo { get; private set; }
 
         public void SetItemData(int itemID)
         {
-            _gameBuildingData = GameData.Instance.ItemDataManager.GetData(itemID);
+            _itemData = GameData.Instance.ItemDataManager.GetResData(itemID);
             Image.sprite = GameData.Instance.ItemDataManager.GetSprite(itemID);
             WorkGameGo = GameData.Instance.ItemDataManager.GetItemGo(itemID);
         }
@@ -43,11 +42,6 @@ namespace UI
 
         public void OnDespawn()
         {
-        }
-
-        public void OnChooseItem()
-        {
-            _gameUI.BuildingActive(this);
         }
     }
 }

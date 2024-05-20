@@ -1,19 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Raccoon.Singletons;
 using UnityEngine;
 
 namespace UI
 {
-    public class ItemsUI : MonoBehaviour
+    public class ResItemsUI : MonoBehaviour
     {
         [SerializeField] private Transform Socket;
-        private List<ItemIcon> _itemIcons;
+        private List<ResItemIcon> _itemIcons;
         private GameUI _gameUI;
 
         private void Awake()
         {
-            _itemIcons = new List<ItemIcon>();
+            _itemIcons = new List<ResItemIcon>();
             _gameUI = GetComponentInParent<GameUI>();
         }
 
@@ -24,9 +23,9 @@ namespace UI
 
         private void AddItemIcons()
         {
-            foreach (var itemID in GameData.Instance.ItemDataManager.BuildingIDs)
+            foreach (var itemID in GameData.Instance.ItemDataManager.ResIDs)
             {
-                var item = GameData.Instance.SpawnItemIcon(Socket);
+                var item = GameData.Instance.SpawnResItemIcon(Socket);
                 item.SetItemData(itemID);
                 item.SetGameUI(_gameUI);
                 _itemIcons.Add(item);
@@ -37,8 +36,18 @@ namespace UI
         {
             foreach (var itemIcon in _itemIcons)
             {
-                itemIcon.SetItemNum(GameData.Instance.AllItemNum[itemIcon.ItemID]);
+                var num = 0;
+                if (GameData.Instance.AllItemNum.ContainsKey(itemIcon.ItemID))
+                {
+                    num = GameData.Instance.AllItemNum[itemIcon.ItemID];
+                }
+
+                itemIcon.SetItemNum(num);
             }
+        }
+
+        public void SellItem()
+        {
         }
     }
 }

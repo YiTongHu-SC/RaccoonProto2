@@ -22,11 +22,12 @@ namespace Raccoon.Singletons
         public Work WorkGo { get; private set; }
         public Transform WorldSocket { get; set; }
         public ItemDataManager ItemDataManager { get; private set; }
-        public ItemIcon ItemIconGo { get; private set; }
+        public BuildingItemIcon BuildingItemIconGo { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
         public HexShow HexShowGo { get; private set; }
         public GameManager GameManager { get; set; }
         public bool LoadDataSuccess { get; set; }
+        public ResItemIcon ResItemIconGo { get; private set; }
 
         public override void Init()
         {
@@ -41,6 +42,11 @@ namespace Raccoon.Singletons
             {
                 AllItemNum.Add(itemID, 0);
             }
+
+            foreach (var itemID in ItemDataManager.ResIDs)
+            {
+                AllItemNum.Add(itemID, 0);
+            }
         }
 
         private void LoadData()
@@ -48,7 +54,8 @@ namespace Raccoon.Singletons
             HeroGo = Resources.Load<Character>("Prefab/Hero");
             WorkShowGo = Resources.Load<WorkShow>("Prefab/WorkShow");
             WorkGo = Resources.Load<Work>("Prefab/Work");
-            ItemIconGo = Resources.Load<ItemIcon>("Prefab/ItemIcon");
+            BuildingItemIconGo = Resources.Load<BuildingItemIcon>("Prefab/BuildingItemIcon");
+            ResItemIconGo = Resources.Load<ResItemIcon>("Prefab/ResItemIcon");
             HexShowGo = Resources.Load<HexShow>("Prefab/HexShow");
         }
 
@@ -119,9 +126,14 @@ namespace Raccoon.Singletons
             AllItemNum[ItemDataManager.BuildingIDs[-1]] += 1;
         }
 
-        public ItemIcon SpawnItemIcon(Transform socket)
+        public BuildingItemIcon SpawnBuildingItemIcon(Transform socket)
         {
-            return LeanPool.Spawn(ItemIconGo, socket, false);
+            return LeanPool.Spawn(BuildingItemIconGo, socket, false);
+        }
+
+        public ResItemIcon SpawnResItemIcon(Transform socket)
+        {
+            return LeanPool.Spawn(ResItemIconGo, socket, false);
         }
 
         public HexShow SpawnHexShow()
