@@ -24,7 +24,7 @@ namespace UI
 
         private void AddItemIcons()
         {
-            foreach (var itemID in GameData.Instance.ItemDataManager.ItemIDs)
+            foreach (var itemID in GameData.Instance.ItemDataManager.BuildingIDs)
             {
                 var item = GameData.Instance.SpawnItemIcon(Socket);
                 item.SetItemData(itemID);

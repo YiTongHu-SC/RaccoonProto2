@@ -6,11 +6,11 @@ namespace Raccoon.Core
 
     public class Item : MonoBehaviour, IPoolable
     {
-        private ItemData _itemData;
+        private GameBuildingData _gameBuildingData;
 
-        public void SetItemData(ItemData itemData)
+        public void SetItemData(GameBuildingData gameBuildingData)
         {
-            _itemData = itemData;
+            _gameBuildingData = gameBuildingData;
         }
 
         public void OnSpawn()

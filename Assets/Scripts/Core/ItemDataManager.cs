@@ -6,7 +6,18 @@ using UnityEngine;
 namespace Raccoon.Core
 {
     [Serializable]
-    public struct ItemData
+    public struct GameBuildingData
+    {
+        public int ItemID;
+        public string Name;
+        public string SpritePath;
+        public string GameObjectPath;
+        public string Description;
+        public float Weight;
+    }
+
+    [Serializable]
+    public struct GameResData
     {
         public int ItemID;
         public string Name;
@@ -18,55 +29,70 @@ namespace Raccoon.Core
 
     public class ItemDataManager
     {
-        public List<int> ItemIDs { get; set; }
-        private readonly Dictionary<int, ItemData> _itemDataDict;
+        public List<int> BuildingIDs { get; set; }
+        private readonly Dictionary<int, GameBuildingData> _gameBuildingDataDict;
+        private readonly Dictionary<int, GameResData> _gameResDataDict;
         private readonly Dictionary<int, Sprite> _itemSpriteDict;
         private readonly Dictionary<int, GameObject> _itemGo;
         private readonly Dictionary<int, float> _itemWeights;
-        public Dictionary<int, ItemData> ItemDataDict => _itemDataDict;
+        public Dictionary<int, GameBuildingData> GameBuildingDataDict => _gameBuildingDataDict;
+        public Dictionary<int, GameResData> GameResDataDict => _gameResDataDict;
         public Dictionary<int, float> ItemWeights => _itemWeights;
 
         public ItemDataManager()
         {
             _itemSpriteDict = new Dictionary<int, Sprite>();
-            _itemDataDict = new Dictionary<int, ItemData>();
+            _gameBuildingDataDict = new Dictionary<int, GameBuildingData>();
+            _gameResDataDict = new Dictionary<int, GameResData>();
             _itemWeights = new Dictionary<int, float>();
             _itemGo = new Dictionary<int, GameObject>();
-            ItemIDs = new List<int>();
+            BuildingIDs = new List<int>();
         }
 
         public void Init()
         {
-            // 加载道具表,道具对应sprite
-            var itemTableData = Resources.Load<TextAsset>("Data/Item");
-            var itemDataList = CSVSerializer.Deserialize<ItemData>(itemTableData.text);
+            // 加载建筑表,道具对应sprite
+            var itemTableData = Resources.Load<TextAsset>("Data/GameBuilding");
+            var itemDataList = CSVSerializer.Deserialize<GameBuildingData>(itemTableData.text);
             foreach (var itemData in itemDataList)
             {
-                _itemDataDict.Add(itemData.ItemID, itemData);
+                _gameBuildingDataDict.Add(itemData.ItemID, itemData);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 _itemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 _itemGo.Add(itemData.ItemID, itemGo);
             }
 
-            ItemIDs = _itemDataDict.Keys.ToList();
-            ItemIDs.Sort();
+            BuildingIDs = _gameBuildingDataDict.Keys.ToList();
+            BuildingIDs.Sort();
             float totalWeight = 0;
-            foreach (var itemId in ItemIDs)
+            foreach (var itemId in BuildingIDs)
             {
-                totalWeight += _itemDataDict[itemId].Weight;
+                totalWeight += _gameBuildingDataDict[itemId].Weight;
                 _itemWeights.Add(itemId, totalWeight);
             }
 
-            foreach (var itemId in ItemIDs)
+            foreach (var itemId in BuildingIDs)
             {
                 _itemWeights[itemId] /= totalWeight;
             }
+
+            // 加载资源道具表
+            var resTableData = Resources.Load<TextAsset>("Data/GameResources");
+            var resDataList = CSVSerializer.Deserialize<GameResData>(resTableData.text);
+            foreach (var itemData in resDataList)
+            {
+                _gameResDataDict.Add(itemData.ItemID, itemData);
+                var sp = Resources.Load<Sprite>(itemData.SpritePath);
+                _itemSpriteDict.Add(itemData.ItemID, sp);
+                var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
+                _itemGo.Add(itemData.ItemID, itemGo);
+            }
         }
 
-        public ItemData GetData(int itemId)
+        public GameBuildingData GetData(int itemId)
         {
-            return ItemDataDict[itemId];
+            return GameBuildingDataDict[itemId];
         }
 
         public Sprite GetSprite(int itemID)

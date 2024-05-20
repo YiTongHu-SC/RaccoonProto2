@@ -37,7 +37,7 @@ namespace Raccoon.Singletons
             ItemDataManager = new ItemDataManager();
             ItemDataManager.Init();
             AllItemNum = new Dictionary<int, int>();
-            foreach (var itemID in ItemDataManager.ItemIDs)
+            foreach (var itemID in ItemDataManager.BuildingIDs)
             {
                 AllItemNum.Add(itemID, 0);
             }
@@ -105,7 +105,7 @@ namespace Raccoon.Singletons
         public void GetRandomItem()
         {
             var r = Random.value;
-            foreach (var itemId in ItemDataManager.ItemIDs)
+            foreach (var itemId in ItemDataManager.BuildingIDs)
             {
                 if (r < ItemDataManager.ItemWeights[itemId])
                 {
@@ -115,8 +115,8 @@ namespace Raccoon.Singletons
                 }
             }
 
-            Debug.Log($"GetRandomItem: {ItemDataManager.ItemIDs[-1]}");
-            AllItemNum[ItemDataManager.ItemIDs[-1]] += 1;
+            Debug.Log($"GetRandomItem: {ItemDataManager.BuildingIDs[-1]}");
+            AllItemNum[ItemDataManager.BuildingIDs[-1]] += 1;
         }
 
         public ItemIcon SpawnItemIcon(Transform socket)
