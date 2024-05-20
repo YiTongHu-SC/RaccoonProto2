@@ -14,6 +14,7 @@ namespace Raccoon.Core
         public string GameObjectPath;
         public string Description;
         public float Weight;
+        public int Price;
     }
 
     [Serializable]
@@ -25,6 +26,7 @@ namespace Raccoon.Core
         public string GameObjectPath;
         public string Description;
         public float Weight;
+        public int Price;
     }
 
     public class ItemDataManager
@@ -114,6 +116,21 @@ namespace Raccoon.Core
         public GameObject GetItemGo(int itemID)
         {
             return _itemGo[itemID];
+        }
+
+        public int GetItemPrice(int selectItemId)
+        {
+            if (_gameResDataDict.TryGetValue(selectItemId, out var value1))
+            {
+                return value1.Price;
+            }
+
+            if (_gameBuildingDataDict.TryGetValue(selectItemId, out var value2))
+            {
+                return value2.Price;
+            }
+
+            return 0;
         }
     }
 }

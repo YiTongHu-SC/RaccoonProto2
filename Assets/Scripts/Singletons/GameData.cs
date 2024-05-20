@@ -28,6 +28,7 @@ namespace Raccoon.Singletons
         public GameManager GameManager { get; set; }
         public bool LoadDataSuccess { get; set; }
         public ResItemIcon ResItemIconGo { get; private set; }
+        public int Coins { get; private set; }
 
         public override void Init()
         {
@@ -47,6 +48,8 @@ namespace Raccoon.Singletons
             {
                 AllItemNum.Add(itemID, 0);
             }
+
+            Coins = 0;
         }
 
         private void LoadData()
@@ -145,6 +148,23 @@ namespace Raccoon.Singletons
         public void AddItem(int itemId, int num)
         {
             AllItemNum[itemId] += 1;
+        }
+
+        public void SellItem(int selectItemId)
+        {
+            var currentNum = AllItemNum[selectItemId];
+            AllItemNum[selectItemId] -= 1;
+            AllItemNum[selectItemId] = Mathf.Max(AllItemNum[selectItemId], 0);
+            var resNum = AllItemNum[selectItemId];
+            var sellNum = currentNum - resNum;
+            var price = ItemDataManager.GetItemPrice(selectItemId);
+            AddCoins(sellNum * ItemDataManager.GetItemPrice(selectItemId));
+        }
+
+        public void AddCoins(int num)
+        {
+            Coins += num;
+            Coins = Mathf.Max(Coins, 0);
         }
     }
 }

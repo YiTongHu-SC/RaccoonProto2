@@ -1,4 +1,5 @@
-﻿using Lean.Pool;
+﻿using System;
+using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
@@ -14,8 +15,25 @@ namespace UI
         private GameResData _itemData;
         private int _itemNum;
         private GameUI _gameUI;
+        private Button _button;
         public int ItemID => _itemData.ItemID;
         public GameObject WorkGameGo { get; private set; }
+        public ResItemsUI Owner { get; private set; }
+
+        private void Awake()
+        {
+            _button = GetComponentInChildren<Button>();
+        }
+
+        private void OnEnable()
+        {
+            _button.onClick.AddListener(SelectItem);
+        }
+
+        private void OnDisable()
+        {
+            _button.onClick.RemoveListener(SelectItem);
+        }
 
         public void SetItemData(int itemID)
         {
@@ -35,6 +53,11 @@ namespace UI
             _gameUI = gameUI;
         }
 
+        public void SetOwner(ResItemsUI resItemsUI)
+        {
+            Owner = resItemsUI;
+        }
+
         public void OnSpawn()
         {
             SetItemNum(0);
@@ -42,6 +65,17 @@ namespace UI
 
         public void OnDespawn()
         {
+        }
+
+        private void SelectItem()
+        {
+            Debug.Log("select Item");
+            Owner.SelectItem(ItemID);
+        }
+
+        public void SetSelectIcon(bool show)
+        {
+            Image.color = show ? Color.green : Color.white;
         }
     }
 }

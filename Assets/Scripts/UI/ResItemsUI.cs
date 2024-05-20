@@ -9,6 +9,7 @@ namespace UI
         [SerializeField] private Transform Socket;
         private List<ResItemIcon> _itemIcons;
         private GameUI _gameUI;
+        public int CurrentSelectItem { get; private set; }
 
         private void Awake()
         {
@@ -25,11 +26,14 @@ namespace UI
         {
             foreach (var itemID in GameData.Instance.ItemDataManager.ResIDs)
             {
-                var item = GameData.Instance.SpawnResItemIcon(Socket);
-                item.SetItemData(itemID);
-                item.SetGameUI(_gameUI);
-                _itemIcons.Add(item);
+                var itemIcon = GameData.Instance.SpawnResItemIcon(Socket);
+                itemIcon.SetItemData(itemID);
+                itemIcon.SetGameUI(_gameUI);
+                itemIcon.SetOwner(this);
+                _itemIcons.Add(itemIcon);
             }
+
+            CurrentSelectItem = _itemIcons[0].ItemID;
         }
 
         private void Update()
@@ -48,6 +52,16 @@ namespace UI
 
         public void SellItem()
         {
+            GameData.Instance.SellItem(CurrentSelectItem);
+        }
+
+        public void SelectItem(int itemID)
+        {
+            CurrentSelectItem = itemID;
+            foreach (var icon in _itemIcons)
+            {
+                icon.SetSelectIcon(icon.ItemID == CurrentSelectItem);
+            }
         }
     }
 }
