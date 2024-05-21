@@ -15,7 +15,7 @@ namespace Raccoon.Core
         Done
     }
 
-    public class Work : MonoBehaviour, IPoolable
+    public class Building : MonoBehaviour, IPoolable
     {
         public bool Occupy = true;
         public int WorkLoad = 100;
@@ -49,7 +49,7 @@ namespace Raccoon.Core
 
         private void SetPos()
         {
-            transform.position = CurrentCell.Coordinates.Position;
+            transform.position = CurrentCell.Coord.Position;
         }
 
         public void SetInput(InputManager inputManager)
@@ -63,11 +63,11 @@ namespace Raccoon.Core
             SetPos();
         }
 
-        public void OnSpawn()
+        public virtual void OnSpawn()
         {
             WorkEnabled = true;
             CurrentProgress = 0;
-            SetState(WorkState.Idle);
+            SetBuildingState(WorkState.Idle);
             foreach (var workComponent in _workComponents)
             {
                 workComponent.ResetComponent();
@@ -94,13 +94,13 @@ namespace Raccoon.Core
             }
         }
 
-        private void WorkDone()
+        protected virtual void WorkDone()
         {
-            SetState(WorkState.Done);
+            SetBuildingState(WorkState.Done);
             OnWorkDone?.Invoke();
         }
 
-        public void SetState(WorkState w)
+        public void SetBuildingState(WorkState w)
         {
             WorkState = w;
         }
@@ -110,12 +110,22 @@ namespace Raccoon.Core
             LeanPool.Despawn(this);
         }
 
-        private void FixedUpdate()
+        public virtual void FixedUpdate()
         {
             foreach (var workComponent in _workComponents)
             {
                 workComponent.FixedTick(Time.fixedDeltaTime);
             }
+
+            FixedTick(Time.fixedDeltaTime);
+        }
+
+        public virtual void Update()
+        {
+        }
+
+        public virtual void FixedTick(float deltaTime)
+        {
         }
     }
 }

@@ -45,7 +45,7 @@ namespace UI
         {
             if (!_buildingActive)
             {
-                _workShow = LeanPool.Spawn(GameData.Instance.WorkShowGo);
+                _workShow = LeanPool.Spawn(GameData.Instance.WorkShowPrefab);
                 _workShow.SetWork(workUI.WorkGameGo);
                 _buildingActive = true;
             }

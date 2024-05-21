@@ -16,7 +16,6 @@ namespace Raccoon.Core
     {
         private SpriteRenderer _spriteRenderer;
         private HexCellState _hexCellState;
-        private int SellPrice { get; set; }
 
         private void Awake()
         {
@@ -40,19 +39,13 @@ namespace Raccoon.Core
             }
         }
 
-        public void SetPrice(int price)
+        public void ReSetPosition()
         {
-            SellPrice = price;
-        }
-
-        public void SetPosition(HexCoordinates coord)
-        {
-            transform.position = coord.Position;
+            transform.localPosition = Vector3.zero;
         }
 
         public void OnSpawn()
         {
-            SellPrice = 0;
             SetHexState(HexCellState.Locked);
         }
 

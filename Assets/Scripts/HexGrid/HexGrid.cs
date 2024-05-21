@@ -74,11 +74,11 @@ namespace Raccoon.Grid
 
             foreach (var cell in Cells)
             {
-                cell.Color = DefaultColor;
+                cell.TestColor = DefaultColor;
             }
 
             int index = GetIndex(coordinates);
-            Cells[index].Color = TouchedColor;
+            Cells[index].TestColor = TouchedColor;
             _hexMesh.Triangulate(Cells);
 
             Debug.Log("touched at " + coordinates.ToString());
@@ -91,19 +91,17 @@ namespace Raccoon.Grid
 
         private void CreateCell(int x, int y, int i)
         {
-            var cell = LeanPool.Spawn(GameData.Instance.CellPrefab);
-            cell.transform.SetParent(transform, false);
-            cell.Coordinates = HexCoordinates.FromOffsetCoordinates(x, y);
-            cell.transform.localPosition = cell.Coordinates.Position;
-            cell.Color = DefaultColor;
+            var cell = LeanPool.Spawn(GameData.Instance.CellPrefab, this.transform, false);
+            cell.Coord = HexCoordinates.FromOffsetCoordinates(x, y);
+            cell.Init();
             Cells[i] = cell;
             if (ShowCellLabel)
             {
                 // show cell label
                 var label = LeanPool.Spawn(CellLabelPrefab, _gridCanvas.transform, false);
                 label.rectTransform.anchoredPosition =
-                    new Vector2(cell.Coordinates.Position.x, cell.Coordinates.Position.y);
-                label.text = cell.Coordinates.ToStringOnSeparateLines();
+                    new Vector2(cell.Coord.Position.x, cell.Coord.Position.y);
+                label.text = cell.Coord.ToStringOnSeparateLines();
             }
         }
 

@@ -147,16 +147,21 @@ namespace Raccoon.Core
 
         private void InitGrid()
         {
-            foreach (var cell in GameData.Instance.GridWorkManager.CellWorks.Keys)
+            foreach (var cell in GameData.Instance.BuildingDataManager.Buildings.Keys)
             {
-                var dist = HexMath.Distance(cell.Coordinates, GameData.Instance.GridWorkManager.OriginCell.Coordinates);
+                var dist = HexMath.Distance(cell.Coord,
+                    GameData.Instance.BuildingDataManager.OriginCell.Coord);
                 if (dist <= GameConfig.Instance.InitCellRange)
                 {
-                    GameData.Instance.GridWorkManager.CellWorks[cell].HexShow.SetHexState(HexCellState.UnLocked);
+                    // TODO: 设置状态，已解锁
+                    GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexShow
+                        .SetHexState(HexCellState.UnLocked);
                 }
                 else if (dist == GameConfig.Instance.InitCellRange + 1)
                 {
-                    GameData.Instance.GridWorkManager.CellWorks[cell].HexShow.SetHexState(HexCellState.UnLockAble);
+                    // TODO: 设置状态，可解锁
+                    GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexShow
+                        .SetHexState(HexCellState.UnLockAble);
                 }
             }
         }

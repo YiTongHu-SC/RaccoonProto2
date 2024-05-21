@@ -51,7 +51,7 @@ namespace Raccoon.Grid
                     center + HexMetrics.Corners[i],
                     center + HexMetrics.Corners[i + 1]
                 );
-                AddTriangleColor(cell.Color);
+                AddTriangleColor(cell.TestColor);
             }
         }
 

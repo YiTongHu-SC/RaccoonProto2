@@ -12,14 +12,14 @@ namespace Raccoon.Core
         Harvest
     }
 
-    public class Plantable : WorkComponent
+    public class Crop : Building
     {
         public float GrowSpeed;
         public float SeedVal;
         public float GrowVal;
         public float HarvestVal;
 
-        public PlantStatus PlantState { get; set; }
+        private PlantStatus PlantState { get; set; }
         private float Progress { get; set; }
         private Animator _animator;
         private static readonly int Grow = Animator.StringToHash("Grow");
@@ -32,17 +32,10 @@ namespace Raccoon.Core
             _animator = GetComponentInChildren<Animator>();
         }
 
-        public override void SetOwner(Work owner)
+        public override void OnSpawn()
         {
-            base.SetOwner(owner);
-            Owner.OnWorkDone += OnWorkDone;
-        }
-
-        public override void ResetComponent()
-        {
-            base.ResetComponent();
-            SetState(PlantStatus.Idle);
-            Owner.SetState(WorkState.Done);
+            base.OnSpawn();
+            SetBuildingState(WorkState.Done);
             _animator.SetFloat(Grow, 0);
         }
 
@@ -55,7 +48,7 @@ namespace Raccoon.Core
                     Progress += deltaTime * GrowSpeed;
                     if (Progress > SeedVal)
                     {
-                        SetState(PlantStatus.Grow);
+                        SetCropState(PlantStatus.Grow);
                     }
 
                     break;
@@ -63,7 +56,7 @@ namespace Raccoon.Core
                     Progress += deltaTime * GrowSpeed;
                     if (Progress > GrowVal)
                     {
-                        SetState(PlantStatus.Mature);
+                        SetCropState(PlantStatus.Mature);
                     }
 
                     break;
@@ -71,7 +64,7 @@ namespace Raccoon.Core
                     Progress += deltaTime * GrowSpeed;
                     if (Progress > HarvestVal)
                     {
-                        SetState(PlantStatus.Harvest);
+                        SetCropState(PlantStatus.Harvest);
                     }
 
                     break;
@@ -79,7 +72,7 @@ namespace Raccoon.Core
         }
 
 
-        private void SetState(PlantStatus status)
+        private void SetCropState(PlantStatus status)
         {
             PlantState = status;
             switch (status)
@@ -96,20 +89,22 @@ namespace Raccoon.Core
                     break;
                 case PlantStatus.Harvest:
                     _animator.SetTrigger(StartHarvest);
-                    Owner.SetState(WorkState.Idle);
+                    SetBuildingState(WorkState.Idle);
                     break;
             }
         }
 
-        private void OnWorkDone()
+        protected override void WorkDone()
         {
+            base.WorkDone();
             Debug.Log("OnWorkDone");
             _animator.SetTrigger(EndHarvest);
-            SetState(PlantStatus.Mature);
+            SetCropState(PlantStatus.Mature);
         }
 
-        private void Update()
+        public override void Update()
         {
+            base.Update();
             switch (PlantState)
             {
                 case PlantStatus.Grow:

@@ -13,30 +13,30 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
-        private Character HeroGo { get; set; }
-        public InputManager InputManager { get; set; }
-        public List<Pawn> Pawns { get; set; }
-        public GridWorkManager GridWorkManager { get; private set; }
-        public HexGrid GameGrid { get; private set; }
-        public WorkShow WorkShowGo { get; private set; }
-        public Work WorkGo { get; private set; }
-        public Transform WorldSocket { get; set; }
-        public ItemDataManager ItemDataManager { get; private set; }
-        public BuildingItemIcon BuildingItemIconGo { get; private set; }
-        public Dictionary<int, int> AllItemNum { get; private set; }
-        public HexShow HexShowGo { get; private set; }
-        public GameManager GameManager { get; set; }
-        public bool InitHexMapSuccess { get; set; }
-        public ResItemIcon ResItemIconGo { get; private set; }
+        private Character HeroPrefab { get; set; }
+        public WorkShow WorkShowPrefab { get; private set; }
+        public Building BuildingPrefab { get; private set; }
+        public BuildingItemIcon BuildingItemIconPrefab { get; private set; }
+        public HexShow HexShowPrefab { get; private set; }
+        public ResItemIcon ResItemIconPrefab { get; private set; }
         public HexCell CellPrefab { get; set; }
+        public HexGrid GameGrid { get; private set; }
+        public GameManager GameManager { get; set; }
+        public InputManager InputManager { get; set; }
+        public BuildingDataManager BuildingDataManager { get; private set; }
+        public ItemDataManager ItemDataManager { get; private set; }
+        public Dictionary<int, int> AllItemNum { get; private set; }
+        private List<Pawn> Pawns { get; set; }
         public int Coins { get; private set; }
+        public bool InitHexMapSuccess { get; set; }
+        public Transform WorldSocket { get; set; }
 
         public override void Init()
         {
             InitHexMapSuccess = false;
             LoadData();
             Pawns = new List<Pawn>();
-            GridWorkManager = new GridWorkManager();
+            BuildingDataManager = new BuildingDataManager();
             ItemDataManager = new ItemDataManager();
             ItemDataManager.Init();
             AllItemNum = new Dictionary<int, int>();
@@ -55,18 +55,18 @@ namespace Raccoon.Singletons
 
         private void LoadData()
         {
-            HeroGo = Resources.Load<Character>("Prefab/Hero");
-            WorkShowGo = Resources.Load<WorkShow>("Prefab/WorkShow");
-            WorkGo = Resources.Load<Work>("Prefab/Work");
-            BuildingItemIconGo = Resources.Load<BuildingItemIcon>("Prefab/BuildingItemIcon");
-            ResItemIconGo = Resources.Load<ResItemIcon>("Prefab/ResItemIcon");
-            HexShowGo = Resources.Load<HexShow>("Prefab/HexShow");
+            HeroPrefab = Resources.Load<Character>("Prefab/Hero");
+            WorkShowPrefab = Resources.Load<WorkShow>("Prefab/WorkShow");
+            BuildingPrefab = Resources.Load<Building>("Prefab/Work");
+            BuildingItemIconPrefab = Resources.Load<BuildingItemIcon>("Prefab/BuildingItemIcon");
+            ResItemIconPrefab = Resources.Load<ResItemIcon>("Prefab/ResItemIcon");
+            HexShowPrefab = Resources.Load<HexShow>("Prefab/HexShow");
             CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
         }
 
         public Character SpawnHero(Transform socket)
         {
-            var hero = LeanPool.Spawn(HeroGo, socket.position, socket.rotation);
+            var hero = LeanPool.Spawn(HeroPrefab, socket.position, socket.rotation);
             Pawns.Add(hero);
             return hero;
         }
@@ -87,30 +87,30 @@ namespace Raccoon.Singletons
             }
         }
 
-        public Work SpawnWork()
+        public Building SpawnWork()
         {
-            var work = LeanPool.Spawn(WorkGo, WorldSocket);
+            var work = LeanPool.Spawn(BuildingPrefab, WorldSocket);
             return work;
         }
 
         public void SetGameGrid(HexGrid hexGrid)
         {
             GameGrid = hexGrid;
-            GridWorkManager.Init();
+            BuildingDataManager.Init();
 
-            foreach (var cell in GridWorkManager.CellWorks.Keys)
-            {
-                GridWorkManager.CellWorks[cell].HexShow = SpawnHexShow();
-                GridWorkManager.CellWorks[cell].HexShow.SetHexState(HexCellState.Locked);
-                GridWorkManager.CellWorks[cell].HexShow.SetPosition(cell.Coordinates);
-            }
+            // foreach (var cell in BuildingDataManager.Buildings.Keys)
+            // {
+            //     BuildingDataManager.Buildings[cell].HexShow = SpawnHexShow();
+            //     BuildingDataManager.Buildings[cell].HexShow.SetHexState(HexCellState.Locked);
+            //     BuildingDataManager.Buildings[cell].HexShow.SetPosition(cell.Coordinates);
+            // }
 
             InitHexMapSuccess = true;
         }
 
-        public Work SpawnWork(Work workGo)
+        public Building SpawnWork(Building buildingGo)
         {
-            var work = LeanPool.Spawn(workGo, WorldSocket);
+            var work = LeanPool.Spawn(buildingGo, WorldSocket);
             return work;
         }
 
@@ -133,17 +133,17 @@ namespace Raccoon.Singletons
 
         public BuildingItemIcon SpawnBuildingItemIcon(Transform socket)
         {
-            return LeanPool.Spawn(BuildingItemIconGo, socket, false);
+            return LeanPool.Spawn(BuildingItemIconPrefab, socket, false);
         }
 
         public ResItemIcon SpawnResItemIcon(Transform socket)
         {
-            return LeanPool.Spawn(ResItemIconGo, socket, false);
+            return LeanPool.Spawn(ResItemIconPrefab, socket, false);
         }
 
         public HexShow SpawnHexShow()
         {
-            var hexShow = LeanPool.Spawn(HexShowGo);
+            var hexShow = LeanPool.Spawn(HexShowPrefab);
             return hexShow;
         }
 

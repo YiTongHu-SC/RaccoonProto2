@@ -8,7 +8,7 @@ namespace Raccoon.Core
 {
     public class WorkShow : MonoBehaviour, IPoolable
     {
-        public Work CurrentWorkGo { get; private set; }
+        public Building CurrentBuildingGo { get; private set; }
 
         public void OnSpawn()
         {
@@ -25,7 +25,7 @@ namespace Raccoon.Core
             UpdateShow(coordinates);
             if (Input.GetMouseButtonDown(0))
             {
-                GameData.Instance.GridWorkManager.TrySetWork(coordinates, CurrentWorkGo);
+                GameData.Instance.BuildingDataManager.TrySetWork(coordinates, CurrentBuildingGo);
             }
         }
 
@@ -36,12 +36,12 @@ namespace Raccoon.Core
 
         public void SetWork(GameObject work)
         {
-            CurrentWorkGo = work.GetComponent<Work>();
+            CurrentBuildingGo = work.GetComponent<Building>();
         }
 
-        public void SetWork(Work work)
+        public void SetWork(Building building)
         {
-            CurrentWorkGo = work;
+            CurrentBuildingGo = building;
         }
     }
 }
