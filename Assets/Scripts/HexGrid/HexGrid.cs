@@ -16,7 +16,6 @@ namespace Raccoon.Grid
         public TextMeshProUGUI CellLabelPrefab;
         private int Width { get; set; }
         private int Height { get; set; }
-        public HexCell CellPrefab;
         public HexCell[] Cells;
         private Canvas _gridCanvas;
 
@@ -92,7 +91,7 @@ namespace Raccoon.Grid
 
         private void CreateCell(int x, int y, int i)
         {
-            var cell = LeanPool.Spawn(CellPrefab);
+            var cell = LeanPool.Spawn(GameData.Instance.CellPrefab);
             cell.transform.SetParent(transform, false);
             cell.Coordinates = HexCoordinates.FromOffsetCoordinates(x, y);
             cell.transform.localPosition = cell.Coordinates.Position;

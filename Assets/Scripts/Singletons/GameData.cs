@@ -26,13 +26,14 @@ namespace Raccoon.Singletons
         public Dictionary<int, int> AllItemNum { get; private set; }
         public HexShow HexShowGo { get; private set; }
         public GameManager GameManager { get; set; }
-        public bool LoadDataSuccess { get; set; }
+        public bool InitHexMapSuccess { get; set; }
         public ResItemIcon ResItemIconGo { get; private set; }
+        public HexCell CellPrefab { get; set; }
         public int Coins { get; private set; }
 
         public override void Init()
         {
-            LoadDataSuccess = false;
+            InitHexMapSuccess = false;
             LoadData();
             Pawns = new List<Pawn>();
             GridWorkManager = new GridWorkManager();
@@ -60,6 +61,7 @@ namespace Raccoon.Singletons
             BuildingItemIconGo = Resources.Load<BuildingItemIcon>("Prefab/BuildingItemIcon");
             ResItemIconGo = Resources.Load<ResItemIcon>("Prefab/ResItemIcon");
             HexShowGo = Resources.Load<HexShow>("Prefab/HexShow");
+            CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
         }
 
         public Character SpawnHero(Transform socket)
@@ -103,7 +105,7 @@ namespace Raccoon.Singletons
                 GridWorkManager.CellWorks[cell].HexShow.SetPosition(cell.Coordinates);
             }
 
-            LoadDataSuccess = true;
+            InitHexMapSuccess = true;
         }
 
         public Work SpawnWork(Work workGo)
@@ -161,7 +163,7 @@ namespace Raccoon.Singletons
             AddCoins(sellNum * ItemDataManager.GetItemPrice(selectItemId));
         }
 
-        public void AddCoins(int num)
+        private void AddCoins(int num)
         {
             Coins += num;
             Coins = Mathf.Max(Coins, 0);

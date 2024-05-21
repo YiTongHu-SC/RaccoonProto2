@@ -108,7 +108,7 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
-                if (GameData.Instance.LoadDataSuccess)
+                if (GameData.Instance.InitHexMapSuccess)
                 {
                     Context.StateMachine.PerformTransition(GameTransition.Start);
                 }
