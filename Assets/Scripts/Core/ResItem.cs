@@ -5,11 +5,11 @@ namespace Raccoon.Core
 {
     public class ResItem : MonoBehaviour, IPoolable
     {
-        private GameResData _itemData;
+        private ResData _resData;
 
-        public void SetItemData(GameResData itemData)
+        public void SetItemData(ResData resData)
         {
-            _itemData = itemData;
+            _resData = resData;
         }
 
         public void OnSpawn()

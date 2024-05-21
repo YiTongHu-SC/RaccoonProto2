@@ -12,11 +12,11 @@ namespace UI
     {
         [SerializeField] private Image Image;
         [SerializeField] private TextMeshProUGUI Text;
-        private GameResData _itemData;
+        private ResData _resData;
         private int _itemNum;
         private GameUI _gameUI;
         private Button _button;
-        public int ItemID => _itemData.ItemID;
+        public int ItemID => _resData.ItemID;
         public GameObject WorkGameGo { get; private set; }
         public ResItemsUI Owner { get; private set; }
 
@@ -37,7 +37,7 @@ namespace UI
 
         public void SetItemData(int itemID)
         {
-            _itemData = GameData.Instance.ItemDataManager.GetResData(itemID);
+            _resData = GameData.Instance.ItemDataManager.GetResData(itemID);
             Image.sprite = GameData.Instance.ItemDataManager.GetSprite(itemID);
             WorkGameGo = GameData.Instance.ItemDataManager.GetItemGo(itemID);
         }

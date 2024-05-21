@@ -119,7 +119,7 @@ namespace Raccoon.Singletons
             var r = Random.value;
             foreach (var itemId in ItemDataManager.BuildingIDs)
             {
-                if (r < ItemDataManager.ItemWeights[itemId])
+                if (r < ItemDataManager.BuildingWeights[itemId])
                 {
                     Debug.Log($"GetRandomItem: {itemId}");
                     AddItem(itemId, 1);

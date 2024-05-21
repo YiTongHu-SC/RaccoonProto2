@@ -12,15 +12,15 @@ namespace UI
     {
         [SerializeField] private Image Image;
         [SerializeField] private TextMeshProUGUI Text;
-        private GameBuildingData _gameBuildingData;
+        private BuildingData _buildingData;
         private int _itemNum;
         private GameUI _gameUI;
-        public int ItemID => _gameBuildingData.ItemID;
+        public int ItemID => _buildingData.ItemID;
         public GameObject WorkGameGo { get; private set; }
 
         public void SetItemData(int itemID)
         {
-            _gameBuildingData = GameData.Instance.ItemDataManager.GetBuildingData(itemID);
+            _buildingData = GameData.Instance.ItemDataManager.GetBuildingData(itemID);
             Image.sprite = GameData.Instance.ItemDataManager.GetSprite(itemID);
             WorkGameGo = GameData.Instance.ItemDataManager.GetItemGo(itemID);
         }
