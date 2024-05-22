@@ -76,6 +76,7 @@ namespace UI
             else if (Input.GetMouseButtonDown(0))
             {
                 SetCurrentBuilding();
+                GameData.Instance.BuildingDataManager.RefreshCellState();
             }
         }
 

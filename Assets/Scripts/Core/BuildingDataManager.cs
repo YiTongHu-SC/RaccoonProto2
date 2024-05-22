@@ -96,5 +96,59 @@ namespace Raccoon.Core
                 Buildings[cell].Cell.HexCellArea.ResetHexState();
             }
         }
+
+        public void RefreshCellState()
+        {
+            foreach (var cell in Buildings.Keys)
+            {
+                if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
+                {
+                    var coord = cell.Coord;
+                    var neighbour1 = new HexCoordinates(coord.X + 0, coord.Y + 1);
+                    var neighbour2 = new HexCoordinates(coord.X - 1, coord.Y + 1);
+                    var neighbour3 = new HexCoordinates(coord.X - 1, coord.Y + 0);
+                    var neighbour4 = new HexCoordinates(coord.X + 0, coord.Y - 1);
+                    var neighbour5 = new HexCoordinates(coord.X + 1, coord.Y - 1);
+                    var neighbour6 = new HexCoordinates(coord.X + 1, coord.Y + 0);
+
+                    var cell1 = GameData.Instance.GetCell(neighbour1);
+                    var cell2 = GameData.Instance.GetCell(neighbour2);
+                    var cell3 = GameData.Instance.GetCell(neighbour3);
+                    var cell4 = GameData.Instance.GetCell(neighbour4);
+                    var cell5 = GameData.Instance.GetCell(neighbour5);
+                    var cell6 = GameData.Instance.GetCell(neighbour6);
+
+                    if (cell1.HexCellArea.HexCellState != HexCellState.UnLocked)
+                    {
+                        cell1.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                    }
+
+                    if (cell2.HexCellArea.HexCellState != HexCellState.UnLocked)
+                    {
+                        cell2.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                    }
+
+                    if (cell3.HexCellArea.HexCellState != HexCellState.UnLocked)
+                    {
+                        cell3.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                    }
+
+                    if (cell4.HexCellArea.HexCellState != HexCellState.UnLocked)
+                    {
+                        cell4.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                    }
+
+                    if (cell5.HexCellArea.HexCellState != HexCellState.UnLocked)
+                    {
+                        cell5.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                    }
+
+                    if (cell6.HexCellArea.HexCellState != HexCellState.UnLocked)
+                    {
+                        cell6.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                    }
+                }
+            }
+        }
     }
 }

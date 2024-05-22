@@ -156,13 +156,9 @@ namespace Raccoon.Core
                     GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexCellArea
                         .SetHexState(HexCellState.UnLocked);
                 }
-                else if (dist == GameConfig.Instance.InitCellRange + 1)
-                {
-                    // TODO: 设置状态，可解锁
-                    GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexCellArea
-                        .SetHexState(HexCellState.UnLockAble);
-                }
             }
+
+            GameData.Instance.BuildingDataManager.RefreshCellState();
         }
 
         private class StartState : FsmState<GameManager, GameState, GameTransition>
