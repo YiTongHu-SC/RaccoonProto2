@@ -15,10 +15,10 @@ namespace Raccoon.Grid
         private LayerMask _backLayerMask;
         private HexMesh _hexMesh;
         public TextMeshProUGUI CellLabelPrefab;
-        private int Width { get; set; }
-        private int Height { get; set; }
-        public HexCell[] Cells;
+        public int Width { get; set; }
+        public int Height { get; set; }
         private Canvas _gridCanvas;
+        public HexCell[] Cells { get; set; }
 
         private void Awake()
         {
@@ -50,6 +50,7 @@ namespace Raccoon.Grid
             _hexMesh.Triangulate(Cells);
         }
 
+
         private void Update()
         {
             if (Input.GetMouseButtonDown(0) && ShowDebugColor)
@@ -78,16 +79,11 @@ namespace Raccoon.Grid
                 cell.TestColor = DefaultColor;
             }
 
-            int index = GetIndex(coordinates);
+            int index = GameData.Instance.GetCellIndex(coordinates);
             Cells[index].TestColor = TouchedColor;
             _hexMesh.Triangulate(Cells);
 
             Debug.Log("touched at " + coordinates.ToString());
-        }
-
-        private int GetIndex(HexCoordinates coordinates)
-        {
-            return Width + coordinates.X + 2 * (coordinates.Y + Height) * Width + coordinates.Y / 2;
         }
 
         private void CreateCell(int x, int y, int i)
@@ -104,12 +100,6 @@ namespace Raccoon.Grid
                     new Vector2(cell.Coord.Position.x, cell.Coord.Position.y);
                 label.text = cell.Coord.ToStringOnSeparateLines();
             }
-        }
-
-        public HexCell GetCell(HexCoordinates coordinates)
-        {
-            int index = GetIndex(coordinates);
-            return index < Cells.Length ? Cells[index] : null;
         }
     }
 }

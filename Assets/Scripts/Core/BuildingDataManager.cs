@@ -46,7 +46,7 @@ namespace Raccoon.Core
 
         public bool TryGetWorks(HexCoordinates coord, out Building current)
         {
-            var cell = GameData.Instance.GameGrid.GetCell(coord);
+            var cell = GameData.Instance.GetCell(coord);
             if (Buildings.ContainsKey(cell) && Buildings[cell].IsHolding)
             {
                 current = Buildings[cell].CurrentBuilding;
@@ -59,7 +59,7 @@ namespace Raccoon.Core
 
         public void TrySetWork(HexCoordinates coord, Building buildingGo)
         {
-            var cell = GameData.Instance.GameGrid.GetCell(coord);
+            var cell = GameData.Instance.GetCell(coord);
             if (Buildings.ContainsKey(cell))
             {
                 if (!Buildings[cell].IsHolding)
@@ -78,7 +78,7 @@ namespace Raccoon.Core
 
         public bool TryGetCellHold(HexCoordinates coord, out CellHold cellHold)
         {
-            var cell = GameData.Instance.GameGrid.GetCell(coord);
+            var cell = GameData.Instance.GetCell(coord);
             if (Buildings.TryGetValue(cell, out var building))
             {
                 cellHold = building;

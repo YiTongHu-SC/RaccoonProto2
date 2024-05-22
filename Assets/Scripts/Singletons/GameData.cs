@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Lean.Pool;
 using Matrix.Tools;
 using Raccoon.Core;
@@ -28,11 +29,20 @@ namespace Raccoon.Singletons
         public int Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
         public Transform WorldSocket { get; set; }
+        public List<HexCell> Cells { get; private set; }
+        private int Height { get; set; }
+        private int Width { get; set; }
+
+        public GameData(int width)
+        {
+            Width = width;
+        }
 
         public override void Init()
         {
             InitHexMapSuccess = false;
             LoadData();
+            Cells = new List<HexCell>();
             Pawns = new List<Pawn>();
             BuildingDataManager = new BuildingDataManager();
             ItemDataManager = new ItemDataManager();
@@ -93,16 +103,11 @@ namespace Raccoon.Singletons
 
         public void SetGameGrid(HexGrid hexGrid)
         {
+            Width = hexGrid.Width;
+            Height = hexGrid.Height;
+            Cells = hexGrid.Cells.ToList();
             GameGrid = hexGrid;
             BuildingDataManager.Init();
-
-            // foreach (var cell in BuildingDataManager.Buildings.Keys)
-            // {
-            //     BuildingDataManager.Buildings[cell].HexShow = SpawnHexShow();
-            //     BuildingDataManager.Buildings[cell].HexShow.SetHexState(HexCellState.Locked);
-            //     BuildingDataManager.Buildings[cell].HexShow.SetPosition(cell.Coordinates);
-            // }
-
             InitHexMapSuccess = true;
         }
 
@@ -165,6 +170,17 @@ namespace Raccoon.Singletons
         {
             Coins += num;
             Coins = Mathf.Max(Coins, 0);
+        }
+
+        public int GetCellIndex(HexCoordinates coordinates)
+        {
+            return Width + coordinates.X + 2 * (coordinates.Y + Height) * Width + coordinates.Y / 2;
+        }
+
+        public HexCell GetCell(HexCoordinates coordinates)
+        {
+            int index = GetCellIndex(coordinates);
+            return index < Cells.Count ? Cells[index] : null;
         }
     }
 }
