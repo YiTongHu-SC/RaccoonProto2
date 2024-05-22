@@ -1,9 +1,8 @@
 ﻿using Lean.Pool;
-using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
-namespace Raccoon.Core
+namespace Raccoon.Grid
 {
     public enum HexCellState
     {
@@ -12,10 +11,16 @@ namespace Raccoon.Core
         UnLocked
     }
 
-    public class HexShow : MonoBehaviour, IPoolable
+    public enum HexCellTempState
+    {
+        Permitted,
+        NotPermitted
+    }
+
+    public class HexCellArea : MonoBehaviour, IPoolable
     {
         private SpriteRenderer _spriteRenderer;
-        private HexCellState _hexCellState;
+        public HexCellState HexCellState { get; private set; }
 
         private void Awake()
         {
@@ -24,7 +29,7 @@ namespace Raccoon.Core
 
         public void SetHexState(HexCellState hexCellState)
         {
-            _hexCellState = hexCellState;
+            HexCellState = hexCellState;
             switch (hexCellState)
             {
                 case HexCellState.UnLocked:
@@ -35,6 +40,19 @@ namespace Raccoon.Core
                     break;
                 case HexCellState.UnLockAble:
                     _spriteRenderer.color = GameConfig.Instance.ColorUnLockable;
+                    break;
+            }
+        }
+
+        public void SetHexStateTemp(HexCellTempState state)
+        {
+            switch (state)
+            {
+                case HexCellTempState.Permitted:
+                    _spriteRenderer.color = GameConfig.Instance.ColorPermitted;
+                    break;
+                case HexCellTempState.NotPermitted:
+                    _spriteRenderer.color = GameConfig.Instance.ColorNotPermitted;
                     break;
             }
         }
@@ -51,6 +69,11 @@ namespace Raccoon.Core
 
         public void OnDespawn()
         {
+        }
+
+        public void ResetHexState()
+        {
+            SetHexState(HexCellState);
         }
     }
 }

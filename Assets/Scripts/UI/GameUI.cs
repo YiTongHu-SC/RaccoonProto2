@@ -2,6 +2,7 @@
 using Lean.Pool;
 using MatrixTools;
 using Raccoon.Core;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -9,9 +10,10 @@ namespace UI
 {
     public class GameUI : MonoBehaviour
     {
+        [SerializeField] private LayerMask BackLayerMask;
         [SerializeField] private GameObject SettlePanel;
-        private WorkShow _workShow;
         private bool _buildingActive;
+        private BuildingItemIcon CurrentBuilding { get; set; }
 
         private void Start()
         {
@@ -41,13 +43,12 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void BuildingActive(BuildingItemIcon workUI)
+        public void BuildingActive(BuildingItemIcon buildingUI)
         {
             if (!_buildingActive)
             {
-                _workShow = LeanPool.Spawn(GameData.Instance.WorkShowPrefab);
-                _workShow.SetWork(workUI.WorkGameGo);
                 _buildingActive = true;
+                CurrentBuilding = buildingUI;
             }
         }
 
@@ -56,15 +57,69 @@ namespace UI
             if (_buildingActive)
             {
                 _buildingActive = false;
-                LeanPool.Despawn(_workShow);
             }
         }
 
         private void Update()
         {
+            if (_buildingActive)
+            {
+                GameData.Instance.BuildingDataManager.ResetAllCellState();
+                HandleInput();
+            }
+
             if (Input.GetMouseButtonDown(1))
             {
+                GameData.Instance.BuildingDataManager.ResetAllCellState();
                 CloseBuildingActive();
+            }
+            else if (Input.GetMouseButtonDown(0))
+            {
+                SetCurrentBuilding();
+            }
+        }
+
+        private void SetCurrentBuilding()
+        {
+            Debug.Log("SetCurrentBuilding");
+            Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+            if (Physics.Raycast(inputRay, out var hit, 100, BackLayerMask.value))
+            {
+                HexCoordinates coord = HexCoordinates.FromPosition(hit.point);
+                // 显示当前Hex
+                var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
+                if (getCell)
+                {
+                    if (cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
+                    {
+                        cellHold.Cell.HexCellArea.SetHexState(HexCellState.UnLocked);
+                        Debug.Log("SetCurrentBuilding Unlock");
+                    }
+                    else
+                    {
+                        Debug.Log("SetCurrentBuilding Failed. HexCellState not UnLockAble");
+                    }
+                }
+            }
+        }
+
+        private void HandleInput()
+        {
+            Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+            if (Physics.Raycast(inputRay, out var hit, 100, BackLayerMask.value))
+            {
+                TouchCell(hit.point);
+            }
+        }
+
+        private void TouchCell(Vector3 position)
+        {
+            HexCoordinates coord = HexCoordinates.FromPosition(position);
+            // 显示当前Hex
+            var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
+            if (getCell)
+            {
+                cellHold.Cell.HexCellArea.SetHexStateTemp(HexCellTempState.Permitted);
             }
         }
     }

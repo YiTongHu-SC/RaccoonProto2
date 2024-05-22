@@ -2197,6 +2197,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ffda9045ed54d48942f91462d53deb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  BackLayerMask:
+    serializedVersion: 2
+    m_Bits: 32
   SettlePanel: {fileID: 1224051082}
 --- !u!114 &633580904
 MonoBehaviour:
@@ -3351,7 +3354,6 @@ MonoBehaviour:
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   TouchedColor: {r: 1, g: 0, b: 1, a: 1}
   CellLabelPrefab: {fileID: 8930916426121068277, guid: 980ec3ce2a1581841a350afe03019eee, type: 3}
-  CellPrefab: {fileID: 1088582156754077188, guid: 5c3980da104127441a8418edee811a0b, type: 3}
   Cells: []
 --- !u!1 &1083091291
 GameObject:

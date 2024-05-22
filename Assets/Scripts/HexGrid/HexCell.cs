@@ -7,15 +7,15 @@ namespace Raccoon.Grid
     public class HexCell : MonoBehaviour, IPoolable
     {
         [SerializeField] private Transform Socket;
-        [SerializeField] private HexShow HexShowPrefab;
+        [SerializeField] private HexCellArea HexCellAreaPrefab;
         public HexCoordinates Coord;
         public Color TestColor;
-        public HexShow HexShow { get; private set; }
+        public HexCellArea HexCellArea { get; private set; }
 
         public void Init()
         {
-            HexShow = LeanPool.Spawn(HexShowPrefab, Socket);
-            HexShow.ReSetPosition();
+            HexCellArea = LeanPool.Spawn(HexCellAreaPrefab, Socket);
+            HexCellArea.ReSetPosition();
             SetPosition(Coord);
         }
 

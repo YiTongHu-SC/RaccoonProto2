@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Linq;
 using Lean.Pool;
 using Raccoon.Singletons;
 using TMPro;
@@ -8,6 +8,7 @@ namespace Raccoon.Grid
 {
     public class HexGrid : MonoBehaviour
     {
+        public bool ShowDebugColor;
         public bool ShowCellLabel;
         public Color DefaultColor = Color.white;
         public Color TouchedColor = Color.magenta;
@@ -51,7 +52,7 @@ namespace Raccoon.Grid
 
         private void Update()
         {
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0) && ShowDebugColor)
             {
                 HandleInput();
             }
@@ -108,7 +109,7 @@ namespace Raccoon.Grid
         public HexCell GetCell(HexCoordinates coordinates)
         {
             int index = GetIndex(coordinates);
-            return Cells[index];
+            return index < Cells.Length ? Cells[index] : null;
         }
     }
 }

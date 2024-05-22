@@ -26,6 +26,8 @@ namespace Raccoon.Singletons
         public Color ColorUnLocked;
         public Color ColorUnLockable;
         public int InitCellRange = 3;
+        public Color ColorPermitted;
+        public Color ColorNotPermitted;
 
         public override void Init()
         {

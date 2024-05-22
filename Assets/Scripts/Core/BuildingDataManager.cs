@@ -75,5 +75,26 @@ namespace Raccoon.Core
                 Buildings[cell].SetBuilding(work);
             }
         }
+
+        public bool TryGetCellHold(HexCoordinates coord, out CellHold cellHold)
+        {
+            var cell = GameData.Instance.GameGrid.GetCell(coord);
+            if (Buildings.TryGetValue(cell, out var building))
+            {
+                cellHold = building;
+                return true;
+            }
+
+            cellHold = null;
+            return false;
+        }
+
+        public void ResetAllCellState()
+        {
+            foreach (var cell in Buildings.Keys)
+            {
+                Buildings[cell].Cell.HexCellArea.ResetHexState();
+            }
+        }
     }
 }

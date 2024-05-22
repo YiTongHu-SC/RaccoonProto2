@@ -1,11 +1,9 @@
 ﻿using System.Collections.Generic;
 using Lean.Pool;
-using Matrix;
 using Matrix.Tools;
-using MatrixTools;
 using Raccoon.Core;
-using UnityEngine;
 using Raccoon.Grid;
+using UnityEngine;
 using UI;
 
 namespace Raccoon.Singletons
@@ -17,7 +15,7 @@ namespace Raccoon.Singletons
         public WorkShow WorkShowPrefab { get; private set; }
         public Building BuildingPrefab { get; private set; }
         public BuildingItemIcon BuildingItemIconPrefab { get; private set; }
-        public HexShow HexShowPrefab { get; private set; }
+        public HexCellArea HexCellAreaPrefab { get; private set; }
         public ResItemIcon ResItemIconPrefab { get; private set; }
         public HexCell CellPrefab { get; set; }
         public HexGrid GameGrid { get; private set; }
@@ -60,7 +58,7 @@ namespace Raccoon.Singletons
             BuildingPrefab = Resources.Load<Building>("Prefab/Work");
             BuildingItemIconPrefab = Resources.Load<BuildingItemIcon>("Prefab/BuildingItemIcon");
             ResItemIconPrefab = Resources.Load<ResItemIcon>("Prefab/ResItemIcon");
-            HexShowPrefab = Resources.Load<HexShow>("Prefab/HexShow");
+            HexCellAreaPrefab = Resources.Load<HexCellArea>("Prefab/HexCellArea");
             CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
         }
 
@@ -141,9 +139,9 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(ResItemIconPrefab, socket, false);
         }
 
-        public HexShow SpawnHexShow()
+        public HexCellArea SpawnHexShow()
         {
-            var hexShow = LeanPool.Spawn(HexShowPrefab);
+            var hexShow = LeanPool.Spawn(HexCellAreaPrefab);
             return hexShow;
         }
 

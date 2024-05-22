@@ -1,5 +1,4 @@
-﻿using System;
-using Matrix.Tools;
+﻿using Matrix.Tools;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -154,13 +153,13 @@ namespace Raccoon.Core
                 if (dist <= GameConfig.Instance.InitCellRange)
                 {
                     // TODO: 设置状态，已解锁
-                    GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexShow
+                    GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexCellArea
                         .SetHexState(HexCellState.UnLocked);
                 }
                 else if (dist == GameConfig.Instance.InitCellRange + 1)
                 {
                     // TODO: 设置状态，可解锁
-                    GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexShow
+                    GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexCellArea
                         .SetHexState(HexCellState.UnLockAble);
                 }
             }
