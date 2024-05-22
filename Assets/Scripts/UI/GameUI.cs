@@ -94,6 +94,8 @@ namespace UI
                     if (cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
                     {
                         cellHold.Cell.HexCellArea.SetHexState(HexCellState.UnLocked);
+                        var building = LeanPool.Spawn(CurrentBuilding.BuildingPrefab).GetComponent<Building>();
+                        cellHold.SetBuilding(building);
                         Debug.Log("SetCurrentBuilding Unlock");
                     }
                     else

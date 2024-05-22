@@ -27,8 +27,9 @@ namespace Raccoon.Core
         private static readonly int StartHarvest = Animator.StringToHash("StartHarvest");
         private static readonly int EndHarvest = Animator.StringToHash("EndHarvest");
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             _animator = GetComponentInChildren<Animator>();
         }
 

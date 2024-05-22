@@ -17,7 +17,7 @@ namespace UI
         private GameUI _gameUI;
         private Button _button;
         public int ItemID => _resData.ItemID;
-        public GameObject WorkGameGo { get; private set; }
+        public GameObject ItemPrefab { get; private set; }
         public ResItemsUI Owner { get; private set; }
 
         private void Awake()
@@ -39,7 +39,7 @@ namespace UI
         {
             _resData = GameData.Instance.ItemDataManager.GetResData(itemID);
             Image.sprite = GameData.Instance.ItemDataManager.GetSprite(itemID);
-            WorkGameGo = GameData.Instance.ItemDataManager.GetItemGo(itemID);
+            ItemPrefab = GameData.Instance.ItemDataManager.GetItemPrefab(itemID);
         }
 
         public void SetItemNum(int num)

@@ -16,13 +16,13 @@ namespace UI
         private int _itemNum;
         private GameUI _gameUI;
         public int ItemID => _buildingData.ItemID;
-        public GameObject WorkGameGo { get; private set; }
+        public GameObject BuildingPrefab { get; private set; }
 
         public void SetItemData(int itemID)
         {
-            _buildingData = GameData.Instance.ItemDataManager.GetBuildingData(itemID);
             Image.sprite = GameData.Instance.ItemDataManager.GetSprite(itemID);
-            WorkGameGo = GameData.Instance.ItemDataManager.GetItemGo(itemID);
+            _buildingData = GameData.Instance.ItemDataManager.GetBuildingData(itemID);
+            BuildingPrefab = GameData.Instance.ItemDataManager.GetItemPrefab(itemID);
         }
 
         public void SetItemNum(int num)

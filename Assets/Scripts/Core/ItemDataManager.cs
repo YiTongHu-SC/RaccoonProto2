@@ -47,7 +47,7 @@ namespace Raccoon.Core
         public Dictionary<int, BuildingData> BuildingDataDict { get; set; } = new();
         public Dictionary<int, ResData> ResDataDict { get; private set; } = new();
         public Dictionary<int, Sprite> ItemSpriteDict { get; private set; } = new();
-        public Dictionary<int, GameObject> ItemGo { get; private set; } = new();
+        public Dictionary<int, GameObject> ItemPrefab { get; private set; } = new();
         public Dictionary<int, float> BuildingWeights { get; private set; } = new();
         public List<int> AreaIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
@@ -64,7 +64,7 @@ namespace Raccoon.Core
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
-                ItemGo.Add(itemData.ItemID, itemGo);
+                ItemPrefab.Add(itemData.ItemID, itemGo);
             }
 
             AreaIDs = BuildingDataDict.Keys.ToList();
@@ -79,7 +79,7 @@ namespace Raccoon.Core
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
-                ItemGo.Add(itemData.ItemID, itemGo);
+                ItemPrefab.Add(itemData.ItemID, itemGo);
             }
 
             BuildingIDs = BuildingDataDict.Keys.ToList();
@@ -94,7 +94,7 @@ namespace Raccoon.Core
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
-                ItemGo.Add(itemData.ItemID, itemGo);
+                ItemPrefab.Add(itemData.ItemID, itemGo);
             }
 
             ResIDs = ResDataDict.Keys.ToList();
@@ -128,9 +128,9 @@ namespace Raccoon.Core
             return ItemSpriteDict[itemID];
         }
 
-        public GameObject GetItemGo(int itemID)
+        public GameObject GetItemPrefab(int itemID)
         {
-            return ItemGo[itemID];
+            return ItemPrefab[itemID];
         }
 
         public int GetItemPrice(int selectItemId)

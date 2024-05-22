@@ -150,7 +150,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2949729493374708028}
-  - component: {fileID: -121764377449086912}
   - component: {fileID: 4971863182651761517}
   m_Layer: 0
   m_Name: BerryBush
@@ -175,20 +174,6 @@ Transform:
   - {fileID: 5877333743907234845}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-121764377449086912
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6948387460050985647}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ead01824cb6e45d4b1ffd7d7dbc29150, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Occupy: 1
-  WorkLoad: 100
 --- !u!114 &4971863182651761517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,6 +186,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c30d11e8d14426487709c33875a720e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Occupy: 1
+  WorkLoad: 100
   GrowSpeed: 1
   SeedVal: 3
   GrowVal: 10

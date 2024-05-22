@@ -30,9 +30,10 @@ namespace Raccoon.Core
 
         public CallBack OnWorkDone;
 
-        private void Awake()
+        protected virtual void Awake()
         {
             _workComponents = GetComponents<WorkComponent>().ToList();
+
             foreach (var workComponent in _workComponents)
             {
                 workComponent.SetOwner(this);
