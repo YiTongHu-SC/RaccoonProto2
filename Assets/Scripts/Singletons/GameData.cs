@@ -15,9 +15,10 @@ namespace Raccoon.Singletons
         private Character HeroPrefab { get; set; }
         public WorkShow WorkShowPrefab { get; private set; }
         public Building BuildingPrefab { get; private set; }
-        public BuildingItemIcon BuildingItemIconPrefab { get; private set; }
+        public BuildingIcon BuildingIconPrefab { get; private set; }
         public HexCellArea HexCellAreaPrefab { get; private set; }
-        public ResItemIcon ResItemIconPrefab { get; private set; }
+        public ResIcon ResIconPrefab { get; private set; }
+        public LandIcon LandIconPrefab { get; private set; }
         public HexCell CellPrefab { get; set; }
         public HexGrid GameGrid { get; private set; }
         public GameManager GameManager { get; set; }
@@ -67,11 +68,12 @@ namespace Raccoon.Singletons
             HeroPrefab = Resources.Load<Character>("Prefab/Hero");
             WorkShowPrefab = Resources.Load<WorkShow>("Prefab/WorkShow");
             BuildingPrefab = Resources.Load<Building>("Prefab/Work");
-            BuildingItemIconPrefab = Resources.Load<BuildingItemIcon>("Prefab/BuildingItemIcon");
-            ResItemIconPrefab = Resources.Load<ResItemIcon>("Prefab/ResItemIcon");
+            BuildingIconPrefab = Resources.Load<BuildingIcon>("Prefab/BuildingIcon");
+            ResIconPrefab = Resources.Load<ResIcon>("Prefab/ResItemIcon");
+            LandIconPrefab = Resources.Load<LandIcon>("Prefab/LandIcon");
             HexCellAreaPrefab = Resources.Load<HexCellArea>("Prefab/HexCellArea");
             CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
-            LandMassData = Resources.Load<LandMassData>("Data/掉落表");
+            LandMassData = Resources.Load<LandMassData>("Data/LandMassData");
         }
 
         public Character SpawnHero(Transform socket)
@@ -136,14 +138,19 @@ namespace Raccoon.Singletons
             AddItem(ItemDataManager.BuildingIDs[-1], 1);
         }
 
-        public BuildingItemIcon SpawnBuildingItemIcon(Transform socket)
+        public BuildingIcon SpawnBuildingItemIcon(Transform socket)
         {
-            return LeanPool.Spawn(BuildingItemIconPrefab, socket, false);
+            return LeanPool.Spawn(BuildingIconPrefab, socket, false);
         }
 
-        public ResItemIcon SpawnResItemIcon(Transform socket)
+        public ResIcon SpawnResItemIcon(Transform socket)
         {
-            return LeanPool.Spawn(ResItemIconPrefab, socket, false);
+            return LeanPool.Spawn(ResIconPrefab, socket, false);
+        }
+
+        public LandIcon SpawnLandIcon(Transform socket)
+        {
+            return LeanPool.Spawn(LandIconPrefab, socket, false);
         }
 
         public HexCellArea SpawnHexShow()

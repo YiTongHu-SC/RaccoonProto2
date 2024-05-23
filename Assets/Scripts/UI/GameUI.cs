@@ -13,7 +13,7 @@ namespace UI
         [SerializeField] private LayerMask BackLayerMask;
         [SerializeField] private GameObject SettlePanel;
         private bool _buildingActive;
-        private BuildingItemIcon CurrentBuilding { get; set; }
+        private BuildingIcon CurrentBuilding { get; set; }
 
         private void Start()
         {
@@ -43,7 +43,17 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void BuildingActive(BuildingItemIcon buildingUI)
+        public void BuildingActive(ItemIcon buildingUI)
+        {
+            // TODO: 重构building
+            // if (!_buildingActive)
+            // {
+            //     _buildingActive = true;
+            //     CurrentBuilding = buildingUI;
+            // }
+        }
+
+        public void BuildingActive(BuildingIcon buildingUI)
         {
             if (!_buildingActive)
             {
@@ -94,7 +104,7 @@ namespace UI
                     if (cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
                     {
                         cellHold.Cell.HexCellArea.SetHexState(HexCellState.UnLocked);
-                        var building = LeanPool.Spawn(CurrentBuilding.BuildingPrefab).GetComponent<Building>();
+                        var building = LeanPool.Spawn(CurrentBuilding.ItemPrefab).GetComponent<Building>();
                         cellHold.SetBuilding(building);
                         Debug.Log("SetCurrentBuilding Unlock");
                     }

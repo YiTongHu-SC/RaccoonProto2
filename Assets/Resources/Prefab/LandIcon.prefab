@@ -145,9 +145,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9040243255096187725}
-  - component: {fileID: 2282381617698978782}
+  - component: {fileID: 4225840778344743078}
   m_Layer: 5
-  m_Name: BuildingItemIcon
+  m_Name: LandIcon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -174,7 +174,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2282381617698978782
+--- !u!114 &4225840778344743078
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -183,11 +183,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1510064081572947075}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0302c9ada3d04b5890252c3a99c37bfe, type: 3}
+  m_Script: {fileID: 11500000, guid: 194bf33f50454788a5ef26e057de1521, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Image: {fileID: 1762534769187702572}
-  Text: {fileID: 7067764079811661926}
+  IconImage: {fileID: 1762534769187702572}
+  NumText: {fileID: 7067764079811661926}
 --- !u!1 &2006119902364736215
 GameObject:
   m_ObjectHideFlags: 0
@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 6111642478765760027}
   - component: {fileID: 7067764079811661926}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: NUM
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -425,7 +425,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.92422086, b: 0.4669811, a: 1}
+    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -445,7 +445,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2282381617698978782}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UI.ItemIcon, Assembly-CSharp
         m_MethodName: OnChooseItem
         m_Mode: 1

@@ -147,5 +147,10 @@ namespace Raccoon.Core
 
             return 0;
         }
+
+        public LandData GetLandData(int itemID)
+        {
+            return LandDataDict[itemID];
+        }
     }
 }
