@@ -2279,8 +2279,8 @@ RectTransform:
   - {fileID: 1224051086}
   - {fileID: 1018663495}
   - {fileID: 1026611046}
-  - {fileID: 1651317705}
   - {fileID: 2092991636}
+  - {fileID: 1651317705}
   - {fileID: 1313581837}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3076,7 +3076,7 @@ GameObject:
   - component: {fileID: 1018663495}
   - component: {fileID: 1018663496}
   m_Layer: 5
-  m_Name: ItemsWork
+  m_Name: ItemBuilding
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3127,7 +3127,7 @@ GameObject:
   - component: {fileID: 1026611046}
   - component: {fileID: 1026611047}
   m_Layer: 5
-  m_Name: AeraItems
+  m_Name: ItemLand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3350,11 +3350,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac6c493f1aea4d72838d846f811fb3db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ShowDebugColor: 0
   ShowCellLabel: 1
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   TouchedColor: {r: 1, g: 0, b: 1, a: 1}
   CellLabelPrefab: {fileID: 8930916426121068277, guid: 980ec3ce2a1581841a350afe03019eee, type: 3}
-  Cells: []
 --- !u!1 &1083091291
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Raccoon.Core
 {
     [Serializable]
-    public struct AreaData
+    public struct LandData
     {
         public int ItemID;
         public string Name;
@@ -43,32 +43,32 @@ namespace Raccoon.Core
 
     public class ItemDataManager
     {
-        public Dictionary<int, AreaData> AreaDataDict { get; private set; } = new();
+        public Dictionary<int, LandData> LandDataDict { get; private set; } = new();
         public Dictionary<int, BuildingData> BuildingDataDict { get; set; } = new();
         public Dictionary<int, ResData> ResDataDict { get; private set; } = new();
         public Dictionary<int, Sprite> ItemSpriteDict { get; private set; } = new();
         public Dictionary<int, GameObject> ItemPrefab { get; private set; } = new();
         public Dictionary<int, float> BuildingWeights { get; private set; } = new();
-        public List<int> AreaIDs { get; private set; } = new();
+        public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
         public List<int> ResIDs { get; private set; } = new();
 
         public void Init()
         {
             // 加载地块表
-            var areaTable = Resources.Load<TextAsset>("Data/GameArea");
-            var areaDataList = CSVSerializer.Deserialize<AreaData>(areaTable.text);
-            foreach (var itemData in areaDataList)
+            var landTable = Resources.Load<TextAsset>("Data/GameLand");
+            var landDataList = CSVSerializer.Deserialize<LandData>(landTable.text);
+            foreach (var itemData in landDataList)
             {
-                AreaDataDict.Add(itemData.ItemID, itemData);
+                LandDataDict.Add(itemData.ItemID, itemData);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefab.Add(itemData.ItemID, itemGo);
             }
 
-            AreaIDs = BuildingDataDict.Keys.ToList();
-            AreaIDs.Sort();
+            LandIDs = LandDataDict.Keys.ToList();
+            LandIDs.Sort();
             // 加载建筑表
             // 加载建筑表,道具对应sprite
             var itemTableData = Resources.Load<TextAsset>("Data/GameBuilding");

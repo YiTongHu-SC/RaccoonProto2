@@ -32,6 +32,7 @@ namespace Raccoon.Singletons
         public List<HexCell> Cells { get; private set; }
         private int Height { get; set; }
         private int Width { get; set; }
+        public LandMassData LandMassData { get; private set; }
 
         public GameData(int width)
         {
@@ -70,6 +71,7 @@ namespace Raccoon.Singletons
             ResItemIconPrefab = Resources.Load<ResItemIcon>("Prefab/ResItemIcon");
             HexCellAreaPrefab = Resources.Load<HexCellArea>("Prefab/HexCellArea");
             CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
+            LandMassData = Resources.Load<LandMassData>("Data/掉落表");
         }
 
         public Character SpawnHero(Transform socket)
