@@ -13,10 +13,6 @@ namespace UI
         private ResData _itemData;
         private ResItemsUI Owner { get; set; }
 
-        public override int GetItemID()
-        {
-            return _itemData.ItemID;
-        }
 
         public override void SetItemData(int itemID)
         {
@@ -33,7 +29,7 @@ namespace UI
         {
             base.OnChooseItem();
             Debug.Log("select Item");
-            Owner.SelectItem(GetItemID());
+            Owner.SelectItem(ItemID);
         }
 
         public void SetSelectIcon(bool show)

@@ -30,9 +30,9 @@ namespace UI
             foreach (var itemIcon in ItemIcons)
             {
                 var num = 0;
-                if (GameData.Instance.AllItemNum.ContainsKey(itemIcon.GetItemID()))
+                if (GameData.Instance.AllItemNum.ContainsKey(itemIcon.ItemID))
                 {
-                    num = GameData.Instance.AllItemNum[itemIcon.GetItemID()];
+                    num = GameData.Instance.AllItemNum[itemIcon.ItemID];
                 }
 
                 itemIcon.SetItemNum(num);

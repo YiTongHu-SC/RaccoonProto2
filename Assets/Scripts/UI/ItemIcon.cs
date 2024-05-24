@@ -1,4 +1,5 @@
 ﻿using Lean.Pool;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,9 @@ namespace UI
         protected int ItemNum { get; set; }
         protected GameUI GameUI { get; set; }
         public GameObject ItemPrefab { get; private set; }
+        public LandMass LandMass { get; set; }
+
+        public int ItemID { get; private set; }
 
         public virtual void Awake()
         {
@@ -30,12 +34,13 @@ namespace UI
             _button.onClick.RemoveListener(OnChooseItem);
         }
 
-        public abstract int GetItemID();
 
         public virtual void SetItemData(int itemID)
         {
-            IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(itemID);
-            ItemPrefab = GameData.Instance.ItemDataManager.GetItemPrefab(itemID);
+            ItemID = itemID;
+            IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
+            ItemPrefab = GameData.Instance.ItemDataManager.GetItemPrefab(ItemID);
+            LandMass = GameData.Instance.LandMassData.GetLandData(ItemID);
         }
 
         public void SetItemNum(int num)

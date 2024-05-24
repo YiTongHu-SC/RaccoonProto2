@@ -17,7 +17,7 @@ namespace UI
                 ItemIcons.Add(itemIcon);
             }
 
-            CurrentSelectItem = ItemIcons[0].GetItemID();
+            CurrentSelectItem = ItemIcons[0].ItemID;
         }
 
         public void SellItem()
@@ -30,7 +30,7 @@ namespace UI
             CurrentSelectItem = itemID;
             foreach (var icon in ItemIcons)
             {
-                ((ResIcon)icon).SetSelectIcon(icon.GetItemID() == CurrentSelectItem);
+                ((ResIcon)icon).SetSelectIcon(icon.ItemID == CurrentSelectItem);
             }
         }
     }

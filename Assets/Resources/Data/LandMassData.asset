@@ -12,13 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da793eda114c4f4581006b2c8220d2c2, type: 3}
   m_Name: LandMassData
   m_EditorClassIdentifier: 
+  DefaultLand:
+    ItemID: 0
+    LandPos:
+    - {x: 0, y: 0, z: 0}
   LandMasses:
   - ItemID: 300000
     LandPos:
     - {x: 0, y: 0, z: 0}
+    - {x: 0, y: -1, z: 1}
+    - {x: 0, y: 1, z: -1}
   - ItemID: 300001
     LandPos:
     - {x: 0, y: 0, z: 0}
+    - {x: 1, y: -1, z: 0}
+    - {x: -1, y: 1, z: 0}
   - ItemID: 300002
     LandPos:
     - {x: 0, y: 0, z: 0}
+    - {x: -1, y: 0, z: 1}
+    - {x: 1, y: 0, z: -1}

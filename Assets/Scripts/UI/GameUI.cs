@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Lean.Pool;
 using MatrixTools;
 using Raccoon.Core;
@@ -13,7 +14,7 @@ namespace UI
         [SerializeField] private LayerMask BackLayerMask;
         [SerializeField] private GameObject SettlePanel;
         private bool _buildingActive;
-        private BuildingIcon CurrentBuilding { get; set; }
+        private ItemIcon CurrentItem { get; set; }
 
         private void Start()
         {
@@ -43,22 +44,12 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void BuildingActive(ItemIcon buildingUI)
-        {
-            // TODO: 重构building
-            // if (!_buildingActive)
-            // {
-            //     _buildingActive = true;
-            //     CurrentBuilding = buildingUI;
-            // }
-        }
-
-        public void BuildingActive(BuildingIcon buildingUI)
+        public void SetCurrentItem(ItemIcon itemIcon)
         {
             if (!_buildingActive)
             {
                 _buildingActive = true;
-                CurrentBuilding = buildingUI;
+                CurrentItem = itemIcon;
             }
         }
 
@@ -104,7 +95,7 @@ namespace UI
                     if (cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
                     {
                         cellHold.Cell.HexCellArea.SetHexState(HexCellState.UnLocked);
-                        var building = LeanPool.Spawn(CurrentBuilding.ItemPrefab).GetComponent<Building>();
+                        var building = LeanPool.Spawn(CurrentItem.ItemPrefab).GetComponent<Building>();
                         cellHold.SetBuilding(building);
                         Debug.Log("SetCurrentBuilding Unlock");
                     }
@@ -132,7 +123,40 @@ namespace UI
             var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
             if (getCell)
             {
-                cellHold.Cell.HexCellArea.SetHexStateTemp(HexCellTempState.Permitted);
+                bool findUnlockable = false;
+                bool findUnlocked = false;
+                List<HexCell> cells = new List<HexCell>();
+                var origin = cellHold.Cell.Coord;
+                foreach (var offset in CurrentItem.LandMass.LandPos)
+                {
+                    var target = origin.PosInt3 + offset;
+                    var targetCell = GameData.Instance.GetCell(target);
+                    cells.Add(targetCell);
+                    if (targetCell.HexCellArea.HexCellState == HexCellState.UnLockAble)
+                    {
+                        findUnlockable = true;
+                    }
+
+                    if (targetCell.HexCellArea.HexCellState == HexCellState.UnLocked)
+                    {
+                        findUnlocked = true;
+                    }
+                }
+
+                if (findUnlockable && !findUnlocked)
+                {
+                    foreach (var cell in cells)
+                    {
+                        cell.HexCellArea.SetHexStateTemp(HexCellTempState.Permitted);
+                    }
+                }
+                else
+                {
+                    foreach (var cell in cells)
+                    {
+                        cell.HexCellArea.SetHexStateTemp(HexCellTempState.NotPermitted);
+                    }
+                }
             }
         }
     }

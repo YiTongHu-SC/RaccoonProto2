@@ -42,8 +42,8 @@ namespace Raccoon.Singletons
 
         public override void Init()
         {
-            InitHexMapSuccess = false;
             LoadData();
+            InitHexMapSuccess = false;
             Cells = new List<HexCell>();
             Pawns = new List<Pawn>();
             BuildingDataManager = new BuildingDataManager();
@@ -61,6 +61,7 @@ namespace Raccoon.Singletons
             }
 
             Coins = 0;
+            LandMassData.Init();
         }
 
         private void LoadData()
@@ -189,6 +190,13 @@ namespace Raccoon.Singletons
         public HexCell GetCell(HexCoordinates coordinates)
         {
             int index = GetCellIndex(coordinates);
+            return index < Cells.Count ? Cells[index] : null;
+        }
+
+        public HexCell GetCell(Vector3Int vector3Int)
+        {
+            var coord = new HexCoordinates(vector3Int.x, vector3Int.y);
+            int index = GetCellIndex(coord);
             return index < Cells.Count ? Cells[index] : null;
         }
     }
