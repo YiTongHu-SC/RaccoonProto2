@@ -18,6 +18,7 @@ namespace UI
         {
             base.SetItemData(itemID);
             _itemData = GameData.Instance.ItemDataManager.GetResData(itemID);
+            HasBuilding = false;
         }
 
         public void SetOwner(ResItemsUI resItemsUI)

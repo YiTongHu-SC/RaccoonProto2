@@ -7,12 +7,13 @@ namespace UI
     public class LandIcon : ItemIcon
     {
         private LandData _itemData;
-        
+
 
         public override void SetItemData(int itemID)
         {
             base.SetItemData(itemID);
             _itemData = GameData.Instance.ItemDataManager.GetLandData(itemID);
+            HasBuilding = false;
         }
 
         public override void OnChooseItem()

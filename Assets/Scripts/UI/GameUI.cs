@@ -15,9 +15,13 @@ namespace UI
         [SerializeField] private GameObject SettlePanel;
         private bool _buildingActive;
         private ItemIcon CurrentItem { get; set; }
+        private bool _findUnlockAble;
+        private bool _findUnlocked;
+        private List<HexCell> TouchCells { get; set; }
 
         private void Start()
         {
+            TouchCells = new List<HexCell>();
             SettlePanel.SetActive(false);
             _buildingActive = false;
         }
@@ -83,26 +87,17 @@ namespace UI
 
         private void SetCurrentBuilding()
         {
-            Debug.Log("SetCurrentBuilding");
-            Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
-            if (Physics.Raycast(inputRay, out var hit, 100, BackLayerMask.value))
+            if (_findUnlockAble && !_findUnlocked)
             {
-                HexCoordinates coord = HexCoordinates.FromPosition(hit.point);
-                // 显示当前Hex
-                var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
-                if (getCell)
+                foreach (var cell in TouchCells)
                 {
-                    if (cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
-                    {
-                        cellHold.Cell.HexCellArea.SetHexState(HexCellState.UnLocked);
-                        var building = LeanPool.Spawn(CurrentItem.ItemPrefab).GetComponent<Building>();
-                        cellHold.SetBuilding(building);
-                        Debug.Log("SetCurrentBuilding Unlock");
-                    }
-                    else
-                    {
-                        Debug.Log("SetCurrentBuilding Failed. HexCellState not UnLockAble");
-                    }
+                    cell.HexCellArea.SetHexState(HexCellState.UnLocked);
+                }
+
+                if (CurrentItem.HasBuilding)
+                {
+                    var building = LeanPool.Spawn(CurrentItem.ItemPrefab).GetComponent<Building>();
+                    GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
                 }
             }
         }
@@ -116,6 +111,7 @@ namespace UI
             }
         }
 
+
         private void TouchCell(Vector3 position)
         {
             HexCoordinates coord = HexCoordinates.FromPosition(position);
@@ -123,36 +119,36 @@ namespace UI
             var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
             if (getCell)
             {
-                bool findUnlockable = false;
-                bool findUnlocked = false;
-                List<HexCell> cells = new List<HexCell>();
+                _findUnlockAble = false;
+                _findUnlocked = false;
+                TouchCells.Clear();
                 var origin = cellHold.Cell.Coord;
                 foreach (var offset in CurrentItem.LandMass.LandPos)
                 {
                     var target = origin.PosInt3 + offset;
                     var targetCell = GameData.Instance.GetCell(target);
-                    cells.Add(targetCell);
+                    TouchCells.Add(targetCell);
                     if (targetCell.HexCellArea.HexCellState == HexCellState.UnLockAble)
                     {
-                        findUnlockable = true;
+                        _findUnlockAble = true;
                     }
 
                     if (targetCell.HexCellArea.HexCellState == HexCellState.UnLocked)
                     {
-                        findUnlocked = true;
+                        _findUnlocked = true;
                     }
                 }
 
-                if (findUnlockable && !findUnlocked)
+                if (_findUnlockAble && !_findUnlocked)
                 {
-                    foreach (var cell in cells)
+                    foreach (var cell in TouchCells)
                     {
                         cell.HexCellArea.SetHexStateTemp(HexCellTempState.Permitted);
                     }
                 }
                 else
                 {
-                    foreach (var cell in cells)
+                    foreach (var cell in TouchCells)
                     {
                         cell.HexCellArea.SetHexStateTemp(HexCellTempState.NotPermitted);
                     }

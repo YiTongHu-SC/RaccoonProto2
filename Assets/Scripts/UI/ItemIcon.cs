@@ -16,6 +16,7 @@ namespace UI
         protected GameUI GameUI { get; set; }
         public GameObject ItemPrefab { get; private set; }
         public LandMass LandMass { get; set; }
+        public bool HasBuilding { get; set; }
 
         public int ItemID { get; private set; }
 
@@ -57,6 +58,7 @@ namespace UI
         public void OnSpawn()
         {
             SetItemNum(0);
+            HasBuilding = false;
         }
 
         public void OnDespawn()
