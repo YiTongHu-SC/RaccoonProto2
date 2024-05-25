@@ -1,11 +1,16 @@
-﻿using System.Collections.Generic;
+﻿using Raccoon.Core;
 using Raccoon.Singletons;
-using UnityEngine;
 
 namespace UI
 {
     public class LandItemsUI : ItemControllerUI
     {
+        protected override void Start()
+        {
+            base.Start();
+            ItemType = ItemType.Land;
+        }
+
         protected override void AddItemIcons()
         {
             foreach (var itemID in GameData.Instance.ItemDataManager.LandIDs)

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ namespace UI
         public List<ItemIcon> ItemIcons { get; private set; }
         protected GameUI GameUI { get; private set; }
         public int CurrentSelectItem { get; private set; }
+        public ItemType ItemType { get; set; }
 
         private void Awake()
         {
@@ -17,7 +19,7 @@ namespace UI
             GameUI = GetComponentInParent<GameUI>();
         }
 
-        private void Start()
+        protected virtual void Start()
         {
             AddItemIcons();
             CurrentSelectItem = ItemIcons[0].ItemID;
@@ -43,7 +45,21 @@ namespace UI
 
         public virtual void GetCard()
         {
-            Debug.Log("GetCard");
+            switch (ItemType)
+            {
+                case ItemType.Land:
+                    Debug.Log("Get Random Land");
+                    GameData.Instance.GetRandomLand();
+                    break;
+                case ItemType.Res:
+                    Debug.Log("Get Random Res");
+                    GameData.Instance.GetRandomRes();
+                    break;
+                case ItemType.Building:
+                    Debug.Log("Get Random Building");
+                    GameData.Instance.GetRandomBuilding();
+                    break;
+            }
         }
 
         public virtual void SellCard()

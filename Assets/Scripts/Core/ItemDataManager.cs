@@ -5,6 +5,13 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    public enum ItemType
+    {
+        Land,
+        Building,
+        Res
+    }
+
     [Serializable]
     public struct LandData
     {
@@ -49,12 +56,15 @@ namespace Raccoon.Core
         public Dictionary<int, Sprite> ItemSpriteDict { get; private set; } = new();
         public Dictionary<int, GameObject> ItemPrefab { get; private set; } = new();
         public Dictionary<int, float> BuildingWeights { get; private set; } = new();
+        public Dictionary<int, float> ResWeights { get; private set; } = new();
+        public Dictionary<int, float> LandWeights { get; private set; } = new();
         public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
         public List<int> ResIDs { get; private set; } = new();
 
         public void Init()
         {
+            float totalWeight = 0;
             // 加载地块表
             var landTable = Resources.Load<TextAsset>("Data/GameLand");
             var landDataList = CSVSerializer.Deserialize<LandData>(landTable.text);
@@ -69,6 +79,19 @@ namespace Raccoon.Core
 
             LandIDs = LandDataDict.Keys.ToList();
             LandIDs.Sort();
+            // 权重计算
+            totalWeight = 0;
+            foreach (var itemId in LandIDs)
+            {
+                totalWeight += LandDataDict[itemId].Weight;
+                LandWeights.Add(itemId, totalWeight);
+            }
+
+            foreach (var itemId in LandIDs)
+            {
+                LandWeights[itemId] /= totalWeight;
+            }
+
             // 加载建筑表
             // 加载建筑表,道具对应sprite
             var itemTableData = Resources.Load<TextAsset>("Data/GameBuilding");
@@ -84,6 +107,19 @@ namespace Raccoon.Core
 
             BuildingIDs = BuildingDataDict.Keys.ToList();
             BuildingIDs.Sort();
+            // 权重计算
+            totalWeight = 0;
+            foreach (var itemId in BuildingIDs)
+            {
+                totalWeight += BuildingDataDict[itemId].Weight;
+                BuildingWeights.Add(itemId, totalWeight);
+            }
+
+            foreach (var itemId in BuildingIDs)
+            {
+                BuildingWeights[itemId] /= totalWeight;
+            }
+
             // 加载资源表
             // 加载资源道具表
             var resTableData = Resources.Load<TextAsset>("Data/GameResources");
@@ -99,17 +135,17 @@ namespace Raccoon.Core
 
             ResIDs = ResDataDict.Keys.ToList();
             ResIDs.Sort();
-            // 归一化权重
-            float totalWeight = 0;
-            foreach (var itemId in BuildingIDs)
+            // 权重计算
+            totalWeight = 0;
+            foreach (var itemId in ResIDs)
             {
-                totalWeight += BuildingDataDict[itemId].Weight;
-                BuildingWeights.Add(itemId, totalWeight);
+                totalWeight += ResDataDict[itemId].Weight;
+                ResWeights.Add(itemId, totalWeight);
             }
 
-            foreach (var itemId in BuildingIDs)
+            foreach (var itemId in ResIDs)
             {
-                BuildingWeights[itemId] /= totalWeight;
+                ResWeights[itemId] /= totalWeight;
             }
         }
 

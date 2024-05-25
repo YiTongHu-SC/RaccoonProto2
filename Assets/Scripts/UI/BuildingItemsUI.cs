@@ -1,9 +1,16 @@
-﻿using Raccoon.Singletons;
+﻿using Raccoon.Core;
+using Raccoon.Singletons;
 
 namespace UI
 {
     public class BuildingItemsUI : ItemControllerUI
     {
+        protected override void Start()
+        {
+            base.Start();
+            ItemType = ItemType.Building;
+        }
+
         protected override void AddItemIcons()
         {
             foreach (var itemID in GameData.Instance.ItemDataManager.BuildingIDs)

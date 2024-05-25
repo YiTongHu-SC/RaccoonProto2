@@ -49,6 +49,13 @@ namespace Raccoon.Singletons
             BuildingDataManager = new BuildingDataManager();
             ItemDataManager = new ItemDataManager();
             ItemDataManager.Init();
+            InitItemNums();
+            Coins = 0;
+            LandMassData.Init();
+        }
+
+        private void InitItemNums()
+        {
             AllItemNum = new Dictionary<int, int>();
             foreach (var itemID in ItemDataManager.BuildingIDs)
             {
@@ -60,8 +67,10 @@ namespace Raccoon.Singletons
                 AllItemNum.Add(itemID, 0);
             }
 
-            Coins = 0;
-            LandMassData.Init();
+            foreach (var itemID in ItemDataManager.LandIDs)
+            {
+                AllItemNum.Add(itemID, 0);
+            }
         }
 
         private void LoadData()
@@ -122,7 +131,7 @@ namespace Raccoon.Singletons
             return work;
         }
 
-        public void GetRandomItem()
+        public void GetRandomBuilding()
         {
             var r = Random.value;
             foreach (var itemId in ItemDataManager.BuildingIDs)
@@ -137,6 +146,40 @@ namespace Raccoon.Singletons
 
             Debug.Log($"GetRandomItem: {ItemDataManager.BuildingIDs[-1]}");
             AddItem(ItemDataManager.BuildingIDs[-1], 1);
+        }
+
+        public void GetRandomRes()
+        {
+            var r = Random.value;
+            foreach (var itemId in ItemDataManager.ResIDs)
+            {
+                if (r < ItemDataManager.ResWeights[itemId])
+                {
+                    Debug.Log($"GetRandomItem: {itemId}");
+                    AddItem(itemId, 1);
+                    return;
+                }
+            }
+
+            Debug.Log($"GetRandomItem: {ItemDataManager.ResIDs[-1]}");
+            AddItem(ItemDataManager.ResIDs[-1], 1);
+        }
+
+        public void GetRandomLand()
+        {
+            var r = Random.value;
+            foreach (var itemId in ItemDataManager.LandIDs)
+            {
+                if (r < ItemDataManager.LandWeights[itemId])
+                {
+                    Debug.Log($"GetRandomItem: {itemId}");
+                    AddItem(itemId, 1);
+                    return;
+                }
+            }
+
+            Debug.Log($"GetRandomItem: {ItemDataManager.LandIDs[-1]}");
+            AddItem(ItemDataManager.LandIDs[-1], 1);
         }
 
         public BuildingIcon SpawnBuildingItemIcon(Transform socket)
