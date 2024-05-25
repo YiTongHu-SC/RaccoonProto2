@@ -8,11 +8,14 @@ namespace UI
         {
             foreach (var itemID in GameData.Instance.ItemDataManager.BuildingIDs)
             {
-                var item = GameData.Instance.SpawnBuildingItemIcon(Socket);
-                item.SetItemData(itemID);
-                item.SetGameUI(GameUI);
-                ItemIcons.Add(item);
+                var itemIcon = GameData.Instance.SpawnBuildingItemIcon(Socket);
+                itemIcon.SetItemData(itemID);
+                itemIcon.SetGameUI(GameUI);
+                itemIcon.SetOwner(this);
+                ItemIcons.Add(itemIcon);
             }
+
+            base.AddItemIcons();
         }
     }
 }

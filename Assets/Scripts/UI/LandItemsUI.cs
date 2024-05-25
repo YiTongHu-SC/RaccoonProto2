@@ -13,8 +13,11 @@ namespace UI
                 var itemIcon = GameData.Instance.SpawnLandIcon(Socket);
                 itemIcon.SetItemData(itemID);
                 itemIcon.SetGameUI(GameUI);
+                itemIcon.SetOwner(this);
                 ItemIcons.Add(itemIcon);
             }
+
+            base.AddItemIcons();
         }
     }
 }

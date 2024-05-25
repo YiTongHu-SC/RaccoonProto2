@@ -9,6 +9,7 @@ namespace UI
         [SerializeField] public Transform Socket;
         public List<ItemIcon> ItemIcons { get; private set; }
         protected GameUI GameUI { get; private set; }
+        public int CurrentSelectItem { get; private set; }
 
         private void Awake()
         {
@@ -19,6 +20,7 @@ namespace UI
         private void Start()
         {
             AddItemIcons();
+            CurrentSelectItem = ItemIcons[0].ItemID;
         }
 
         protected virtual void AddItemIcons()
@@ -36,6 +38,26 @@ namespace UI
                 }
 
                 itemIcon.SetItemNum(num);
+            }
+        }
+
+        public virtual void GetCard()
+        {
+            Debug.Log("GetCard");
+        }
+
+        public virtual void SellCard()
+        {
+            Debug.Log("SellCard");
+            GameData.Instance.SellItem(CurrentSelectItem);
+        }
+
+        public void SelectItem(int itemID)
+        {
+            CurrentSelectItem = itemID;
+            foreach (var icon in ItemIcons)
+            {
+                icon.SetSelectIcon(icon.ItemID == CurrentSelectItem);
             }
         }
     }

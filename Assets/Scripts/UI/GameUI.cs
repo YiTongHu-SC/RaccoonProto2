@@ -76,6 +76,9 @@ namespace UI
             if (Input.GetMouseButtonDown(1))
             {
                 GameData.Instance.BuildingDataManager.ResetAllCellState();
+                _findUnlocked = false;
+                _findUnlockAble = false;
+                TouchCells.Clear();
                 CloseBuildingActive();
             }
             else if (Input.GetMouseButtonDown(0))

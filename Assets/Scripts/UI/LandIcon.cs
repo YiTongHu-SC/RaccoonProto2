@@ -8,7 +8,6 @@ namespace UI
     {
         private LandData _itemData;
 
-
         public override void SetItemData(int itemID)
         {
             base.SetItemData(itemID);

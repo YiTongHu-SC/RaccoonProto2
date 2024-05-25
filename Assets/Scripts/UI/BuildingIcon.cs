@@ -7,7 +7,6 @@ namespace UI
     {
         private BuildingData _itemData;
 
-
         public override void SetItemData(int itemID)
         {
             base.SetItemData(itemID);
@@ -17,6 +16,7 @@ namespace UI
 
         public override void OnChooseItem()
         {
+            base.OnChooseItem();
             GameUI.SetCurrentItem(this);
         }
     }

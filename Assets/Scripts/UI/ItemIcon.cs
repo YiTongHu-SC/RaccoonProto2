@@ -17,7 +17,7 @@ namespace UI
         public GameObject ItemPrefab { get; private set; }
         public LandMass LandMass { get; set; }
         public bool HasBuilding { get; set; }
-
+        public ItemControllerUI Owner { get; set; }
         public int ItemID { get; private set; }
 
         public virtual void Awake()
@@ -55,6 +55,11 @@ namespace UI
             GameUI = gameUI;
         }
 
+        public void SetOwner(ItemControllerUI controller)
+        {
+            Owner = controller;
+        }
+
         public void OnSpawn()
         {
             SetItemNum(0);
@@ -67,6 +72,12 @@ namespace UI
 
         public virtual void OnChooseItem()
         {
+            Owner.SelectItem(ItemID);
+        }
+
+        public void SetSelectIcon(bool show)
+        {
+            IconImage.color = show ? Color.green : Color.white;
         }
     }
 }

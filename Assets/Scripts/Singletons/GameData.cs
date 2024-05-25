@@ -173,7 +173,7 @@ namespace Raccoon.Singletons
             var resNum = AllItemNum[selectItemId];
             var sellNum = currentNum - resNum;
             var price = ItemDataManager.GetItemPrice(selectItemId);
-            AddCoins(sellNum * ItemDataManager.GetItemPrice(selectItemId));
+            AddCoins(sellNum * price);
         }
 
         private void AddCoins(int num)
