@@ -166,6 +166,11 @@ namespace UI
             {
                 TouchCells.Add(cellHold.Cell);
                 _findUnlocked = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
+                if (_findUnlocked)
+                {
+                    _findUnlocked = !cellHold.IsHolding;
+                }
+
                 cellHold.Cell.HexCellArea.SetHexStateTemp(_findUnlocked
                     ? HexCellTempState.Permitted
                     : HexCellTempState.NotPermitted);
