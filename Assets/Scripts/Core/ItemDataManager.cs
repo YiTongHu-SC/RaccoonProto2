@@ -171,17 +171,9 @@ namespace Raccoon.Core
 
         public int GetItemPrice(int selectItemId)
         {
-            if (ResDataDict.TryGetValue(selectItemId, out var value1))
-            {
-                return value1.Price;
-            }
-
-            if (BuildingDataDict.TryGetValue(selectItemId, out var value2))
-            {
-                return value2.Price;
-            }
-
-            return 0;
+            return ResDataDict.TryGetValue(selectItemId, out var res) ? res.Price :
+                BuildingDataDict.TryGetValue(selectItemId, out var building) ? building.Price :
+                LandDataDict.TryGetValue(selectItemId, out var land) ? land.Price : 0;
         }
 
         public LandData GetLandData(int itemID)
