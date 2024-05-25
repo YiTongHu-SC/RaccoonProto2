@@ -90,18 +90,23 @@ namespace UI
 
         private void SetCurrentBuilding()
         {
-            if (_findUnlockAble && !_findUnlocked)
+            if (_findUnlockAble && !_findUnlocked && CurrentItem.WithLand)
             {
                 foreach (var cell in TouchCells)
                 {
                     cell.HexCellArea.SetHexState(HexCellState.UnLocked);
                 }
 
-                if (CurrentItem.HasBuilding)
+                if (CurrentItem.WithBuilding)
                 {
                     var building = LeanPool.Spawn(CurrentItem.ItemPrefab).GetComponent<Building>();
                     GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
                 }
+            }
+            else if (_findUnlocked && !CurrentItem.WithLand)
+            {
+                var res = LeanPool.Spawn((CurrentItem.ItemPrefab)).GetComponent<Building>();
+                GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(res);
             }
         }
 
@@ -117,14 +122,14 @@ namespace UI
 
         private void TouchCell(Vector3 position)
         {
+            TouchCells.Clear();
             HexCoordinates coord = HexCoordinates.FromPosition(position);
             // 显示当前Hex
             var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
-            if (getCell)
+            if (getCell && CurrentItem.WithLand)
             {
                 _findUnlockAble = false;
                 _findUnlocked = false;
-                TouchCells.Clear();
                 var origin = cellHold.Cell.Coord;
                 foreach (var offset in CurrentItem.LandMass.LandPos)
                 {
@@ -156,6 +161,14 @@ namespace UI
                         cell.HexCellArea.SetHexStateTemp(HexCellTempState.NotPermitted);
                     }
                 }
+            }
+            else if (getCell && !CurrentItem.WithLand)
+            {
+                TouchCells.Add(cellHold.Cell);
+                _findUnlocked = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
+                cellHold.Cell.HexCellArea.SetHexStateTemp(_findUnlocked
+                    ? HexCellTempState.Permitted
+                    : HexCellTempState.NotPermitted);
             }
         }
     }

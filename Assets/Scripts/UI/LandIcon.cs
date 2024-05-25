@@ -12,7 +12,8 @@ namespace UI
         {
             base.SetItemData(itemID);
             _itemData = GameData.Instance.ItemDataManager.GetLandData(itemID);
-            HasBuilding = false;
+            WithBuilding = false;
+            WithLand = true;
         }
 
         public override void OnChooseItem()
