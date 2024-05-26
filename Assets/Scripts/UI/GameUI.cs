@@ -99,6 +99,7 @@ namespace UI
 
                 if (CurrentItem.WithBuilding)
                 {
+                    Debug.Log($"spawn building {CurrentItem.ItemPrefab.name}");
                     var building = LeanPool.Spawn(CurrentItem.ItemPrefab).GetComponent<Building>();
                     GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
                 }

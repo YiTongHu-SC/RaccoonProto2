@@ -88,7 +88,7 @@ namespace Raccoon.Core
                 var itemData = new ItemData()
                 {
                     ItemID = readItemData.ItemID,
-                    ItemType = ItemType.Land,
+                    ItemType = ItemType.Building,
                     Name = readItemData.Name,
                     SpritePath = readItemData.SpritePath,
                     Description = readItemData.Description,
@@ -126,7 +126,7 @@ namespace Raccoon.Core
                 var itemData = new ItemData()
                 {
                     ItemID = readItemData.ItemID,
-                    ItemType = ItemType.Land,
+                    ItemType = ItemType.Crop,
                     Name = readItemData.Name,
                     SpritePath = readItemData.SpritePath,
                     Description = readItemData.Description,

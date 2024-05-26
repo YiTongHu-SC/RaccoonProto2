@@ -39,7 +39,7 @@ namespace UI
         }
 
 
-        public virtual void SetItemData(int itemid)
+        public void SetItemData(int itemid)
         {
             ItemData = GameData.Instance.ItemDataManager.GetItemData(itemid);
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
