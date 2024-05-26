@@ -52,6 +52,7 @@ namespace Raccoon.Core
                     ItemType = ItemType.Land,
                     Name = readItemData.Name,
                     SpritePath = readItemData.SpritePath,
+                    GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Weight = readItemData.Weight,
                     Price = readItemData.Price
@@ -91,6 +92,7 @@ namespace Raccoon.Core
                     ItemType = ItemType.Building,
                     Name = readItemData.Name,
                     SpritePath = readItemData.SpritePath,
+                    GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Weight = readItemData.Weight,
                     Price = readItemData.Price
@@ -129,6 +131,7 @@ namespace Raccoon.Core
                     ItemType = ItemType.Crop,
                     Name = readItemData.Name,
                     SpritePath = readItemData.SpritePath,
+                    GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Weight = readItemData.Weight,
                     Price = readItemData.Price
