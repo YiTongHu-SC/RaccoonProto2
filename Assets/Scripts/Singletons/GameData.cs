@@ -15,10 +15,10 @@ namespace Raccoon.Singletons
         private Character HeroPrefab { get; set; }
         public WorkShow WorkShowPrefab { get; private set; }
         public Building BuildingPrefab { get; private set; }
-        public BuildingIcon BuildingIconPrefab { get; private set; }
         public HexCellArea HexCellAreaPrefab { get; private set; }
-        public ResIcon ResIconPrefab { get; private set; }
-        public LandIcon LandIconPrefab { get; private set; }
+        public ItemIcon BuildingIconPrefab { get; private set; }
+        public ItemIcon CropIconPrefab { get; private set; }
+        public ItemIcon LandIconPrefab { get; private set; }
         public HexCell CellPrefab { get; set; }
         public HexGrid GameGrid { get; private set; }
         public GameManager GameManager { get; set; }
@@ -62,7 +62,7 @@ namespace Raccoon.Singletons
                 AllItemNum.Add(itemID, 0);
             }
 
-            foreach (var itemID in ItemDataManager.ResIDs)
+            foreach (var itemID in ItemDataManager.CropIDs)
             {
                 AllItemNum.Add(itemID, 0);
             }
@@ -78,9 +78,9 @@ namespace Raccoon.Singletons
             HeroPrefab = Resources.Load<Character>("Prefab/Hero");
             WorkShowPrefab = Resources.Load<WorkShow>("Prefab/WorkShow");
             BuildingPrefab = Resources.Load<Building>("Prefab/Work");
-            BuildingIconPrefab = Resources.Load<BuildingIcon>("Prefab/BuildingIcon");
-            ResIconPrefab = Resources.Load<ResIcon>("Prefab/ResItemIcon");
-            LandIconPrefab = Resources.Load<LandIcon>("Prefab/LandIcon");
+            CropIconPrefab = Resources.Load<ItemIcon>("Prefab/CropIcon");
+            LandIconPrefab = Resources.Load<ItemIcon>("Prefab/LandIcon");
+            BuildingIconPrefab = Resources.Load<ItemIcon>("Prefab/BuildingIcon");
             HexCellAreaPrefab = Resources.Load<HexCellArea>("Prefab/HexCellArea");
             CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
             LandMassData = Resources.Load<LandMassData>("Data/LandMassData");
@@ -107,12 +107,6 @@ namespace Raccoon.Singletons
             {
                 pawn.FixedTick(deltaTime);
             }
-        }
-
-        public Building SpawnWork()
-        {
-            var work = LeanPool.Spawn(BuildingPrefab, WorldSocket);
-            return work;
         }
 
         public void SetGameGrid(HexGrid hexGrid)
@@ -148,10 +142,10 @@ namespace Raccoon.Singletons
             AddItem(ItemDataManager.BuildingIDs[-1], 1);
         }
 
-        public void GetRandomRes()
+        public void GetRandomCrop()
         {
             var r = Random.value;
-            foreach (var itemId in ItemDataManager.ResIDs)
+            foreach (var itemId in ItemDataManager.CropIDs)
             {
                 if (r < ItemDataManager.ResWeights[itemId])
                 {
@@ -161,8 +155,8 @@ namespace Raccoon.Singletons
                 }
             }
 
-            Debug.Log($"GetRandomItem: {ItemDataManager.ResIDs[-1]}");
-            AddItem(ItemDataManager.ResIDs[-1], 1);
+            Debug.Log($"GetRandomItem: {ItemDataManager.CropIDs[-1]}");
+            AddItem(ItemDataManager.CropIDs[-1], 1);
         }
 
         public void GetRandomLand()
@@ -182,25 +176,21 @@ namespace Raccoon.Singletons
             AddItem(ItemDataManager.LandIDs[-1], 1);
         }
 
-        public BuildingIcon SpawnBuildingItemIcon(Transform socket)
+        public ItemIcon SpawnItemIcon(Transform socket, ItemType itemType)
         {
-            return LeanPool.Spawn(BuildingIconPrefab, socket, false);
-        }
+            switch (itemType)
+            {
+                case ItemType.Land:
+                    return LeanPool.Spawn(LandIconPrefab, socket, false);
+                case ItemType.Crop:
+                    return LeanPool.Spawn(CropIconPrefab, socket, false);
+                case ItemType.Building:
+                    return LeanPool.Spawn(BuildingIconPrefab, socket, false);
+                case ItemType.Food:
+                    break;
+            }
 
-        public ResIcon SpawnResItemIcon(Transform socket)
-        {
-            return LeanPool.Spawn(ResIconPrefab, socket, false);
-        }
-
-        public LandIcon SpawnLandIcon(Transform socket)
-        {
-            return LeanPool.Spawn(LandIconPrefab, socket, false);
-        }
-
-        public HexCellArea SpawnHexShow()
-        {
-            var hexShow = LeanPool.Spawn(HexCellAreaPrefab);
-            return hexShow;
+            return null;
         }
 
         public void AddItem(int itemId, int num)

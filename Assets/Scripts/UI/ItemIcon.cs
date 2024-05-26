@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace UI
 {
-    public abstract class ItemIcon : MonoBehaviour, IPoolable
+    public class ItemIcon : MonoBehaviour, IPoolable
     {
         [SerializeField] protected Image IconImage;
         [SerializeField] private TextMeshProUGUI NumText;
@@ -19,7 +19,9 @@ namespace UI
         public bool WithBuilding { get; set; }
         public bool WithLand { get; set; }
         public ItemControllerUI Owner { get; set; }
-        public int ItemID { get; private set; }
+        public int ItemID => ItemData.ItemID;
+        public ItemData ItemData { get; private set; }
+        public ItemType ItemType => ItemData.ItemType;
 
         public virtual void Awake()
         {
@@ -37,12 +39,31 @@ namespace UI
         }
 
 
-        public virtual void SetItemData(int itemID)
+        public virtual void SetItemData(int itemid)
         {
-            ItemID = itemID;
+            ItemData = GameData.Instance.ItemDataManager.GetItemData(itemid);
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
             ItemPrefab = GameData.Instance.ItemDataManager.GetItemPrefab(ItemID);
             LandMass = GameData.Instance.LandMassData.GetLandData(ItemID);
+            switch (ItemType)
+            {
+                case ItemType.Land:
+                    WithBuilding = false;
+                    WithLand = true;
+                    break;
+                case ItemType.Building:
+                    WithBuilding = true;
+                    WithLand = true;
+                    break;
+                case ItemType.Crop:
+                    WithBuilding = false;
+                    WithLand = false;
+                    break;
+                case ItemType.Food:
+                    WithBuilding = false;
+                    WithLand = false;
+                    break;
+            }
         }
 
         public void SetItemNum(int num)
@@ -75,6 +96,14 @@ namespace UI
         public virtual void OnChooseItem()
         {
             Owner.SelectItem(ItemID);
+            switch (ItemType)
+            {
+                case ItemType.Land:
+                case ItemType.Building:
+                case ItemType.Crop:
+                    GameUI.SetCurrentItem(this);
+                    break;
+            }
         }
 
         public void SetSelectIcon(bool show)

@@ -9,37 +9,15 @@ namespace Raccoon.Core
     {
         Land,
         Building,
-        Res
+        Crop,
+        Food
     }
 
     [Serializable]
-    public struct LandData
+    public struct ItemData
     {
         public int ItemID;
-        public string Name;
-        public string SpritePath;
-        public string GameObjectPath;
-        public string Description;
-        public float Weight;
-        public int Price;
-    }
-
-    [Serializable]
-    public struct BuildingData
-    {
-        public int ItemID;
-        public string Name;
-        public string SpritePath;
-        public string GameObjectPath;
-        public string Description;
-        public float Weight;
-        public int Price;
-    }
-
-    [Serializable]
-    public struct ResData
-    {
-        public int ItemID;
+        public ItemType ItemType;
         public string Name;
         public string SpritePath;
         public string GameObjectPath;
@@ -50,9 +28,7 @@ namespace Raccoon.Core
 
     public class ItemDataManager
     {
-        public Dictionary<int, LandData> LandDataDict { get; private set; } = new();
-        public Dictionary<int, BuildingData> BuildingDataDict { get; set; } = new();
-        public Dictionary<int, ResData> ResDataDict { get; private set; } = new();
+        public Dictionary<int, ItemData> ItemDataDict { get; private set; } = new();
         public Dictionary<int, Sprite> ItemSpriteDict { get; private set; } = new();
         public Dictionary<int, GameObject> ItemPrefab { get; private set; } = new();
         public Dictionary<int, float> BuildingWeights { get; private set; } = new();
@@ -60,30 +36,41 @@ namespace Raccoon.Core
         public Dictionary<int, float> LandWeights { get; private set; } = new();
         public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
-        public List<int> ResIDs { get; private set; } = new();
+        public List<int> CropIDs { get; private set; } = new();
 
         public void Init()
         {
             float totalWeight = 0;
             // 加载地块表
             var landTable = Resources.Load<TextAsset>("Data/GameLand");
-            var landDataList = CSVSerializer.Deserialize<LandData>(landTable.text);
-            foreach (var itemData in landDataList)
+            var landDataList = CSVSerializer.Deserialize<ItemData>(landTable.text);
+            foreach (var readItemData in landDataList)
             {
-                LandDataDict.Add(itemData.ItemID, itemData);
+                var itemData = new ItemData()
+                {
+                    ItemID = readItemData.ItemID,
+                    ItemType = ItemType.Land,
+                    Name = readItemData.Name,
+                    SpritePath = readItemData.SpritePath,
+                    Description = readItemData.Description,
+                    Weight = readItemData.Weight,
+                    Price = readItemData.Price
+                };
+                ItemDataDict.Add(itemData.ItemID, itemData);
+                LandIDs.Add(itemData.ItemID);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefab.Add(itemData.ItemID, itemGo);
             }
 
-            LandIDs = LandDataDict.Keys.ToList();
             LandIDs.Sort();
+
             // 权重计算
             totalWeight = 0;
             foreach (var itemId in LandIDs)
             {
-                totalWeight += LandDataDict[itemId].Weight;
+                totalWeight += ItemDataDict[itemId].Weight;
                 LandWeights.Add(itemId, totalWeight);
             }
 
@@ -95,23 +82,33 @@ namespace Raccoon.Core
             // 加载建筑表
             // 加载建筑表,道具对应sprite
             var itemTableData = Resources.Load<TextAsset>("Data/GameBuilding");
-            var itemDataList = CSVSerializer.Deserialize<BuildingData>(itemTableData.text);
-            foreach (var itemData in itemDataList)
+            var itemDataList = CSVSerializer.Deserialize<ItemData>(itemTableData.text);
+            foreach (var readItemData in itemDataList)
             {
-                BuildingDataDict.Add(itemData.ItemID, itemData);
+                var itemData = new ItemData()
+                {
+                    ItemID = readItemData.ItemID,
+                    ItemType = ItemType.Land,
+                    Name = readItemData.Name,
+                    SpritePath = readItemData.SpritePath,
+                    Description = readItemData.Description,
+                    Weight = readItemData.Weight,
+                    Price = readItemData.Price
+                };
+                ItemDataDict.Add(itemData.ItemID, itemData);
+                BuildingIDs.Add(itemData.ItemID);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefab.Add(itemData.ItemID, itemGo);
             }
 
-            BuildingIDs = BuildingDataDict.Keys.ToList();
             BuildingIDs.Sort();
             // 权重计算
             totalWeight = 0;
             foreach (var itemId in BuildingIDs)
             {
-                totalWeight += BuildingDataDict[itemId].Weight;
+                totalWeight += ItemDataDict[itemId].Weight;
                 BuildingWeights.Add(itemId, totalWeight);
             }
 
@@ -123,40 +120,45 @@ namespace Raccoon.Core
             // 加载资源表
             // 加载资源道具表
             var resTableData = Resources.Load<TextAsset>("Data/GameResources");
-            var resDataList = CSVSerializer.Deserialize<ResData>(resTableData.text);
-            foreach (var itemData in resDataList)
+            var resDataList = CSVSerializer.Deserialize<ItemData>(resTableData.text);
+            foreach (var readItemData in resDataList)
             {
-                ResDataDict.Add(itemData.ItemID, itemData);
+                var itemData = new ItemData()
+                {
+                    ItemID = readItemData.ItemID,
+                    ItemType = ItemType.Land,
+                    Name = readItemData.Name,
+                    SpritePath = readItemData.SpritePath,
+                    Description = readItemData.Description,
+                    Weight = readItemData.Weight,
+                    Price = readItemData.Price
+                };
+                ItemDataDict.Add(itemData.ItemID, itemData);
+                CropIDs.Add(itemData.ItemID);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefab.Add(itemData.ItemID, itemGo);
             }
 
-            ResIDs = ResDataDict.Keys.ToList();
-            ResIDs.Sort();
+            CropIDs.Sort();
             // 权重计算
             totalWeight = 0;
-            foreach (var itemId in ResIDs)
+            foreach (var itemId in CropIDs)
             {
-                totalWeight += ResDataDict[itemId].Weight;
+                totalWeight += ItemDataDict[itemId].Weight;
                 ResWeights.Add(itemId, totalWeight);
             }
 
-            foreach (var itemId in ResIDs)
+            foreach (var itemId in CropIDs)
             {
                 ResWeights[itemId] /= totalWeight;
             }
         }
 
-        public BuildingData GetBuildingData(int itemId)
+        public ItemData GetItemData(int itemid)
         {
-            return BuildingDataDict[itemId];
-        }
-
-        public ResData GetResData(int itemId)
-        {
-            return ResDataDict[itemId];
+            return ItemDataDict[itemid];
         }
 
         public Sprite GetSprite(int itemID)
@@ -171,14 +173,7 @@ namespace Raccoon.Core
 
         public int GetItemPrice(int selectItemId)
         {
-            return ResDataDict.TryGetValue(selectItemId, out var res) ? res.Price :
-                BuildingDataDict.TryGetValue(selectItemId, out var building) ? building.Price :
-                LandDataDict.TryGetValue(selectItemId, out var land) ? land.Price : 0;
-        }
-
-        public LandData GetLandData(int itemID)
-        {
-            return LandDataDict[itemID];
+            return ItemDataDict.TryGetValue(selectItemId, out var res) ? res.Price : 0;
         }
     }
 }
