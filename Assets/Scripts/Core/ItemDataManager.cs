@@ -26,9 +26,19 @@ namespace Raccoon.Core
         public int Price;
     }
 
+    [Serializable]
+    public struct CropData
+    {
+        public int CropItemID;
+        public int FoodItemID;
+        public int LoopNum;
+        public int FoodNum;
+    }
+
     public class ItemDataManager
     {
         public Dictionary<int, ItemData> ItemDataDict { get; private set; } = new();
+        public Dictionary<int, CropData> CropDataDict { get; private set; } = new();
         public Dictionary<int, Sprite> ItemSpriteDict { get; private set; } = new();
         public Dictionary<int, GameObject> ItemPrefab { get; private set; } = new();
         public Dictionary<int, float> BuildingWeights { get; private set; } = new();
@@ -37,6 +47,7 @@ namespace Raccoon.Core
         public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
         public List<int> CropIDs { get; private set; } = new();
+        public List<int> FoodIDs { get; private set; } = new();
 
         public void Init()
         {
@@ -119,9 +130,9 @@ namespace Raccoon.Core
                 BuildingWeights[itemId] /= totalWeight;
             }
 
-            // 加载资源表
-            // 加载资源道具表
-            var resTableData = Resources.Load<TextAsset>("Data/GameResources");
+            // 加载作物表
+            // 加载作物表
+            var resTableData = Resources.Load<TextAsset>("Data/GameCrop");
             var resDataList = CSVSerializer.Deserialize<ItemData>(resTableData.text);
             foreach (var readItemData in resDataList)
             {
@@ -156,6 +167,40 @@ namespace Raccoon.Core
             foreach (var itemId in CropIDs)
             {
                 ResWeights[itemId] /= totalWeight;
+            }
+
+            // 加载食物表
+            var foodTableData = Resources.Load<TextAsset>("Data/Food");
+            var foodDataList = CSVSerializer.Deserialize<ItemData>(foodTableData.text);
+            foreach (var readItemData in foodDataList)
+            {
+                var itemData = new ItemData()
+                {
+                    ItemID = readItemData.ItemID,
+                    ItemType = ItemType.Food,
+                    Name = readItemData.Name,
+                    SpritePath = readItemData.SpritePath,
+                    GameObjectPath = readItemData.GameObjectPath,
+                    Description = readItemData.Description,
+                    Weight = readItemData.Weight,
+                    Price = readItemData.Price
+                };
+                ItemDataDict.Add(itemData.ItemID, itemData);
+                FoodIDs.Add(itemData.ItemID);
+                var sp = Resources.Load<Sprite>(itemData.SpritePath);
+                ItemSpriteDict.Add(itemData.ItemID, sp);
+                var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
+                ItemPrefab.Add(itemData.ItemID, itemGo);
+            }
+
+            FoodIDs.Sort();
+
+            // 加载作物配置
+            var cropTable = Resources.Load<TextAsset>("Data/CropFood");
+            var cropDataList = CSVSerializer.Deserialize<CropData>(cropTable.text);
+            foreach (var cropData in cropDataList)
+            {
+                CropDataDict.Add(cropData.CropItemID, cropData);
             }
         }
 

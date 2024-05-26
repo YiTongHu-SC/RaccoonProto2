@@ -1,5 +1,4 @@
-﻿using System;
-using Raccoon.Singletons;
+﻿using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -26,6 +25,7 @@ namespace Raccoon.Core
         private static readonly int StartGrow = Animator.StringToHash("StartGrow");
         private static readonly int StartHarvest = Animator.StringToHash("StartHarvest");
         private static readonly int EndHarvest = Animator.StringToHash("EndHarvest");
+        public CropData CropData { get; private set; }
 
         protected override void Awake()
         {
@@ -38,6 +38,12 @@ namespace Raccoon.Core
             base.OnSpawn();
             SetBuildingState(WorkState.Done);
             _animator.SetFloat(Grow, 0);
+        }
+
+        public override void SetItemData(int itemId)
+        {
+            base.SetItemData(itemId);
+            CropData = GameData.Instance.ItemDataManager.CropDataDict[itemId];
         }
 
         public override void FixedTick(float deltaTime)
@@ -101,6 +107,15 @@ namespace Raccoon.Core
             Debug.Log("OnWorkDone");
             _animator.SetTrigger(EndHarvest);
             SetCropState(PlantStatus.Mature);
+            // 获得食物价值的金币
+            TakeFoodValue();
+        }
+
+        private void TakeFoodValue()
+        {
+            int num = CropData.FoodNum;
+            int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
+            GameData.Instance.AddCoins(num * val);
         }
 
         public override void Update()

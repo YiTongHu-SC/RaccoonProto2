@@ -209,7 +209,7 @@ namespace Raccoon.Singletons
             AddCoins(sellNum * price);
         }
 
-        private void AddCoins(int num)
+        public void AddCoins(int num)
         {
             Coins += num;
             Coins = Mathf.Max(Coins, 0);

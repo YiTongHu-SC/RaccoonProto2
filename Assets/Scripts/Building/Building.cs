@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
-using MatrixTools;
 using Raccoon.Grid;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -17,7 +16,6 @@ namespace Raccoon.Core
 
     public class Building : MonoBehaviour, IPoolable
     {
-        public bool Occupy = true;
         public int WorkLoad = 100;
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
@@ -25,10 +23,7 @@ namespace Raccoon.Core
         public InputManager OwnerInput { get; set; }
         public HexCell CurrentCell { get; private set; }
         private List<WorkComponent> _workComponents;
-
-        public delegate void CallBack();
-
-        public CallBack OnWorkDone;
+        public ItemData ItemData { get; private set; }
 
         protected virtual void Awake()
         {
@@ -46,6 +41,11 @@ namespace Raccoon.Core
             {
                 workComponent.Init();
             }
+        }
+
+        public virtual void SetItemData(int itemId)
+        {
+            ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
         }
 
         private void SetPos()
@@ -98,7 +98,6 @@ namespace Raccoon.Core
         protected virtual void WorkDone()
         {
             SetBuildingState(WorkState.Done);
-            OnWorkDone?.Invoke();
         }
 
         public void SetBuildingState(WorkState w)
