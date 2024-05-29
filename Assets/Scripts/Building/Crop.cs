@@ -26,6 +26,7 @@ namespace Raccoon.Core
         private static readonly int StartHarvest = Animator.StringToHash("StartHarvest");
         private static readonly int EndHarvest = Animator.StringToHash("EndHarvest");
         public CropData CropData { get; private set; }
+        private int Loop { get; set; }
 
         protected override void Awake()
         {
@@ -38,6 +39,7 @@ namespace Raccoon.Core
             base.OnSpawn();
             SetBuildingState(WorkState.Done);
             _animator.SetFloat(Grow, 0);
+            Loop = 0;
         }
 
         public override void SetItemData(int itemId)
@@ -109,6 +111,11 @@ namespace Raccoon.Core
             SetCropState(PlantStatus.Mature);
             // 获得食物价值的金币
             TakeFoodValue();
+            Loop += 1;
+            if (Loop == CropData.LoopNum)
+            {
+                DespawnSelf();
+            }
         }
 
         private void TakeFoodValue()

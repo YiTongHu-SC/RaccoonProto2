@@ -22,6 +22,7 @@ namespace Raccoon.Core
         public int CurrentProgress { get; private set; }
         public InputManager OwnerInput { get; set; }
         public HexCell CurrentCell { get; private set; }
+        public CellHold CellHold { get; private set; }
         private List<WorkComponent> _workComponents;
         public ItemData ItemData { get; private set; }
 
@@ -58,9 +59,10 @@ namespace Raccoon.Core
             OwnerInput = inputManager;
         }
 
-        public void SetCurrentCell(HexCell cell)
+        public void SetCurrent(CellHold cell)
         {
-            CurrentCell = cell;
+            CellHold = cell;
+            CurrentCell = cell.Cell;
             SetPos();
         }
 
@@ -105,8 +107,9 @@ namespace Raccoon.Core
             WorkState = w;
         }
 
-        public void DespawnSelf()
+        protected void DespawnSelf()
         {
+            CellHold.DetachBuilding();
             LeanPool.Despawn(this);
         }
 

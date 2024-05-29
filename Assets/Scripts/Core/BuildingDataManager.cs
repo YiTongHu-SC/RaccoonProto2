@@ -17,8 +17,14 @@ namespace Raccoon.Core
         public void SetBuilding(Building building)
         {
             CurrentBuilding = building;
-            CurrentBuilding.SetCurrentCell(Cell);
+            CurrentBuilding.SetCurrent(this);
             IsHolding = true;
+        }
+
+        public void DetachBuilding()
+        {
+            IsHolding = false;
+            CurrentBuilding = null;
         }
     }
 
