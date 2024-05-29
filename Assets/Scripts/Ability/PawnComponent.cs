@@ -4,15 +4,15 @@ using UnityEngine;
 
 namespace Raccoon.Ability
 {
-    public abstract class CharacterAbility : MonoBehaviour
+    public abstract class PawnComponent : MonoBehaviour
     {
-        public Character Owner { get; private set; }
+        public Pawn Owner { get; private set; }
         public bool IsEnabled { get; protected set; }
         public Animator Animator;
 
-        public void SetOwner(Character character)
+        public void SetOwner(Pawn pawn)
         {
-            Owner = character;
+            Owner = pawn;
         }
 
         public virtual void Init()
@@ -25,7 +25,7 @@ namespace Raccoon.Ability
 
         public abstract void FixedTick(float deltaTime);
 
-        public virtual void ResetAbility()
+        public virtual void ResetComponent()
         {
             IsEnabled = true;
         }

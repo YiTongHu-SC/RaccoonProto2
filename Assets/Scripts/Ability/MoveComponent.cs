@@ -8,7 +8,7 @@ namespace Raccoon.Ability
         Move
     }
 
-    public class CharacterMove : CharacterAbility
+    public class MoveComponent : PawnComponent
     {
         [SerializeField] private float MoveSpeed = 3;
         private Vector2 _moveVector;

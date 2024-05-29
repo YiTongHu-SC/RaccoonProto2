@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Raccoon.Ability
 {
-    public class CharacterWork : CharacterAbility
+    public class WorkComponent : PawnComponent
     {
         [SerializeField] private float Startup;
         [SerializeField] private float Cooldown;
@@ -17,7 +17,7 @@ namespace Raccoon.Ability
         {
             base.Init();
             IsWork = false;
-            ResetAbility();
+            ResetComponent();
         }
 
         public override void HandleInput()
@@ -62,7 +62,7 @@ namespace Raccoon.Ability
 
             if (_timer > Startup + Cooldown)
             {
-                ResetAbility();
+                ResetComponent();
             }
         }
 
@@ -76,9 +76,9 @@ namespace Raccoon.Ability
             }
         }
 
-        public override void ResetAbility()
+        public override void ResetComponent()
         {
-            base.ResetAbility();
+            base.ResetComponent();
             _timer = 0;
             IsCooldown = false;
             OnWork = false;

@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Lean.Pool;
 using MatrixTools;
 using NodeCanvas.BehaviourTrees;
+using Raccoon.Ability;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -20,6 +23,7 @@ namespace Raccoon.Core
         public PawnController Controller { get; private set; }
         public InputManager InputManager { get; private set; }
         public BehaviourTreeOwner BehaviourTreeOwner { get; private set; }
+        private List<PawnComponent> PawnComponents { get; set; }
         public Vector2 Position => Controller.Position;
 
         private static Vector3 _left = new Vector3(-1, 1, 1);
@@ -54,6 +58,12 @@ namespace Raccoon.Core
             }
 
             InputManager.Owner = this;
+            PawnComponents = GetComponents<PawnComponent>().ToList();
+            foreach (var component in PawnComponents)
+            {
+                component.Init();
+                component.SetOwner(this);
+            }
         }
 
         public void SetModelFace(Vector3 face)
@@ -98,11 +108,25 @@ namespace Raccoon.Core
         public virtual void Tick(float deltaTime)
         {
             BehaviourTreeOwner.Tick();
+
+            foreach (var component in PawnComponents)
+            {
+                component.HandleInput();
+            }
+
+            foreach (var component in PawnComponents)
+            {
+                component.Tick(Time.deltaTime);
+            }
         }
 
         public virtual void FixedTick(float deltaTime)
         {
             Controller.FixedTick(deltaTime);
+            foreach (var component in PawnComponents)
+            {
+                component.FixedTick(deltaTime);
+            }
         }
 
         public HexCoordinates GetCurrentCoord()
