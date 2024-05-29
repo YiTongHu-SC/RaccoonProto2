@@ -14,7 +14,7 @@ namespace Raccoon.Singletons
     {
         private Character HeroPrefab { get; set; }
         public WorkShow WorkShowPrefab { get; private set; }
-        public Building BuildingPrefab { get; private set; }
+        public Placeable PlaceablePrefab { get; private set; }
         public HexCellArea HexCellAreaPrefab { get; private set; }
         public ItemIcon BuildingIconPrefab { get; private set; }
         public ItemIcon CropIconPrefab { get; private set; }
@@ -77,7 +77,7 @@ namespace Raccoon.Singletons
         {
             HeroPrefab = Resources.Load<Character>("Prefab/Hero");
             WorkShowPrefab = Resources.Load<WorkShow>("Prefab/WorkShow");
-            BuildingPrefab = Resources.Load<Building>("Prefab/Work");
+            PlaceablePrefab = Resources.Load<Placeable>("Prefab/Work");
             CropIconPrefab = Resources.Load<ItemIcon>("Prefab/CropIcon");
             LandIconPrefab = Resources.Load<ItemIcon>("Prefab/LandIcon");
             BuildingIconPrefab = Resources.Load<ItemIcon>("Prefab/BuildingIcon");
@@ -95,17 +95,17 @@ namespace Raccoon.Singletons
 
         public void Tick(float deltaTime)
         {
-            foreach (var pawn in Pawns)
+            for (int i = 0; i < Pawns.Count; i++)
             {
-                pawn.Tick(deltaTime);
+                Pawns[i].Tick(deltaTime);
             }
         }
 
         public void FixedTick(float deltaTime)
         {
-            foreach (var pawn in Pawns)
+            for (int i = 0; i < Pawns.Count; i++)
             {
-                pawn.FixedTick(deltaTime);
+                Pawns[i].FixedTick(deltaTime);
             }
         }
 
@@ -119,9 +119,9 @@ namespace Raccoon.Singletons
             InitHexMapSuccess = true;
         }
 
-        public Building SpawnWork(Building buildingGo)
+        public Placeable SpawnWork(Placeable placeableGo)
         {
-            var work = LeanPool.Spawn(buildingGo, WorldSocket);
+            var work = LeanPool.Spawn(placeableGo, WorldSocket);
             return work;
         }
 
@@ -222,8 +222,13 @@ namespace Raccoon.Singletons
 
         public HexCell GetCell(HexCoordinates coordinates)
         {
-            int index = GetCellIndex(coordinates);
-            return index < Cells.Count ? Cells[index] : null;
+            var index = GetCellIndex(coordinates);
+            if (index >= 0 && index < Cells.Count)
+            {
+                return Cells[index];
+            }
+
+            return null;
         }
 
         public HexCell GetCell(Vector3Int vector3Int)
@@ -231,6 +236,13 @@ namespace Raccoon.Singletons
             var coord = new HexCoordinates(vector3Int.x, vector3Int.y);
             int index = GetCellIndex(coord);
             return index < Cells.Count ? Cells[index] : null;
+        }
+
+        public Placeable SpawnPlaceable(GameObject prefab)
+        {
+            var pawn = LeanPool.Spawn(prefab).GetComponent<Placeable>();
+            Pawns.Add(pawn);
+            return pawn;
         }
     }
 }

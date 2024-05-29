@@ -100,16 +100,16 @@ namespace UI
                 if (CurrentItem.WithBuilding)
                 {
                     Debug.Log($"spawn building {CurrentItem.ItemPrefab.name}");
-                    var building = LeanPool.Spawn(CurrentItem.ItemPrefab).GetComponent<Building>();
+                    var building = GameData.Instance.SpawnPlaceable(CurrentItem.ItemPrefab);
                     building.SetItemData(CurrentItem.ItemID);
                     GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
                 }
             }
             else if (_findUnlocked && !CurrentItem.WithLand)
             {
-                var building = LeanPool.Spawn((CurrentItem.ItemPrefab)).GetComponent<Building>();
-                building.SetItemData(CurrentItem.ItemID);
-                GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
+                var crop = GameData.Instance.SpawnPlaceable(CurrentItem.ItemPrefab);
+                crop.SetItemData(CurrentItem.ItemID);
+                GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(crop);
             }
         }
 

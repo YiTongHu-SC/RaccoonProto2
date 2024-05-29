@@ -15,7 +15,7 @@ namespace Raccoon.Core
     public class CharacterInput : InputManager
     {
         private Vector2 _target;
-        public Vector2 WorkPos => CurrentBuilding.CurrentCell.Coord.Position;
+        public Vector2 WorkPos => CurrentPlaceable.CurrentCell.Coord.Position;
         public float TargetDistance => (_target - Owner.Position).magnitude;
 
         private void Awake()
@@ -27,11 +27,11 @@ namespace Raccoon.Core
         {
             foreach (var coordWork in GameData.Instance.BuildingDataManager.Buildings)
             {
-                if (coordWork.Value.IsHolding && coordWork.Value.CurrentBuilding.WorkState == WorkState.Idle)
+                if (coordWork.Value.IsHolding && coordWork.Value.CurrentPlaceable.WorkState == WorkState.Idle)
                 {
-                    CurrentBuilding = coordWork.Value.CurrentBuilding;
-                    CurrentBuilding.SetBuildingState(WorkState.Process);
-                    CurrentBuilding.SetInput(this);
+                    CurrentPlaceable = coordWork.Value.CurrentPlaceable;
+                    CurrentPlaceable.SetBuildingState(WorkState.Process);
+                    CurrentPlaceable.SetInput(this);
                     InputWorkStatus = InputWorkStatus.FindWork;
                     return true;
                 }

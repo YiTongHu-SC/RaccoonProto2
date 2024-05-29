@@ -14,35 +14,16 @@ namespace Raccoon.Core
         Done
     }
 
-    public class Building : MonoBehaviour, IPoolable
+    public class Placeable : Pawn
     {
         public int WorkLoad = 100;
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
         public int CurrentProgress { get; private set; }
-        public InputManager OwnerInput { get; set; }
         public HexCell CurrentCell { get; private set; }
         public CellHold CellHold { get; private set; }
-        private List<WorkComponent> _workComponents;
         public ItemData ItemData { get; private set; }
 
-        protected virtual void Awake()
-        {
-            _workComponents = GetComponents<WorkComponent>().ToList();
-
-            foreach (var workComponent in _workComponents)
-            {
-                workComponent.SetOwner(this);
-            }
-        }
-
-        private void Start()
-        {
-            foreach (var workComponent in _workComponents)
-            {
-                workComponent.Init();
-            }
-        }
 
         public virtual void SetItemData(int itemId)
         {
@@ -54,10 +35,6 @@ namespace Raccoon.Core
             transform.position = CurrentCell.Coord.Position;
         }
 
-        public void SetInput(InputManager inputManager)
-        {
-            OwnerInput = inputManager;
-        }
 
         public void SetCurrent(CellHold cell)
         {
@@ -66,19 +43,17 @@ namespace Raccoon.Core
             SetPos();
         }
 
-        public virtual void OnSpawn()
+        public override void OnSpawn()
         {
+            base.OnSpawn();
             WorkEnabled = true;
             CurrentProgress = 0;
             SetBuildingState(WorkState.Idle);
-            foreach (var workComponent in _workComponents)
-            {
-                workComponent.ResetComponent();
-            }
         }
 
-        public void OnDespawn()
+        public override void OnDespawn()
         {
+            base.OnDespawn();
             WorkEnabled = false;
         }
 
@@ -112,23 +87,6 @@ namespace Raccoon.Core
             CellHold.DetachBuilding();
             LeanPool.Despawn(this);
         }
-
-        public virtual void FixedUpdate()
-        {
-            foreach (var workComponent in _workComponents)
-            {
-                workComponent.FixedTick(Time.fixedDeltaTime);
-            }
-
-            FixedTick(Time.fixedDeltaTime);
-        }
-
-        public virtual void Update()
-        {
-        }
-
-        public virtual void FixedTick(float deltaTime)
-        {
-        }
+        
     }
 }

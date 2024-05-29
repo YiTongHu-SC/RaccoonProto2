@@ -11,7 +11,7 @@ namespace Raccoon.Core
         Harvest
     }
 
-    public class Crop : Building
+    public class Crop : Placeable
     {
         public float GrowSpeed;
         public float SeedVal;
@@ -125,7 +125,7 @@ namespace Raccoon.Core
             GameData.Instance.AddCoins(num * val);
         }
 
-        public override void Update()
+        protected override void Update()
         {
             base.Update();
             switch (PlantState)

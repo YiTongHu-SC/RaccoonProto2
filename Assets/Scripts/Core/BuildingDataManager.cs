@@ -11,20 +11,20 @@ namespace Raccoon.Core
     public class CellHold
     {
         public HexCell Cell;
-        public Building CurrentBuilding;
+        public Placeable CurrentPlaceable;
         public bool IsHolding { get; private set; }
 
-        public void SetBuilding(Building building)
+        public void SetBuilding(Placeable placeable)
         {
-            CurrentBuilding = building;
-            CurrentBuilding.SetCurrent(this);
+            CurrentPlaceable = placeable;
+            CurrentPlaceable.SetCurrent(this);
             IsHolding = true;
         }
 
         public void DetachBuilding()
         {
             IsHolding = false;
-            CurrentBuilding = null;
+            CurrentPlaceable = null;
         }
     }
 
@@ -46,16 +46,16 @@ namespace Raccoon.Core
             }
         }
 
-        public void RemoveWork(Building building)
+        public void RemoveWork(Placeable placeable)
         {
         }
 
-        public bool TryGetWorks(HexCoordinates coord, out Building current)
+        public bool TryGetWorks(HexCoordinates coord, out Placeable current)
         {
             var cell = GameData.Instance.GetCell(coord);
             if (Buildings.ContainsKey(cell) && Buildings[cell].IsHolding)
             {
-                current = Buildings[cell].CurrentBuilding;
+                current = Buildings[cell].CurrentPlaceable;
                 return true;
             }
 
@@ -63,20 +63,20 @@ namespace Raccoon.Core
             return false;
         }
 
-        public void TrySetWork(HexCoordinates coord, Building buildingGo)
+        public void TrySetWork(HexCoordinates coord, Placeable placeableGo)
         {
             var cell = GameData.Instance.GetCell(coord);
             if (Buildings.ContainsKey(cell))
             {
                 if (!Buildings[cell].IsHolding)
                 {
-                    var work = GameData.Instance.SpawnWork(buildingGo);
+                    var work = GameData.Instance.SpawnWork(placeableGo);
                     Buildings[cell].SetBuilding(work);
                 }
             }
             else
             {
-                var work = GameData.Instance.SpawnWork(buildingGo);
+                var work = GameData.Instance.SpawnWork(placeableGo);
                 Buildings.Add(cell, new CellHold());
                 Buildings[cell].SetBuilding(work);
             }
@@ -85,6 +85,12 @@ namespace Raccoon.Core
         public bool TryGetCellHold(HexCoordinates coord, out CellHold cellHold)
         {
             var cell = GameData.Instance.GetCell(coord);
+            if (!cell)
+            {
+                cellHold = null;
+                return false;
+            }
+
             if (Buildings.TryGetValue(cell, out var building))
             {
                 cellHold = building;

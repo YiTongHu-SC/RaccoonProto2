@@ -107,7 +107,7 @@ namespace Raccoon.Core
 
         public virtual void Tick(float deltaTime)
         {
-            BehaviourTreeOwner.Tick();
+            BehaviourTreeOwner?.Tick();
 
             foreach (var component in PawnComponents)
             {

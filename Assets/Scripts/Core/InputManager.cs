@@ -13,9 +13,9 @@ namespace Raccoon.Core
     {
         public Vector2 Move;
         public bool Work;
-        public Building CurrentBuilding { get; protected set; }
+        public Placeable CurrentPlaceable { get; protected set; }
         public InputWorkStatus InputWorkStatus { get; set; }
-        public WorkState CurrentWorkState => CurrentBuilding.WorkState;
+        public WorkState CurrentWorkState => CurrentPlaceable.WorkState;
         public Pawn Owner { get; set; }
     }
 }
