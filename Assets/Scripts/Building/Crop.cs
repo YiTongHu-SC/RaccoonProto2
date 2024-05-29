@@ -34,6 +34,12 @@ namespace Raccoon.Core
             _animator = GetComponentInChildren<Animator>();
         }
 
+        protected override void Start()
+        {
+            base.Start();
+            InputMode = InputMode.None;
+        }
+
         public override void OnSpawn()
         {
             base.OnSpawn();

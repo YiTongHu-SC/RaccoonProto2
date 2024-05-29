@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
-using MatrixTools;
 using NodeCanvas.BehaviourTrees;
 using Raccoon.Ability;
 using Raccoon.Grid;
@@ -17,7 +15,7 @@ namespace Raccoon.Core
     {
         [SerializeField] private Transform Model;
         [SerializeField] private bool FlipWhenMove;
-        [SerializeField] private InputMode InputMode;
+        [SerializeField] public InputMode InputMode;
         private Vector3 _modelScale;
         private bool _faceRight;
         public PawnController Controller { get; private set; }
@@ -37,7 +35,7 @@ namespace Raccoon.Core
             BehaviourTreeOwner = GetComponent<BehaviourTreeOwner>();
         }
 
-        private void Start()
+        protected virtual void Start()
         {
             Debug.Log("Pawn Start");
             Controller.Init();
@@ -48,16 +46,19 @@ namespace Raccoon.Core
             _faceRight = true;
             switch (InputMode)
             {
+                case InputMode.None:
+                    break;
                 case InputMode.Player:
                     SetInput(GameData.Instance.InputManager);
+                    InputManager.Owner = this;
                     break;
                 case InputMode.Game:
                     var input = GetComponent<InputManager>();
                     SetInput(input);
+                    InputManager.Owner = this;
                     break;
             }
 
-            InputManager.Owner = this;
             PawnComponents = GetComponents<PawnComponent>().ToList();
             foreach (var component in PawnComponents)
             {

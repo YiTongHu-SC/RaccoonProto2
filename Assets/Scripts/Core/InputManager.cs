@@ -5,6 +5,7 @@ namespace Raccoon.Core
 {
     public enum InputMode
     {
+        None,
         Player,
         Game
     }
