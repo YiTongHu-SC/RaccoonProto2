@@ -46,6 +46,8 @@ namespace Raccoon.Core
             SetBuildingState(WorkState.Done);
             _animator.SetFloat(Grow, 0);
             Loop = 0;
+            Progress = 0;
+            PlantState = PlantStatus.Idle;
         }
 
         public override void SetItemData(int itemId)
