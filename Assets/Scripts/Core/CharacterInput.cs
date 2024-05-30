@@ -30,7 +30,7 @@ namespace Raccoon.Core
                 if (coordWork.Value.IsHolding && coordWork.Value.CurrentPlaceable.WorkState == WorkState.Idle)
                 {
                     CurrentPlaceable = coordWork.Value.CurrentPlaceable;
-                    CurrentPlaceable.SetBuildingState(WorkState.Process);
+                    CurrentPlaceable.SetWorkState(WorkState.Process);
                     CurrentPlaceable.SetInput(this);
                     InputWorkStatus = InputWorkStatus.FindWork;
                     return true;

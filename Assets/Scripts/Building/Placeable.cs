@@ -16,6 +16,7 @@ namespace Raccoon.Core
 
     public class Placeable : Pawn
     {
+        [SerializeField] private bool InitWorkDone;
         public int WorkLoad = 100;
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
@@ -48,7 +49,7 @@ namespace Raccoon.Core
             base.OnSpawn();
             WorkEnabled = true;
             CurrentProgress = 0;
-            SetBuildingState(WorkState.Idle);
+            SetWorkState(InitWorkDone ? WorkState.Done : WorkState.Idle);
         }
 
         public override void OnDespawn()
@@ -74,10 +75,10 @@ namespace Raccoon.Core
 
         protected virtual void WorkDone()
         {
-            SetBuildingState(WorkState.Done);
+            SetWorkState(WorkState.Done);
         }
 
-        public void SetBuildingState(WorkState w)
+        public void SetWorkState(WorkState w)
         {
             WorkState = w;
         }
@@ -87,6 +88,5 @@ namespace Raccoon.Core
             CellHold.DetachBuilding();
             LeanPool.Despawn(this);
         }
-        
     }
 }

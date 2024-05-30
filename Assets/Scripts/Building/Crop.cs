@@ -43,7 +43,7 @@ namespace Raccoon.Core
         public override void OnSpawn()
         {
             base.OnSpawn();
-            SetBuildingState(WorkState.Done);
+            SetWorkState(WorkState.Done);
             _animator.SetFloat(Grow, 0);
             Loop = 0;
             Progress = 0;
@@ -106,7 +106,7 @@ namespace Raccoon.Core
                     break;
                 case PlantStatus.Harvest:
                     _animator.SetTrigger(StartHarvest);
-                    SetBuildingState(WorkState.Idle);
+                    SetWorkState(WorkState.Idle);
                     break;
             }
         }
