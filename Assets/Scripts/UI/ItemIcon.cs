@@ -10,14 +10,17 @@ namespace UI
     public class ItemIcon : MonoBehaviour, IPoolable
     {
         [SerializeField] protected Image IconImage;
-        [SerializeField] private TextMeshProUGUI NumText;
+        [SerializeField] private TextMeshProUGUI PriceText;
         private Button _button;
         private CardData CardData { get; set; }
+
         private GameUI GameUI { get; set; }
-        private ItemControllerUI Owner { get; set; }
+
+        // private ItemControllerUI Owner { get; set; }
         public int ItemID => ItemData.ItemID;
         private ItemData ItemData { get; set; }
         private ItemType ItemType => ItemData.ItemType;
+        private int Price => ItemData.Price;
 
         public virtual void Awake()
         {
@@ -39,6 +42,7 @@ namespace UI
             ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
+            PriceText.text = Price.ToString();
         }
 
         public void SetGameUI(GameUI gameUI)
@@ -48,7 +52,7 @@ namespace UI
 
         public void SetOwner(ItemControllerUI controller)
         {
-            Owner = controller;
+            // Owner = controller;
         }
 
         public void OnSpawn()
@@ -61,20 +65,19 @@ namespace UI
 
         public virtual void OnChooseItem()
         {
-            Owner.SelectItem(ItemID);
             switch (ItemType)
             {
                 case ItemType.Land:
                 case ItemType.Building:
                 case ItemType.Crop:
-                    GameUI.PlaceItem(this.CardData, PlaceMode.Multi);
+                    GameUI.PlaceItem(this.CardData, PlaceMode.Multi, Price);
                     break;
             }
         }
 
         public void SetSelectIcon(bool show)
         {
-            IconImage.color = show ? Color.green : Color.white;
+            // IconImage.color = show ? Color.green : Color.white;
         }
     }
 }

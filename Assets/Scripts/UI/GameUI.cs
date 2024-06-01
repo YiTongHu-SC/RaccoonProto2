@@ -26,6 +26,7 @@ namespace UI
         private List<HexCell> TouchCells { get; set; }
         public PlaceMode PlaceMode { get; private set; }
         private bool _placeDone;
+        private int _placeCost;
 
         private void Start()
         {
@@ -33,6 +34,7 @@ namespace UI
             SettlePanel.SetActive(false);
             _buildingActive = false;
             _placeDone = false;
+            _placeCost = 0;
         }
 
         private void OnEnable()
@@ -57,7 +59,7 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once)
+        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)
         {
             if (!_buildingActive)
             {
@@ -65,6 +67,7 @@ namespace UI
                 Current = cardData;
                 PlaceMode = placeMode;
                 _placeDone = false;
+                _placeCost = cost;
             }
         }
 
@@ -107,6 +110,7 @@ namespace UI
         private void SetPlaceable()
         {
             if (!_buildingActive) return;
+            if (!GameData.Instance.TryCostCoins(_placeCost)) return;
             SetCurrentBuilding();
             GameData.Instance.BuildingDataManager.RefreshCellState();
             if (PlaceMode == PlaceMode.Once && _placeDone)
@@ -123,6 +127,7 @@ namespace UI
                 foreach (var cell in TouchCells)
                 {
                     cell.HexCellArea.SetHexState(HexCellState.UnLocked);
+                    _placeDone = true;
                 }
 
                 if (Current.ItemType == ItemType.Building)

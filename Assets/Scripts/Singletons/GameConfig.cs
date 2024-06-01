@@ -33,6 +33,7 @@ namespace Raccoon.Singletons
         public float CameraMinScale = 3;
         public float CameraMoveSpeed = 10;
         public float Epsilon = 0.001f;
+        public int InitCoins = 10;
 
         public override void Init()
         {

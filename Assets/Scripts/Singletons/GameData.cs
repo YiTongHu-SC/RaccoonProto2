@@ -52,7 +52,7 @@ namespace Raccoon.Singletons
             LandMassData.Init();
             ItemDataManager.Init();
             InitItemNums();
-            Coins = 0;
+            Coins = GameConfig.Instance.InitCoins;
         }
 
         private void InitItemNums()
@@ -245,6 +245,13 @@ namespace Raccoon.Singletons
             var pawn = LeanPool.Spawn(prefab).GetComponent<Placeable>();
             Pawns.Add(pawn);
             return pawn;
+        }
+
+        public bool TryCostCoins(int cost)
+        {
+            if (cost > Coins) return false;
+            AddCoins(-cost);
+            return true;
         }
     }
 }
