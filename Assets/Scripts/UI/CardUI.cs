@@ -54,6 +54,7 @@ namespace UI
         public void OnDespawn()
         {
             _button.onClick.RemoveListener(OnChooseItem);
+            transform.SetParent(null);
         }
     }
 }

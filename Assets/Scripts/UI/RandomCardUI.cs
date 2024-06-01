@@ -11,10 +11,12 @@ namespace UI
         [SerializeField] private GameObject Panel;
         [SerializeField] private GameObject CardSocket;
         private GameUI _gameUI;
+        private List<CardUI> _cards;
 
         private void Awake()
         {
             _gameUI = GetComponentInParent<GameUI>();
+            _cards = new List<CardUI>();
         }
 
         private void Start()
@@ -30,6 +32,12 @@ namespace UI
 
         public void Close()
         {
+            foreach (var card in _cards)
+            {
+                LeanPool.Despawn(card);
+            }
+
+            _cards.Clear();
             Panel.SetActive(false);
         }
 
@@ -41,6 +49,7 @@ namespace UI
                 card.SetItem(GameData.Instance.ItemDataManager.BuildingIDs[i]);
                 card.SetGameUI(_gameUI);
                 card.SetOwner(this);
+                _cards.Add(card);
             }
         }
     }
