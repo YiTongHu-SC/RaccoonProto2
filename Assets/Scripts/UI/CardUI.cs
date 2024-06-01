@@ -32,7 +32,7 @@ namespace UI
 
         public void OnChooseItem()
         {
-            GameUI.SetCurrentItem(this.CardData);
+            GameUI.PlaceItem(this.CardData, PlaceMode.Once);
             Owner.Close();
         }
 

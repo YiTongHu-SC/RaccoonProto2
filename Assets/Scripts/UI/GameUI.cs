@@ -9,6 +9,12 @@ using UnityEngine;
 
 namespace UI
 {
+    public enum PlaceMode
+    {
+        Once,
+        Multi
+    }
+
     public class GameUI : MonoBehaviour
     {
         [SerializeField] private LayerMask BackLayerMask;
@@ -18,12 +24,15 @@ namespace UI
         private bool _findUnlockAble;
         private bool _findUnlocked;
         private List<HexCell> TouchCells { get; set; }
+        public PlaceMode PlaceMode { get; private set; }
+        private bool _placeDone;
 
         private void Start()
         {
             TouchCells = new List<HexCell>();
             SettlePanel.SetActive(false);
             _buildingActive = false;
+            _placeDone = false;
         }
 
         private void OnEnable()
@@ -48,12 +57,14 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void SetCurrentItem(CardData cardData)
+        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once)
         {
             if (!_buildingActive)
             {
                 _buildingActive = true;
                 Current = cardData;
+                PlaceMode = placeMode;
+                _placeDone = false;
             }
         }
 
@@ -75,16 +86,32 @@ namespace UI
 
             if (Input.GetMouseButtonDown(1))
             {
-                GameData.Instance.BuildingDataManager.ResetAllCellState();
-                _findUnlocked = false;
-                _findUnlockAble = false;
-                TouchCells.Clear();
-                CloseBuildingActive();
+                ClosePlaceable();
             }
-            else if (_buildingActive && Input.GetMouseButtonDown(0))
+            else if (Input.GetMouseButtonDown(0))
             {
-                SetCurrentBuilding();
-                GameData.Instance.BuildingDataManager.RefreshCellState();
+                SetPlaceable();
+            }
+        }
+
+        private void ClosePlaceable()
+        {
+            if (!_buildingActive) return;
+            GameData.Instance.BuildingDataManager.ResetAllCellState();
+            _findUnlocked = false;
+            _findUnlockAble = false;
+            TouchCells.Clear();
+            CloseBuildingActive();
+        }
+
+        private void SetPlaceable()
+        {
+            if (!_buildingActive) return;
+            SetCurrentBuilding();
+            GameData.Instance.BuildingDataManager.RefreshCellState();
+            if (PlaceMode == PlaceMode.Once && _placeDone)
+            {
+                ClosePlaceable();
             }
         }
 
@@ -104,6 +131,7 @@ namespace UI
                     var building = GameData.Instance.SpawnPlaceable(Current.PlaceablePrefab);
                     building.SetItemData(Current.ItemID);
                     GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
+                    _placeDone = true;
                 }
             }
             else if (_findUnlocked && !withLand)
@@ -111,6 +139,7 @@ namespace UI
                 var crop = GameData.Instance.SpawnPlaceable(Current.PlaceablePrefab);
                 crop.SetItemData(Current.ItemID);
                 GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(crop);
+                _placeDone = true;
             }
         }
 

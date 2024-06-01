@@ -67,7 +67,7 @@ namespace UI
                 case ItemType.Land:
                 case ItemType.Building:
                 case ItemType.Crop:
-                    GameUI.SetCurrentItem(this.CardData);
+                    GameUI.PlaceItem(this.CardData, PlaceMode.Multi);
                     break;
             }
         }
