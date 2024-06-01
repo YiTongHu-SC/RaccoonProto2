@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Lean.Pool;
 using Raccoon.Singletons;
+using TMPro;
 using UnityEngine;
 
 namespace UI
@@ -10,8 +10,10 @@ namespace UI
     {
         [SerializeField] private GameObject Panel;
         [SerializeField] private GameObject CardSocket;
+        [SerializeField] private TextMeshProUGUI PriceText;
         private GameUI _gameUI;
         private List<CardUI> _cards;
+        private int _cost;
 
         private void Awake()
         {
@@ -21,13 +23,18 @@ namespace UI
 
         private void Start()
         {
+            _cost = GameConfig.Instance.GachaCost;
+            PriceText.text = _cost.ToString();
             Close();
         }
 
         public void TryGetCard()
         {
-            Panel.SetActive(true);
-            AddCards();
+            if (GameData.Instance.TryCostCoins(_cost))
+            {
+                Panel.SetActive(true);
+                AddCards();
+            }
         }
 
         public void Close()
