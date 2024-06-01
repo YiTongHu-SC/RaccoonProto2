@@ -54,16 +54,6 @@ namespace UI
 
         private void Update()
         {
-            foreach (var itemIcon in ItemIcons)
-            {
-                var num = 0;
-                if (GameData.Instance.AllItemNum.ContainsKey(itemIcon.ItemID))
-                {
-                    num = GameData.Instance.AllItemNum[itemIcon.ItemID];
-                }
-
-                itemIcon.SetItemNum(num);
-            }
         }
 
         public virtual void GetCard()

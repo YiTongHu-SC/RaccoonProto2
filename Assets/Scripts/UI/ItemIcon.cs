@@ -12,7 +12,7 @@ namespace UI
         [SerializeField] protected Image IconImage;
         [SerializeField] private TextMeshProUGUI NumText;
         private Button _button;
-        protected int ItemNum { get; set; }
+        public CardData CardData { get; private set; }
         protected GameUI GameUI { get; set; }
         public GameObject ItemPrefab { get; private set; }
         public LandMass LandMass { get; set; }
@@ -38,13 +38,12 @@ namespace UI
             _button.onClick.RemoveListener(OnChooseItem);
         }
 
-
         public void SetItemData(int itemid)
         {
             ItemData = GameData.Instance.ItemDataManager.GetItemData(itemid);
+            CardData = GameData.Instance.ItemDataManager.GetCardData(itemid);
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
-            ItemPrefab = GameData.Instance.ItemDataManager.GetItemPrefab(ItemID);
-            LandMass = GameData.Instance.LandMassData.GetLandData(ItemID);
+            //
             switch (ItemType)
             {
                 case ItemType.Land:
@@ -66,12 +65,6 @@ namespace UI
             }
         }
 
-        public void SetItemNum(int num)
-        {
-            ItemNum = num;
-            NumText.text = num.ToString();
-        }
-
         public void SetGameUI(GameUI gameUI)
         {
             GameUI = gameUI;
@@ -84,9 +77,6 @@ namespace UI
 
         public void OnSpawn()
         {
-            SetItemNum(0);
-            WithBuilding = false;
-            WithLand = false;
         }
 
         public void OnDespawn()
@@ -101,7 +91,7 @@ namespace UI
                 case ItemType.Land:
                 case ItemType.Building:
                 case ItemType.Crop:
-                    GameUI.SetCurrentItem(this);
+                    GameUI.SetCurrentItem(this.CardData);
                     break;
             }
         }

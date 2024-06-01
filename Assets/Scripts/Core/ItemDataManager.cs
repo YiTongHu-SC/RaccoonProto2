@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -35,9 +36,19 @@ namespace Raccoon.Core
         public int FoodNum;
     }
 
+    public class CardData
+    {
+        public ItemData ItemData;
+        public LandMass LandMass;
+        public GameObject PlaceablePrefab;
+        public int ItemID => ItemData.ItemID;
+        public ItemType ItemType => ItemData.ItemType;
+    }
+
     public class ItemDataManager
     {
         public Dictionary<int, ItemData> ItemDataDict { get; private set; } = new();
+        public Dictionary<int, CardData> CardDataDict { get; private set; } = new();
         public Dictionary<int, CropData> CropDataDict { get; private set; } = new();
         public Dictionary<int, Sprite> ItemSpriteDict { get; private set; } = new();
         public Dictionary<int, GameObject> ItemPrefab { get; private set; } = new();
@@ -202,6 +213,19 @@ namespace Raccoon.Core
             {
                 CropDataDict.Add(cropData.CropItemID, cropData);
             }
+
+            foreach (var itemId in ItemDataDict.Keys)
+            {
+                CardDataDict.Add(itemId, new CardData()
+                {
+                    ItemData = ItemDataDict[itemId],
+                    PlaceablePrefab = GetItemPrefab(itemId),
+                });
+                if (CardDataDict[itemId].ItemType == ItemType.Land)
+                {
+                    CardDataDict[itemId].LandMass = GameData.Instance.LandMassData.GetLandData(itemId);
+                }
+            }
         }
 
         public ItemData GetItemData(int itemid)
@@ -222,6 +246,11 @@ namespace Raccoon.Core
         public int GetItemPrice(int selectItemId)
         {
             return ItemDataDict.TryGetValue(selectItemId, out var res) ? res.Price : 0;
+        }
+
+        public CardData GetCardData(int itemId)
+        {
+            return CardDataDict[itemId];
         }
     }
 }

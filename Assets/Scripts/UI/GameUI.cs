@@ -14,7 +14,7 @@ namespace UI
         [SerializeField] private LayerMask BackLayerMask;
         [SerializeField] private GameObject SettlePanel;
         private bool _buildingActive;
-        private ItemIcon CurrentItem { get; set; }
+        private CardData Current { get; set; }
         private bool _findUnlockAble;
         private bool _findUnlocked;
         private List<HexCell> TouchCells { get; set; }
@@ -48,12 +48,12 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void SetCurrentItem(ItemIcon itemIcon)
+        public void SetCurrentItem(CardData cardData)
         {
             if (!_buildingActive)
             {
                 _buildingActive = true;
-                CurrentItem = itemIcon;
+                Current = cardData;
             }
         }
 
@@ -81,7 +81,7 @@ namespace UI
                 TouchCells.Clear();
                 CloseBuildingActive();
             }
-            else if (Input.GetMouseButtonDown(0))
+            else if (_buildingActive && Input.GetMouseButtonDown(0))
             {
                 SetCurrentBuilding();
                 GameData.Instance.BuildingDataManager.RefreshCellState();
@@ -90,25 +90,26 @@ namespace UI
 
         private void SetCurrentBuilding()
         {
-            if (_findUnlockAble && !_findUnlocked && CurrentItem.WithLand)
+            var withLand = Current.ItemType == ItemType.Building || Current.ItemType == ItemType.Land;
+            if (_findUnlockAble && !_findUnlocked && withLand)
             {
                 foreach (var cell in TouchCells)
                 {
                     cell.HexCellArea.SetHexState(HexCellState.UnLocked);
                 }
 
-                if (CurrentItem.WithBuilding)
+                if (Current.ItemType == ItemType.Building)
                 {
-                    Debug.Log($"spawn building {CurrentItem.ItemPrefab.name}");
-                    var building = GameData.Instance.SpawnPlaceable(CurrentItem.ItemPrefab);
-                    building.SetItemData(CurrentItem.ItemID);
+                    Debug.Log($"spawn building {Current.PlaceablePrefab.name}");
+                    var building = GameData.Instance.SpawnPlaceable(Current.PlaceablePrefab);
+                    building.SetItemData(Current.ItemID);
                     GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
                 }
             }
-            else if (_findUnlocked && !CurrentItem.WithLand)
+            else if (_findUnlocked && !withLand)
             {
-                var crop = GameData.Instance.SpawnPlaceable(CurrentItem.ItemPrefab);
-                crop.SetItemData(CurrentItem.ItemID);
+                var crop = GameData.Instance.SpawnPlaceable(Current.PlaceablePrefab);
+                crop.SetItemData(Current.ItemID);
                 GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(crop);
             }
         }
@@ -129,12 +130,13 @@ namespace UI
             HexCoordinates coord = HexCoordinates.FromPosition(position);
             // 显示当前Hex
             var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
-            if (getCell && CurrentItem.WithLand)
+            var withLand = Current.ItemType == ItemType.Building || Current.ItemType == ItemType.Land;
+            if (getCell && withLand)
             {
                 _findUnlockAble = false;
                 _findUnlocked = false;
                 var origin = cellHold.Cell.Coord;
-                foreach (var offset in CurrentItem.LandMass.LandPos)
+                foreach (var offset in Current.LandMass.LandPos)
                 {
                     var target = origin.PosInt3 + offset;
                     var targetCell = GameData.Instance.GetCell(target);
@@ -165,7 +167,7 @@ namespace UI
                     }
                 }
             }
-            else if (getCell && !CurrentItem.WithLand)
+            else if (getCell)
             {
                 TouchCells.Add(cellHold.Cell);
                 _findUnlocked = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;

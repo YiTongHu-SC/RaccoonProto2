@@ -48,10 +48,10 @@ namespace Raccoon.Singletons
             Pawns = new List<Pawn>();
             BuildingDataManager = new BuildingDataManager();
             ItemDataManager = new ItemDataManager();
+            LandMassData.Init();
             ItemDataManager.Init();
             InitItemNums();
             Coins = 0;
-            LandMassData.Init();
         }
 
         private void InitItemNums()
