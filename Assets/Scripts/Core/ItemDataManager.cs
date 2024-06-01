@@ -221,9 +221,12 @@ namespace Raccoon.Core
                     ItemData = ItemDataDict[itemId],
                     PlaceablePrefab = GetItemPrefab(itemId),
                 });
-                if (CardDataDict[itemId].ItemType == ItemType.Land)
+                switch (CardDataDict[itemId].ItemType)
                 {
-                    CardDataDict[itemId].LandMass = GameData.Instance.LandMassData.GetLandData(itemId);
+                    case ItemType.Land:
+                    case ItemType.Building:
+                        CardDataDict[itemId].LandMass = GameData.Instance.LandMassData.GetLandData(itemId);
+                        break;
                 }
             }
         }
