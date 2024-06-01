@@ -12,16 +12,12 @@ namespace UI
         [SerializeField] protected Image IconImage;
         [SerializeField] private TextMeshProUGUI NumText;
         private Button _button;
-        public CardData CardData { get; private set; }
-        protected GameUI GameUI { get; set; }
-        public GameObject ItemPrefab { get; private set; }
-        public LandMass LandMass { get; set; }
-        public bool WithBuilding { get; set; }
-        public bool WithLand { get; set; }
-        public ItemControllerUI Owner { get; set; }
+        private CardData CardData { get; set; }
+        private GameUI GameUI { get; set; }
+        private ItemControllerUI Owner { get; set; }
         public int ItemID => ItemData.ItemID;
-        public ItemData ItemData { get; private set; }
-        public ItemType ItemType => ItemData.ItemType;
+        private ItemData ItemData { get; set; }
+        private ItemType ItemType => ItemData.ItemType;
 
         public virtual void Awake()
         {
@@ -38,31 +34,11 @@ namespace UI
             _button.onClick.RemoveListener(OnChooseItem);
         }
 
-        public void SetItemData(int itemid)
+        public void SetItem(int itemId)
         {
-            ItemData = GameData.Instance.ItemDataManager.GetItemData(itemid);
-            CardData = GameData.Instance.ItemDataManager.GetCardData(itemid);
+            ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
+            CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
-            //
-            switch (ItemType)
-            {
-                case ItemType.Land:
-                    WithBuilding = false;
-                    WithLand = true;
-                    break;
-                case ItemType.Building:
-                    WithBuilding = true;
-                    WithLand = true;
-                    break;
-                case ItemType.Crop:
-                    WithBuilding = false;
-                    WithLand = false;
-                    break;
-                case ItemType.Food:
-                    WithBuilding = false;
-                    WithLand = false;
-                    break;
-            }
         }
 
         public void SetGameUI(GameUI gameUI)

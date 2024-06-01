@@ -43,7 +43,7 @@ namespace UI
             foreach (var itemid in itemids)
             {
                 var itemIcon = GameData.Instance.SpawnItemIcon(Socket, ItemType);
-                itemIcon.SetItemData(itemid);
+                itemIcon.SetItem(itemid);
                 itemIcon.SetGameUI(GameUI);
                 itemIcon.SetOwner(this);
                 ItemIcons.Add(itemIcon);
