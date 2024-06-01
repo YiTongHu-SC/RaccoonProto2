@@ -2149,6 +2149,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 524881733}
+  - component: {fileID: 524881734}
   m_Layer: 5
   m_Name: GetCard
   m_TagString: Untagged
@@ -2178,6 +2179,20 @@ RectTransform:
   m_AnchoredPosition: {x: 675, y: -634}
   m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &524881734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 524881732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaf1c7d404484ea6a1d44849d488e13b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Panel: {fileID: 122685312}
+  CardSocket: {fileID: 1655182837}
 --- !u!1 &558774722
 GameObject:
   m_ObjectHideFlags: 0
@@ -4888,7 +4903,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1282071503}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 524881734}
+        m_TargetAssemblyTypeName: UI.RandomCardUI, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1288909617
 GameObject:
   m_ObjectHideFlags: 0
@@ -9861,7 +9888,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1372271370}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 524881734}
+        m_TargetAssemblyTypeName: UI.RandomCardUI, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1372271370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10176,7 +10215,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1559155130}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 524881734}
+        m_TargetAssemblyTypeName: UI.RandomCardUI, Assembly-CSharp
+        m_MethodName: TryGetCard
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1559155130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11129,7 +11180,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1707996230}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 524881734}
+        m_TargetAssemblyTypeName: UI.RandomCardUI, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1707996230
 MonoBehaviour:
   m_ObjectHideFlags: 0
