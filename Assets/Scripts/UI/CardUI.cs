@@ -28,6 +28,7 @@ namespace UI
             ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             Icon.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
+            Content.text = ItemData.Description;
         }
 
         public void OnChooseItem()
