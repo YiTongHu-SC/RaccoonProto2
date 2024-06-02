@@ -46,6 +46,12 @@ namespace Raccoon.Core
             base.Awake();
         }
 
+        protected override void Start()
+        {
+            base.Start();
+            InputMode = InputMode.None;
+        }
+
         public virtual void SetItemData(int itemId)
         {
             ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
