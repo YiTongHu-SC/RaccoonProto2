@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4172011226717902263}
   - component: {fileID: 2960254490684833687}
   - component: {fileID: 551640533899736587}
+  - component: {fileID: 5307319066056768267}
   m_Layer: 0
   m_Name: CampFire
   m_TagString: Untagged
@@ -91,6 +92,20 @@ MonoBehaviour:
   InputMode: 0
   InitWorkDone: 1
   WorkLoad: 100
+--- !u!114 &5307319066056768267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7646505826448333097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 462d56c2242e48539194ab49b3b038a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Animator: {fileID: 0}
+  Multiplier: 2
 --- !u!1 &8739646500560543306
 GameObject:
   m_ObjectHideFlags: 0
@@ -167,7 +182,7 @@ SpriteRenderer:
   m_SortingLayerID: 2078880245
   m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: 5875292566862353207, guid: ef2be956be430c84abc699d815eda8ff, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 57dc3555e5361be4191f9e7e2b09309c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

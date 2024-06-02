@@ -59,10 +59,16 @@ namespace Raccoon.Core
         public override void FixedTick(float deltaTime)
         {
             base.FixedTick(deltaTime);
+            float mul = 1.0f;
+            foreach (var multiplier in CurrentCell.PlaceableData.GrowSpeedMultipliers)
+            {
+                mul *= multiplier;
+            }
+
             switch (PlantState)
             {
                 case PlantStatus.Idle:
-                    Progress += deltaTime * GrowSpeed;
+                    Progress += deltaTime * GrowSpeed * mul;
                     if (Progress > SeedVal)
                     {
                         SetCropState(PlantStatus.Grow);
@@ -70,7 +76,7 @@ namespace Raccoon.Core
 
                     break;
                 case PlantStatus.Grow:
-                    Progress += deltaTime * GrowSpeed;
+                    Progress += deltaTime * GrowSpeed * mul;
                     if (Progress > GrowVal)
                     {
                         SetCropState(PlantStatus.Mature);
@@ -78,7 +84,7 @@ namespace Raccoon.Core
 
                     break;
                 case PlantStatus.Mature:
-                    Progress += deltaTime * GrowSpeed;
+                    Progress += deltaTime * GrowSpeed * mul;
                     if (Progress > HarvestVal)
                     {
                         SetCropState(PlantStatus.Harvest);
@@ -131,7 +137,7 @@ namespace Raccoon.Core
             int num = CropData.FoodNum;
             int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
             float mul = 1.0f;
-            foreach (var multiplier in CurrentCell.PlaceableData.Multipliers)
+            foreach (var multiplier in CurrentCell.PlaceableData.PriceMultipliers)
             {
                 mul *= multiplier;
             }

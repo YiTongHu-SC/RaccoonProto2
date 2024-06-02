@@ -6,7 +6,7 @@ namespace Raccoon.Core
 {
     public class AddCropValComponent : PawnComponent
     {
-        public float ValMultiplier = 1.5f;
+        public float Multiplier = 1.5f;
         public Placeable PlaceOwner { get; private set; }
 
         public override void Init()
@@ -19,7 +19,7 @@ namespace Raccoon.Core
             foreach (var neighbour in GameData.Instance.BuildingDataManager.NeighbourVec)
             {
                 var cell = GameData.Instance.BuildingDataManager.GetNeighbourCell(PlaceOwner.CurrentCell, neighbour);
-                cell.PlaceableData.AddMultiplier(ValMultiplier);
+                cell.PlaceableData.AddPriceMultiplier(Multiplier);
             }
         }
 
