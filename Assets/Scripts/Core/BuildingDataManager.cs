@@ -33,6 +33,7 @@ namespace Raccoon.Core
         public Dictionary<HexCell, CellHold> Buildings { get; private set; } = new();
 
         public HexCell OriginCell { get; private set; }
+        public List<Vector2Int> NeighbourVec { get; private set; } = new();
 
         public void Init()
         {
@@ -44,6 +45,14 @@ namespace Raccoon.Core
                     OriginCell = cell;
                 }
             }
+
+            NeighbourVec.Clear();
+            NeighbourVec.Add(new Vector2Int(0, 1));
+            NeighbourVec.Add(new Vector2Int(-1, 1));
+            NeighbourVec.Add(new Vector2Int(-1, 0));
+            NeighbourVec.Add(new Vector2Int(0, -1));
+            NeighbourVec.Add(new Vector2Int(1, -1));
+            NeighbourVec.Add(new Vector2Int(1, 0));
         }
 
         public void RemoveWork(Placeable placeable)
@@ -115,52 +124,24 @@ namespace Raccoon.Core
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                 {
-                    var coord = cell.Coord;
-                    var neighbour1 = new HexCoordinates(coord.X + 0, coord.Y + 1);
-                    var neighbour2 = new HexCoordinates(coord.X - 1, coord.Y + 1);
-                    var neighbour3 = new HexCoordinates(coord.X - 1, coord.Y + 0);
-                    var neighbour4 = new HexCoordinates(coord.X + 0, coord.Y - 1);
-                    var neighbour5 = new HexCoordinates(coord.X + 1, coord.Y - 1);
-                    var neighbour6 = new HexCoordinates(coord.X + 1, coord.Y + 0);
-
-                    var cell1 = GameData.Instance.GetCell(neighbour1);
-                    var cell2 = GameData.Instance.GetCell(neighbour2);
-                    var cell3 = GameData.Instance.GetCell(neighbour3);
-                    var cell4 = GameData.Instance.GetCell(neighbour4);
-                    var cell5 = GameData.Instance.GetCell(neighbour5);
-                    var cell6 = GameData.Instance.GetCell(neighbour6);
-
-                    if (cell1.HexCellArea.HexCellState != HexCellState.UnLocked)
+                    foreach (var neighbour in NeighbourVec)
                     {
-                        cell1.HexCellArea.SetHexState(HexCellState.UnLockAble);
-                    }
+                        var cellNei = GetNeighbourCell(cell, neighbour);
 
-                    if (cell2.HexCellArea.HexCellState != HexCellState.UnLocked)
-                    {
-                        cell2.HexCellArea.SetHexState(HexCellState.UnLockAble);
-                    }
-
-                    if (cell3.HexCellArea.HexCellState != HexCellState.UnLocked)
-                    {
-                        cell3.HexCellArea.SetHexState(HexCellState.UnLockAble);
-                    }
-
-                    if (cell4.HexCellArea.HexCellState != HexCellState.UnLocked)
-                    {
-                        cell4.HexCellArea.SetHexState(HexCellState.UnLockAble);
-                    }
-
-                    if (cell5.HexCellArea.HexCellState != HexCellState.UnLocked)
-                    {
-                        cell5.HexCellArea.SetHexState(HexCellState.UnLockAble);
-                    }
-
-                    if (cell6.HexCellArea.HexCellState != HexCellState.UnLocked)
-                    {
-                        cell6.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                        if (cellNei.HexCellArea.HexCellState != HexCellState.UnLocked)
+                        {
+                            cellNei.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                        }
                     }
                 }
             }
+        }
+
+        public HexCell GetNeighbourCell(HexCell cell, Vector2Int neighbourVec)
+        {
+            var coord = cell.Coord;
+            var neighbourCoord = new HexCoordinates(coord.X + neighbourVec[0], coord.Y + neighbourVec[1]);
+            return GameData.Instance.GetCell(neighbourCoord);
         }
     }
 }
