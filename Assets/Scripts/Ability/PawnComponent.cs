@@ -29,5 +29,9 @@ namespace Raccoon.Ability
         {
             IsEnabled = true;
         }
+
+        public virtual void OnPlace()
+        {
+        }
     }
 }

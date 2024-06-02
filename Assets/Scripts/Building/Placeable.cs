@@ -7,6 +7,16 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    public class PlaceableData
+    {
+        public List<float> Multipliers { get; private set; } = new();
+
+        public void AddMultiplier(float val)
+        {
+            Multipliers.Add(val);
+        }
+    }
+
     public enum WorkState
     {
         Idle,
@@ -21,10 +31,14 @@ namespace Raccoon.Core
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
         public int CurrentProgress { get; private set; }
-        public HexCell CurrentCell { get; private set; }
+        public HexCell CurrentCell => CellHold.Cell;
         public CellHold CellHold { get; private set; }
         public ItemData ItemData { get; private set; }
 
+        protected override void Awake()
+        {
+            base.Awake();
+        }
 
         public virtual void SetItemData(int itemId)
         {
@@ -40,7 +54,6 @@ namespace Raccoon.Core
         public void SetCurrent(CellHold cell)
         {
             CellHold = cell;
-            CurrentCell = cell.Cell;
             SetPos();
         }
 

@@ -130,7 +130,13 @@ namespace Raccoon.Core
         {
             int num = CropData.FoodNum;
             int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
-            GameData.Instance.AddCoins(num * val);
+            float mul = 1.0f;
+            foreach (var multiplier in CurrentCell.PlaceableData.Multipliers)
+            {
+                mul *= multiplier;
+            }
+
+            GameData.Instance.AddCoins(Mathf.RoundToInt(val * num * mul));
         }
 
         protected override void Update()

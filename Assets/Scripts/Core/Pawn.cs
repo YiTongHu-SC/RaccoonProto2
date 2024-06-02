@@ -134,5 +134,13 @@ namespace Raccoon.Core
         {
             return HexCoordinates.FromPosition(Position);
         }
+
+        public void OnPlacePawn()
+        {
+            foreach (var component in PawnComponents)
+            {
+                component.OnPlace();
+            }
+        }
     }
 }

@@ -18,6 +18,7 @@ namespace Raccoon.Core
         {
             CurrentPlaceable = placeable;
             CurrentPlaceable.SetCurrent(this);
+            CurrentPlaceable.OnPlacePawn();
             IsHolding = true;
         }
 

@@ -11,12 +11,14 @@ namespace Raccoon.Grid
         public HexCoordinates Coord;
         public Color TestColor;
         public HexCellArea HexCellArea { get; private set; }
+        public PlaceableData PlaceableData { get; private set; }
 
         public void Init()
         {
             HexCellArea = LeanPool.Spawn(HexCellAreaPrefab, Socket);
             HexCellArea.ReSetPosition();
             SetPosition(Coord);
+            PlaceableData = new PlaceableData();
         }
 
         private void SetPosition(HexCoordinates coord)

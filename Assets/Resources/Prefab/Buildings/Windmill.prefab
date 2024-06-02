@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 6056746920107803249}
   - component: {fileID: 8269804265100642742}
   - component: {fileID: 5553675451741463315}
+  - component: {fileID: 4497772191651564032}
   m_Layer: 0
   m_Name: Windmill
   m_TagString: Untagged
@@ -177,6 +178,20 @@ MonoBehaviour:
   InputMode: 0
   InitWorkDone: 1
   WorkLoad: 100
+--- !u!114 &4497772191651564032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7646505826448333097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89b6787e4d4d4a7da299a913f793f488, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Animator: {fileID: 0}
+  ValMultiplier: 1.5
 --- !u!1 &8739646500560543306
 GameObject:
   m_ObjectHideFlags: 0
