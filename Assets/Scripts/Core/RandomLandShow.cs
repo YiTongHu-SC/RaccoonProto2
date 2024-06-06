@@ -21,7 +21,7 @@ namespace Raccoon.Core
             }
 
             Pics[_seed].SetActive(true);
-            Pics[_seed].transform.Rotate(Vector3.forward, rotate * 60);
+            // Pics[_seed].transform.Rotate(Vector3.forward, rotate * 60);
         }
 
         public void SetShow(bool enable)
