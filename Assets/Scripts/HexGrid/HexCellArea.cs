@@ -1,4 +1,5 @@
 ﻿using Lean.Pool;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -19,12 +20,16 @@ namespace Raccoon.Grid
 
     public class HexCellArea : MonoBehaviour, IPoolable
     {
-        private SpriteRenderer _spriteRenderer;
+        [SerializeField] private GameObject IdleLandSocket;
+        [SerializeField] private GameObject ShowLandSocket;
         public HexCellState HexCellState { get; private set; }
+        private RandomLandShow _showIdle;
+        private RandomLandShow _showLand;
 
         private void Awake()
         {
-            _spriteRenderer = GetComponent<SpriteRenderer>();
+            _showIdle = IdleLandSocket.GetComponent<RandomLandShow>();
+            _showLand = ShowLandSocket.GetComponent<RandomLandShow>();
         }
 
         public void SetHexState(HexCellState hexCellState)
@@ -33,13 +38,16 @@ namespace Raccoon.Grid
             switch (hexCellState)
             {
                 case HexCellState.UnLocked:
-                    _spriteRenderer.color = GameConfig.Instance.ColorUnLocked;
+                    _showIdle.SetShow(false);
+                    _showLand.SetShow(true);
                     break;
                 case HexCellState.Locked:
-                    _spriteRenderer.color = GameConfig.Instance.ColorLocked;
+                    _showIdle.SetShow(true);
+                    _showLand.SetShow(false);
                     break;
                 case HexCellState.UnLockAble:
-                    _spriteRenderer.color = GameConfig.Instance.ColorUnLockable;
+                    _showIdle.SetShow(true);
+                    _showLand.SetShow(false);
                     break;
             }
         }
@@ -49,10 +57,12 @@ namespace Raccoon.Grid
             switch (state)
             {
                 case HexCellTempState.Permitted:
-                    _spriteRenderer.color = GameConfig.Instance.ColorPermitted;
+                    _showIdle.SetShow(false);
+                    _showLand.SetShow(true);
                     break;
                 case HexCellTempState.NotPermitted:
-                    _spriteRenderer.color = GameConfig.Instance.ColorNotPermitted;
+                    _showIdle.SetShow(true);
+                    _showLand.SetShow(false);
                     break;
             }
         }
@@ -64,6 +74,8 @@ namespace Raccoon.Grid
 
         public void OnSpawn()
         {
+            _showIdle.InitRandomPic();
+            _showLand.InitRandomPic();
             SetHexState(HexCellState.Locked);
         }
 
