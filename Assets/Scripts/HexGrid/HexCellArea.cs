@@ -20,20 +20,13 @@ namespace Raccoon.Grid
 
     public class HexCellArea : MonoBehaviour, IPoolable
     {
-        [SerializeField] private GameObject IdleLandSocket;
-        [SerializeField] private GameObject ShowLandSocket;
+        [SerializeField] private RandomLandShow ShowUnlockAble;
+        [SerializeField] private RandomLandShow ShowLocked;
+        [SerializeField] private RandomLandShow ShowUnlocked;
         [SerializeField] private SpriteRenderer ShowLinesRender;
         [SerializeField] private Color PermittedColor;
         [SerializeField] private Color NotPermittedColor;
         public HexCellState HexCellState { get; private set; }
-        private RandomLandShow _showIdle;
-        private RandomLandShow _showLand;
-
-        private void Awake()
-        {
-            _showIdle = IdleLandSocket.GetComponent<RandomLandShow>();
-            _showLand = ShowLandSocket.GetComponent<RandomLandShow>();
-        }
 
         public void SetHexState(HexCellState hexCellState)
         {
@@ -42,16 +35,19 @@ namespace Raccoon.Grid
             switch (hexCellState)
             {
                 case HexCellState.UnLocked:
-                    _showIdle.SetShow(false);
-                    _showLand.SetShow(true);
+                    ShowUnlockAble.SetShow(false);
+                    ShowLocked.SetShow(false);
+                    ShowUnlocked.SetShow(true);
                     break;
                 case HexCellState.Locked:
-                    _showIdle.SetShow(true);
-                    _showLand.SetShow(false);
+                    ShowUnlockAble.SetShow(false);
+                    ShowLocked.SetShow(true);
+                    ShowUnlocked.SetShow(false);
                     break;
                 case HexCellState.UnLockAble:
-                    _showIdle.SetShow(true);
-                    _showLand.SetShow(false);
+                    ShowUnlockAble.SetShow(true);
+                    ShowLocked.SetShow(false);
+                    ShowUnlocked.SetShow(false);
                     break;
             }
         }
@@ -77,8 +73,9 @@ namespace Raccoon.Grid
 
         public void OnSpawn()
         {
-            _showIdle.InitRandomPic();
-            _showLand.InitRandomPic();
+            ShowUnlockAble.InitRandomPic();
+            ShowLocked.InitRandomPic();
+            ShowUnlocked.InitRandomPic();
             SetHexState(HexCellState.Locked);
         }
 
