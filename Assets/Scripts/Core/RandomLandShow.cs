@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -21,7 +19,6 @@ namespace Raccoon.Core
             }
 
             Pics[_seed].SetActive(true);
-            // Pics[_seed].transform.Rotate(Vector3.forward, rotate * 60);
         }
 
         public void SetShow(bool enable)

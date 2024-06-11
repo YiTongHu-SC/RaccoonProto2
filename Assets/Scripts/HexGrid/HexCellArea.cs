@@ -22,6 +22,9 @@ namespace Raccoon.Grid
     {
         [SerializeField] private GameObject IdleLandSocket;
         [SerializeField] private GameObject ShowLandSocket;
+        [SerializeField] private SpriteRenderer ShowLinesRender;
+        [SerializeField] private Color PermittedColor;
+        [SerializeField] private Color NotPermittedColor;
         public HexCellState HexCellState { get; private set; }
         private RandomLandShow _showIdle;
         private RandomLandShow _showLand;
@@ -34,6 +37,7 @@ namespace Raccoon.Grid
 
         public void SetHexState(HexCellState hexCellState)
         {
+            ShowLinesRender.enabled = false;
             HexCellState = hexCellState;
             switch (hexCellState)
             {
@@ -54,15 +58,14 @@ namespace Raccoon.Grid
 
         public void SetHexStateTemp(HexCellTempState state)
         {
+            ShowLinesRender.enabled = true;
             switch (state)
             {
                 case HexCellTempState.Permitted:
-                    _showIdle.SetShow(false);
-                    _showLand.SetShow(true);
+                    ShowLinesRender.color = PermittedColor;
                     break;
                 case HexCellTempState.NotPermitted:
-                    _showIdle.SetShow(true);
-                    _showLand.SetShow(false);
+                    ShowLinesRender.color = NotPermittedColor;
                     break;
             }
         }
