@@ -11,7 +11,7 @@ namespace Raccoon.Core
 
         public void InitRandomPic()
         {
-            _seed = Random.Range(0, Pics.Count - 1);
+            _seed = Random.Range(0, Pics.Count);
             var rotate = Random.Range(0, 5);
             foreach (var pic in Pics)
             {
