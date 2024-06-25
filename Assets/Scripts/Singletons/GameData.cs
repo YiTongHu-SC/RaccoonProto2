@@ -176,16 +176,16 @@ namespace Raccoon.Singletons
             AddItem(ItemDataManager.LandIDs[-1], 1);
         }
 
-        public ItemIcon SpawnItemIcon(Transform socket, ItemType itemType)
+        public ItemIcon SpawnItemIcon(ItemType itemType)
         {
             switch (itemType)
             {
                 case ItemType.Land:
-                    return LeanPool.Spawn(LandIconPrefab, socket, false);
+                    return LeanPool.Spawn(LandIconPrefab);
                 case ItemType.Crop:
-                    return LeanPool.Spawn(CropIconPrefab, socket, false);
+                    return LeanPool.Spawn(CropIconPrefab);
                 case ItemType.Building:
-                    return LeanPool.Spawn(BuildingIconPrefab, socket, false);
+                    return LeanPool.Spawn(BuildingIconPrefab);
                 case ItemType.Food:
                     break;
             }

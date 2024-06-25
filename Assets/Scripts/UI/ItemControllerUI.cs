@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -9,6 +10,7 @@ namespace UI
     {
         [SerializeField] public Transform Socket;
         [SerializeField] public ItemType ItemType;
+        private List<ItemSlot> ItemSlots { get; set; }
         public List<ItemIcon> ItemIcons { get; private set; }
         protected GameUI GameUI { get; private set; }
         public int CurrentSelectItem { get; private set; }
@@ -17,6 +19,7 @@ namespace UI
         {
             ItemIcons = new List<ItemIcon>();
             GameUI = GetComponentInParent<GameUI>();
+            ItemSlots = GetComponentsInChildren<ItemSlot>().ToList();
         }
 
         protected virtual void Start()
@@ -40,12 +43,15 @@ namespace UI
                     break;
             }
 
-            foreach (var itemid in itemids)
+            int num = Mathf.Min(ItemSlots.Count, itemids.Count);
+            for (int i = 0; i < num; i++)
             {
-                var itemIcon = GameData.Instance.SpawnItemIcon(Socket, ItemType);
-                itemIcon.SetItem(itemid);
+                int itemId = itemids[i];
+                var itemIcon = GameData.Instance.SpawnItemIcon(ItemType);
+                itemIcon.SetItem(itemId);
                 itemIcon.SetGameUI(GameUI);
                 itemIcon.SetOwner(this);
+                ItemSlots[i].SetItem(itemIcon);
                 ItemIcons.Add(itemIcon);
             }
 

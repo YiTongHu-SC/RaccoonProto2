@@ -61,6 +61,7 @@ namespace UI
 
         public void OnDespawn()
         {
+            transform.SetParent(null);
         }
 
         public virtual void OnChooseItem()
@@ -78,6 +79,11 @@ namespace UI
         public void SetSelectIcon(bool show)
         {
             // IconImage.color = show ? Color.green : Color.white;
+        }
+
+        public void DespawnSelf()
+        {
+            LeanPool.Despawn(this);
         }
     }
 }
