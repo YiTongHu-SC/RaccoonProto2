@@ -11,6 +11,8 @@ namespace UI
     {
         [SerializeField] protected Image IconImage;
         [SerializeField] private TextMeshProUGUI PriceText;
+
+        private ItemSlot Slot { get; set; }
         private Button _button;
         private CardData CardData { get; set; }
 
@@ -35,6 +37,11 @@ namespace UI
         private void OnDisable()
         {
             _button.onClick.RemoveListener(OnChooseItem);
+        }
+
+        public void SetSlot(ItemSlot slot)
+        {
+            Slot = slot;
         }
 
         public void SetItem(int itemId)
@@ -72,13 +79,14 @@ namespace UI
                 case ItemType.Building:
                 case ItemType.Crop:
                     GameUI.PlaceItem(this.CardData, PlaceMode.Multi, Price);
+                    SetSelectIcon(true);
                     break;
             }
         }
 
         public void SetSelectIcon(bool show)
         {
-            // IconImage.color = show ? Color.green : Color.white;
+            Slot.SetHighlight(show);
         }
 
         public void DespawnSelf()

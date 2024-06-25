@@ -16,6 +16,7 @@ namespace UI
         public void SetItem(ItemIcon itemIcon)
         {
             itemIcon.transform.SetParent(Socket, false);
+            itemIcon.SetSlot(this);
             ItemIcon = itemIcon;
         }
 

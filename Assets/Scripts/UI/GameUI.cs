@@ -27,9 +27,11 @@ namespace UI
         public PlaceMode PlaceMode { get; private set; }
         private bool _placeDone;
         private int _placeCost;
+        private List<ItemControllerUI> _itemControllerUis;
 
         private void Start()
         {
+            _itemControllerUis = new List<ItemControllerUI>();
             TouchCells = new List<HexCell>();
             SettlePanel.SetActive(false);
             _buildingActive = false;
@@ -105,6 +107,15 @@ namespace UI
             _findUnlockAble = false;
             TouchCells.Clear();
             CloseBuildingActive();
+            CloseItemSlotHighLight();
+        }
+
+        private void CloseItemSlotHighLight()
+        {
+            foreach (var itemController in _itemControllerUis)
+            {
+                itemController.CloseSlotHighlight();
+            }
         }
 
         private void SetPlaceable()
@@ -214,6 +225,11 @@ namespace UI
                     ? HexCellTempState.Permitted
                     : HexCellTempState.NotPermitted);
             }
+        }
+
+        public void RegisterController(ItemControllerUI itemControllerUI)
+        {
+            _itemControllerUis.Add(itemControllerUI);
         }
     }
 }

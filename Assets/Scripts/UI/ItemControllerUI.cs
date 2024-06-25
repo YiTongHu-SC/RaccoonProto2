@@ -24,6 +24,7 @@ namespace UI
 
         protected virtual void Start()
         {
+            GameUI.RegisterController(this);
             AddItemIcons();
         }
 
@@ -93,6 +94,14 @@ namespace UI
             foreach (var icon in ItemIcons)
             {
                 icon.SetSelectIcon(icon.ItemID == CurrentSelectItem);
+            }
+        }
+
+        public void CloseSlotHighlight()
+        {
+            foreach (var itemSlot in ItemSlots)
+            {
+                itemSlot.SetHighlight(false);
             }
         }
     }
