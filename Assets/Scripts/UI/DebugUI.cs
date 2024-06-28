@@ -10,7 +10,7 @@ namespace UI
         [SerializeField] private GameObject DebugPanel;
         [SerializeField] private TMP_InputField ItemIDInput;
         [SerializeField] private TMP_InputField ItemNumInput;
-        [SerializeField] private Animator DebugBuildingUI;
+        // [SerializeField] private Animator DebugBuildingUI;
         [SerializeField] private Animator DebugLandUI;
 
         private bool _isOnGm;
@@ -40,7 +40,7 @@ namespace UI
             if (Input.GetKeyDown(KeyCode.H))
             {
                 IsOpenDebugItem = !IsOpenDebugItem;
-                DebugBuildingUI.SetBool(Active, IsOpenDebugItem);
+                // DebugBuildingUI.SetBool(Active, IsOpenDebugItem);
                 DebugLandUI.SetBool(Active, IsOpenDebugItem);
             }
         }

@@ -5,6 +5,7 @@ namespace UI
 {
     public class SwitchBuildButton : MonoBehaviour
     {
+        [SerializeField] private Animator SwitchItemAnimator;
         [SerializeField] private Transform PackSocket;
         [SerializeField] private Transform HammerSocket;
         private static readonly int Crop = Animator.StringToHash("Crop");
@@ -44,6 +45,7 @@ namespace UI
         private void SetCrop()
         {
             SwitchAnimator.SetTrigger(Crop);
+            SwitchItemAnimator.SetTrigger(Crop);
             Debug.Log("SetCrop");
             Current = BuildState.Crop;
         }
@@ -51,6 +53,7 @@ namespace UI
         private void SetBuild()
         {
             SwitchAnimator.SetTrigger(Build);
+            SwitchItemAnimator.SetTrigger(Build);
             Debug.Log("SetBuild");
             Current = BuildState.Building;
         }
