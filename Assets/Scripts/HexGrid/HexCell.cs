@@ -14,7 +14,7 @@ namespace Raccoon.Grid
         public Color TestColor;
         public HexCellArea HexCellArea { get; private set; }
         public PlaceableData PlaceableData { get; private set; }
-        public List<HexCell> Neighbours { get; set; }
+        public List<HexCell> Neighbours { get; private set; }
 
         private void Awake()
         {
@@ -41,6 +41,11 @@ namespace Raccoon.Grid
 
         public void OnDespawn()
         {
+        }
+
+        public void AddNeighbour(HexCell neighbour)
+        {
+            Neighbours.Add(neighbour);
         }
     }
 }

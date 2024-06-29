@@ -48,6 +48,24 @@ namespace Raccoon.Grid
             }
 
             _hexMesh.Triangulate(Cells);
+
+            InitHexCellNeighbours();
+        }
+
+        private void InitHexCellNeighbours()
+        {
+            foreach (var current in Cells)
+            {
+                foreach (var vec in GameData.Instance.NeighbourVec)
+                {
+                    var neighbour =
+                        GameData.Instance.BuildingDataManager.GetNeighbourCell(current, vec);
+                    if (neighbour)
+                    {
+                        current.AddNeighbour(neighbour);
+                    }
+                }
+            }
         }
 
 
