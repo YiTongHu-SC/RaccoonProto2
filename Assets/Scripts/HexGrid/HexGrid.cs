@@ -79,7 +79,7 @@ namespace Raccoon.Grid
                 cell.TestColor = DefaultColor;
             }
 
-            int index = GameData.Instance.GetCellIndex(coordinates);
+            int index = GetCellIndex(coordinates);
             Cells[index].TestColor = TouchedColor;
             _hexMesh.Triangulate(Cells);
 
@@ -100,6 +100,11 @@ namespace Raccoon.Grid
                     new Vector2(cell.Coord.Position.x, cell.Coord.Position.y);
                 label.text = cell.Coord.ToStringOnSeparateLines();
             }
+        }
+
+        public int GetCellIndex(HexCoordinates coordinates)
+        {
+            return Width + coordinates.X + 2 * (coordinates.Y + Height) * Width + coordinates.Y / 2;
         }
     }
 }
