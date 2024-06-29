@@ -64,6 +64,18 @@ namespace Raccoon.Core
             return false;
         }
 
+        public bool TryGetWork(HexCell cell, out Placeable current)
+        {
+            if (Buildings.ContainsKey(cell) && Buildings[cell].IsHolding)
+            {
+                current = Buildings[cell].CurrentPlaceable;
+                return true;
+            }
+
+            current = null;
+            return false;
+        }
+
         public void TrySetWork(HexCoordinates coord, Placeable placeableGo)
         {
             var cell = GameData.Instance.GetCell(coord);

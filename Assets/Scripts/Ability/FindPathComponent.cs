@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -8,32 +11,99 @@ namespace Raccoon.Ability
 {
     public class PathNode
     {
+        public bool HasLastNode { get; private set; }
         public PathNode LastNode;
         public HexCell CurrentCell;
+
+        public PathNode()
+        {
+            HasLastNode = false;
+        }
+
+        public void SetLastNode(PathNode node)
+        {
+            LastNode = node;
+            HasLastNode = true;
+        }
     }
 
     public class FindPathComponent : MonoBehaviour
     {
+        private const int MAX_ITER_NUM = 100;
+        private Pawn _owner;
         public List<PathNode> Path;
-        private Vector2 TargetPos { get; set; }
-        private HexCell TargetCell { get; set; }
+        public List<PathNode> OpenPathNodes;
+        private HexCell StartCell { get; set; }
+        private List<HexCell> CloseCells { get; set; }
 
         private void Awake()
         {
             Path = new List<PathNode>();
+            OpenPathNodes = new List<PathNode>();
+            CloseCells = new List<HexCell>();
+            _owner = GetComponent<Pawn>();
         }
 
-        public void SetTargetPos(Vector2 targetPos)
+        public void SetStartCell()
         {
-            TargetPos = targetPos;
-            HexCoordinates coordinates = HexCoordinates.FromPosition(targetPos);
+            HexCoordinates coordinates = HexCoordinates.FromPosition(_owner.Controller.Position);
             int index = GameData.Instance.GameGrid.GetCellIndex(coordinates);
-            TargetCell = GameData.Instance.GameGrid.Cells[index];
+            StartCell = GameData.Instance.GameGrid.Cells[index];
         }
 
-        public void SetTargetCell(HexCell cell)
+        public bool TryFindWorkPlace()
         {
-            TargetCell = cell;
+            SetStartCell();
+            OpenPathNodes.Clear();
+            Path.Clear();
+            CloseCells.Clear();
+            CloseCells.Add(StartCell);
+            var initNode = new PathNode();
+            initNode.CurrentCell = StartCell;
+            OpenPathNodes.Add(initNode);
+            int iter = 0;
+            bool canFindNewCells = true;
+            while (iter < MAX_ITER_NUM && canFindNewCells)
+            {
+                iter += 1;
+                // 检查是否有可工作地点
+                foreach (var node in OpenPathNodes)
+                {
+                    if (GameData.Instance.BuildingDataManager.TryGetWork(node.CurrentCell, out Placeable placeable))
+                    {
+                        // find work
+                        return true;
+                    }
+                }
+
+                int newCellNum = 0;
+                // 迭代，搜索附近单元
+                foreach (var currentNode in OpenPathNodes.ToList())
+                {
+                    foreach (var cell in currentNode.CurrentCell.Neighbours)
+                    {
+                        if (!CloseCells.Contains(cell))
+                        {
+                            var newNode = new PathNode
+                            {
+                                CurrentCell = cell
+                            };
+                            newNode.SetLastNode(currentNode);
+                            OpenPathNodes.Add(newNode);
+                            CloseCells.Add(newNode.CurrentCell);
+                            newCellNum += 1;
+                            if (OpenPathNodes.Contains(currentNode))
+                            {
+                                OpenPathNodes.Remove(currentNode);
+                            }
+                        }
+                    }
+                }
+
+                canFindNewCells = newCellNum != 0;
+            }
+
+            return false;
         }
     }
 }
