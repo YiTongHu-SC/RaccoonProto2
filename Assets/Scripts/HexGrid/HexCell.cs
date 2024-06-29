@@ -1,4 +1,6 @@
-﻿using Lean.Pool;
+﻿using System;
+using System.Collections.Generic;
+using Lean.Pool;
 using Raccoon.Core;
 using UnityEngine;
 
@@ -12,6 +14,12 @@ namespace Raccoon.Grid
         public Color TestColor;
         public HexCellArea HexCellArea { get; private set; }
         public PlaceableData PlaceableData { get; private set; }
+        public List<HexCell> Neighbours { get; set; }
+
+        private void Awake()
+        {
+            Neighbours = new List<HexCell>();
+        }
 
         public void Init()
         {
@@ -28,6 +36,7 @@ namespace Raccoon.Grid
 
         public void OnSpawn()
         {
+            Neighbours.Clear();
         }
 
         public void OnDespawn()

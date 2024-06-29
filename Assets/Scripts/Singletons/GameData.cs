@@ -34,6 +34,7 @@ namespace Raccoon.Singletons
         private int Width { get; set; }
         public LandMassData LandMassData { get; private set; }
         public CardUI CardUIPrefab { get; private set; }
+        public List<Vector2Int> NeighbourVec { get; private set; }
 
         public GameData(int width)
         {
@@ -42,6 +43,15 @@ namespace Raccoon.Singletons
 
         public override void Init()
         {
+            NeighbourVec = new List<Vector2Int>
+            {
+                new Vector2Int(0, 1),
+                new Vector2Int(-1, 1),
+                new Vector2Int(-1, 0),
+                new Vector2Int(0, -1),
+                new Vector2Int(1, -1),
+                new Vector2Int(1, 0)
+            };
             LoadData();
             InitHexMapSuccess = false;
             Cells = new List<HexCell>();

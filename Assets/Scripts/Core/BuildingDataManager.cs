@@ -34,7 +34,6 @@ namespace Raccoon.Core
         public Dictionary<HexCell, CellHold> Buildings { get; private set; } = new();
 
         public HexCell OriginCell { get; private set; }
-        public List<Vector2Int> NeighbourVec { get; private set; } = new();
 
         public void Init()
         {
@@ -46,14 +45,6 @@ namespace Raccoon.Core
                     OriginCell = cell;
                 }
             }
-
-            NeighbourVec.Clear();
-            NeighbourVec.Add(new Vector2Int(0, 1));
-            NeighbourVec.Add(new Vector2Int(-1, 1));
-            NeighbourVec.Add(new Vector2Int(-1, 0));
-            NeighbourVec.Add(new Vector2Int(0, -1));
-            NeighbourVec.Add(new Vector2Int(1, -1));
-            NeighbourVec.Add(new Vector2Int(1, 0));
         }
 
         public void RemoveWork(Placeable placeable)
@@ -125,7 +116,7 @@ namespace Raccoon.Core
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                 {
-                    foreach (var neighbour in NeighbourVec)
+                    foreach (var neighbour in GameData.Instance.NeighbourVec)
                     {
                         var cellNei = GetNeighbourCell(cell, neighbour);
 

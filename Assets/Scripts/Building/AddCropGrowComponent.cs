@@ -16,7 +16,7 @@ namespace Raccoon.Core
 
         private void AddMultipliers()
         {
-            foreach (var neighbour in GameData.Instance.BuildingDataManager.NeighbourVec)
+            foreach (var neighbour in GameData.Instance.NeighbourVec)
             {
                 var cell = GameData.Instance.BuildingDataManager.GetNeighbourCell(PlaceOwner.CurrentCell, neighbour);
                 cell.PlaceableData.AddGrowSpeedMultipliers(Multiplier);
