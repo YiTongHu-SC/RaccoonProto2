@@ -72,6 +72,15 @@ namespace Raccoon.Ability
                     if (GameData.Instance.BuildingDataManager.TryGetWork(node.CurrentCell, out Placeable placeable))
                     {
                         // find work
+                        var nodeTemp = node;
+                        while (nodeTemp.HasLastNode)
+                        {
+                            Path.Add(nodeTemp);
+                            nodeTemp = nodeTemp.LastNode;
+                        }
+
+                        Path.Add(nodeTemp);
+
                         return true;
                     }
                 }
