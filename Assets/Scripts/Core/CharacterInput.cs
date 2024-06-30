@@ -49,5 +49,11 @@ namespace Raccoon.Core
         {
             Move = _target - Owner.Position;
         }
+
+        // 行为树调用
+        public void SetIdle()
+        {
+            Move = Vector2.zero;
+        }
     }
 }
