@@ -15,8 +15,10 @@ namespace Raccoon.Core
         public float TargetDistance => (_target - Owner.Position).magnitude;
         private bool IsOnFindWork { get; set; }
         public bool HasWork { get; private set; }
+        public bool FindWork { get; private set; }
         public bool OnMove { get; private set; }
         private int PathIndex { get; set; }
+        private HexCell CurrentCell { get; set; }
 
         private void Awake()
         {
@@ -26,6 +28,7 @@ namespace Raccoon.Core
         private void Start()
         {
             HasWork = false;
+            FindWork = false;
             OnMove = false;
             IsOnFindWork = false;
         }
@@ -74,10 +77,10 @@ namespace Raccoon.Core
 
         IEnumerator FindingPath()
         {
-            HasWork = false;
-            while (!HasWork)
+            FindWork = false;
+            while (!FindWork)
             {
-                HasWork = _findPathComponent.TryFindWorkPlace();
+                FindWork = _findPathComponent.TryFindWorkPlace();
 
                 yield return new WaitForSeconds(1);
             }
@@ -86,6 +89,7 @@ namespace Raccoon.Core
             SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
             OnMove = true;
             IsOnFindWork = false;
+            HasWork = true;
             yield break;
         }
 
@@ -103,12 +107,28 @@ namespace Raccoon.Core
                 else
                 {
                     OnMove = false;
+                    CurrentCell = _findPathComponent.Path[PathIndex].CurrentCell;
                     SetIdle();
                     return;
                 }
             }
 
-            Move = _target - Owner.Position;
+            UpdateMoveVec();
+        }
+
+        public void DoWork()
+        {
+            if (GameData.Instance.BuildingDataManager.TryGetWork(CurrentCell, out Placeable placeable))
+            {
+                if (placeable.WorkState != WorkState.Done)
+                {
+                    Work = true;
+                    return;
+                }
+            }
+
+            Work = false;
+            HasWork = false;
         }
     }
 }
