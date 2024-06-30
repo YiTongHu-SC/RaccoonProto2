@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Raccoon.Singletons;
+using UnityEngine;
 
 namespace Raccoon.Ability
 {
@@ -23,11 +24,11 @@ namespace Raccoon.Ability
         public override void HandleInput()
         {
             _moveVector = MoveSpeed * Owner.InputManager.Move.normalized;
-            if (_currentMoveState == MoveState.Idle && _moveVector.magnitude > 0.1f)
+            if (_currentMoveState == MoveState.Idle && _moveVector.magnitude > GameConfig.Instance.Epsilon)
             {
                 SetMoveState(MoveState.Move);
             }
-            else if (_currentMoveState == MoveState.Move && _moveVector.magnitude < 0.1f)
+            else if (_currentMoveState == MoveState.Move && _moveVector.magnitude < GameConfig.Instance.Epsilon)
             {
                 Owner.Controller.Movement = Vector2.zero;
                 SetMoveState(MoveState.Idle);

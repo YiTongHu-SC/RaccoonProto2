@@ -227,7 +227,7 @@ namespace Raccoon.Singletons
 
         public HexCell GetCell(HexCoordinates coordinates)
         {
-            var index = GameGrid.GetCellIndex(coordinates);
+            var index = GetCellIndex(coordinates);
             if (index >= 0 && index < Cells.Count)
             {
                 return Cells[index];
@@ -239,7 +239,7 @@ namespace Raccoon.Singletons
         public HexCell GetCell(Vector3Int vector3Int)
         {
             var coord = new HexCoordinates(vector3Int.x, vector3Int.y);
-            int index = GameGrid.GetCellIndex(coord);
+            int index = GetCellIndex(coord);
             return index < Cells.Count ? Cells[index] : null;
         }
 
@@ -255,6 +255,11 @@ namespace Raccoon.Singletons
             if (cost > Coins) return false;
             AddCoins(-cost);
             return true;
+        }
+
+        public int GetCellIndex(HexCoordinates coordinates)
+        {
+            return Width + coordinates.X + 2 * (coordinates.Y + Height) * Width + coordinates.Y / 2;
         }
     }
 }

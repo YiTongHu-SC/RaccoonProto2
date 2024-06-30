@@ -31,9 +31,10 @@ namespace Raccoon.Grid
             Width = GameConfig.Instance.CoordW;
             Height = GameConfig.Instance.CoordH;
             InitCells();
-            _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
             GameData.Instance.SetGameGrid(this);
+            _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
             _gridCanvas.gameObject.SetActive(ShowCellLabel);
+            InitHexCellNeighbours();
         }
 
         private void InitCells()
@@ -48,8 +49,6 @@ namespace Raccoon.Grid
             }
 
             _hexMesh.Triangulate(Cells);
-
-            InitHexCellNeighbours();
         }
 
         private void InitHexCellNeighbours()
@@ -97,7 +96,7 @@ namespace Raccoon.Grid
                 cell.TestColor = DefaultColor;
             }
 
-            int index = GetCellIndex(coordinates);
+            int index = GameData.Instance.GetCellIndex(coordinates);
             Cells[index].TestColor = TouchedColor;
             _hexMesh.Triangulate(Cells);
 

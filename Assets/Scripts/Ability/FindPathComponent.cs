@@ -29,7 +29,7 @@ namespace Raccoon.Ability
 
     public class FindPathComponent : MonoBehaviour
     {
-        private const int MAX_ITER_NUM = 100;
+        private const int MAX_ITER_NUM = 10;
         private Pawn _owner;
         public List<PathNode> Path;
         public List<PathNode> OpenPathNodes;
@@ -47,7 +47,7 @@ namespace Raccoon.Ability
         public void SetStartCell()
         {
             HexCoordinates coordinates = HexCoordinates.FromPosition(_owner.Controller.Position);
-            int index = GameData.Instance.GameGrid.GetCellIndex(coordinates);
+            int index = GameData.Instance.GetCellIndex(coordinates);
             StartCell = GameData.Instance.GameGrid.Cells[index];
         }
 
@@ -71,17 +71,19 @@ namespace Raccoon.Ability
                 {
                     if (GameData.Instance.BuildingDataManager.TryGetWork(node.CurrentCell, out Placeable placeable))
                     {
-                        // find work
-                        var nodeTemp = node;
-                        while (nodeTemp.HasLastNode)
+                        if (placeable.WorkState == WorkState.Idle)
                         {
+                            // find work
+                            var nodeTemp = node;
+                            while (nodeTemp.HasLastNode)
+                            {
+                                Path.Add(nodeTemp);
+                                nodeTemp = nodeTemp.LastNode;
+                            }
+
                             Path.Add(nodeTemp);
-                            nodeTemp = nodeTemp.LastNode;
+                            return true;
                         }
-
-                        Path.Add(nodeTemp);
-
-                        return true;
                     }
                 }
 

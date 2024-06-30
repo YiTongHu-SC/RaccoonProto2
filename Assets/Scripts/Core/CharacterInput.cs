@@ -1,44 +1,51 @@
 ﻿using System;
+using System.Collections;
+using Raccoon.Ability;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public enum InputWorkStatus
-    {
-        None,
-        FindWork,
-        OnWork,
-        WorkDone
-    }
-
     public class CharacterInput : InputManager
     {
+        private FindPathComponent _findPathComponent;
         private Vector2 _target;
         public Vector2 WorkPos => CurrentPlaceable.CurrentCell.Coord.Position;
         public float TargetDistance => (_target - Owner.Position).magnitude;
+        private bool IsOnFindWork { get; set; }
+        public bool HasWork { get; private set; }
+        public bool OnMove { get; private set; }
+        private int PathIndex { get; set; }
 
         private void Awake()
         {
-            InputWorkStatus = InputWorkStatus.None;
+            TryGetComponent(out _findPathComponent);
         }
 
-        public bool TryFindWork()
+        private void Start()
         {
-            foreach (var coordWork in GameData.Instance.BuildingDataManager.Buildings)
-            {
-                if (coordWork.Value.IsHolding && coordWork.Value.CurrentPlaceable.WorkState == WorkState.Idle)
-                {
-                    CurrentPlaceable = coordWork.Value.CurrentPlaceable;
-                    CurrentPlaceable.SetWorkState(WorkState.Process);
-                    CurrentPlaceable.SetInput(this);
-                    InputWorkStatus = InputWorkStatus.FindWork;
-                    return true;
-                }
-            }
-
-            return false;
+            HasWork = false;
+            OnMove = false;
+            IsOnFindWork = false;
         }
+
+        // public bool TryFindWork()
+        // {
+        //     foreach (var coordWork in GameData.Instance.BuildingDataManager.Buildings)
+        //     {
+        //         if (coordWork.Value.IsHolding && coordWork.Value.CurrentPlaceable.WorkState == WorkState.Idle)
+        //         {
+        //             CurrentPlaceable = coordWork.Value.CurrentPlaceable;
+        //             CurrentPlaceable.SetWorkState(WorkState.Process);
+        //             CurrentPlaceable.SetInput(this);
+        //             // InputWorkStatus = InputWorkStatus.FindWork;
+        //             return true;
+        //         }
+        //     }
+        //
+        //     return false;
+        // }
 
         public void SetTarget(Vector2 targetPos)
         {
@@ -54,6 +61,54 @@ namespace Raccoon.Core
         public void SetIdle()
         {
             Move = Vector2.zero;
+        }
+
+        public void TryFindWork()
+        {
+            if (!IsOnFindWork)
+            {
+                IsOnFindWork = true;
+                StartCoroutine(FindingPath());
+            }
+        }
+
+        IEnumerator FindingPath()
+        {
+            HasWork = false;
+            while (!HasWork)
+            {
+                HasWork = _findPathComponent.TryFindWorkPlace();
+
+                yield return new WaitForSeconds(1);
+            }
+
+            PathIndex = _findPathComponent.Path.Count - 1;
+            SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
+            OnMove = true;
+            IsOnFindWork = false;
+            yield break;
+        }
+
+        public void PathMove()
+        {
+            if (!OnMove) return;
+            // 更新目标地点
+            if (TargetDistance < GameConfig.Instance.Epsilon)
+            {
+                if (PathIndex > 0)
+                {
+                    PathIndex -= 1;
+                    SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
+                }
+                else
+                {
+                    OnMove = false;
+                    SetIdle();
+                    return;
+                }
+            }
+
+            Move = _target - Owner.Position;
         }
     }
 }
