@@ -27,6 +27,8 @@ namespace Raccoon.Core
         private InputManager InputManager { get; set; }
 
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
+        private bool _workPermitted;
+        private float _workTimer;
 
         private void Awake()
         {
@@ -56,6 +58,8 @@ namespace Raccoon.Core
             StateMachine.AddState(start);
             StateMachine.AddState(settle);
             StateMachine.SetCurrent(GameState.Idle);
+            _workTimer = 0;
+            _workPermitted = true;
         }
 
         private void Update()
@@ -71,12 +75,21 @@ namespace Raccoon.Core
                     GameData.Instance.FixedTick(Time.fixedDeltaTime);
                     break;
             }
+
+            _workTimer += Time.fixedDeltaTime;
+            if (_workTimer > GameConfig.Instance.ClickWorkInterval)
+            {
+                _workPermitted = true;
+                _workTimer = 0;
+            }
         }
 
         private void OnEnable()
         {
             GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
+            GameEvent.Instance.ClickGroundEvent0.EventRaised += PlayerWork;
         }
+
 
         private void Continue()
         {
@@ -86,6 +99,7 @@ namespace Raccoon.Core
         private void OnDisable()
         {
             GameEvent.Instance.GameContinueEvent.EventRaised -= Continue;
+            GameEvent.Instance.ClickGroundEvent0.EventRaised -= PlayerWork;
         }
 
         private class IdleState : FsmState<GameManager, GameState, GameTransition>
@@ -217,6 +231,18 @@ namespace Raccoon.Core
 
             public override void Act(float deltaTime = 0)
             {
+            }
+        }
+
+        private void PlayerWork(Vector3 pos)
+        {
+            if (!_workPermitted) return;
+            HexCoordinates coord = HexCoordinates.FromPosition(pos);
+            // 显示当前Hex
+            var getWork = GameData.Instance.BuildingDataManager.TryGetWorks(coord, out var work);
+            if (getWork && work.WorkState != WorkState.Done)
+            {
+                work.DoWork(GameConfig.Instance.ClickWorkForce);
             }
         }
     }

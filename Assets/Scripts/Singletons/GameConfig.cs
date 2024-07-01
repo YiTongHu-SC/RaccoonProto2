@@ -34,6 +34,8 @@ namespace Raccoon.Singletons
         public float CameraMoveSpeed = 10;
         public int InitCoins = 10;
         public int GachaCost = 100;
+        public int ClickWorkForce = 10;
+        public int ClickWorkInterval = 0;
 
         public override void Init()
         {
