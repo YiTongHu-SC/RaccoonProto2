@@ -46,7 +46,11 @@ namespace Raccoon.Core
                     GameEvent.Instance.TouchGroundEvent.RaiseEvent(hit.point);
                     if (Input.GetMouseButtonDown(0))
                     {
-                        GameEvent.Instance.ClickGroundEvent.RaiseEvent(hit.point);
+                        GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
+                    }
+                    else if (Input.GetMouseButtonDown(1))
+                    {
+                        GameEvent.Instance.ClickGroundEvent1.RaiseEvent(hit.point);
                     }
                 }
             }

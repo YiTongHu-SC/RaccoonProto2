@@ -42,12 +42,16 @@ namespace UI
         {
             GameEvent.Instance.GameSettleEvent.EventRaised += Settle;
             GameEvent.Instance.TouchGroundEvent.EventRaised += TouchCell;
+            GameEvent.Instance.ClickGroundEvent0.EventRaised += SetPlaceable;
+            GameEvent.Instance.ClickGroundEvent1.EventRaised += ClosePlaceable;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.GameSettleEvent.EventRaised -= Settle;
             GameEvent.Instance.TouchGroundEvent.EventRaised -= TouchCell;
+            GameEvent.Instance.ClickGroundEvent0.EventRaised -= SetPlaceable;
+            GameEvent.Instance.ClickGroundEvent1.EventRaised -= ClosePlaceable;
         }
 
         private void Settle()
@@ -81,19 +85,8 @@ namespace UI
             }
         }
 
-        private void Update()
-        {
-            if (Input.GetMouseButtonDown(1))
-            {
-                ClosePlaceable();
-            }
-            else if (Input.GetMouseButtonDown(0))
-            {
-                SetPlaceable();
-            }
-        }
 
-        private void ClosePlaceable()
+        private void ClosePlaceable(Vector3 pos)
         {
             if (!_buildingActive) return;
             GameData.Instance.BuildingDataManager.ResetAllCellState();
@@ -112,7 +105,7 @@ namespace UI
             }
         }
 
-        private void SetPlaceable()
+        private void SetPlaceable(Vector3 pos)
         {
             if (!_buildingActive) return;
             if (!GameData.Instance.TryCostCoins(_placeCost)) return;
@@ -120,7 +113,7 @@ namespace UI
             GameData.Instance.BuildingDataManager.RefreshCellState();
             if (PlaceMode == PlaceMode.Once && _placeDone)
             {
-                ClosePlaceable();
+                ClosePlaceable(Vector3.zero);
             }
         }
 

@@ -11,7 +11,8 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo GameSettleEvent;
         public VoidEventChannelSo GameContinueEvent;
         public Vec3EventChannelSo TouchGroundEvent;
-        public Vec3EventChannelSo ClickGroundEvent;
+        public Vec3EventChannelSo ClickGroundEvent0;
+        public Vec3EventChannelSo ClickGroundEvent1;
 
         public override void Init()
         {
