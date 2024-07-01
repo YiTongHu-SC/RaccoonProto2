@@ -70,7 +70,7 @@ namespace Raccoon.Ability
         {
             IsCooldown = true;
             var coord = Owner.GetCurrentCoord();
-            if (GameData.Instance.BuildingDataManager.TryGetWorks(coord, out var work))
+            if (GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
             {
                 work.DoWork(WorkForce);
             }

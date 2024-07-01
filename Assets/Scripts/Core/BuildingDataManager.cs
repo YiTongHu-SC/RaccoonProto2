@@ -51,7 +51,7 @@ namespace Raccoon.Core
         {
         }
 
-        public bool TryGetWorks(HexCoordinates coord, out Placeable current)
+        public bool TryGetWork(HexCoordinates coord, out Placeable current)
         {
             var cell = GameData.Instance.GetCell(coord);
             if (Buildings.ContainsKey(cell) && Buildings[cell].IsHolding)
