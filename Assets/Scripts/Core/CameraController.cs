@@ -36,7 +36,7 @@ namespace Raccoon.Core
         private void Update()
         {
             float scrollDelta = CameraScaleSpeed * Input.mouseScrollDelta.y;
-            if (Mathf.Abs(scrollDelta) > GameConfig.Instance.Epsilon)
+            if (Mathf.Abs(scrollDelta) > RaccoonMath.Epsilon)
             {
                 _camera.orthographicSize += scrollDelta;
                 _camera.orthographicSize = Mathf.Clamp(_camera.orthographicSize, CameraMinScale, CameraMaxScale);

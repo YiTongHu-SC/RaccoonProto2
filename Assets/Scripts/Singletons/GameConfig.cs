@@ -32,7 +32,6 @@ namespace Raccoon.Singletons
         public float CameraMaxScale = 10;
         public float CameraMinScale = 3;
         public float CameraMoveSpeed = 10;
-        public float Epsilon = 0.001f;
         public int InitCoins = 10;
         public int GachaCost = 100;
 

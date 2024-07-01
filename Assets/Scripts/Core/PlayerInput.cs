@@ -33,6 +33,9 @@ namespace Raccoon.Core
             {
                 Work = true;
             }
+            
+            // TODO: 检测鼠标点击，执行工作任务
+            
         }
     }
 }

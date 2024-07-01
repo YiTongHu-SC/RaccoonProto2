@@ -162,7 +162,7 @@ namespace UI
         private void HandleInput()
         {
             Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
-            if (Physics.Raycast(inputRay, out var hit, 100, BackLayerMask.value))
+            if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
             {
                 TouchCell(hit.point);
             }

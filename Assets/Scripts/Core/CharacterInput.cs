@@ -97,7 +97,7 @@ namespace Raccoon.Core
         {
             if (!OnMove) return;
             // 更新目标地点
-            if (TargetDistance < GameConfig.Instance.Epsilon)
+            if (TargetDistance < RaccoonMath.Epsilon)
             {
                 if (PathIndex > 0)
                 {
