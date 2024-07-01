@@ -93,7 +93,7 @@ namespace Raccoon.Ability
                 {
                     foreach (var cell in currentNode.CurrentCell.Neighbours)
                     {
-                        if (!CloseCells.Contains(cell))
+                        if (!CloseCells.Contains(cell) && cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                         {
                             var newNode = new PathNode
                             {
