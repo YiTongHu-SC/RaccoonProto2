@@ -17,7 +17,6 @@ namespace UI
 
     public class GameUI : MonoBehaviour
     {
-        [SerializeField] private LayerMask BackLayerMask;
         [SerializeField] private GameObject SettlePanel;
         private bool _buildingActive;
         private CardData Current { get; set; }
@@ -42,12 +41,13 @@ namespace UI
         private void OnEnable()
         {
             GameEvent.Instance.GameSettleEvent.EventRaised += Settle;
+            GameEvent.Instance.TouchGroundEvent.EventRaised += TouchCell;
         }
-
 
         private void OnDisable()
         {
             GameEvent.Instance.GameSettleEvent.EventRaised -= Settle;
+            GameEvent.Instance.TouchGroundEvent.EventRaised -= TouchCell;
         }
 
         private void Settle()
@@ -86,7 +86,6 @@ namespace UI
             if (_buildingActive)
             {
                 GameData.Instance.BuildingDataManager.ResetAllCellState();
-                HandleInput();
             }
 
             if (Input.GetMouseButtonDown(1))
@@ -159,18 +158,9 @@ namespace UI
             }
         }
 
-        private void HandleInput()
-        {
-            Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
-            if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
-            {
-                TouchCell(hit.point);
-            }
-        }
-
-
         private void TouchCell(Vector3 position)
         {
+            if (!_buildingActive) return;
             TouchCells.Clear();
             HexCoordinates coord = HexCoordinates.FromPosition(position);
             // 显示当前Hex

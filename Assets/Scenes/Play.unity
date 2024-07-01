@@ -2186,6 +2186,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Move: {x: 0, y: 0}
   Work: 0
+  BackLayerMask:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &480769137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3109,9 +3112,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ffda9045ed54d48942f91462d53deb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BackLayerMask:
-    serializedVersion: 2
-    m_Bits: 32
   SettlePanel: {fileID: 1224051082}
 --- !u!114 &633580904
 MonoBehaviour:

@@ -1,9 +1,12 @@
-﻿using UnityEngine;
+﻿using Raccoon.Singletons;
+using UnityEngine;
 
 namespace Raccoon.Core
 {
     public class PlayerInput : InputManager
     {
+        [SerializeField] private LayerMask BackLayerMask;
+
         public void Update()
         {
             Move = Vector2.zero;
@@ -33,9 +36,16 @@ namespace Raccoon.Core
             {
                 Work = true;
             }
-            
+
             // TODO: 检测鼠标点击，执行工作任务
-            
+            if (Input.GetMouseButtonDown(0))
+            {
+                Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+                if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
+                {
+                    GameEvent.Instance.TouchGroundEvent.RaiseEvent(hit.point);
+                }
+            }
         }
     }
 }
