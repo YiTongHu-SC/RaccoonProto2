@@ -5,7 +5,7 @@ namespace Raccoon.Core
 {
     public class PlayerInput : InputManager
     {
-        [SerializeField] private LayerMask BackLayerMask;
+        [SerializeField] private LayerMask BackLayerMask; // UI
 
         public void Update()
         {
@@ -38,12 +38,16 @@ namespace Raccoon.Core
             }
 
             // TODO: 检测鼠标点击，执行工作任务
-            if (Input.GetMouseButtonDown(0))
+            if (Camera.main != null)
             {
                 Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
                 {
                     GameEvent.Instance.TouchGroundEvent.RaiseEvent(hit.point);
+                    if (Input.GetMouseButtonDown(0))
+                    {
+                        GameEvent.Instance.ClickGroundEvent.RaiseEvent(hit.point);
+                    }
                 }
             }
         }

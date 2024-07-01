@@ -83,11 +83,6 @@ namespace UI
 
         private void Update()
         {
-            if (_buildingActive)
-            {
-                GameData.Instance.BuildingDataManager.ResetAllCellState();
-            }
-
             if (Input.GetMouseButtonDown(1))
             {
                 ClosePlaceable();
@@ -161,6 +156,9 @@ namespace UI
         private void TouchCell(Vector3 position)
         {
             if (!_buildingActive) return;
+            // 重置地块显示状态
+            GameData.Instance.BuildingDataManager.ResetAllCellState();
+            // 显示当前地块状态
             TouchCells.Clear();
             HexCoordinates coord = HexCoordinates.FromPosition(position);
             // 显示当前Hex
