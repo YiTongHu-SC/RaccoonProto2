@@ -112,7 +112,7 @@ namespace Raccoon.Core
             {
                 GameData.Instance.InputManager = Context.InputManager;
                 GameData.Instance.WorldSocket = Context.WorldSocket;
-                var hero = GameData.Instance.SpawnHero(Context.HeroSocket.transform);
+                // var hero = GameData.Instance.SpawnHeroAt(Context.HeroSocket.transform);
             }
 
             public override void Exit()

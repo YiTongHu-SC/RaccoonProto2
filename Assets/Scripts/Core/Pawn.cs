@@ -16,6 +16,7 @@ namespace Raccoon.Core
         [SerializeField] private Transform Model;
         [SerializeField] private bool FlipWhenMove;
         [SerializeField] public InputMode InputMode;
+        public Material ModelMaterial { get; private set; }
         private Vector3 _modelScale;
         private bool _faceRight;
         public PawnController Controller { get; private set; }
@@ -26,6 +27,7 @@ namespace Raccoon.Core
 
         private static Vector3 _left = new Vector3(-1, 1, 1);
         private static Vector3 _right = new Vector3(1, 1, 1);
+        private static readonly int Alpha = Shader.PropertyToID("_Alpha");
 
         protected virtual void Awake()
         {
@@ -33,6 +35,7 @@ namespace Raccoon.Core
             _modelScale = Model.localScale;
             Controller = GetComponent<PawnController>();
             BehaviourTreeOwner = GetComponent<BehaviourTreeOwner>();
+            ModelMaterial = Model.GetComponent<SpriteRenderer>().material;
         }
 
         protected virtual void Start()
@@ -135,12 +138,17 @@ namespace Raccoon.Core
             return HexCoordinates.FromPosition(Position);
         }
 
-        public void OnPlacePawn()
+        public virtual void OnPlacePawn()
         {
             foreach (var component in PawnComponents)
             {
                 component.OnPlace();
             }
+        }
+
+        public void SetVisibility(bool visible)
+        {
+            ModelMaterial.SetFloat(Alpha, visible ? 1 : 0);
         }
     }
 }

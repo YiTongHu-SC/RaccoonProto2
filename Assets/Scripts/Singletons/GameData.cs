@@ -96,7 +96,7 @@ namespace Raccoon.Singletons
             CardUIPrefab = Resources.Load<CardUI>("Prefab/CardUIPrefab");
         }
 
-        public Character SpawnHero(Transform socket)
+        public Character SpawnHeroAt(Transform socket)
         {
             var hero = LeanPool.Spawn(HeroPrefab, socket.position, socket.rotation);
             Pawns.Add(hero);

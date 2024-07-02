@@ -40,7 +40,7 @@ namespace Raccoon.Core
         public HexCell CurrentCell => CellHold.Cell;
         public CellHold CellHold { get; private set; }
         public ItemData ItemData { get; private set; }
-
+     
         protected override void Awake()
         {
             base.Awake();
