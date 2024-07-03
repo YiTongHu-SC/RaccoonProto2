@@ -9,46 +9,32 @@ namespace Raccoon.Core
 {
     public class CharacterInput : InputManager
     {
+        private Character _characterOwner;
         private FindPathComponent _findPathComponent;
         private Vector2 _target;
         public Vector2 WorkPos => CurrentPlaceable.CurrentCell.Coord.Position;
         public float TargetDistance => (_target - Owner.Position).magnitude;
         private bool IsOnFindWork { get; set; }
-        public bool HasWork { get; private set; }
-        public bool FindWork { get; private set; }
+        public bool HasTarget { get; private set; }
+        public bool FindTarget { get; private set; }
         public bool OnMove { get; private set; }
         private int PathIndex { get; set; }
         private HexCell CurrentCell { get; set; }
+        public bool IsTired => _characterOwner.IsTired;
 
         private void Awake()
         {
+            TryGetComponent(out _characterOwner);
             TryGetComponent(out _findPathComponent);
         }
 
         private void Start()
         {
-            HasWork = false;
-            FindWork = false;
+            HasTarget = false;
+            FindTarget = false;
             OnMove = false;
             IsOnFindWork = false;
         }
-
-        // public bool TryFindWork()
-        // {
-        //     foreach (var coordWork in GameData.Instance.BuildingDataManager.Buildings)
-        //     {
-        //         if (coordWork.Value.IsHolding && coordWork.Value.CurrentPlaceable.WorkState == WorkState.Idle)
-        //         {
-        //             CurrentPlaceable = coordWork.Value.CurrentPlaceable;
-        //             CurrentPlaceable.SetWorkState(WorkState.Process);
-        //             CurrentPlaceable.SetInput(this);
-        //             // InputWorkStatus = InputWorkStatus.FindWork;
-        //             return true;
-        //         }
-        //     }
-        //
-        //     return false;
-        // }
 
         public void SetTarget(Vector2 targetPos)
         {
@@ -77,10 +63,10 @@ namespace Raccoon.Core
 
         IEnumerator FindingPath()
         {
-            FindWork = false;
-            while (!FindWork)
+            FindTarget = false;
+            while (!FindTarget)
             {
-                FindWork = _findPathComponent.TryFindWorkPlace();
+                FindTarget = _findPathComponent.TryFindTargetPlace();
 
                 yield return new WaitForSeconds(1);
             }
@@ -89,7 +75,7 @@ namespace Raccoon.Core
             SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
             OnMove = true;
             IsOnFindWork = false;
-            HasWork = true;
+            HasTarget = true;
             yield break;
         }
 
@@ -128,7 +114,7 @@ namespace Raccoon.Core
             }
 
             Work = false;
-            HasWork = false;
+            HasTarget = false;
         }
     }
 }

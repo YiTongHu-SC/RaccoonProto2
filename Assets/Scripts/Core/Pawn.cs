@@ -24,6 +24,7 @@ namespace Raccoon.Core
         public BehaviourTreeOwner BehaviourTreeOwner { get; private set; }
         private List<PawnComponent> PawnComponents { get; set; }
         public Vector2 Position => Controller.Position;
+        public bool IsVisible { get; set; }
 
         private static Vector3 _left = new Vector3(-1, 1, 1);
         private static Vector3 _right = new Vector3(1, 1, 1);
@@ -148,7 +149,8 @@ namespace Raccoon.Core
 
         public void SetVisibility(bool visible)
         {
-            ModelMaterial.SetFloat(Alpha, visible ? 1 : 0);
+            IsVisible = visible;
+            ModelMaterial.SetFloat(Alpha, IsVisible ? 1 : 0);
         }
     }
 }

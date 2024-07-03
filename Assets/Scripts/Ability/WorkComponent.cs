@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Raccoon.Ability
 {
-    public class WorkComponent : PawnComponent
+    public class WorkComponent : CharacterComponent
     {
         [SerializeField] private float Startup;
         [SerializeField] private float Cooldown;
@@ -73,6 +73,7 @@ namespace Raccoon.Ability
             if (GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
             {
                 work.DoWork(WorkForce);
+                CharacterOwner.AddStamina(-WorkForce);
             }
         }
 

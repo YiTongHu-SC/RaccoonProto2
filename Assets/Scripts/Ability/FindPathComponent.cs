@@ -25,21 +25,29 @@ namespace Raccoon.Ability
         }
     }
 
+    public enum FindType
+    {
+        FindTent,
+        FindWork
+    }
+
     public class FindPathComponent : MonoBehaviour
     {
         private const int MAX_ITER_NUM = 10;
-        private Pawn _owner;
+        private Character _owner;
         public List<PathNode> Path;
         public List<PathNode> OpenPathNodes;
         private HexCell StartCell { get; set; }
         private List<HexCell> CloseCells { get; set; }
+
+        public FindType FindType { get; set; }
 
         private void Awake()
         {
             Path = new List<PathNode>();
             OpenPathNodes = new List<PathNode>();
             CloseCells = new List<HexCell>();
-            _owner = GetComponent<Pawn>();
+            _owner = GetComponent<Character>();
         }
 
         public void SetStartCell()
@@ -49,7 +57,7 @@ namespace Raccoon.Ability
             StartCell = GameData.Instance.GameGrid.Cells[index];
         }
 
-        public bool TryFindWorkPlace()
+        public bool TryFindTargetPlace()
         {
             SetStartCell();
             OpenPathNodes.Clear();
@@ -67,21 +75,18 @@ namespace Raccoon.Ability
                 // 检查是否有可工作地点
                 foreach (var node in OpenPathNodes)
                 {
-                    if (GameData.Instance.BuildingDataManager.TryGetWork(node.CurrentCell, out Placeable placeable))
+                    if (CheckHasTarget(node.CurrentCell))
                     {
-                        if (placeable.WorkState == WorkState.Idle)
+                        // find target
+                        var nodeTemp = node;
+                        while (nodeTemp.HasLastNode)
                         {
-                            // find work
-                            var nodeTemp = node;
-                            while (nodeTemp.HasLastNode)
-                            {
-                                Path.Add(nodeTemp);
-                                nodeTemp = nodeTemp.LastNode;
-                            }
-
                             Path.Add(nodeTemp);
-                            return true;
+                            nodeTemp = nodeTemp.LastNode;
                         }
+
+                        Path.Add(nodeTemp);
+                        return true;
                     }
                 }
 
@@ -110,6 +115,35 @@ namespace Raccoon.Ability
                 }
 
                 canFindNewCells = newCellNum != 0;
+            }
+
+            return false;
+        }
+
+        private bool CheckHasTarget(HexCell cell)
+        {
+            switch (FindType)
+            {
+                case FindType.FindTent:
+                    if (GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findTent))
+                    {
+                        if (findTent == _owner.Home)
+                        {
+                            return true;
+                        }
+                    }
+
+                    break;
+                case FindType.FindWork:
+                    if (GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork))
+                    {
+                        if (findWork.WorkState != WorkState.Done)
+                        {
+                            return true;
+                        }
+                    }
+
+                    break;
             }
 
             return false;

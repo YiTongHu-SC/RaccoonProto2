@@ -19,6 +19,7 @@ namespace Raccoon.Core
             BuildingAnimator.SetTrigger(Bounce);
             var character = GameData.Instance.SpawnHeroAt(this.transform);
             character.SetVisibility(false);
+            character.SetHome(this);
             base.OnPlacePawn();
         }
     }
