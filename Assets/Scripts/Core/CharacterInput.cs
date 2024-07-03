@@ -54,29 +54,13 @@ namespace Raccoon.Core
 
         public void TryFindWork()
         {
-            if (!IsOnFindWork)
-            {
-                IsOnFindWork = true;
-                StartCoroutine(FindingPath());
-            }
-        }
-
-        IEnumerator FindingPath()
-        {
-            FindTarget = false;
-            while (!FindTarget)
-            {
-                FindTarget = _findPathComponent.TryFindTargetPlace();
-
-                yield return new WaitForSeconds(1);
-            }
-
+            FindTarget = _findPathComponent.TryFindTargetPlace();
+            if (!FindTarget) return;
             PathIndex = _findPathComponent.Path.Count - 1;
             SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
             ArriveTarget = false;
             IsOnFindWork = false;
             HasTarget = true;
-            yield break;
         }
 
         public void PathMove()
