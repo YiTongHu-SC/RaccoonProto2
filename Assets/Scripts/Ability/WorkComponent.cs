@@ -1,4 +1,5 @@
-﻿using Raccoon.Singletons;
+﻿using Raccoon.Core;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Ability
@@ -72,8 +73,8 @@ namespace Raccoon.Ability
             var coord = Owner.GetCurrentCoord();
             if (GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
             {
-                work.DoWork(WorkForce);
-                CharacterOwner.AddStamina(-WorkForce);
+                work.DoWork(RaccoonMath.IntRate * WorkForce);
+                CharacterOwner.AddStamina(-RaccoonMath.IntRate * WorkForce);
             }
         }
 

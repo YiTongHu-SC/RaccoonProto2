@@ -34,13 +34,14 @@ namespace Raccoon.Core
     {
         [SerializeField] private bool InitWorkDone;
         public int WorkLoad = 100;
+        public int RealWorkLoad { get; private set; }
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
         public int CurrentProgress { get; private set; }
         public HexCell CurrentCell => CellHold.Cell;
         public CellHold CellHold { get; private set; }
         public ItemData ItemData { get; private set; }
-     
+
         protected override void Awake()
         {
             base.Awake();
@@ -50,6 +51,7 @@ namespace Raccoon.Core
         {
             base.Start();
             InputMode = InputMode.None;
+            RealWorkLoad = WorkLoad * RaccoonMath.IntRate;
         }
 
         public virtual void SetItemData(int itemId)
@@ -91,8 +93,8 @@ namespace Raccoon.Core
             }
 
             CurrentProgress += val;
-            CurrentProgress = Mathf.Clamp(CurrentProgress, 0, WorkLoad);
-            if (CurrentProgress == WorkLoad)
+            CurrentProgress = Mathf.Clamp(CurrentProgress, 0, RealWorkLoad);
+            if (CurrentProgress == RealWorkLoad)
             {
                 WorkDone();
             }
