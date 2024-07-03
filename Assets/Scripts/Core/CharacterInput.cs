@@ -17,7 +17,7 @@ namespace Raccoon.Core
         private bool IsOnFindWork { get; set; }
         public bool HasTarget { get; set; }
         public bool FindTarget { get; private set; }
-        public bool OnMove { get; set; }
+        public bool ArriveTarget { get; set; }
         private int PathIndex { get; set; }
         private HexCell CurrentCell { get; set; }
         public bool IsTired => _characterOwner.IsTired;
@@ -32,7 +32,7 @@ namespace Raccoon.Core
         {
             HasTarget = false;
             FindTarget = false;
-            OnMove = false;
+            ArriveTarget = false;
             IsOnFindWork = false;
         }
 
@@ -73,7 +73,7 @@ namespace Raccoon.Core
 
             PathIndex = _findPathComponent.Path.Count - 1;
             SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
-            OnMove = true;
+            ArriveTarget = false;
             IsOnFindWork = false;
             HasTarget = true;
             yield break;
@@ -81,7 +81,7 @@ namespace Raccoon.Core
 
         public void PathMove()
         {
-            if (!OnMove) return;
+            if (ArriveTarget) return;
             // 更新目标地点
             if (TargetDistance < RaccoonMath.MoveEpsilon)
             {
@@ -92,7 +92,7 @@ namespace Raccoon.Core
                 }
                 else
                 {
-                    OnMove = false;
+                    ArriveTarget = true;
                     CurrentCell = _findPathComponent.Path[PathIndex].CurrentCell;
                     SetIdle();
                     return;
