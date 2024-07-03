@@ -36,5 +36,10 @@ namespace Raccoon.Core
                 IsTired = false;
             }
         }
+
+        public void TriggerTent()
+        {
+            Home.TriggerBounce();
+        }
     }
 }

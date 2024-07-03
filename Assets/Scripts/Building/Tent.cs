@@ -19,7 +19,7 @@ namespace Raccoon.Core
 
         public override void OnPlacePawn()
         {
-            BuildingAnimator.SetTrigger(Bounce);
+            TriggerBounce();
             _character = GameData.Instance.SpawnHeroAt(this.transform);
             _character.SetVisibility(false);
             _character.SetHome(this);
@@ -33,6 +33,11 @@ namespace Raccoon.Core
             {
                 _character.AddStamina((int)(RaccoonMath.IntRate * StaminaRecoverSpeed * deltaTime));
             }
+        }
+
+        public void TriggerBounce()
+        {
+            BuildingAnimator.SetTrigger(Bounce);
         }
     }
 }
