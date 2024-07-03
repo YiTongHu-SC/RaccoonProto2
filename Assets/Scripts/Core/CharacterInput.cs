@@ -15,9 +15,9 @@ namespace Raccoon.Core
         public Vector2 WorkPos => CurrentPlaceable.CurrentCell.Coord.Position;
         public float TargetDistance => (_target - Owner.Position).magnitude;
         private bool IsOnFindWork { get; set; }
-        public bool HasTarget { get; private set; }
+        public bool HasTarget { get; set; }
         public bool FindTarget { get; private set; }
-        public bool OnMove { get; private set; }
+        public bool OnMove { get; set; }
         private int PathIndex { get; set; }
         private HexCell CurrentCell { get; set; }
         public bool IsTired => _characterOwner.IsTired;
@@ -83,7 +83,7 @@ namespace Raccoon.Core
         {
             if (!OnMove) return;
             // 更新目标地点
-            if (TargetDistance < RaccoonMath.Epsilon)
+            if (TargetDistance < RaccoonMath.MoveEpsilon)
             {
                 if (PathIndex > 0)
                 {

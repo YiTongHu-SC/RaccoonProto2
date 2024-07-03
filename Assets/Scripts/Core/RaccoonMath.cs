@@ -4,5 +4,6 @@
     {
         public const float RayMaxDistance = 20;
         public const float Epsilon = 0.001f;
+        public const float MoveEpsilon = 0.2f;
     }
 }

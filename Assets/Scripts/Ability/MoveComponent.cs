@@ -12,6 +12,7 @@ namespace Raccoon.Ability
 
     public class MoveComponent : PawnComponent
     {
+        [SerializeField] private float RootMotion = 1;
         [SerializeField] private float MoveSpeed = 3;
         private Vector2 _moveVector;
         private MoveState _currentMoveState;
@@ -25,6 +26,7 @@ namespace Raccoon.Ability
         public override void HandleInput()
         {
             _moveVector = MoveSpeed * Owner.InputManager.Move.normalized;
+            Animator.speed = MoveSpeed * RootMotion;
             if (_currentMoveState == MoveState.Idle && _moveVector.magnitude > RaccoonMath.Epsilon)
             {
                 SetMoveState(MoveState.Move);
