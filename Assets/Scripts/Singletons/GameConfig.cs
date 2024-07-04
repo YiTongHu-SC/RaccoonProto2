@@ -36,6 +36,7 @@ namespace Raccoon.Singletons
         public int GachaCost = 100;
         public int ClickWorkForce = 10;
         public int ClickWorkInterval = 0;
+        public int InitExp = 0;
 
         public override void Init()
         {

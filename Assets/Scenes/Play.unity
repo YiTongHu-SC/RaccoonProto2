@@ -2568,7 +2568,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Panel: {fileID: 122685312}
   CardSocket: {fileID: 1655182837}
-  PriceText: {fileID: 627722495}
+  ExpText: {fileID: 627722495}
 --- !u!1 &571966327
 GameObject:
   m_ObjectHideFlags: 0
@@ -2955,7 +2955,7 @@ GameObject:
   - component: {fileID: 627722496}
   - component: {fileID: 627722495}
   m_Layer: 5
-  m_Name: Price
+  m_Name: Exp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3000,7 +3000,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100
+  m_text: 10/100
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3ffa13a8010d00643a8f404ac7d1fb68, type: 2}
   m_sharedMaterial: {fileID: -6658655199020197300, guid: 3ffa13a8010d00643a8f404ac7d1fb68, type: 2}
@@ -5018,7 +5018,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ShowDebugColor: 0
-  ShowCellLabel: 1
+  ShowCellLabel: 0
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   TouchedColor: {r: 1, g: 0, b: 1, a: 1}
   CellLabelPrefab: {fileID: 8930916426121068277, guid: 980ec3ce2a1581841a350afe03019eee, type: 3}

@@ -242,7 +242,7 @@ namespace Raccoon.Core
             var getWork = GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work);
             if (getWork && work.WorkState != WorkState.Done)
             {
-                work.DoWork(GameConfig.Instance.ClickWorkForce);
+                work.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
             }
         }
     }

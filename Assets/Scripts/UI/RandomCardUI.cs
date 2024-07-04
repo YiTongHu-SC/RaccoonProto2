@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Lean.Pool;
 using Raccoon.Singletons;
 using TMPro;
@@ -10,7 +11,7 @@ namespace UI
     {
         [SerializeField] private GameObject Panel;
         [SerializeField] private GameObject CardSocket;
-        [SerializeField] private TextMeshProUGUI PriceText;
+        [SerializeField] private TextMeshProUGUI ExpText;
         private GameUI _gameUI;
         private List<CardUI> _cards;
         private int _cost;
@@ -24,13 +25,18 @@ namespace UI
         private void Start()
         {
             _cost = GameConfig.Instance.GachaCost;
-            PriceText.text = _cost.ToString();
+            UpdateCost();
             Close();
+        }
+
+        private void Update()
+        {
+            UpdateCost();
         }
 
         public void TryGetCard()
         {
-            if (GameData.Instance.TryCostCoins(_cost))
+            if (GameData.Instance.TryCostExp(_cost))
             {
                 Panel.SetActive(true);
                 AddCards();
@@ -58,6 +64,11 @@ namespace UI
                 card.SetOwner(this);
                 _cards.Add(card);
             }
+        }
+
+        private void UpdateCost()
+        {
+            ExpText.text = $"{_cost}/{GameData.Instance.Exp}";
         }
     }
 }

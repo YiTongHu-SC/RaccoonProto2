@@ -26,6 +26,7 @@ namespace Raccoon.Singletons
         public ItemDataManager ItemDataManager { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
         private List<Pawn> Pawns { get; set; }
+        public int Exp { get; private set; }
         public int Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
         public Transform WorldSocket { get; set; }
@@ -62,6 +63,7 @@ namespace Raccoon.Singletons
             ItemDataManager.Init();
             InitItemNums();
             Coins = GameConfig.Instance.InitCoins;
+            Exp = GameConfig.Instance.InitExp;
         }
 
         private void InitItemNums()
@@ -225,6 +227,12 @@ namespace Raccoon.Singletons
             Coins = Mathf.Max(Coins, 0);
         }
 
+        public void AddExp(int num)
+        {
+            Exp += num;
+            Exp = Mathf.Max(Exp, 0);
+        }
+
         public HexCell GetCell(HexCoordinates coordinates)
         {
             var index = GetCellIndex(coordinates);
@@ -254,6 +262,13 @@ namespace Raccoon.Singletons
         {
             if (cost > Coins) return false;
             AddCoins(-cost);
+            return true;
+        }
+
+        public bool TryCostExp(int cost)
+        {
+            if (cost > Exp) return false;
+            AddExp(-cost);
             return true;
         }
 

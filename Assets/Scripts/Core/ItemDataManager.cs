@@ -24,7 +24,8 @@ namespace Raccoon.Core
         public string GameObjectPath;
         public string Description;
         public float Weight;
-        public int Price;
+        public int Value;
+        public int Exp;
     }
 
     [Serializable]
@@ -77,7 +78,7 @@ namespace Raccoon.Core
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Weight = readItemData.Weight,
-                    Price = readItemData.Price
+                    Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 LandIDs.Add(itemData.ItemID);
@@ -117,7 +118,7 @@ namespace Raccoon.Core
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Weight = readItemData.Weight,
-                    Price = readItemData.Price
+                    Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 BuildingIDs.Add(itemData.ItemID);
@@ -156,7 +157,7 @@ namespace Raccoon.Core
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Weight = readItemData.Weight,
-                    Price = readItemData.Price
+                    Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CropIDs.Add(itemData.ItemID);
@@ -194,7 +195,8 @@ namespace Raccoon.Core
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Weight = readItemData.Weight,
-                    Price = readItemData.Price
+                    Value = readItemData.Value,
+                    Exp = readItemData.Exp
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 FoodIDs.Add(itemData.ItemID);
@@ -248,12 +250,17 @@ namespace Raccoon.Core
 
         public int GetItemPrice(int selectItemId)
         {
-            return ItemDataDict.TryGetValue(selectItemId, out var res) ? res.Price : 0;
+            return ItemDataDict.TryGetValue(selectItemId, out var res) ? res.Value : 0;
         }
 
         public CardData GetCardData(int itemId)
         {
             return CardDataDict[itemId];
+        }
+
+        public int GetItemExp(int cropDataFoodItemID)
+        {
+            return ItemDataDict.TryGetValue(cropDataFoodItemID, out var res) ? res.Exp : 0;
         }
     }
 }

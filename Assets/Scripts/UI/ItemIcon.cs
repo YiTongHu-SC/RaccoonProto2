@@ -22,7 +22,7 @@ namespace UI
         public int ItemID => ItemData.ItemID;
         private ItemData ItemData { get; set; }
         private ItemType ItemType => ItemData.ItemType;
-        private int Price => ItemData.Price;
+        private int Value => ItemData.Value;
 
         public virtual void Awake()
         {
@@ -49,7 +49,7 @@ namespace UI
             ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
-            PriceText.text = Price.ToString();
+            PriceText.text = Value.ToString();
         }
 
         public void SetGameUI(GameUI gameUI)
@@ -78,7 +78,7 @@ namespace UI
                 case ItemType.Land:
                 case ItemType.Building:
                 case ItemType.Crop:
-                    GameUI.PlaceItem(this.CardData, PlaceMode.Multi, Price);
+                    GameUI.PlaceItem(this.CardData, PlaceMode.Multi, Value);
                     SetSelectIcon(true);
                     break;
             }
