@@ -276,5 +276,10 @@ namespace Raccoon.Singletons
         {
             return Width + coordinates.X + 2 * (coordinates.Y + Height) * Width + coordinates.Y / 2;
         }
+
+        public bool CheckCoinCost(int cost)
+        {
+            return cost <= Coins;
+        }
     }
 }

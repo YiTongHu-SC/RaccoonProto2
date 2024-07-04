@@ -108,7 +108,7 @@ namespace UI
         private void SetPlaceable(Vector3 pos)
         {
             if (!_buildingActive) return;
-            if (!GameData.Instance.TryCostCoins(_placeCost)) return;
+            if (!GameData.Instance.CheckCoinCost(_placeCost)) return;
             SetCurrentBuilding();
             GameData.Instance.BuildingDataManager.RefreshCellState();
             if (PlaceMode == PlaceMode.Once && _placeDone)
@@ -134,6 +134,7 @@ namespace UI
                     var building = GameData.Instance.SpawnPlaceable(Current.PlaceablePrefab);
                     building.SetItemData(Current.ItemID);
                     GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
+                    GameData.Instance.TryCostCoins(_placeCost);
                     _placeDone = true;
                 }
             }
@@ -142,6 +143,7 @@ namespace UI
                 var crop = GameData.Instance.SpawnPlaceable(Current.PlaceablePrefab);
                 crop.SetItemData(Current.ItemID);
                 GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(crop);
+                GameData.Instance.TryCostCoins(_placeCost);
                 _placeDone = true;
             }
         }
