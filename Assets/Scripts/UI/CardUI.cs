@@ -11,6 +11,7 @@ namespace UI
     {
         [SerializeField] private Image Icon;
         [SerializeField] private TextMeshProUGUI Content;
+        [SerializeField] private TextMeshProUGUI Title;
         private Button _button;
         private GameUI GameUI { get; set; }
         private RandomCardUI Owner { get; set; }
@@ -29,6 +30,7 @@ namespace UI
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             Icon.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
             Content.text = ItemData.Description;
+            Title.text = ItemData.Name;
         }
 
         public void OnChooseItem()

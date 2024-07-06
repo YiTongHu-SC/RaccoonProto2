@@ -14,12 +14,14 @@ namespace UI
         [SerializeField] private TextMeshProUGUI ExpText;
         private GameUI _gameUI;
         private List<CardUI> _cards;
+        private List<int> CardIDs { get; set; }
         private int _cost;
 
         private void Awake()
         {
             _gameUI = GetComponentInParent<GameUI>();
             _cards = new List<CardUI>();
+            CardIDs = new List<int>();
         }
 
         private void Start()
@@ -39,7 +41,7 @@ namespace UI
             if (GameData.Instance.TryCostExp(_cost))
             {
                 Panel.SetActive(true);
-                AddCards();
+                AddRandomCards();
             }
         }
 
@@ -54,16 +56,31 @@ namespace UI
             Panel.SetActive(false);
         }
 
-        private void AddCards()
+        private void AddRandomCards()
         {
-            for (int i = 0; i < 3; i++)
+            CardIDs.Clear();
+            while (CardIDs.Count < 3)
             {
-                var card = LeanPool.Spawn(GameData.Instance.CardUIPrefab, CardSocket.transform, false);
-                card.SetItem(GameData.Instance.ItemDataManager.BuildingIDs[i]);
-                card.SetGameUI(_gameUI);
-                card.SetOwner(this);
-                _cards.Add(card);
+                int cardId = GameData.Instance.ItemDataManager.GetRandomBuilding();
+                if (!CardIDs.Contains(cardId))
+                {
+                    CardIDs.Add(cardId);
+                }
             }
+
+            foreach (var cardID in CardIDs)
+            {
+                AddCard(cardID);
+            }
+        }
+
+        private void AddCard(int cardId)
+        {
+            var card = LeanPool.Spawn(GameData.Instance.CardUIPrefab, CardSocket.transform, false);
+            card.SetItem(cardId);
+            card.SetGameUI(_gameUI);
+            card.SetOwner(this);
+            _cards.Add(card);
         }
 
         private void UpdateCost()

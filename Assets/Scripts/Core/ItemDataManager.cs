@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Raccoon.Singletons;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
@@ -261,6 +262,20 @@ namespace Raccoon.Core
         public int GetItemExp(int cropDataFoodItemID)
         {
             return ItemDataDict.TryGetValue(cropDataFoodItemID, out var res) ? res.Exp : 0;
+        }
+
+        public int GetRandomBuilding()
+        {
+            float rnd = Random.value;
+            foreach (var weight in BuildingWeights)
+            {
+                if (weight.Value > rnd)
+                {
+                    return weight.Key;
+                }
+            }
+
+            return BuildingIDs[0];
         }
     }
 }
