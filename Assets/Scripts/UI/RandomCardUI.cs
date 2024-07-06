@@ -16,6 +16,7 @@ namespace UI
         private List<CardUI> _cards;
         private List<int> CardIDs { get; set; }
         private int _cost;
+        private bool IsOpen { get; set; }
 
         private void Awake()
         {
@@ -31,6 +32,13 @@ namespace UI
             Close();
         }
 
+        private void SetOpen(bool open)
+        {
+            IsOpen = open;
+            Panel.SetActive(open);
+            GameData.Instance.GameManager.PauseGame(open);
+        }
+
         private void Update()
         {
             UpdateCost();
@@ -38,10 +46,11 @@ namespace UI
 
         public void TryGetCard()
         {
+            if (IsOpen) return;
             if (GameData.Instance.TryCostExp(_cost))
             {
-                Panel.SetActive(true);
                 AddRandomCards();
+                SetOpen(true);
             }
         }
 
@@ -53,7 +62,7 @@ namespace UI
             }
 
             _cards.Clear();
-            Panel.SetActive(false);
+            SetOpen(false);
         }
 
         private void AddRandomCards()

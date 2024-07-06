@@ -12,17 +12,12 @@ namespace UI
         [SerializeField] private Image Icon;
         [SerializeField] private TextMeshProUGUI Content;
         [SerializeField] private TextMeshProUGUI Title;
-        private Button _button;
         private GameUI GameUI { get; set; }
         private RandomCardUI Owner { get; set; }
         public ItemData ItemData { get; private set; }
         public int ItemID => ItemData.ItemID;
         public CardData CardData { get; private set; }
 
-        public virtual void Awake()
-        {
-            _button = GetComponentInChildren<Button>();
-        }
 
         public void SetItem(int itemId)
         {
@@ -51,13 +46,10 @@ namespace UI
 
         public void OnSpawn()
         {
-            _button.onClick.AddListener(OnChooseItem);
         }
 
         public void OnDespawn()
         {
-            _button.onClick.RemoveListener(OnChooseItem);
-            transform.SetParent(null);
         }
     }
 }

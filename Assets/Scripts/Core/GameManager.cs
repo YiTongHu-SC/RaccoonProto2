@@ -29,6 +29,7 @@ namespace Raccoon.Core
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
         private bool _workPermitted;
         private float _workTimer;
+        public bool GamePaused { get; private set; }
 
         private void Awake()
         {
@@ -69,6 +70,7 @@ namespace Raccoon.Core
 
         private void FixedUpdate()
         {
+            if (GamePaused) return;
             switch (StateMachine.CurrentStateID)
             {
                 case GameState.Start:
@@ -82,6 +84,11 @@ namespace Raccoon.Core
                 _workPermitted = true;
                 _workTimer = 0;
             }
+        }
+
+        public void PauseGame(bool pause)
+        {
+            GamePaused = pause;
         }
 
         private void OnEnable()
@@ -206,6 +213,7 @@ namespace Raccoon.Core
 
             public override void Act(float deltaTime = 0)
             {
+                if (Context.GamePaused) return;
                 GameData.Instance.Tick(deltaTime);
             }
         }
