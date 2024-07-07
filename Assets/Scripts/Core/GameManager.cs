@@ -179,6 +179,7 @@ namespace Raccoon.Core
             }
 
             GameData.Instance.BuildingDataManager.RefreshCellState();
+            GameEvent.Instance.CellUpdateEvent.RaiseEvent();
         }
 
         private class StartState : FsmState<GameManager, GameState, GameTransition>

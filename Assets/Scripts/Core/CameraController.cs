@@ -1,5 +1,6 @@
 ﻿using System;
 using DG.Tweening;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -18,10 +19,14 @@ namespace Raccoon.Core
         private Vector3 MouseMoveOrigin { get; set; }
         public float MoveSpeed;
         private Vector3 CameraOrigin { get; set; }
+        private Vector2 _gameViewMinPos;
+        private Vector2 _gameViewMaxPos;
 
         private void Awake()
         {
             _camera = GetComponent<Camera>();
+            _gameViewMinPos = new Vector2();
+            _gameViewMaxPos = new Vector2();
         }
 
         private void Start()
@@ -31,6 +36,16 @@ namespace Raccoon.Core
             CameraMinScale = GameConfig.Instance.CameraMinScale;
             CameraMaxScale = GameConfig.Instance.CameraMaxScale;
             MoveSpeed = GameConfig.Instance.CameraMoveSpeed;
+        }
+
+        private void OnEnable()
+        {
+            GameEvent.Instance.CellUpdateEvent.EventRaised += UpdateGameViewScope;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.CellUpdateEvent.EventRaised -= UpdateGameViewScope;
         }
 
         private void Update()
@@ -71,6 +86,41 @@ namespace Raccoon.Core
                 else
                 {
                     transform.DOMove(CameraOrigin, 0.8f);
+                }
+            }
+
+            // 限制相机位置
+            Vector2 currentPos = transform.position;
+            currentPos.x = Mathf.Clamp(currentPos.x, _gameViewMinPos.x, _gameViewMaxPos.x);
+            currentPos.y = Mathf.Clamp(currentPos.y, _gameViewMinPos.y, _gameViewMaxPos.y);
+            transform.position = new Vector3(currentPos.x, currentPos.y, transform.position.z);
+        }
+
+        private void UpdateGameViewScope()
+        {
+            foreach (var cell in GameData.Instance.GameGrid.Cells)
+            {
+                if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
+                {
+                    if (_gameViewMinPos.x > cell.Coord.Position.x)
+                    {
+                        _gameViewMinPos.x = cell.Coord.Position.x;
+                    }
+
+                    if (_gameViewMinPos.y > cell.Coord.Position.y)
+                    {
+                        _gameViewMinPos.y = cell.Coord.Position.y;
+                    }
+
+                    if (_gameViewMaxPos.x < cell.Coord.Position.x)
+                    {
+                        _gameViewMaxPos.x = cell.Coord.Position.x;
+                    }
+
+                    if (_gameViewMaxPos.y < cell.Coord.Position.y)
+                    {
+                        _gameViewMaxPos.y = cell.Coord.Position.y;
+                    }
                 }
             }
         }

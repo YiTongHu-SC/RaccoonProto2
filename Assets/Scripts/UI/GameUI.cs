@@ -111,6 +111,7 @@ namespace UI
             if (!GameData.Instance.CheckCoinCost(_placeCost)) return;
             SetCurrentBuilding();
             GameData.Instance.BuildingDataManager.RefreshCellState();
+            GameEvent.Instance.CellUpdateEvent.RaiseEvent();
             if (PlaceMode == PlaceMode.Once && _placeDone)
             {
                 ClosePlaceable(Vector3.zero);

@@ -8,6 +8,7 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameEvent", menuName = "Singleton/GameEvent", order = 0)]
     public class GameEvent : SingletonScriptableObject<GameEvent>
     {
+        public VoidEventChannelSo CellUpdateEvent;
         public VoidEventChannelSo GameSettleEvent;
         public VoidEventChannelSo GameContinueEvent;
         public Vec3EventChannelSo TouchGroundEvent;
