@@ -173,7 +173,6 @@ namespace Raccoon.Core
                     GameData.Instance.BuildingDataManager.OriginCell.Coord);
                 if (dist <= GameConfig.Instance.InitCellRange)
                 {
-                    // TODO: 设置状态，已解锁
                     GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexCellArea
                         .SetHexState(HexCellState.UnLocked);
                 }
