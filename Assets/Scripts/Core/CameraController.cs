@@ -10,6 +10,7 @@ namespace Raccoon.Core
     {
         [SerializeField] private bool UseAbsMovePos = true;
         [SerializeField] private bool SpaceHardMove = false;
+        public float ViewBackSpeed = 30;
         private Camera _camera;
         public float CameraScaleSpeed { get; set; }
         public float CameraMaxScale { get; set; }
@@ -91,8 +92,26 @@ namespace Raccoon.Core
 
             // 限制相机位置
             Vector2 currentPos = transform.position;
-            currentPos.x = Mathf.Clamp(currentPos.x, _gameViewMinPos.x, _gameViewMaxPos.x);
-            currentPos.y = Mathf.Clamp(currentPos.y, _gameViewMinPos.y, _gameViewMaxPos.y);
+            if (currentPos.x < _gameViewMinPos.x)
+            {
+                currentPos.x = Mathf.MoveTowards(currentPos.x, _gameViewMinPos.x, ViewBackSpeed * Time.deltaTime);
+            }
+
+            if (currentPos.x > _gameViewMaxPos.x)
+            {
+                currentPos.x = Mathf.MoveTowards(currentPos.x, _gameViewMaxPos.x, ViewBackSpeed * Time.deltaTime);
+            }
+
+            if (currentPos.y < _gameViewMinPos.y)
+            {
+                currentPos.y = Mathf.MoveTowards(currentPos.y, _gameViewMinPos.y, ViewBackSpeed * Time.deltaTime);
+            }
+
+            if (currentPos.y > _gameViewMaxPos.y)
+            {
+                currentPos.y = Mathf.MoveTowards(currentPos.y, _gameViewMaxPos.y, ViewBackSpeed * Time.deltaTime);
+            }
+
             transform.position = new Vector3(currentPos.x, currentPos.y, transform.position.z);
         }
 
