@@ -23,6 +23,7 @@ namespace Raccoon.Core
         private float Progress { get; set; }
         private Animator _animator;
         private SpriteResolver _spriteResolver;
+        private static readonly int Bounce = Animator.StringToHash("Bounce");
         public CropData CropData { get; private set; }
         private int Loop { get; set; }
 
@@ -101,14 +102,17 @@ namespace Raccoon.Core
                     Progress = 0;
                     break;
                 case PlantStatus.Grow:
+                    _animator.SetTrigger(Bounce);
                     _spriteResolver.SetCategoryAndLabel("Grow", ItemData.ItemID.ToString());
                     Progress = 0;
                     break;
                 case PlantStatus.Mature:
+                    _animator.SetTrigger(Bounce);
                     _spriteResolver.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
                     Progress = 0;
                     break;
                 case PlantStatus.Harvest:
+                    _animator.SetTrigger(Bounce);
                     _spriteResolver.SetCategoryAndLabel("Harvest", ItemData.ItemID.ToString());
                     SetWorkState(WorkState.Idle);
                     break;
