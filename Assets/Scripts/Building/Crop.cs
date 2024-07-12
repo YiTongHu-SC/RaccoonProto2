@@ -1,4 +1,5 @@
-﻿using Raccoon.Singletons;
+﻿using Raccoon.Grid;
+using Raccoon.Singletons;
 using UnityEngine;
 using UnityEngine.U2D.Animation;
 
@@ -42,6 +43,19 @@ namespace Raccoon.Core
             Progress = 0;
             PlantState = PlantStatus.Init;
             _spriteResolver.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
+            GameEvent.Instance.TouchGroundEvent.EventRaised += UpdateTouchStatus;
+        }
+
+        public override void OnDespawn()
+        {
+            base.OnDespawn();
+            GameEvent.Instance.TouchGroundEvent.EventRaised -= UpdateTouchStatus;
+        }
+
+        private void UpdateTouchStatus(Vector3 position)
+        {
+            HexCoordinates coord = HexCoordinates.FromPosition(position);
+            SetOutline(Equals(this.CellHold.Cell.Coord, coord));
         }
 
         public override void SetItemData(int itemId)

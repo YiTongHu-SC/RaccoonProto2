@@ -27,6 +27,7 @@ namespace UI
         private bool _placeDone;
         private int _placeCost;
         private List<ItemControllerUI> _itemControllerUis;
+        private CellHold _currentCellHold;
 
         private void Start()
         {

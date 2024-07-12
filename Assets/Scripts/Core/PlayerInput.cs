@@ -37,7 +37,7 @@ namespace Raccoon.Core
                 Work = true;
             }
 
-            // TODO: 检测鼠标点击，执行工作任务
+            // 检测玩家鼠标交互
             if (Camera.main != null)
             {
                 Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
