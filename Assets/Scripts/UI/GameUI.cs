@@ -132,7 +132,7 @@ namespace UI
                 if (Current.ItemType == ItemType.Building)
                 {
                     Debug.Log($"spawn building {Current.PlaceablePrefab.name}");
-                    var building = GameData.Instance.SpawnPlaceable(Current.PlaceablePrefab);
+                    var building = GameData.Instance.SpawnBuilding(Current.PlaceablePrefab);
                     building.SetItemData(Current.ItemID);
                     GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
                     GameData.Instance.TryCostCoins(_placeCost);
@@ -141,7 +141,7 @@ namespace UI
             }
             else if (_findUnlocked && !withLand)
             {
-                var crop = GameData.Instance.SpawnPlaceable(Current.PlaceablePrefab);
+                var crop = GameData.Instance.SpawnCrop();
                 crop.SetItemData(Current.ItemID);
                 GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(crop);
                 GameData.Instance.TryCostCoins(_placeCost);

@@ -137,10 +137,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_CategoryHash: 0
-  m_labelHash: 0
+  m_CategoryHash: 0.00012291472
+  m_labelHash: 0.000000009012697
   m_SpriteKey: 0
-  m_SpriteHash: 206849646
+  m_SpriteHash: 120841326
 --- !u!1 &7646505826448333097
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,7 +154,7 @@ GameObject:
   - component: {fileID: 5376561466258974686}
   - component: {fileID: 629584948983822227}
   m_Layer: 0
-  m_Name: Crops
+  m_Name: Crop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -193,10 +193,7 @@ MonoBehaviour:
   InputMode: 1
   InitWorkDone: 0
   WorkLoad: 100
-  GrowSpeed: 100
-  SeedVal: 200
-  GrowVal: 400
-  HarvestVal: 600
+  GrowSpeed: 1000
 --- !u!50 &5376561466258974686
 Rigidbody2D:
   serializedVersion: 4

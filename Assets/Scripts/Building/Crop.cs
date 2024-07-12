@@ -1,11 +1,12 @@
 ﻿using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.U2D.Animation;
 
 namespace Raccoon.Core
 {
     public enum PlantStatus
     {
-        Idle,
+        Init,
         Grow,
         Mature,
         Harvest
@@ -13,18 +14,15 @@ namespace Raccoon.Core
 
     public class Crop : Placeable
     {
-        public float GrowSpeed;
-        public float SeedVal;
-        public float GrowVal;
-        public float HarvestVal;
+        public int GrowSpeed;
+        public int SeedVal { get; private set; }
+        public int GrowVal { get; private set; }
+        public int HarvestVal { get; private set; }
 
         private PlantStatus PlantState { get; set; }
         private float Progress { get; set; }
         private Animator _animator;
-        private static readonly int Grow = Animator.StringToHash("Grow");
-        private static readonly int StartGrow = Animator.StringToHash("StartGrow");
-        private static readonly int StartHarvest = Animator.StringToHash("StartHarvest");
-        private static readonly int EndHarvest = Animator.StringToHash("EndHarvest");
+        private SpriteResolver _spriteResolver;
         public CropData CropData { get; private set; }
         private int Loop { get; set; }
 
@@ -32,22 +30,26 @@ namespace Raccoon.Core
         {
             base.Awake();
             _animator = GetComponentInChildren<Animator>();
+            _spriteResolver = GetComponentInChildren<SpriteResolver>();
         }
 
         public override void OnSpawn()
         {
             base.OnSpawn();
             SetWorkState(WorkState.Done);
-            _animator.SetFloat(Grow, 0);
             Loop = 0;
             Progress = 0;
-            PlantState = PlantStatus.Idle;
+            PlantState = PlantStatus.Init;
+            _spriteResolver.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
         }
 
         public override void SetItemData(int itemId)
         {
             base.SetItemData(itemId);
             CropData = GameData.Instance.ItemDataManager.CropDataDict[itemId];
+            SeedVal = CropData.Grow1 * RaccoonMath.IntRate;
+            GrowVal = CropData.Grow2 * RaccoonMath.IntRate;
+            HarvestVal = CropData.Grow3 * RaccoonMath.IntRate;
         }
 
         public override void FixedTick(float deltaTime)
@@ -61,7 +63,7 @@ namespace Raccoon.Core
 
             switch (PlantState)
             {
-                case PlantStatus.Idle:
+                case PlantStatus.Init:
                     Progress += deltaTime * GrowSpeed * mul;
                     if (Progress > SeedVal)
                     {
@@ -94,18 +96,20 @@ namespace Raccoon.Core
             PlantState = status;
             switch (status)
             {
-                case PlantStatus.Idle:
+                case PlantStatus.Init:
+                    _spriteResolver.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
                     Progress = 0;
                     break;
                 case PlantStatus.Grow:
-                    _animator.SetTrigger(StartGrow);
+                    _spriteResolver.SetCategoryAndLabel("Grow", ItemData.ItemID.ToString());
                     Progress = 0;
                     break;
                 case PlantStatus.Mature:
+                    _spriteResolver.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
                     Progress = 0;
                     break;
                 case PlantStatus.Harvest:
-                    _animator.SetTrigger(StartHarvest);
+                    _spriteResolver.SetCategoryAndLabel("Harvest", ItemData.ItemID.ToString());
                     SetWorkState(WorkState.Idle);
                     break;
             }
@@ -115,7 +119,7 @@ namespace Raccoon.Core
         {
             base.WorkDone();
             Debug.Log("OnWorkDone");
-            _animator.SetTrigger(EndHarvest);
+            _spriteResolver.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
             SetCropState(PlantStatus.Mature);
             // 获得食物价值的金币
             TakeFoodValue();
@@ -144,13 +148,6 @@ namespace Raccoon.Core
         protected override void Update()
         {
             base.Update();
-            switch (PlantState)
-            {
-                case PlantStatus.Grow:
-                    var grow = Progress / GrowVal;
-                    _animator.SetFloat(Grow, grow);
-                    break;
-            }
         }
     }
 }

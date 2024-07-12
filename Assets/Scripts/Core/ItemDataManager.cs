@@ -36,6 +36,9 @@ namespace Raccoon.Core
         public int FoodItemID;
         public int LoopNum;
         public int FoodNum;
+        public int Grow1;
+        public int Grow2;
+        public int Grow3;
     }
 
     public class CardData
