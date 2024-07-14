@@ -63,6 +63,7 @@ namespace Raccoon.Core
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
                 {
                     _cursorAnimator.SetBool(PressOn, true);
+                    Cursor.visible = false;
                 }
 
                 if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
