@@ -22,7 +22,6 @@ namespace Raccoon.Core
         {
             base.OnSpawn();
             SetState(PiggyState.Idle);
-            SetWorkState(WorkState.Done);
         }
 
         public override void FixedTick(float deltaTime)
