@@ -14,16 +14,9 @@ namespace Raccoon.Core
         public float GrowSpeed;
         public float HarvestVal;
         public int FullCoins = 100;
-        private Animator _animator;
         private PiggyState PiggyState { get; set; }
         private float Progress { get; set; }
         private static readonly int IsFull = Animator.StringToHash("IsFull");
-
-        protected override void Awake()
-        {
-            base.Awake();
-            _animator = GetComponentInChildren<Animator>();
-        }
 
         public override void OnSpawn()
         {
@@ -60,11 +53,12 @@ namespace Raccoon.Core
             switch (piggyState)
             {
                 case PiggyState.Idle:
-                    _animator.SetBool(IsFull, false);
+                    PawnAnimator.SetBool(IsFull, false);
                     Progress = 0;
                     break;
                 case PiggyState.Full:
-                    _animator.SetBool(IsFull, true);
+                    PawnAnimator.SetBool(IsFull, true);
+                    TriggerBounce();
                     SetWorkState(WorkState.Idle);
                     break;
             }
