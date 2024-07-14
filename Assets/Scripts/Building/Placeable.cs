@@ -43,9 +43,14 @@ namespace Raccoon.Core
         public ItemData ItemData { get; private set; }
         public ItemType ItemType => ItemData.ItemType;
 
+        protected Animator PawnAnimator { get; private set; }
+
+        private static readonly int Bounce = Animator.StringToHash("Bounce");
+
         protected override void Awake()
         {
             base.Awake();
+            PawnAnimator = GetComponentInChildren<Animator>();
         }
 
         protected override void Start()
@@ -115,6 +120,17 @@ namespace Raccoon.Core
         {
             CellHold.DetachBuilding();
             LeanPool.Despawn(this);
+        }
+
+        public void TriggerBounce()
+        {
+            PawnAnimator.SetTrigger(Bounce);
+        }
+
+        public override void OnPlacePawn()
+        {
+            TriggerBounce();
+            base.OnPlacePawn();
         }
     }
 }

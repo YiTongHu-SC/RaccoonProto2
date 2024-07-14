@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 1795871661129284242}
   - component: {fileID: 5548643259439274677}
   - component: {fileID: 1388995320109412079}
-  - component: {fileID: 591683175136323489}
+  - component: {fileID: 5824738566053167458}
   m_Layer: 0
-  m_Name: PiggyBank
+  m_Name: Building_200008
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -74,7 +74,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8081f6cd5fa4bb3af5a3115c5221750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &591683175136323489
+--- !u!114 &5824738566053167458
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -83,17 +83,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 7646505826448333097}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9633c0c4672349ddbb9b291c1697fd27, type: 3}
+  m_Script: {fileID: 11500000, guid: 1516b42627e742c7bc0c6c257516578b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Model: {fileID: 2647414072263918064}
   FlipWhenMove: 0
   InputMode: 0
   InitWorkDone: 1
-  WorkLoad: 0
-  GrowSpeed: 100
-  HarvestVal: 3000
-  FullCoins: 100
+  WorkLoad: 100
+  StaminaRecoverSpeed: 30
 --- !u!1 &8739646500560543306
 GameObject:
   m_ObjectHideFlags: 0
@@ -168,14 +166,14 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 2078880245
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2229383389180679000, guid: 508a3db776ef50348b92351d53c1fcb4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c7d1f9b98859b824e98c37c42a5cb86c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1.5}
+  m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -191,7 +189,7 @@ Animator:
   m_GameObject: {fileID: 8739646500560543306}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8d77b4e8d21fbb7408ca79dbae7676f4, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1e46752502b1e374b9ffdee4d407aa2d, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
