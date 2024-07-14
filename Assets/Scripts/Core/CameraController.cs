@@ -20,14 +20,14 @@ namespace Raccoon.Core
         private Vector3 MouseMoveOrigin { get; set; }
         public float MoveSpeed;
         private Vector3 CameraOrigin { get; set; }
-        private Vector2 _gameViewMinPos;
-        private Vector2 _gameViewMaxPos;
+        public Vector2 GameViewMinPos;
+        public Vector2 GameViewMaxPos;
 
         private void Awake()
         {
             _camera = GetComponent<Camera>();
-            _gameViewMinPos = new Vector2();
-            _gameViewMaxPos = new Vector2();
+            GameViewMinPos = new Vector2();
+            GameViewMaxPos = new Vector2();
         }
 
         private void Start()
@@ -37,6 +37,7 @@ namespace Raccoon.Core
             CameraMinScale = GameConfig.Instance.CameraMinScale;
             CameraMaxScale = GameConfig.Instance.CameraMaxScale;
             MoveSpeed = GameConfig.Instance.CameraMoveSpeed;
+            GameData.Instance.RegisterCamera(this);
         }
 
         private void OnEnable()
@@ -92,24 +93,24 @@ namespace Raccoon.Core
 
             // 限制相机位置
             Vector2 currentPos = transform.position;
-            if (currentPos.x < _gameViewMinPos.x)
+            if (currentPos.x < GameViewMinPos.x)
             {
-                currentPos.x = Mathf.MoveTowards(currentPos.x, _gameViewMinPos.x, ViewBackSpeed * Time.deltaTime);
+                currentPos.x = Mathf.MoveTowards(currentPos.x, GameViewMinPos.x, ViewBackSpeed * Time.deltaTime);
             }
 
-            if (currentPos.x > _gameViewMaxPos.x)
+            if (currentPos.x > GameViewMaxPos.x)
             {
-                currentPos.x = Mathf.MoveTowards(currentPos.x, _gameViewMaxPos.x, ViewBackSpeed * Time.deltaTime);
+                currentPos.x = Mathf.MoveTowards(currentPos.x, GameViewMaxPos.x, ViewBackSpeed * Time.deltaTime);
             }
 
-            if (currentPos.y < _gameViewMinPos.y)
+            if (currentPos.y < GameViewMinPos.y)
             {
-                currentPos.y = Mathf.MoveTowards(currentPos.y, _gameViewMinPos.y, ViewBackSpeed * Time.deltaTime);
+                currentPos.y = Mathf.MoveTowards(currentPos.y, GameViewMinPos.y, ViewBackSpeed * Time.deltaTime);
             }
 
-            if (currentPos.y > _gameViewMaxPos.y)
+            if (currentPos.y > GameViewMaxPos.y)
             {
-                currentPos.y = Mathf.MoveTowards(currentPos.y, _gameViewMaxPos.y, ViewBackSpeed * Time.deltaTime);
+                currentPos.y = Mathf.MoveTowards(currentPos.y, GameViewMaxPos.y, ViewBackSpeed * Time.deltaTime);
             }
 
             transform.position = new Vector3(currentPos.x, currentPos.y, transform.position.z);
@@ -121,24 +122,24 @@ namespace Raccoon.Core
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                 {
-                    if (_gameViewMinPos.x > cell.Coord.Position.x)
+                    if (GameViewMinPos.x > cell.Coord.Position.x)
                     {
-                        _gameViewMinPos.x = cell.Coord.Position.x;
+                        GameViewMinPos.x = cell.Coord.Position.x;
                     }
 
-                    if (_gameViewMinPos.y > cell.Coord.Position.y)
+                    if (GameViewMinPos.y > cell.Coord.Position.y)
                     {
-                        _gameViewMinPos.y = cell.Coord.Position.y;
+                        GameViewMinPos.y = cell.Coord.Position.y;
                     }
 
-                    if (_gameViewMaxPos.x < cell.Coord.Position.x)
+                    if (GameViewMaxPos.x < cell.Coord.Position.x)
                     {
-                        _gameViewMaxPos.x = cell.Coord.Position.x;
+                        GameViewMaxPos.x = cell.Coord.Position.x;
                     }
 
-                    if (_gameViewMaxPos.y < cell.Coord.Position.y)
+                    if (GameViewMaxPos.y < cell.Coord.Position.y)
                     {
-                        _gameViewMaxPos.y = cell.Coord.Position.y;
+                        GameViewMaxPos.y = cell.Coord.Position.y;
                     }
                 }
             }

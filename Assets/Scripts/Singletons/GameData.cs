@@ -37,6 +37,7 @@ namespace Raccoon.Singletons
         public LandMassData LandMassData { get; private set; }
         public CardUI CardUIPrefab { get; private set; }
         public List<Vector2Int> NeighbourVec { get; private set; }
+        public CameraController CameraController { get; private set; }
 
         public GameData(int width)
         {
@@ -289,6 +290,11 @@ namespace Raccoon.Singletons
         public bool CheckCoinCost(int cost)
         {
             return cost <= Coins;
+        }
+
+        public void RegisterCamera(CameraController cameraController)
+        {
+            CameraController = cameraController;
         }
     }
 }

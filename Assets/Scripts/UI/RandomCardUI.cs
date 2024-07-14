@@ -94,7 +94,7 @@ namespace UI
 
         private void UpdateCost()
         {
-            ExpText.text = $"{_cost}/{GameData.Instance.Exp}";
+            ExpText.text = $"{GameData.Instance.Exp}/{_cost}";
         }
     }
 }
