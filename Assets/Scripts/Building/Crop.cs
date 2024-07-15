@@ -38,20 +38,13 @@ namespace Raccoon.Core
             Loop = 0;
             SetWorkState(WorkState.Done);
             SetCropState(PlantStatus.Init);
-            GameEvent.Instance.TouchGroundEvent.EventRaised += UpdateTouchStatus;
         }
 
         public override void OnDespawn()
         {
             base.OnDespawn();
-            GameEvent.Instance.TouchGroundEvent.EventRaised -= UpdateTouchStatus;
         }
-
-        private void UpdateTouchStatus(Vector3 position)
-        {
-            HexCoordinates coord = HexCoordinates.FromPosition(position);
-            SetOutline(Equals(this.CellHold.Cell.Coord, coord));
-        }
+        
 
         public override void SetItemData(int itemId)
         {
