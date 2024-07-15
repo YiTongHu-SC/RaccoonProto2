@@ -45,6 +45,7 @@ namespace UI
             GameEvent.Instance.TouchGroundEvent.EventRaised += TouchCell;
             GameEvent.Instance.ClickGroundEvent0.EventRaised += SetPlaceable;
             GameEvent.Instance.ClickGroundEvent1.EventRaised += ClosePlaceable;
+            GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
         }
 
         private void OnDisable()
@@ -53,6 +54,7 @@ namespace UI
             GameEvent.Instance.TouchGroundEvent.EventRaised -= TouchCell;
             GameEvent.Instance.ClickGroundEvent0.EventRaised -= SetPlaceable;
             GameEvent.Instance.ClickGroundEvent1.EventRaised -= ClosePlaceable;
+            GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
         }
 
         private void Settle()
@@ -109,7 +111,12 @@ namespace UI
         private void SetPlaceable(Vector3 pos)
         {
             if (!_buildingActive) return;
-            if (!GameData.Instance.CheckCoinCost(_placeCost)) return;
+            if (!GameData.Instance.CheckCoinCost(_placeCost))
+            {
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+                return;
+            }
+
             SetCurrentBuilding();
             GameData.Instance.BuildingDataManager.RefreshCellState();
             GameEvent.Instance.CellUpdateEvent.RaiseEvent();
@@ -215,6 +222,14 @@ namespace UI
         public void RegisterController(ItemControllerUI itemControllerUI)
         {
             _itemControllerUis.Add(itemControllerUI);
+        }
+
+        private void ShowTips(string content)
+        {
+            var tip = LeanPool.Spawn(GameData.Instance.TipUIPrefab, this.transform, false);
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition + 50 * Vector3.up);
+            tip.transform.position = mousePos;
+            tip.SetContent(content);
         }
     }
 }
