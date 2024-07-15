@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
 using NodeCanvas.BehaviourTrees;
@@ -30,6 +31,7 @@ namespace Raccoon.Core
         private static Vector3 _right = new Vector3(1, 1, 1);
         private static readonly int Alpha = Shader.PropertyToID("_Alpha");
         private static readonly int OutlineWidth = Shader.PropertyToID("_OutlineWidth");
+        public bool IsDead { get; set; }
 
         protected virtual void Awake()
         {
@@ -103,6 +105,7 @@ namespace Raccoon.Core
 
         public virtual void OnSpawn()
         {
+            IsDead = false;
             Init();
             SetOutline(false);
         }
@@ -157,6 +160,23 @@ namespace Raccoon.Core
         public void SetOutline(bool enable)
         {
             ModelMaterial.SetFloat(OutlineWidth, enable ? 0.006f : 0);
+        }
+
+        public void KillSelfDelay(float delay)
+        {
+            StartCoroutine(DelayKillSelfCoro(delay));
+        }
+
+        IEnumerator DelayKillSelfCoro(float delay)
+        {
+            IsDead = true;
+            yield return new WaitForSeconds(delay);
+            DespawnSelf();
+        }
+
+        protected virtual void DespawnSelf()
+        {
+            LeanPool.Despawn(this);
         }
     }
 }

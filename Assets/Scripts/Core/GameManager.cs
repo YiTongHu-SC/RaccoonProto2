@@ -248,9 +248,16 @@ namespace Raccoon.Core
             HexCoordinates coord = HexCoordinates.FromPosition(pos);
             // 显示当前Hex
             var isGetPlace = GameData.Instance.BuildingDataManager.TryGetWork(coord, out var placeable);
-            if (isGetPlace)
+            if (isGetPlace && placeable is Crop crop)
             {
-                placeable.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                if (crop.WorkState == WorkState.Idle)
+                {
+                    crop.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                }
+                else
+                {
+                    crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                }
             }
         }
     }

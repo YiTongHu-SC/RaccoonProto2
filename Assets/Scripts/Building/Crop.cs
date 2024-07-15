@@ -65,6 +65,7 @@ namespace Raccoon.Core
 
         public override void FixedTick(float deltaTime)
         {
+            if (IsDead) return;
             base.FixedTick(deltaTime);
             float mul = 1.0f;
             foreach (var multiplier in CurrentCell.PlaceableData.GrowSpeedMultipliers)
@@ -124,13 +125,14 @@ namespace Raccoon.Core
                 case PlantStatus.Harvest:
                     _spriteResolver.SetCategoryAndLabel("Harvest", ItemData.ItemID.ToString());
                     TriggerBounce();
-                    SetWorkState(WorkState.Idle);
+                    ResetWork();
                     break;
             }
         }
 
         protected override void WorkDone()
         {
+            if (IsDead) return;
             base.WorkDone();
             Debug.Log("OnWorkDone");
             SetCropState(PlantStatus.Ripe);
@@ -139,7 +141,7 @@ namespace Raccoon.Core
             Loop += 1;
             if (Loop == CropData.LoopNum)
             {
-                DespawnSelf();
+                KillSelfDelay(0.5f);
             }
         }
 
@@ -156,6 +158,20 @@ namespace Raccoon.Core
 
             GameData.Instance.AddCoins(Mathf.RoundToInt(num * val * mul));
             GameData.Instance.AddExp(Mathf.RoundToInt(num * exp));
+        }
+
+        protected override void OverrideWork(int val)
+        {
+            if (IsDead) return;
+            TriggerBounce();
+            base.OverrideWork(val);
+        }
+
+        public void Grow(int instanceClickWorkForce)
+        {
+            if (IsDead) return;
+            TriggerBounce();
+            Progress += instanceClickWorkForce;
         }
     }
 }

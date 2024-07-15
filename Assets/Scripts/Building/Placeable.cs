@@ -120,10 +120,10 @@ namespace Raccoon.Core
             WorkState = w;
         }
 
-        protected void DespawnSelf()
+        protected override void DespawnSelf()
         {
             CellHold.DetachBuilding();
-            LeanPool.Despawn(this);
+            base.DespawnSelf();
         }
 
         public void TriggerBounce()
