@@ -128,8 +128,8 @@ namespace UI
 
         private void SetCurrentBuilding()
         {
-            var withLand = Current.ItemType == ItemType.Building || Current.ItemType == ItemType.Land;
-            if (_findUnlockAble && !_findUnlocked && withLand)
+            var setBuilding = Current.ItemType == ItemType.Building || Current.ItemType == ItemType.Land;
+            if (_findUnlockAble && !_findUnlocked && setBuilding)
             {
                 foreach (var cell in TouchCells)
                 {
@@ -147,7 +147,7 @@ namespace UI
                     _placeDone = true;
                 }
             }
-            else if (_findUnlocked && !withLand)
+            else if (_findUnlocked && !setBuilding)
             {
                 var crop = GameData.Instance.SpawnCrop();
                 crop.SetItemData(Current.ItemID);
