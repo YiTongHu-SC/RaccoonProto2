@@ -56,12 +56,12 @@ namespace Raccoon.Core
         {
             base.Start();
             InputMode = InputMode.None;
-            RealWorkLoad = WorkLoad * RaccoonMath.IntRate;
         }
 
         public virtual void SetItemData(int itemId)
         {
             ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
+            SetWorkLoad(WorkLoad);
         }
 
         private void SetPos()

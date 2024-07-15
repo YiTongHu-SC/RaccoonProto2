@@ -23,7 +23,6 @@ namespace Raccoon.Core
         private PlantStatus PlantState { get; set; }
         private float Progress { get; set; }
         private SpriteResolver _spriteResolver;
-        private static readonly int Bounce = Animator.StringToHash("Bounce");
         public CropData CropData { get; private set; }
         private int Loop { get; set; }
 
@@ -61,6 +60,7 @@ namespace Raccoon.Core
             SeedVal = CropData.Grow1 * RaccoonMath.IntRate;
             GrowVal = CropData.Grow2 * RaccoonMath.IntRate;
             HarvestVal = CropData.Grow3 * RaccoonMath.IntRate;
+            SetWorkLoad(CropData.Grow4);
         }
 
         public override void FixedTick(float deltaTime)
@@ -114,16 +114,16 @@ namespace Raccoon.Core
                 case PlantStatus.Grow:
                     Progress = 0;
                     _spriteResolver.SetCategoryAndLabel("Grow", ItemData.ItemID.ToString());
-                    PawnAnimator.SetTrigger(Bounce);
+                    TriggerBounce();
                     break;
                 case PlantStatus.Ripe:
                     Progress = 0;
                     _spriteResolver.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
-                    PawnAnimator.SetTrigger(Bounce);
+                    TriggerBounce();
                     break;
                 case PlantStatus.Harvest:
-                    PawnAnimator.SetTrigger(Bounce);
                     _spriteResolver.SetCategoryAndLabel("Harvest", ItemData.ItemID.ToString());
+                    TriggerBounce();
                     SetWorkState(WorkState.Idle);
                     break;
             }
