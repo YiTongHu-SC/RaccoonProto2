@@ -18,7 +18,7 @@ namespace UI
 
         private GameUI GameUI { get; set; }
 
-        // private ItemControllerUI Owner { get; set; }
+        private ItemControllerUI Owner { get; set; }
         public int ItemID => ItemData.ItemID;
         private ItemData ItemData { get; set; }
         private ItemType ItemType => ItemData.ItemType;
@@ -59,7 +59,7 @@ namespace UI
 
         public void SetOwner(ItemControllerUI controller)
         {
-            // Owner = controller;
+            Owner = controller;
         }
 
         public void OnSpawn()
@@ -79,12 +79,13 @@ namespace UI
                 case ItemType.Building:
                 case ItemType.Crop:
                     GameUI.PlaceItem(this.CardData, PlaceMode.Multi, Value);
-                    SetSelectIcon(true);
+                    Owner.ResetIcons();
+                    ShowHighlight(true);
                     break;
             }
         }
 
-        public void SetSelectIcon(bool show)
+        public void ShowHighlight(bool show)
         {
             Slot.SetHighlight(show);
         }

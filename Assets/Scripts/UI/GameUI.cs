@@ -27,7 +27,6 @@ namespace UI
         private bool _placeDone;
         private int _placeCost;
         private List<ItemControllerUI> _itemControllerUis;
-        private CellHold _currentCellHold;
 
         private void Start()
         {
@@ -70,14 +69,11 @@ namespace UI
 
         public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)
         {
-            if (!_buildingActive)
-            {
-                _buildingActive = true;
-                Current = cardData;
-                PlaceMode = placeMode;
-                _placeDone = false;
-                _placeCost = cost;
-            }
+            _buildingActive = true;
+            Current = cardData;
+            PlaceMode = placeMode;
+            _placeDone = false;
+            _placeCost = cost;
         }
 
         private void CloseBuildingActive()
@@ -117,7 +113,7 @@ namespace UI
                 return;
             }
 
-            SetCurrentBuilding();
+            PlaceCurrent();
             GameData.Instance.BuildingDataManager.RefreshCellState();
             GameEvent.Instance.CellUpdateEvent.RaiseEvent();
             if (PlaceMode == PlaceMode.Once && _placeDone)
@@ -126,7 +122,7 @@ namespace UI
             }
         }
 
-        private void SetCurrentBuilding()
+        private void PlaceCurrent()
         {
             var setBuilding = Current.ItemType == ItemType.Building || Current.ItemType == ItemType.Land;
             if (_findUnlockAble && !_findUnlocked && setBuilding)

@@ -93,7 +93,7 @@ namespace UI
             CurrentSelectItem = itemID;
             foreach (var icon in ItemIcons)
             {
-                icon.SetSelectIcon(icon.ItemID == CurrentSelectItem);
+                icon.ShowHighlight(icon.ItemID == CurrentSelectItem);
             }
         }
 
@@ -102,6 +102,14 @@ namespace UI
             foreach (var itemSlot in ItemSlots)
             {
                 itemSlot.SetHighlight(false);
+            }
+        }
+
+        public void ResetIcons()
+        {
+            foreach (var itemIcon in ItemIcons)
+            {
+                itemIcon.ShowHighlight(false);
             }
         }
     }
