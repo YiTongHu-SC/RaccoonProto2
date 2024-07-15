@@ -9,7 +9,7 @@ namespace Raccoon.Core
     {
         Init,
         Grow,
-        Mature,
+        Ripe,
         Harvest
     }
 
@@ -36,11 +36,9 @@ namespace Raccoon.Core
         public override void OnSpawn()
         {
             base.OnSpawn();
-            SetWorkState(WorkState.Done);
             Loop = 0;
-            Progress = 0;
-            PlantState = PlantStatus.Init;
-            _spriteResolver.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
+            SetWorkState(WorkState.Done);
+            SetCropState(PlantStatus.Init);
             GameEvent.Instance.TouchGroundEvent.EventRaised += UpdateTouchStatus;
         }
 
@@ -88,11 +86,11 @@ namespace Raccoon.Core
                     Progress += deltaTime * GrowSpeed * mul;
                     if (Progress > GrowVal)
                     {
-                        SetCropState(PlantStatus.Mature);
+                        SetCropState(PlantStatus.Ripe);
                     }
 
                     break;
-                case PlantStatus.Mature:
+                case PlantStatus.Ripe:
                     Progress += deltaTime * GrowSpeed * mul;
                     if (Progress > HarvestVal)
                     {
@@ -110,18 +108,18 @@ namespace Raccoon.Core
             switch (status)
             {
                 case PlantStatus.Init:
-                    _spriteResolver.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
                     Progress = 0;
+                    _spriteResolver.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
                     break;
                 case PlantStatus.Grow:
-                    PawnAnimator.SetTrigger(Bounce);
+                    Progress = 0;
                     _spriteResolver.SetCategoryAndLabel("Grow", ItemData.ItemID.ToString());
-                    Progress = 0;
-                    break;
-                case PlantStatus.Mature:
                     PawnAnimator.SetTrigger(Bounce);
-                    _spriteResolver.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
+                    break;
+                case PlantStatus.Ripe:
                     Progress = 0;
+                    _spriteResolver.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
+                    PawnAnimator.SetTrigger(Bounce);
                     break;
                 case PlantStatus.Harvest:
                     PawnAnimator.SetTrigger(Bounce);
@@ -135,8 +133,7 @@ namespace Raccoon.Core
         {
             base.WorkDone();
             Debug.Log("OnWorkDone");
-            _spriteResolver.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
-            SetCropState(PlantStatus.Mature);
+            SetCropState(PlantStatus.Ripe);
             // 获得食物价值的金币
             TakeFoodValue();
             Loop += 1;
@@ -159,11 +156,6 @@ namespace Raccoon.Core
 
             GameData.Instance.AddCoins(Mathf.RoundToInt(num * val * mul));
             GameData.Instance.AddExp(Mathf.RoundToInt(num * exp));
-        }
-
-        protected override void Update()
-        {
-            base.Update();
         }
     }
 }

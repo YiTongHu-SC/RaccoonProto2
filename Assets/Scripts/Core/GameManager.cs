@@ -247,10 +247,10 @@ namespace Raccoon.Core
             if (!_workPermitted) return;
             HexCoordinates coord = HexCoordinates.FromPosition(pos);
             // 显示当前Hex
-            var getWork = GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work);
-            if (getWork && work.WorkState != WorkState.Done)
+            var isGetPlace = GameData.Instance.BuildingDataManager.TryGetWork(coord, out var placeable);
+            if (isGetPlace)
             {
-                work.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                placeable.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
             }
         }
     }

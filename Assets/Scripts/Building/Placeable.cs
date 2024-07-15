@@ -26,7 +26,6 @@ namespace Raccoon.Core
     public enum WorkState
     {
         Idle,
-        Process,
         Done
     }
 
@@ -98,6 +97,11 @@ namespace Raccoon.Core
                 return;
             }
 
+            OverrideWork(val);
+        }
+
+        protected virtual void OverrideWork(int val)
+        {
             CurrentProgress += val;
             CurrentProgress = Mathf.Clamp(CurrentProgress, 0, RealWorkLoad);
             if (CurrentProgress == RealWorkLoad)
@@ -131,6 +135,18 @@ namespace Raccoon.Core
         {
             TriggerBounce();
             base.OnPlacePawn();
+        }
+
+        public void ResetWork()
+        {
+            CurrentProgress = 0;
+            SetWorkState(WorkState.Idle);
+        }
+
+        public void SetWorkLoad(int workLoad)
+        {
+            WorkLoad = workLoad;
+            RealWorkLoad = WorkLoad * RaccoonMath.IntRate;
         }
     }
 }

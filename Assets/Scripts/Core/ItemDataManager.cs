@@ -39,6 +39,7 @@ namespace Raccoon.Core
         public int Grow1;
         public int Grow2;
         public int Grow3;
+        public int Grow4;
     }
 
     public class CardData
