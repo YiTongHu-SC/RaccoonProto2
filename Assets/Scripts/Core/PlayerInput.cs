@@ -1,6 +1,7 @@
 ﻿using System;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace Raccoon.Core
 {
@@ -76,7 +77,7 @@ namespace Raccoon.Core
                 if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
                 {
                     GameEvent.Instance.TouchGroundEvent.RaiseEvent(hit.point);
-                    if (Input.GetMouseButtonDown(0))
+                    if (!EventSystem.current.IsPointerOverGameObject() && Input.GetMouseButtonDown(0))
                     {
                         GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
                     }
