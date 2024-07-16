@@ -201,5 +201,15 @@ namespace UI
         {
             // TODO: 购买一张地块卡
         }
+
+        public void SkipChooseCard()
+        {
+            if (Status == CardStatus.Open)
+            {
+                CloseCards();
+                SetStatus(CardStatus.Idle);
+                GameData.Instance.TryCostExp(_cost);
+            }
+        }
     }
 }
