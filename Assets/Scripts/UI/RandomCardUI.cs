@@ -14,6 +14,7 @@ namespace UI
         [SerializeField] private Image BarImage;
         [SerializeField] private TextMeshProUGUI ExpText;
         [SerializeField] private TextMeshProUGUI ChouKaTip;
+        [SerializeField] private TextMeshProUGUI BuyTileCoinsText;
         private CardStatus Status { get; set; }
         private GameUI _gameUI;
         private List<CardUI> _cards;
@@ -69,6 +70,7 @@ namespace UI
                     break;
                 case CardStatus.Open:
                     ChouKaTip.text = string.Empty;
+                    BuyTileCoinsText.text = GameConfig.Instance.CoinsBuyCard.ToString();
                     GameData.Instance.GameManager.PauseGame(true);
                     break;
                 case CardStatus.Place:
@@ -193,6 +195,11 @@ namespace UI
                 CloseCards();
                 GameData.Instance.TryCostExp(_cost);
             }
+        }
+
+        public void TryBuyCard()
+        {
+            // TODO: 购买一张地块卡
         }
     }
 }
