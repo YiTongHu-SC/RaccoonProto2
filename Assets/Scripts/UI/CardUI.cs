@@ -31,7 +31,7 @@ namespace UI
         public void OnChooseItem()
         {
             GameUI.PlaceItem(CardData);
-            Owner.Close();
+            Owner.ClosePanel();
         }
 
         public void SetGameUI(GameUI gameUI)

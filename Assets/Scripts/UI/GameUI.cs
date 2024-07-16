@@ -18,6 +18,7 @@ namespace UI
     public class GameUI : MonoBehaviour
     {
         [SerializeField] private GameObject SettlePanel;
+        private RandomCardUI _randomCardUI;
         private bool _buildingActive;
         private CardData Current { get; set; }
         private bool _findUnlockAble;
@@ -28,10 +29,15 @@ namespace UI
         private int _placeCost;
         private List<ItemControllerUI> _itemControllerUis;
 
-        private void Start()
+        private void Awake()
         {
+            _randomCardUI = GetComponentInChildren<RandomCardUI>();
             _itemControllerUis = new List<ItemControllerUI>();
             TouchCells = new List<HexCell>();
+        }
+
+        private void Start()
+        {
             SettlePanel.SetActive(false);
             _buildingActive = false;
             _placeDone = false;
@@ -141,6 +147,11 @@ namespace UI
                     GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
                     GameData.Instance.TryCostCoins(_placeCost);
                     _placeDone = true;
+                }
+
+                if (_placeDone)
+                {
+                    _randomCardUI.PlaceComplete();
                 }
             }
             else if (_findUnlocked && !setBuilding)
