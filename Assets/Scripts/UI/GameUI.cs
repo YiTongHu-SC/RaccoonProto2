@@ -245,5 +245,12 @@ namespace UI
             tip.transform.position = mousePos;
             tip.SetContent(content);
         }
+
+        public void ShowAddCoins(int coins, Vector3 pos)
+        {
+            var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
+            addCoins.SetPos(pos);
+            addCoins.SetCoins(coins);
+        }
     }
 }

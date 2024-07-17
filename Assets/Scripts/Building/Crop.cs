@@ -25,6 +25,7 @@ namespace Raccoon.Core
         private SpriteResolver _spriteResolver;
         public CropData CropData { get; private set; }
         private int Loop { get; set; }
+        private int _addCoins;
 
         protected override void Awake()
         {
@@ -36,6 +37,7 @@ namespace Raccoon.Core
         {
             base.OnSpawn();
             Loop = 0;
+            _addCoins = 0;
             SetWorkState(WorkState.Done);
             SetCropState(PlantStatus.Init);
         }
@@ -44,7 +46,6 @@ namespace Raccoon.Core
         {
             base.OnDespawn();
         }
-
 
         public override void SetItemData(int itemId)
         {
@@ -131,6 +132,7 @@ namespace Raccoon.Core
             SetCropState(PlantStatus.Ripe);
             // 获得食物价值的金币
             TakeFoodValue();
+            GameData.Instance.GameUI.ShowAddCoins(_addCoins, this.transform.position);
             Loop += 1;
             if (Loop == CropData.LoopNum)
             {
@@ -149,8 +151,9 @@ namespace Raccoon.Core
                 mul *= multiplier;
             }
 
-            GameData.Instance.AddCoins(Mathf.RoundToInt(num * val * mul));
-            GameData.Instance.AddExp(Mathf.RoundToInt(num * exp));
+            _addCoins = Mathf.RoundToInt(num * val * mul);
+            GameData.Instance.AddCoins(_addCoins);
+            // GameData.Instance.AddExp(Mathf.RoundToInt(num * exp));
             for (int i = 0; i < num; i++)
             {
                 GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);

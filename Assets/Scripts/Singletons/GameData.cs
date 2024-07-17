@@ -39,6 +39,7 @@ namespace Raccoon.Singletons
         public List<Vector2Int> NeighbourVec { get; private set; }
         public CameraController CameraController { get; private set; }
         public TipUI TipUIPrefab { get; private set; }
+        public AddCoinsUI AddCoinsPrefab { get; private set; }
         public ItemType CurrentWork { get; private set; }
         public GameUI GameUI { get; private set; }
 
@@ -104,6 +105,7 @@ namespace Raccoon.Singletons
             LandMassData = Resources.Load<LandMassData>("Data/LandMassData");
             CardUIPrefab = Resources.Load<CardUI>("Prefab/CardUIPrefab");
             TipUIPrefab = Resources.Load<TipUI>("Prefab/TipUI");
+            AddCoinsPrefab = Resources.Load<AddCoinsUI>("Prefab/AddCoinsUI");
         }
 
         public Character SpawnHeroAt(Transform socket)
