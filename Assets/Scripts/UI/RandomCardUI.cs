@@ -39,7 +39,6 @@ namespace UI
 
         public void GetRandomCards()
         {
-            GameData.Instance.GameManager.PauseGame(true);
             AddRandomCards();
             SetPanel(true);
         }
@@ -90,8 +89,12 @@ namespace UI
         public void PlaceComplete()
         {
             CloseCards();
-            _taskManager.RefreshTask();
-            GameData.Instance.GameManager.PauseGame(false);
+            _taskManager.PlaceComplete();
+        }
+
+        public void Place()
+        {
+            _taskManager.Place();
         }
     }
 }

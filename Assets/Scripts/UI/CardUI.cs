@@ -32,6 +32,7 @@ namespace UI
         {
             GameUI.PlaceItem(CardData);
             Owner.ClosePanel();
+            Owner.Place();
         }
 
         public void SetGameUI(GameUI gameUI)

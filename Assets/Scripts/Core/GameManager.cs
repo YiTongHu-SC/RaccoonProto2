@@ -86,7 +86,7 @@ namespace Raccoon.Core
             }
         }
 
-        public void PauseGame(bool pause)
+        public void SetPauseGame(bool pause)
         {
             GamePaused = pause;
         }

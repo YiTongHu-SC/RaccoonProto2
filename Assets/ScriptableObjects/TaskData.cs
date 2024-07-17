@@ -7,7 +7,7 @@ namespace Raccoon
     [Serializable]
     public struct TaskDataStruct
     {
-        public int FoodID;
+        public int CropID;
         public int MaxCount;
     }
 

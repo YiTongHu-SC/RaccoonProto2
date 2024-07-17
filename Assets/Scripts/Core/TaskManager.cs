@@ -10,11 +10,15 @@ namespace Raccoon.Core
     public class TaskManager : MonoBehaviour
     {
         [SerializeField] private Image ProgressImage;
-        [SerializeField] private TextMeshProUGUI TaskDescriptionText;
-        [SerializeField] private TextMeshProUGUI TaskProgressText;
+        [SerializeField] private GameObject GiftIcon;
+        [SerializeField] private GameObject TaskIcon;
+        [SerializeField] private GameObject TaskInfo;
+        [SerializeField] private GameObject GetGift;
+        [SerializeField] private TextMeshProUGUI LeftNum;
+        [SerializeField] private Image CropImage;
         [SerializeField] private TaskData TaskData;
+        [SerializeField] private Button GetCardButton;
         private RandomCardUI _randomCardUI;
-        private Button _button;
         private int CurrentTaskID { get; set; }
         private int CurrentTaskCount { get; set; }
         private TaskDataStruct CurrentTaskData => TaskData.TaskDataStructs[CurrentTaskID];
@@ -23,38 +27,46 @@ namespace Raccoon.Core
         private enum TaskStatus
         {
             Idle,
-            Complete
+            Complete,
+            Open,
+            Place
         }
 
         private void Awake()
         {
-            _button = GetComponentInChildren<Button>();
+            GetCardButton = GetComponentInChildren<Button>();
             _randomCardUI = GetComponent<RandomCardUI>();
         }
 
         private void Start()
         {
             CurrentTaskID = 0;
-            CurrentTaskCount = 0;
-            CurrentStatus = TaskStatus.Idle;
+            SetStatus(TaskStatus.Idle);
+            Init();
+        }
+
+        private void Init()
+        {
             RefreshProgress();
+            CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.CropID);
+            LeftNum.text = CurrentTaskData.MaxCount.ToString();
         }
 
         private void OnEnable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised += GetFood;
-            _button.onClick.AddListener(CompleteTask);
+            GetCardButton.onClick.AddListener(CompleteTask);
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised -= GetFood;
-            _button.onClick.RemoveListener(CompleteTask);
+            GetCardButton.onClick.RemoveListener(CompleteTask);
         }
 
         private void GetFood(int foodID)
         {
-            if (foodID == CurrentTaskData.FoodID)
+            if (foodID == CurrentTaskData.CropID)
             {
                 CurrentTaskCount += 1;
                 RefreshProgress();
@@ -63,34 +75,79 @@ namespace Raccoon.Core
 
         private void RefreshProgress()
         {
-            ProgressImage.fillAmount =
-                Mathf.Clamp01((float)CurrentTaskCount / CurrentTaskData.MaxCount);
-            TaskProgressText.text = $"{CurrentTaskCount}/{CurrentTaskData.MaxCount}";
-            if (CurrentTaskCount == CurrentTaskData.MaxCount)
+            switch (CurrentStatus)
             {
-                SetStatus(TaskStatus.Complete);
+                case TaskStatus.Idle:
+                    ProgressImage.fillAmount =
+                        Mathf.Clamp01((float)CurrentTaskCount / CurrentTaskData.MaxCount);
+                    LeftNum.text = $"{CurrentTaskData.MaxCount - CurrentTaskCount}";
+                    if (CurrentTaskCount == CurrentTaskData.MaxCount)
+                    {
+                        SetStatus(TaskStatus.Complete);
+                    }
+
+                    break;
             }
         }
 
         private void SetStatus(TaskStatus taskStatus)
         {
             CurrentStatus = taskStatus;
+            switch (CurrentStatus)
+            {
+                case TaskStatus.Idle:
+                    TaskIcon.SetActive(true);
+                    GiftIcon.SetActive(false);
+                    TaskInfo.SetActive(true);
+                    GetGift.SetActive(false);
+                    CurrentTaskCount = 0;
+                    RefreshProgress();
+                    break;
+                case TaskStatus.Complete:
+                    TaskIcon.SetActive(false);
+                    GiftIcon.SetActive(true);
+                    TaskInfo.SetActive(false);
+                    GetGift.SetActive(true);
+                    break;
+                case TaskStatus.Open:
+                    _randomCardUI.GetRandomCards();
+                    GameData.Instance.GameManager.SetPauseGame(true);
+                    break;
+            }
         }
 
-        public void RefreshTask()
+        private void RefreshTask()
         {
             CurrentTaskCount = 0;
             CurrentTaskID += 1;
             RefreshProgress();
-            var foodName = GameData.Instance.ItemDataManager.GetItemData(CurrentTaskData.FoodID).Name;
-            TaskDescriptionText.text = $"收获{CurrentTaskData.MaxCount}{foodName}";
+            CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.CropID);
+            LeftNum.text = CurrentTaskData.MaxCount.ToString();
         }
 
         private void CompleteTask()
         {
             if (CurrentStatus == TaskStatus.Complete)
             {
-                _randomCardUI.GetRandomCards();
+                SetStatus(TaskStatus.Open);
+            }
+        }
+
+        public void PlaceComplete()
+        {
+            if (CurrentStatus == TaskStatus.Place)
+            {
+                RefreshTask();
+                GameData.Instance.GameManager.SetPauseGame(false);
+                SetStatus(TaskStatus.Idle);
+            }
+        }
+
+        public void Place()
+        {
+            if (CurrentStatus == TaskStatus.Open)
+            {
+                SetStatus(TaskStatus.Place);
             }
         }
     }
