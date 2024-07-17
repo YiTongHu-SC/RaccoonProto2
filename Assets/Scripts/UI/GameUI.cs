@@ -28,6 +28,7 @@ namespace UI
         private bool _placeDone;
         private int _placeCost;
         private List<ItemControllerUI> _itemControllerUis;
+        private BuildingShow _buildingShow;
 
         private void Awake()
         {
@@ -82,6 +83,10 @@ namespace UI
             _placeDone = false;
             _placeCost = cost;
             GameData.Instance.SetCurrentWork(cardData.ItemType);
+            if (cardData.ItemType == ItemType.Building)
+            {
+                _buildingShow = GameData.Instance.SpawnBuildingShow(cardData.ItemID);
+            }
         }
 
         private void CloseBuildingActive()
@@ -89,6 +94,10 @@ namespace UI
             if (_buildingActive)
             {
                 _buildingActive = false;
+                if (_buildingShow && _buildingShow.enabled)
+                {
+                    _buildingShow.KillSelf();
+                }
             }
         }
 
@@ -97,7 +106,7 @@ namespace UI
             ClosePlaceable(Vector3.zero);
         }
 
-        public void ClosePlaceable(Vector3 pos)
+        private void ClosePlaceable(Vector3 pos)
         {
             if (!_buildingActive) return;
             GameData.Instance.SetCurrentWork(ItemType.None);
@@ -122,6 +131,7 @@ namespace UI
             if (!_buildingActive) return;
             if (!GameData.Instance.CheckCoinCost(_placeCost))
             {
+                // 金币不足提示
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
                 return;
             }

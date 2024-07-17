@@ -12,11 +12,13 @@ namespace Raccoon.Core
         [SerializeField] private GameCursor GameCursor;
         [SerializeField] private LayerMask BackLayerMask; // UI
         private static readonly int PressOn = Animator.StringToHash("Press_On");
+        public HexCoordinates CurrentCoord { get; private set; }
 
         private void Start()
         {
             Cursor.visible = false;
             GameCursor.SetStatus(PointerStatus.Pointer);
+            GameData.Instance.RegisterInput(this);
         }
 
         public void Update()
@@ -72,8 +74,8 @@ namespace Raccoon.Core
                 {
                     // 显示当前Hex
                     GameEvent.Instance.TouchGroundEvent.RaiseEvent(hit.point);
-                    HexCoordinates coord = HexCoordinates.FromPosition(hit.point);
-                    var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
+                    CurrentCoord = HexCoordinates.FromPosition(hit.point);
+                    var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                     if (getCell)
                     {
                         if (cellHold.IsHolding)

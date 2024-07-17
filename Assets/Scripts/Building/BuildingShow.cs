@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lean.Pool;
+using Raccoon.Singletons;
+using UnityEngine;
+
+namespace Raccoon.Core
+{
+    public class BuildingShow : MonoBehaviour, IPoolable
+    {
+        private List<SpriteRenderer> _sprites;
+
+        private void Awake()
+        {
+            _sprites = GetComponentsInChildren<SpriteRenderer>().ToList();
+        }
+
+        private void SetPos(Vector3 pos)
+        {
+            transform.position = pos;
+        }
+
+        public void OnSpawn()
+        {
+            foreach (var sprite in _sprites)
+            {
+                var c = sprite.color;
+                c.a = 0.5f;
+                sprite.color = c;
+            }
+        }
+
+        public void OnDespawn()
+        {
+        }
+
+        private void Update()
+        {
+            SetPos(GameData.Instance.GamePlayerInput.CurrentCoord.Position);
+        }
+
+        public void KillSelf()
+        {
+            LeanPool.Despawn(this);
+        }
+    }
+}

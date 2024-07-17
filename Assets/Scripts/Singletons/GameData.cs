@@ -42,6 +42,7 @@ namespace Raccoon.Singletons
         public AddCoinsUI AddCoinsPrefab { get; private set; }
         public ItemType CurrentWork { get; private set; }
         public GameUI GameUI { get; private set; }
+        public PlayerInput GamePlayerInput { get; private set; }
 
         public GameData(int width)
         {
@@ -317,6 +318,16 @@ namespace Raccoon.Singletons
         public void RegisterGameUI(GameUI gameUI)
         {
             GameUI = gameUI;
+        }
+
+        public void RegisterInput(PlayerInput playerInput)
+        {
+            GamePlayerInput = playerInput;
+        }
+
+        public BuildingShow SpawnBuildingShow(int buildingID)
+        {
+            return LeanPool.Spawn(ItemDataManager.GetBuildingShow(buildingID)).GetComponent<BuildingShow>();
         }
     }
 }
