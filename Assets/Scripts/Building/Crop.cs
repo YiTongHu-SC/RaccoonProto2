@@ -134,7 +134,7 @@ namespace Raccoon.Core
             Loop += 1;
             if (Loop == CropData.LoopNum)
             {
-                KillSelfDelay(0.5f);
+                KillSelfDelay(0.3f);
             }
         }
 

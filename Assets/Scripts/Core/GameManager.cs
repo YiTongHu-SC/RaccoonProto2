@@ -258,6 +258,8 @@ namespace Raccoon.Core
                 {
                     crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
                 }
+
+                GameData.Instance.ClosePlaceable();
             }
         }
     }

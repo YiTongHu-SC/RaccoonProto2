@@ -42,6 +42,7 @@ namespace UI
             _buildingActive = false;
             _placeDone = false;
             _placeCost = 0;
+            GameData.Instance.RegisterGameUI(this);
         }
 
         private void OnEnable()
@@ -91,7 +92,12 @@ namespace UI
             }
         }
 
-        private void ClosePlaceable(Vector3 pos)
+        public void ClosePlaceable()
+        {
+            ClosePlaceable(Vector3.zero);
+        }
+
+        public void ClosePlaceable(Vector3 pos)
         {
             if (!_buildingActive) return;
             GameData.Instance.SetCurrentWork(ItemType.None);

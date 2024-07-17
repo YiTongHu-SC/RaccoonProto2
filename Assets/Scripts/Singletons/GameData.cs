@@ -40,6 +40,7 @@ namespace Raccoon.Singletons
         public CameraController CameraController { get; private set; }
         public TipUI TipUIPrefab { get; private set; }
         public ItemType CurrentWork { get; private set; }
+        public GameUI GameUI { get; private set; }
 
         public GameData(int width)
         {
@@ -304,6 +305,16 @@ namespace Raccoon.Singletons
         public void SetCurrentWork(ItemType itemType)
         {
             CurrentWork = itemType;
+        }
+
+        public void ClosePlaceable()
+        {
+            GameUI.ClosePlaceable();
+        }
+
+        public void RegisterGameUI(GameUI gameUI)
+        {
+            GameUI = gameUI;
         }
     }
 }
