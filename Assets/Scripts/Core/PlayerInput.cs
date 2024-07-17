@@ -82,7 +82,22 @@ namespace Raccoon.Core
                             switch (cellHold.CurrentPlaceable.ItemType)
                             {
                                 case ItemType.Crop:
-                                    GameCursor.SetStatus(PointerStatus.Grow);
+                                    if (cellHold.CurrentPlaceable.IsDead)
+                                    {
+                                        GameCursor.SetStatus(PointerStatus.Pointer);
+                                    }
+                                    else
+                                    {
+                                        if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
+                                        {
+                                            GameCursor.SetStatus(PointerStatus.Harvest);
+                                        }
+                                        else
+                                        {
+                                            GameCursor.SetStatus(PointerStatus.Grow);
+                                        }
+                                    }
+
                                     break;
                                 default:
                                     GameCursor.SetStatus(PointerStatus.Pointer);
