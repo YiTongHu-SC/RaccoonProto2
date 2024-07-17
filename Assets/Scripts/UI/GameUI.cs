@@ -51,7 +51,7 @@ namespace UI
             GameEvent.Instance.GameSettleEvent.EventRaised += Settle;
             GameEvent.Instance.TouchGroundEvent.EventRaised += TouchCell;
             GameEvent.Instance.ClickGroundEvent0.EventRaised += SetPlaceable;
-            GameEvent.Instance.ClickGroundEvent1.EventRaised += ClosePlaceable;
+            GameEvent.Instance.ClickGroundEvent1.EventRaised += TryClosePlaceable;
             GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
         }
 
@@ -60,7 +60,7 @@ namespace UI
             GameEvent.Instance.GameSettleEvent.EventRaised -= Settle;
             GameEvent.Instance.TouchGroundEvent.EventRaised -= TouchCell;
             GameEvent.Instance.ClickGroundEvent0.EventRaised -= SetPlaceable;
-            GameEvent.Instance.ClickGroundEvent1.EventRaised -= ClosePlaceable;
+            GameEvent.Instance.ClickGroundEvent1.EventRaised -= TryClosePlaceable;
             GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
         }
 
@@ -99,6 +99,13 @@ namespace UI
                     _buildingShow.KillSelf();
                 }
             }
+        }
+
+        public void TryClosePlaceable(Vector3 pos)
+        {
+            if (!_buildingActive) return;
+            if (Current.ItemType == ItemType.Building) return;
+            ClosePlaceable(pos);
         }
 
         public void ClosePlaceable()
