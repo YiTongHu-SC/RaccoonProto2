@@ -9,6 +9,7 @@ namespace Raccoon.Core
 {
     public enum ItemType
     {
+        None,
         Land,
         Building,
         Crop,

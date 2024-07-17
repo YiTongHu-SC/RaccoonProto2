@@ -1,5 +1,7 @@
 ﻿using System;
+using Raccoon.Grid;
 using Raccoon.Singletons;
+using UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -7,22 +9,14 @@ namespace Raccoon.Core
 {
     public class PlayerInput : InputManager
     {
-        [SerializeField] private GameObject CursorObject;
+        [SerializeField] private GameCursor GameCursor;
         [SerializeField] private LayerMask BackLayerMask; // UI
-
-        private RectTransform _cursorTransform;
-        private Animator _cursorAnimator;
         private static readonly int PressOn = Animator.StringToHash("Press_On");
-
-        private void Awake()
-        {
-            _cursorTransform = CursorObject.GetComponent<RectTransform>();
-            _cursorAnimator = CursorObject.GetComponent<Animator>();
-        }
 
         private void Start()
         {
             Cursor.visible = false;
+            GameCursor.SetStatus(PointerStatus.Pointer);
         }
 
         public void Update()
@@ -60,23 +54,104 @@ namespace Raccoon.Core
             {
                 // 更新鼠标状态
                 Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                _cursorTransform.position = mousePos;
+                GameCursor.SetPosition(mousePos);
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
                 {
-                    _cursorAnimator.SetBool(PressOn, true);
+                    GameCursor.SetPress(true);
                     Cursor.visible = false;
                 }
 
                 if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
                 {
-                    _cursorAnimator.SetBool(PressOn, false);
+                    GameCursor.SetPress(false);
                 }
 
                 // 鼠标地块交互
                 Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
                 {
+                    // 显示当前Hex
                     GameEvent.Instance.TouchGroundEvent.RaiseEvent(hit.point);
+                    HexCoordinates coord = HexCoordinates.FromPosition(hit.point);
+                    var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
+                    if (getCell)
+                    {
+                        if (cellHold.IsHolding)
+                        {
+                            // 非空地块
+                            switch (cellHold.CurrentPlaceable.ItemType)
+                            {
+                                case ItemType.Crop:
+                                    GameCursor.SetStatus(PointerStatus.Grow);
+                                    break;
+                                default:
+                                    GameCursor.SetStatus(PointerStatus.Pointer);
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            // 空地块
+                            switch (cellHold.Cell.HexCellArea.HexCellState)
+                            {
+                                case HexCellState.Locked:
+                                    // 未解锁
+                                    switch (GameData.Instance.CurrentWork)
+                                    {
+                                        case ItemType.Building:
+                                            GameCursor.SetStatus(PointerStatus.Build);
+                                            break;
+                                        case ItemType.Land:
+                                            GameCursor.SetStatus(PointerStatus.Build);
+                                            break;
+                                        default:
+                                            GameCursor.SetStatus(PointerStatus.Pointer);
+                                            break;
+                                    }
+
+                                    break;
+                                case HexCellState.UnLocked:
+                                    // 已解锁
+                                    switch (GameData.Instance.CurrentWork)
+                                    {
+                                        case ItemType.Crop:
+                                            GameCursor.SetStatus(PointerStatus.Plant);
+                                            break;
+                                        case ItemType.Building:
+                                            GameCursor.SetStatus(PointerStatus.Build);
+                                            break;
+                                        case ItemType.Land:
+                                            GameCursor.SetStatus(PointerStatus.Build);
+                                            break;
+                                        default:
+                                            GameCursor.SetStatus(PointerStatus.Pointer);
+                                            break;
+                                    }
+
+                                    break;
+                                case HexCellState.UnLockAble:
+                                    switch (GameData.Instance.CurrentWork)
+                                    {
+                                        case ItemType.Building:
+                                            GameCursor.SetStatus(PointerStatus.Build);
+                                            break;
+                                        case ItemType.Land:
+                                            GameCursor.SetStatus(PointerStatus.Build);
+                                            break;
+                                        default:
+                                            GameCursor.SetStatus(PointerStatus.Pointer);
+                                            break;
+                                    }
+
+                                    break;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        GameCursor.SetStatus(PointerStatus.Pointer);
+                    }
+
                     if (!EventSystem.current.IsPointerOverGameObject() && Input.GetMouseButtonDown(0))
                     {
                         GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
@@ -85,6 +160,10 @@ namespace Raccoon.Core
                     {
                         GameEvent.Instance.ClickGroundEvent1.RaiseEvent(hit.point);
                     }
+                }
+                else
+                {
+                    GameCursor.SetStatus(PointerStatus.Pointer);
                 }
             }
         }

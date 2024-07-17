@@ -79,15 +79,10 @@ namespace UI
                 case ItemType.Building:
                 case ItemType.Crop:
                     GameUI.PlaceItem(this.CardData, PlaceMode.Multi, Value);
-                    Owner.ResetIcons();
-                    ShowHighlight(true);
+                    Owner.CloseSlotHighlight();
+                    Slot.SetHighlight(true);
                     break;
             }
-        }
-
-        public void ShowHighlight(bool show)
-        {
-            Slot.SetHighlight(show);
         }
 
         public void DespawnSelf()

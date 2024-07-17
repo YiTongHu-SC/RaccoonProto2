@@ -80,6 +80,7 @@ namespace UI
             PlaceMode = placeMode;
             _placeDone = false;
             _placeCost = cost;
+            GameData.Instance.SetCurrentWork(cardData.ItemType);
         }
 
         private void CloseBuildingActive()
@@ -90,10 +91,10 @@ namespace UI
             }
         }
 
-
         private void ClosePlaceable(Vector3 pos)
         {
             if (!_buildingActive) return;
+            GameData.Instance.SetCurrentWork(ItemType.None);
             GameData.Instance.BuildingDataManager.ResetAllCellState();
             _findUnlocked = false;
             _findUnlockAble = false;

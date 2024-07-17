@@ -59,57 +59,11 @@ namespace UI
             CurrentSelectItem = ItemIcons[0].ItemID;
         }
 
-        private void Update()
-        {
-        }
-
-        public virtual void GetCard()
-        {
-            switch (ItemType)
-            {
-                case ItemType.Land:
-                    Debug.Log("Get Random Land");
-                    GameData.Instance.GetRandomLand();
-                    break;
-                case ItemType.Building:
-                    Debug.Log("Get Random Res");
-                    GameData.Instance.GetRandomBuilding();
-                    break;
-                case ItemType.Crop:
-                    Debug.Log("Get Random Building");
-                    GameData.Instance.GetRandomCrop();
-                    break;
-            }
-        }
-
-        public virtual void SellCard()
-        {
-            Debug.Log("SellCard");
-            GameData.Instance.SellItem(CurrentSelectItem);
-        }
-
-        public void SelectItem(int itemID)
-        {
-            CurrentSelectItem = itemID;
-            foreach (var icon in ItemIcons)
-            {
-                icon.ShowHighlight(icon.ItemID == CurrentSelectItem);
-            }
-        }
-
         public void CloseSlotHighlight()
         {
             foreach (var itemSlot in ItemSlots)
             {
                 itemSlot.SetHighlight(false);
-            }
-        }
-
-        public void ResetIcons()
-        {
-            foreach (var itemIcon in ItemIcons)
-            {
-                itemIcon.ShowHighlight(false);
             }
         }
     }

@@ -39,6 +39,7 @@ namespace Raccoon.Singletons
         public List<Vector2Int> NeighbourVec { get; private set; }
         public CameraController CameraController { get; private set; }
         public TipUI TipUIPrefab { get; private set; }
+        public ItemType CurrentWork { get; private set; }
 
         public GameData(int width)
         {
@@ -67,6 +68,7 @@ namespace Raccoon.Singletons
             InitItemNums();
             Coins = GameConfig.Instance.InitCoins;
             Exp = GameConfig.Instance.InitExp;
+            CurrentWork = ItemType.None;
         }
 
         private void InitItemNums()
@@ -297,6 +299,11 @@ namespace Raccoon.Singletons
         public void RegisterCamera(CameraController cameraController)
         {
             CameraController = cameraController;
+        }
+
+        public void SetCurrentWork(ItemType itemType)
+        {
+            CurrentWork = itemType;
         }
     }
 }
