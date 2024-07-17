@@ -44,7 +44,7 @@ namespace Raccoon.Core
         {
             base.OnDespawn();
         }
-        
+
 
         public override void SetItemData(int itemId)
         {
@@ -151,6 +151,10 @@ namespace Raccoon.Core
 
             GameData.Instance.AddCoins(Mathf.RoundToInt(num * val * mul));
             GameData.Instance.AddExp(Mathf.RoundToInt(num * exp));
+            for (int i = 0; i < num; i++)
+            {
+                GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);
+            }
         }
 
         protected override void OverrideWork(int val)

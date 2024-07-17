@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Lean.Pool;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -11,29 +12,15 @@ namespace UI
     {
         [SerializeField] private GameObject Panel;
         [SerializeField] private GameObject CardSocket;
-        [SerializeField] private Image BarImage;
-        [SerializeField] private TextMeshProUGUI ExpText;
-        [SerializeField] private TextMeshProUGUI ChouKaTip;
-        [SerializeField] private TextMeshProUGUI BuyTileCoinsText;
-        private CardStatus Status { get; set; }
+        private TaskManager _taskManager;
         private GameUI _gameUI;
         private List<CardUI> _cards;
         private List<int> CardIDs { get; set; }
-        private int _cost;
-        private Button _button;
         private bool IsOpen { get; set; }
-
-        private enum CardStatus
-        {
-            Idle,
-            Full,
-            Open,
-            Place
-        }
 
         private void Awake()
         {
-            _button = GetComponentInChildren<Button>();
+            _taskManager = GetComponent<TaskManager>();
             _gameUI = GetComponentInParent<GameUI>();
             _cards = new List<CardUI>();
             CardIDs = new List<int>();
@@ -41,98 +28,23 @@ namespace UI
 
         private void Start()
         {
-            _cost = GameConfig.Instance.GachaCost;
-            SetStatus(CardStatus.Idle);
             CloseCards();
         }
 
-        private void OnEnable()
-        {
-            _button.onClick.AddListener(OnTriggerButton);
-        }
-
-        private void OnDisable()
-        {
-            _button.onClick.RemoveListener(OnTriggerButton);
-        }
-
-        private void SetStatus(CardStatus status)
-        {
-            Status = status;
-            switch (status)
-            {
-                case CardStatus.Idle:
-                    ChouKaTip.text = string.Empty;
-                    GameData.Instance.GameManager.PauseGame(false);
-                    break;
-                case CardStatus.Full:
-                    ChouKaTip.text = "点我！";
-                    break;
-                case CardStatus.Open:
-                    ChouKaTip.text = string.Empty;
-                    BuyTileCoinsText.text = GameConfig.Instance.CoinsBuyCard.ToString();
-                    GameData.Instance.GameManager.PauseGame(true);
-                    break;
-                case CardStatus.Place:
-                    ChouKaTip.text = "返回";
-                    break;
-            }
-        }
-
-        private void SetOpen(bool open)
+        private void SetPanel(bool open)
         {
             IsOpen = open;
             Panel.SetActive(open);
         }
 
-        private void Update()
+        public void GetRandomCards()
         {
-            UpdateBar();
-            CheckStatus();
-        }
-
-        private void CheckStatus()
-        {
-            switch (Status)
-            {
-                case CardStatus.Idle:
-                    if (GameData.Instance.Exp >= _cost)
-                    {
-                        SetStatus(CardStatus.Full);
-                    }
-
-                    break;
-                case CardStatus.Full:
-                    break;
-            }
-        }
-
-        private void OnTriggerButton()
-        {
-            switch (Status)
-            {
-                case CardStatus.Idle:
-                    break;
-                case CardStatus.Full:
-                    OpenCardPanel();
-                    SetStatus(CardStatus.Open);
-                    break;
-                case CardStatus.Open:
-                    break;
-                case CardStatus.Place:
-                    SetOpen(true);
-                    SetStatus(CardStatus.Open);
-                    break;
-            }
-        }
-
-        private void OpenCardPanel()
-        {
+            GameData.Instance.GameManager.PauseGame(true);
             AddRandomCards();
-            SetOpen(true);
+            SetPanel(true);
         }
 
-        public void CloseCards()
+        private void CloseCards()
         {
             foreach (var card in _cards)
             {
@@ -140,7 +52,7 @@ namespace UI
             }
 
             _cards.Clear();
-            SetOpen(false);
+            SetPanel(false);
         }
 
         private void AddRandomCards()
@@ -170,46 +82,16 @@ namespace UI
             _cards.Add(card);
         }
 
-        private void UpdateBar()
-        {
-            ExpText.text = $"{GameData.Instance.Exp}/{_cost}";
-            switch (Status)
-            {
-                case CardStatus.Idle:
-                    BarImage.fillAmount = Mathf.Clamp01((float)GameData.Instance.Exp / _cost);
-                    break;
-            }
-        }
-
         public void ClosePanel()
         {
-            SetOpen(false);
-            SetStatus(CardStatus.Place);
+            SetPanel(false);
         }
 
         public void PlaceComplete()
         {
-            if (Status == CardStatus.Place)
-            {
-                SetStatus(CardStatus.Idle);
-                CloseCards();
-                GameData.Instance.TryCostExp(_cost);
-            }
-        }
-
-        public void TryBuyCard()
-        {
-            // TODO: 购买一张地块卡
-        }
-
-        public void SkipChooseCard()
-        {
-            if (Status == CardStatus.Open)
-            {
-                CloseCards();
-                SetStatus(CardStatus.Idle);
-                GameData.Instance.TryCostExp(_cost);
-            }
+            CloseCards();
+            _taskManager.RefreshTask();
+            GameData.Instance.GameManager.PauseGame(false);
         }
     }
 }
