@@ -14,7 +14,7 @@ namespace Raccoon.Core
         [SerializeField] private GameObject TaskIcon;
         [SerializeField] private GameObject TaskInfo;
         [SerializeField] private GameObject GetGift;
-        [SerializeField] private TextMeshProUGUI LeftNum;
+        [SerializeField] private TextMeshProUGUI TaskProgressText;
         [SerializeField] private Image CropImage;
         [SerializeField] private TaskData TaskData;
         [SerializeField] private Button GetCardButton;
@@ -49,7 +49,7 @@ namespace Raccoon.Core
         {
             RefreshProgress();
             CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.CropID);
-            LeftNum.text = CurrentTaskData.MaxCount.ToString();
+            TaskProgressText.text = $"收集{CurrentTaskData.MaxCount}";
         }
 
         private void OnEnable()
@@ -80,7 +80,7 @@ namespace Raccoon.Core
                 case TaskStatus.Idle:
                     ProgressImage.fillAmount =
                         Mathf.Clamp01((float)CurrentTaskCount / CurrentTaskData.MaxCount);
-                    LeftNum.text = $"{CurrentTaskData.MaxCount - CurrentTaskCount}";
+                    TaskProgressText.text = $"收集{CurrentTaskData.MaxCount - CurrentTaskCount}";
                     if (CurrentTaskCount == CurrentTaskData.MaxCount)
                     {
                         SetStatus(TaskStatus.Complete);
@@ -122,7 +122,7 @@ namespace Raccoon.Core
             CurrentTaskID += 1;
             RefreshProgress();
             CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.CropID);
-            LeftNum.text = CurrentTaskData.MaxCount.ToString();
+            TaskProgressText.text = $"收集{CurrentTaskData.MaxCount}";
         }
 
         private void CompleteTask()
