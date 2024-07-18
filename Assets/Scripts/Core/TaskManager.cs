@@ -18,7 +18,9 @@ namespace Raccoon.Core
         [SerializeField] private Image CropImage;
         [SerializeField] private TaskData TaskData;
         [SerializeField] private Button GetCardButton;
+        private Material _progressMaterial;
         private RandomCardUI _randomCardUI;
+        private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
         private int CurrentTaskID { get; set; }
         private int CurrentTaskCount { get; set; }
         private TaskDataStruct CurrentTaskData => TaskData.TaskDataStructs[CurrentTaskID];
@@ -36,6 +38,7 @@ namespace Raccoon.Core
         {
             GetCardButton = GetComponentInChildren<Button>();
             _randomCardUI = GetComponent<RandomCardUI>();
+            _progressMaterial = ProgressImage.material;
         }
 
         private void Start()
@@ -50,6 +53,11 @@ namespace Raccoon.Core
             RefreshProgress();
             CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.CropID);
             TaskProgressText.text = $"收集{CurrentTaskData.MaxCount}";
+        }
+
+        public void SetFlicker(bool enable)
+        {
+            _progressMaterial.SetFloat(FlickerFreq, enable ? 0.8f : 0);
         }
 
         private void OnEnable()
@@ -102,12 +110,14 @@ namespace Raccoon.Core
                     GetGift.SetActive(false);
                     CurrentTaskCount = 0;
                     RefreshProgress();
+                    SetFlicker(false);
                     break;
                 case TaskStatus.Complete:
                     TaskIcon.SetActive(false);
                     GiftIcon.SetActive(true);
                     TaskInfo.SetActive(false);
                     GetGift.SetActive(true);
+                    SetFlicker(true);
                     break;
                 case TaskStatus.Open:
                     _randomCardUI.GetRandomCards();
