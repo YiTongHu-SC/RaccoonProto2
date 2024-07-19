@@ -43,6 +43,7 @@ namespace UI
         {
             AddRandomCards();
             SetPanel(true);
+            _gameUI.SetItemSlot(false);
         }
 
         private void CloseCards()
@@ -54,6 +55,7 @@ namespace UI
 
             _cards.Clear();
             SetPanel(false);
+            _gameUI.SetItemSlot(true);
         }
 
         private void AddRandomCards()

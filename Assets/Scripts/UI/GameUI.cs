@@ -42,15 +42,18 @@ namespace UI
     public class GameUI : MonoBehaviour
     {
         [SerializeField] private GameObject SettlePanel;
+        private Animator ItemSlotAnimator { get; set; }
         private RandomCardUI _randomCardUI;
         private bool IsPlaceActive { get; set; }
         private List<ItemControllerUI> _itemControllerUis;
         private BuildingShow _buildingShow;
         private CellPermitShow _cellPermitShow;
         private PlaceData _current;
+        private static readonly int IsOpen = Animator.StringToHash("IsOpen");
 
         private void Awake()
         {
+            ItemSlotAnimator = GetComponent<Animator>();
             _randomCardUI = GetComponentInChildren<RandomCardUI>();
             _itemControllerUis = new List<ItemControllerUI>();
         }
@@ -75,7 +78,6 @@ namespace UI
             GameEvent.Instance.ClickCellEvent0.EventRaised += PlaceCurrent;
             GameEvent.Instance.ClickCellEvent1.EventRaised += TryClosePlaceable;
         }
-
 
         private void OnDisable()
         {
@@ -273,6 +275,11 @@ namespace UI
                         : PermitStatus.NotPermitted);
                     break;
             }
+        }
+
+        public void SetItemSlot(bool enable)
+        {
+            ItemSlotAnimator.SetBool(IsOpen, enable);
         }
     }
 }

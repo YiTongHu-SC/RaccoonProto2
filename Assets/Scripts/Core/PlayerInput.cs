@@ -37,6 +37,16 @@ namespace Raccoon.Core
         {
             Move = Vector2.zero;
 
+            if (Input.GetKey(KeyCode.U))
+            {
+                GameData.Instance.GameUI.SetItemSlot(true);
+            }
+
+            if (Input.GetKey(KeyCode.I))
+            {
+                GameData.Instance.GameUI.SetItemSlot(false);
+            }
+
             if (Input.GetKey(KeyCode.W))
             {
                 Move += Vector2.up;
