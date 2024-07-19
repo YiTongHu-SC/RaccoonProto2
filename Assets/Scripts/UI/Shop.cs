@@ -6,6 +6,7 @@ namespace UI
     public class Shop : MonoBehaviour
     {
         [SerializeField] private GameObject ShopPanel;
+        [SerializeField] private GameObject ShopMask;
 
         public bool IsOpen { get; private set; }
 
@@ -18,12 +19,14 @@ namespace UI
         {
             IsOpen = true;
             ShopPanel.SetActive(true);
+            ShopMask.SetActive(true);
         }
 
         public void Close()
         {
             IsOpen = false;
             ShopPanel.SetActive(false);
+            ShopMask.SetActive(false);
         }
 
         public void ClickButton()

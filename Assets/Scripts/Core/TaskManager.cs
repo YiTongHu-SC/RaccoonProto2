@@ -55,7 +55,7 @@ namespace Raccoon.Core
             TaskProgressText.text = $"收集{CurrentTaskData.MaxCount}";
         }
 
-        public void SetFlicker(bool enable)
+        private void SetFlicker(bool enable)
         {
             _progressMaterial.SetFloat(FlickerFreq, enable ? 0.8f : 0);
         }

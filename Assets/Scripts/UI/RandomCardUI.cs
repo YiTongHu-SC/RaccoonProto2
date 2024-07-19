@@ -11,7 +11,8 @@ namespace UI
     public class RandomCardUI : MonoBehaviour
     {
         [SerializeField] private GameObject Panel;
-        [SerializeField] private GameObject CardSocket;
+        [SerializeField] private GameObject ChooseCardMask;
+        [SerializeField] private Transform CardSocket;
         private TaskManager _taskManager;
         private GameUI _gameUI;
         private List<CardUI> _cards;
@@ -31,10 +32,11 @@ namespace UI
             CloseCards();
         }
 
-        private void SetPanel(bool open)
+        private void SetPanel(bool enable)
         {
-            IsOpen = open;
-            Panel.SetActive(open);
+            IsOpen = enable;
+            Panel.SetActive(enable);
+            ChooseCardMask.SetActive(enable);
         }
 
         public void GetRandomCards()
@@ -74,7 +76,7 @@ namespace UI
 
         private void AddCard(int cardId)
         {
-            var card = LeanPool.Spawn(GameData.Instance.CardUIPrefab, CardSocket.transform, false);
+            var card = LeanPool.Spawn(GameData.Instance.CardUIPrefab, CardSocket, false);
             card.SetItem(cardId);
             card.SetGameUI(_gameUI);
             card.SetOwner(this);
