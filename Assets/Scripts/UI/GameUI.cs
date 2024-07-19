@@ -168,7 +168,7 @@ namespace UI
                     Debug.Log($"spawn building {Current.PlaceablePrefab.name}");
                     var building = GameData.Instance.SpawnBuilding(Current.PlaceablePrefab);
                     building.SetItemData(Current.ItemID);
-                    GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(building);
+                    GameData.Instance.BuildingDataManager.CellHolds[TouchCells[0]].SetBuilding(building);
                     GameData.Instance.TryCostCoins(_placeCost);
                     _placeDone = true;
                 }
@@ -182,7 +182,7 @@ namespace UI
             {
                 var crop = GameData.Instance.SpawnCrop();
                 crop.SetItemData(Current.ItemID);
-                GameData.Instance.BuildingDataManager.Buildings[TouchCells[0]].SetBuilding(crop);
+                GameData.Instance.BuildingDataManager.CellHolds[TouchCells[0]].SetBuilding(crop);
                 GameData.Instance.TryCostCoins(_placeCost);
                 _placeDone = true;
             }

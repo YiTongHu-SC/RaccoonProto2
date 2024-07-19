@@ -31,7 +31,7 @@ namespace Raccoon.Core
 
     public class BuildingDataManager
     {
-        public Dictionary<HexCell, CellHold> Buildings { get; private set; } = new();
+        public Dictionary<HexCell, CellHold> CellHolds { get; private set; } = new();
 
         public HexCell OriginCell { get; private set; }
 
@@ -39,7 +39,7 @@ namespace Raccoon.Core
         {
             foreach (var cell in GameData.Instance.GameGrid.Cells)
             {
-                Buildings.Add(cell, new CellHold() { Cell = cell });
+                CellHolds.Add(cell, new CellHold() { Cell = cell });
                 if (HexMath.Length(cell.Coord) == 0)
                 {
                     OriginCell = cell;
@@ -54,9 +54,9 @@ namespace Raccoon.Core
         public bool TryGetWork(HexCoordinates coord, out Placeable current)
         {
             var cell = GameData.Instance.GetCell(coord);
-            if (Buildings.ContainsKey(cell) && Buildings[cell].IsHolding)
+            if (CellHolds.ContainsKey(cell) && CellHolds[cell].IsHolding)
             {
-                current = Buildings[cell].CurrentPlaceable;
+                current = CellHolds[cell].CurrentPlaceable;
                 return true;
             }
 
@@ -66,9 +66,9 @@ namespace Raccoon.Core
 
         public bool TryGetWork(HexCell cell, out Placeable current)
         {
-            if (Buildings.ContainsKey(cell) && Buildings[cell].IsHolding)
+            if (CellHolds.ContainsKey(cell) && CellHolds[cell].IsHolding)
             {
-                current = Buildings[cell].CurrentPlaceable;
+                current = CellHolds[cell].CurrentPlaceable;
                 return true;
             }
 
@@ -79,19 +79,19 @@ namespace Raccoon.Core
         public void TrySetWork(HexCoordinates coord, Placeable placeableGo)
         {
             var cell = GameData.Instance.GetCell(coord);
-            if (Buildings.ContainsKey(cell))
+            if (CellHolds.ContainsKey(cell))
             {
-                if (!Buildings[cell].IsHolding)
+                if (!CellHolds[cell].IsHolding)
                 {
                     var work = GameData.Instance.SpawnWork(placeableGo);
-                    Buildings[cell].SetBuilding(work);
+                    CellHolds[cell].SetBuilding(work);
                 }
             }
             else
             {
                 var work = GameData.Instance.SpawnWork(placeableGo);
-                Buildings.Add(cell, new CellHold());
-                Buildings[cell].SetBuilding(work);
+                CellHolds.Add(cell, new CellHold());
+                CellHolds[cell].SetBuilding(work);
             }
         }
 
@@ -104,9 +104,9 @@ namespace Raccoon.Core
                 return false;
             }
 
-            if (Buildings.TryGetValue(cell, out var building))
+            if (CellHolds.TryGetValue(cell, out var hold))
             {
-                cellHold = building;
+                cellHold = hold;
                 return true;
             }
 
@@ -116,15 +116,15 @@ namespace Raccoon.Core
 
         public void ResetAllCellState()
         {
-            foreach (var cell in Buildings.Keys)
+            foreach (var cell in CellHolds.Keys)
             {
-                Buildings[cell].Cell.HexCellArea.ResetHexState();
+                CellHolds[cell].Cell.HexCellArea.ResetHexState();
             }
         }
 
         public void RefreshCellState()
         {
-            foreach (var cell in Buildings.Keys)
+            foreach (var cell in CellHolds.Keys)
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                 {

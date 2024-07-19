@@ -14,6 +14,9 @@ namespace Raccoon.Singletons
         public Vec3EventChannelSo TouchGroundEvent;
         public Vec3EventChannelSo ClickGroundEvent0;
         public Vec3EventChannelSo ClickGroundEvent1;
+        public CellHoldEventChannelSo TouchCellEvent;
+        public CellHoldEventChannelSo ClickCellEvent0;
+        public CellHoldEventChannelSo ClickCellEvent1;
         public StrEventChannelSo ShowTipEvent;
         public IntEventChannelSo GetFoodEvent;
 

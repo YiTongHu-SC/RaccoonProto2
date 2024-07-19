@@ -167,13 +167,13 @@ namespace Raccoon.Core
 
         private void InitGrid()
         {
-            foreach (var cell in GameData.Instance.BuildingDataManager.Buildings.Keys)
+            foreach (var cell in GameData.Instance.BuildingDataManager.CellHolds.Keys)
             {
                 var dist = HexMath.Distance(cell.Coord,
                     GameData.Instance.BuildingDataManager.OriginCell.Coord);
                 if (dist <= GameConfig.Instance.InitCellRange)
                 {
-                    GameData.Instance.BuildingDataManager.Buildings[cell].Cell.HexCellArea
+                    GameData.Instance.BuildingDataManager.CellHolds[cell].Cell.HexCellArea
                         .SetHexState(HexCellState.UnLocked);
                 }
             }

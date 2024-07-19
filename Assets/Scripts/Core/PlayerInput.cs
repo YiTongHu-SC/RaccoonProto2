@@ -22,6 +22,17 @@ namespace Raccoon.Core
             GameData.Instance.RegisterInput(this);
         }
 
+        private void OnEnable()
+        {
+            GameEvent.Instance.TouchCellEvent.EventRaised += UpdateCursor;
+        }
+
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.TouchCellEvent.EventRaised -= UpdateCursor;
+        }
+
         public void Update()
         {
             Move = Vector2.zero;
@@ -79,109 +90,108 @@ namespace Raccoon.Core
                     var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                     if (getCell)
                     {
-                        if (cellHold.IsHolding)
+                        GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
+                        if (!EventSystem.current.IsPointerOverGameObject() && Input.GetMouseButtonDown(0))
                         {
-                            // 非空地块
-                            switch (cellHold.CurrentPlaceable.ItemType)
-                            {
-                                case ItemType.Crop:
-                                    if (cellHold.CurrentPlaceable.IsDead)
-                                    {
-                                        GameCursor.SetStatus(PointerStatus.Pointer);
-                                    }
-                                    else
-                                    {
-                                        if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
-                                        {
-                                            GameCursor.SetStatus(PointerStatus.Harvest);
-                                        }
-                                        else
-                                        {
-                                            GameCursor.SetStatus(PointerStatus.Grow);
-                                        }
-                                    }
+                            GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
+                            GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
+                        }
+                        else if (Input.GetMouseButtonDown(1))
+                        {
+                            GameEvent.Instance.ClickGroundEvent1.RaiseEvent(hit.point);
+                            GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
+                        }
+                    }
+                }
+            }
+        }
 
-                                    break;
-                                default:
-                                    GameCursor.SetStatus(PointerStatus.Pointer);
-                                    break;
-                            }
+        private void UpdateCursor(CellHold cellHold)
+        {
+            // 更新鼠标状态
+            if (cellHold.IsHolding)
+            {
+                // 非空地块
+                switch (cellHold.CurrentPlaceable.ItemType)
+                {
+                    case ItemType.Crop:
+                        if (cellHold.CurrentPlaceable.IsDead)
+                        {
+                            GameCursor.SetStatus(PointerStatus.Pointer);
                         }
                         else
                         {
-                            // 空地块
-                            switch (cellHold.Cell.HexCellArea.HexCellState)
+                            if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
                             {
-                                case HexCellState.Locked:
-                                    // 未解锁
-                                    switch (GameData.Instance.CurrentWork)
-                                    {
-                                        case ItemType.Building:
-                                            GameCursor.SetStatus(PointerStatus.Build);
-                                            break;
-                                        case ItemType.Land:
-                                            GameCursor.SetStatus(PointerStatus.Build);
-                                            break;
-                                        default:
-                                            GameCursor.SetStatus(PointerStatus.Pointer);
-                                            break;
-                                    }
-
-                                    break;
-                                case HexCellState.UnLocked:
-                                    // 已解锁
-                                    switch (GameData.Instance.CurrentWork)
-                                    {
-                                        case ItemType.Crop:
-                                            GameCursor.SetStatus(PointerStatus.Plant);
-                                            break;
-                                        case ItemType.Building:
-                                            GameCursor.SetStatus(PointerStatus.Build);
-                                            break;
-                                        case ItemType.Land:
-                                            GameCursor.SetStatus(PointerStatus.Build);
-                                            break;
-                                        default:
-                                            GameCursor.SetStatus(PointerStatus.Pointer);
-                                            break;
-                                    }
-
-                                    break;
-                                case HexCellState.UnLockAble:
-                                    switch (GameData.Instance.CurrentWork)
-                                    {
-                                        case ItemType.Building:
-                                            GameCursor.SetStatus(PointerStatus.Build);
-                                            break;
-                                        case ItemType.Land:
-                                            GameCursor.SetStatus(PointerStatus.Build);
-                                            break;
-                                        default:
-                                            GameCursor.SetStatus(PointerStatus.Pointer);
-                                            break;
-                                    }
-
-                                    break;
+                                GameCursor.SetStatus(PointerStatus.Harvest);
+                            }
+                            else
+                            {
+                                GameCursor.SetStatus(PointerStatus.Grow);
                             }
                         }
-                    }
-                    else
-                    {
-                        GameCursor.SetStatus(PointerStatus.Pointer);
-                    }
 
-                    if (!EventSystem.current.IsPointerOverGameObject() && Input.GetMouseButtonDown(0))
-                    {
-                        GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
-                    }
-                    else if (Input.GetMouseButtonDown(1))
-                    {
-                        GameEvent.Instance.ClickGroundEvent1.RaiseEvent(hit.point);
-                    }
+                        break;
+                    default:
+                        GameCursor.SetStatus(PointerStatus.Pointer);
+                        break;
                 }
-                else
+            }
+            else
+            {
+                // 空地块
+                switch (cellHold.Cell.HexCellArea.HexCellState)
                 {
-                    GameCursor.SetStatus(PointerStatus.Pointer);
+                    case HexCellState.Locked:
+                        // 未解锁
+                        switch (GameData.Instance.CurrentWork)
+                        {
+                            case ItemType.Building:
+                                GameCursor.SetStatus(PointerStatus.Build);
+                                break;
+                            case ItemType.Land:
+                                GameCursor.SetStatus(PointerStatus.Build);
+                                break;
+                            default:
+                                GameCursor.SetStatus(PointerStatus.Pointer);
+                                break;
+                        }
+
+                        break;
+                    case HexCellState.UnLocked:
+                        // 已解锁
+                        switch (GameData.Instance.CurrentWork)
+                        {
+                            case ItemType.Crop:
+                                GameCursor.SetStatus(PointerStatus.Plant);
+                                break;
+                            case ItemType.Building:
+                                GameCursor.SetStatus(PointerStatus.Build);
+                                break;
+                            case ItemType.Land:
+                                GameCursor.SetStatus(PointerStatus.Build);
+                                break;
+                            default:
+                                GameCursor.SetStatus(PointerStatus.Pointer);
+                                break;
+                        }
+
+                        break;
+                    case HexCellState.UnLockAble:
+                        switch (GameData.Instance.CurrentWork)
+                        {
+                            case ItemType.Building:
+                                GameCursor.SetStatus(PointerStatus.Build);
+                                break;
+                            case ItemType.Land:
+                                GameCursor.SetStatus(PointerStatus.Build);
+                                break;
+                            default:
+                                GameCursor.SetStatus(PointerStatus.Pointer);
+                                break;
+                        }
+
+                        break;
                 }
             }
         }
