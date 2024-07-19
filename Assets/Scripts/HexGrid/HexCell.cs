@@ -47,5 +47,10 @@ namespace Raccoon.Grid
         {
             Neighbours.Add(neighbour);
         }
+
+        public void UnLockArea()
+        {
+            HexCellArea.SetHexState(HexCellState.UnLocked);
+        }
     }
 }

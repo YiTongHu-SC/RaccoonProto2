@@ -11,7 +11,7 @@ namespace Raccoon.Core
         public Placeable CurrentPlaceable;
         public bool IsHolding { get; private set; }
 
-        public void SetBuilding(Placeable placeable)
+        public void SetPlaceable(Placeable placeable)
         {
             CurrentPlaceable = placeable;
             CurrentPlaceable.SetCurrent(this);
@@ -31,6 +31,7 @@ namespace Raccoon.Core
         public Dictionary<HexCell, CellHold> CellHolds { get; private set; } = new();
 
         public HexCell OriginCell { get; private set; }
+        public CellHold OriginCellHold { get; private set; }
 
         public void Init()
         {
@@ -40,6 +41,7 @@ namespace Raccoon.Core
                 if (HexMath.Length(cell.Coord) == 0)
                 {
                     OriginCell = cell;
+                    OriginCellHold = CellHolds[cell];
                 }
             }
         }

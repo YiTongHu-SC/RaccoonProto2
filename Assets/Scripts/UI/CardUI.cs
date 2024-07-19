@@ -29,7 +29,7 @@ namespace UI
 
         public void OnChooseItem()
         {
-            GameUI.PlaceItem(CardData);
+            GameUI.SetPlaceItem(CardData);
             Owner.ClosePanel();
             Owner.Place();
         }

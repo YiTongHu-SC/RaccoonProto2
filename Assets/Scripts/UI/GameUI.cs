@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Lean.Pool;
-using MatrixTools;
-using ParadoxNotion;
 using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
@@ -10,6 +7,32 @@ using UnityEngine;
 
 namespace UI
 {
+    public enum PlaceStatus
+    {
+        None,
+        Ongoing,
+        Done,
+        CoinsInsufficient,
+        AreaNotMatch
+    }
+
+    public class PlaceData
+    {
+        public CardData CardData;
+        public bool IsPermitted;
+        public PlaceMode PlaceMode;
+        public PlaceStatus PlaceStatus;
+        public int Cost;
+        public ItemData ItemData => CardData.ItemData;
+        public ItemType ItemType => CardData.ItemType;
+
+        public PlaceData()
+        {
+            CardData = new CardData();
+            PlaceStatus = PlaceStatus.None;
+        }
+    }
+
     public enum PlaceMode
     {
         Once,
@@ -20,52 +43,47 @@ namespace UI
     {
         [SerializeField] private GameObject SettlePanel;
         private RandomCardUI _randomCardUI;
-        private bool _buildingActive;
-        private CardData Current { get; set; }
-        private bool _findUnlockAble;
-        private bool _findUnlocked;
-        private List<HexCell> TouchCells { get; set; }
-        public PlaceMode PlaceMode { get; private set; }
-        private bool _placeDone;
-        private int _placeCost;
+        private bool IsPlaceActive { get; set; }
         private List<ItemControllerUI> _itemControllerUis;
         private BuildingShow _buildingShow;
         private CellPermitShow _cellPermitShow;
+        private PlaceData _current;
 
         private void Awake()
         {
             _randomCardUI = GetComponentInChildren<RandomCardUI>();
             _itemControllerUis = new List<ItemControllerUI>();
-            TouchCells = new List<HexCell>();
         }
 
         private void Start()
         {
+            _current = new PlaceData()
+            {
+                CardData = new CardData(),
+                IsPermitted = false,
+            };
             SettlePanel.SetActive(false);
-            _buildingActive = false;
-            _placeDone = false;
-            _placeCost = 0;
+            IsPlaceActive = false;
             GameData.Instance.RegisterGameUI(this);
         }
 
         private void OnEnable()
         {
             GameEvent.Instance.GameSettleEvent.EventRaised += Settle;
-            GameEvent.Instance.TouchGroundEvent.EventRaised += TouchCell;
-            GameEvent.Instance.ClickGroundEvent0.EventRaised += SetPlaceable;
-            GameEvent.Instance.ClickGroundEvent1.EventRaised += TryClosePlaceable;
             GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
-            GameEvent.Instance.TouchCellEvent.EventRaised += UpdateCellShow;
+            GameEvent.Instance.TouchCellEvent.EventRaised += UpdateCellStatus;
+            GameEvent.Instance.ClickCellEvent0.EventRaised += PlaceCurrent;
+            GameEvent.Instance.ClickCellEvent1.EventRaised += TryClosePlaceable;
         }
+
 
         private void OnDisable()
         {
             GameEvent.Instance.GameSettleEvent.EventRaised -= Settle;
-            GameEvent.Instance.TouchGroundEvent.EventRaised -= TouchCell;
-            GameEvent.Instance.ClickGroundEvent0.EventRaised -= SetPlaceable;
-            GameEvent.Instance.ClickGroundEvent1.EventRaised -= TryClosePlaceable;
             GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
-            GameEvent.Instance.TouchCellEvent.EventRaised -= UpdateCellShow;
+            GameEvent.Instance.TouchCellEvent.EventRaised -= UpdateCellStatus;
+            GameEvent.Instance.ClickCellEvent0.EventRaised -= PlaceCurrent;
+            GameEvent.Instance.ClickCellEvent1.EventRaised -= TryClosePlaceable;
         }
 
         private void Settle()
@@ -79,13 +97,14 @@ namespace UI
             GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
-        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)
+        public void SetPlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)
         {
-            _buildingActive = true;
-            Current = cardData;
-            PlaceMode = placeMode;
-            _placeDone = false;
-            _placeCost = cost;
+            IsPlaceActive = true;
+            _current.CardData = cardData;
+            _current.IsPermitted = false;
+            _current.PlaceMode = placeMode;
+            _current.PlaceStatus = PlaceStatus.Ongoing;
+            _current.Cost = cost;
             GameData.Instance.SetCurrentWork(cardData.ItemType);
 
             if (cardData.ItemType == ItemType.Building)
@@ -99,11 +118,11 @@ namespace UI
             }
         }
 
-        private void CloseBuildingActive()
+        private void ClosePlaceShow()
         {
-            if (_buildingActive)
+            if (IsPlaceActive)
             {
-                _buildingActive = false;
+                IsPlaceActive = false;
                 if (_buildingShow && _buildingShow.IsAlive)
                 {
                     _buildingShow.KillSelf();
@@ -116,27 +135,25 @@ namespace UI
             }
         }
 
-        public void TryClosePlaceable(Vector3 pos)
+        private void TryClosePlaceable(CellHold cellHold)
         {
-            if (!_buildingActive) return;
-            if (Current.ItemType == ItemType.Building) return;
-            ClosePlaceable(pos);
+            if (!IsPlaceActive) return;
+            if (_current.ItemType == ItemType.Building) return;
+            ClosePlaceable(cellHold);
         }
 
         public void ClosePlaceable()
         {
-            ClosePlaceable(Vector3.zero);
+            ClosePlaceable(GameData.Instance.BuildingDataManager.OriginCellHold);
         }
 
-        private void ClosePlaceable(Vector3 pos)
+        private void ClosePlaceable(CellHold cellHold)
         {
-            if (!_buildingActive) return;
+            if (!IsPlaceActive) return;
+            _current.PlaceStatus = PlaceStatus.None;
             GameData.Instance.SetCurrentWork(ItemType.None);
             GameData.Instance.BuildingDataManager.ResetAllCellState();
-            _findUnlocked = false;
-            _findUnlockAble = false;
-            TouchCells.Clear();
-            CloseBuildingActive();
+            ClosePlaceShow();
             CloseItemSlotHighLight();
         }
 
@@ -148,101 +165,70 @@ namespace UI
             }
         }
 
-        private void SetPlaceable(Vector3 pos)
+        /// <summary>
+        /// 放置当前道具，可能是作物、建筑或者空地块
+        /// </summary>
+        /// <param name="cellHold"> 当前单元 </param>
+        private void PlaceCurrent(CellHold cellHold)
         {
-            if (!_buildingActive) return;
-            if (!GameData.Instance.CheckCoinCost(_placeCost))
+            if (!IsPlaceActive) return;
+            UpdateCellStatus(cellHold);
+            if (_current.IsPermitted)
             {
-                // 金币不足提示
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
-                return;
+                switch (_current.ItemType)
+                {
+                    case ItemType.Land:
+                        cellHold.Cell.UnLockArea();
+                        _current.PlaceStatus = PlaceStatus.Done;
+                        break;
+                    case ItemType.Building:
+                        Debug.Log($"Place Building {_current.ItemData.Name}");
+                        cellHold.Cell.UnLockArea();
+                        var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab);
+                        building.SetItemData(_current.ItemData.ItemID);
+                        cellHold.SetPlaceable(building);
+                        _current.PlaceStatus = PlaceStatus.Done;
+                        break;
+                    case ItemType.Crop:
+                        if (GameData.Instance.TryCostCoins(_current.Cost))
+                        {
+                            var crop = GameData.Instance.SpawnCrop();
+                            crop.SetItemData(_current.ItemData.ItemID);
+                            cellHold.SetPlaceable(crop);
+                            _current.PlaceStatus = PlaceStatus.Done;
+                        }
+                        else
+                        {
+                            _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                        }
+
+                        break;
+                }
+            }
+            else
+            {
+                _current.PlaceStatus = PlaceStatus.AreaNotMatch;
             }
 
-            PlaceCurrent();
-            GameData.Instance.BuildingDataManager.RefreshCellState();
-            GameEvent.Instance.CellUpdateEvent.RaiseEvent();
-            if (PlaceMode == PlaceMode.Once && _placeDone)
+
+            switch (_current.PlaceStatus)
             {
-                ClosePlaceable(Vector3.zero);
-            }
-        }
-
-        private void PlaceCurrent()
-        {
-            var setBuilding = Current.ItemType == ItemType.Building || Current.ItemType == ItemType.Land;
-            if (_findUnlockAble && !_findUnlocked && setBuilding)
-            {
-                foreach (var cell in TouchCells)
-                {
-                    cell.HexCellArea.SetHexState(HexCellState.UnLocked);
-                    _placeDone = true;
-                }
-
-                if (Current.ItemType == ItemType.Building)
-                {
-                    Debug.Log($"spawn building {Current.PlaceablePrefab.name}");
-                    var building = GameData.Instance.SpawnBuilding(Current.PlaceablePrefab);
-                    building.SetItemData(Current.ItemID);
-                    GameData.Instance.BuildingDataManager.CellHolds[TouchCells[0]].SetBuilding(building);
-                    GameData.Instance.TryCostCoins(_placeCost);
-                    _placeDone = true;
-                }
-
-                if (_placeDone)
-                {
+                case PlaceStatus.Done:
                     _randomCardUI.PlaceComplete();
-                }
-            }
-            else if (_findUnlocked && !setBuilding)
-            {
-                var crop = GameData.Instance.SpawnCrop();
-                crop.SetItemData(Current.ItemID);
-                GameData.Instance.BuildingDataManager.CellHolds[TouchCells[0]].SetBuilding(crop);
-                GameData.Instance.TryCostCoins(_placeCost);
-                _placeDone = true;
-            }
-        }
-
-        private void TouchCell(Vector3 position)
-        {
-            if (!_buildingActive) return;
-            // 重置地块显示状态
-            GameData.Instance.BuildingDataManager.ResetAllCellState();
-            // 显示当前地块状态
-            TouchCells.Clear();
-            HexCoordinates coord = HexCoordinates.FromPosition(position);
-            // 显示当前Hex
-            var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(coord, out var cellHold);
-            var withLand = Current.ItemType == ItemType.Building || Current.ItemType == ItemType.Land;
-            if (getCell && withLand)
-            {
-                _findUnlockAble = false;
-                _findUnlocked = false;
-                var origin = cellHold.Cell.Coord;
-                foreach (var offset in Current.LandMass.LandPos)
-                {
-                    var target = origin.PosInt3 + offset;
-                    var targetCell = GameData.Instance.GetCell(target);
-                    TouchCells.Add(targetCell);
-                    if (targetCell.HexCellArea.HexCellState == HexCellState.UnLockAble)
+                    GameData.Instance.BuildingDataManager.RefreshCellState();
+                    GameEvent.Instance.CellUpdateEvent.RaiseEvent();
+                    if (_current.PlaceMode == PlaceMode.Once)
                     {
-                        _findUnlockAble = true;
+                        ClosePlaceable();
                     }
 
-                    if (targetCell.HexCellArea.HexCellState == HexCellState.UnLocked)
-                    {
-                        _findUnlocked = true;
-                    }
-                }
-            }
-            else if (getCell)
-            {
-                TouchCells.Add(cellHold.Cell);
-                _findUnlocked = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
-                if (_findUnlocked)
-                {
-                    _findUnlocked = !cellHold.IsHolding;
-                }
+                    break;
+                case PlaceStatus.CoinsInsufficient:
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+                    break;
+                case PlaceStatus.AreaNotMatch:
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("地形不符");
+                    break;
             }
         }
 
@@ -266,22 +252,25 @@ namespace UI
             addCoins.SetCoins(coins);
         }
 
-        private void UpdateCellShow(CellHold cellHold)
+        private void UpdateCellStatus(CellHold cellHold)
         {
+            if (!IsPlaceActive) return;
             switch (GameData.Instance.CurrentPlace)
             {
                 case ItemType.Crop:
-                    var isPermittedCrop = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked &&
-                                          !cellHold.IsHolding;
-                    _cellPermitShow.SetStatus(isPermittedCrop ? PermitStatus.Permitted : PermitStatus.NotPermitted);
+                    _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked &&
+                                           !cellHold.IsHolding;
+                    _cellPermitShow.SetStatus(_current.IsPermitted
+                        ? PermitStatus.Permitted
+                        : PermitStatus.NotPermitted);
                     break;
                 case ItemType.Building:
                 case ItemType.Land:
-                    var isPermittedBuilding = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble &&
-                                              !cellHold.IsHolding;
-                    _cellPermitShow.SetStatus(isPermittedBuilding ? PermitStatus.Permitted : PermitStatus.NotPermitted);
-                    break;
-                default:
+                    _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble &&
+                                           !cellHold.IsHolding;
+                    _cellPermitShow.SetStatus(_current.IsPermitted
+                        ? PermitStatus.Permitted
+                        : PermitStatus.NotPermitted);
                     break;
             }
         }

@@ -78,7 +78,7 @@ namespace UI
                 case ItemType.Land:
                 case ItemType.Building:
                 case ItemType.Crop:
-                    GameUI.PlaceItem(this.CardData, PlaceMode.Multi, Value);
+                    GameUI.SetPlaceItem(this.CardData, PlaceMode.Multi, Value);
                     Owner.CloseSlotHighlight();
                     Slot.SetHighlight(true);
                     break;
