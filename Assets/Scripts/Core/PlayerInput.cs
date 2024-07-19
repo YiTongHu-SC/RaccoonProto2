@@ -17,6 +17,7 @@ namespace Raccoon.Core
         private void Start()
         {
             Cursor.visible = false;
+            GameCursor.gameObject.SetActive(true);
             GameCursor.SetStatus(PointerStatus.Pointer);
             GameData.Instance.RegisterInput(this);
         }

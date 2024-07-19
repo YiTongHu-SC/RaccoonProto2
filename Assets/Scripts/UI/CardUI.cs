@@ -18,7 +18,6 @@ namespace UI
         public int ItemID => ItemData.ItemID;
         public CardData CardData { get; private set; }
 
-
         public void SetItem(int itemId)
         {
             ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
