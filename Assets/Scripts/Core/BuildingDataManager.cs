@@ -1,7 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using MatrixTools;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -47,10 +44,6 @@ namespace Raccoon.Core
             }
         }
 
-        public void RemoveWork(Placeable placeable)
-        {
-        }
-
         public bool TryGetWork(HexCoordinates coord, out Placeable current)
         {
             var cell = GameData.Instance.GetCell(coord);
@@ -74,25 +67,6 @@ namespace Raccoon.Core
 
             current = null;
             return false;
-        }
-
-        public void TrySetWork(HexCoordinates coord, Placeable placeableGo)
-        {
-            var cell = GameData.Instance.GetCell(coord);
-            if (CellHolds.ContainsKey(cell))
-            {
-                if (!CellHolds[cell].IsHolding)
-                {
-                    var work = GameData.Instance.SpawnWork(placeableGo);
-                    CellHolds[cell].SetBuilding(work);
-                }
-            }
-            else
-            {
-                var work = GameData.Instance.SpawnWork(placeableGo);
-                CellHolds.Add(cell, new CellHold());
-                CellHolds[cell].SetBuilding(work);
-            }
         }
 
         public bool TryGetCellHold(HexCoordinates coord, out CellHold cellHold)

@@ -144,7 +144,7 @@ namespace Raccoon.Core
                 {
                     case HexCellState.Locked:
                         // 未解锁
-                        switch (GameData.Instance.CurrentWork)
+                        switch (GameData.Instance.CurrentPlace)
                         {
                             case ItemType.Building:
                                 GameCursor.SetStatus(PointerStatus.Build);
@@ -160,7 +160,7 @@ namespace Raccoon.Core
                         break;
                     case HexCellState.UnLocked:
                         // 已解锁
-                        switch (GameData.Instance.CurrentWork)
+                        switch (GameData.Instance.CurrentPlace)
                         {
                             case ItemType.Crop:
                                 GameCursor.SetStatus(PointerStatus.Plant);
@@ -178,7 +178,7 @@ namespace Raccoon.Core
 
                         break;
                     case HexCellState.UnLockAble:
-                        switch (GameData.Instance.CurrentWork)
+                        switch (GameData.Instance.CurrentPlace)
                         {
                             case ItemType.Building:
                                 GameCursor.SetStatus(PointerStatus.Build);

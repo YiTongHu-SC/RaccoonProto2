@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Lean.Pool;
 using MatrixTools;
+using ParadoxNotion;
 using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
@@ -29,6 +30,7 @@ namespace UI
         private int _placeCost;
         private List<ItemControllerUI> _itemControllerUis;
         private BuildingShow _buildingShow;
+        private CellPermitShow _cellPermitShow;
 
         private void Awake()
         {
@@ -53,6 +55,7 @@ namespace UI
             GameEvent.Instance.ClickGroundEvent0.EventRaised += SetPlaceable;
             GameEvent.Instance.ClickGroundEvent1.EventRaised += TryClosePlaceable;
             GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
+            GameEvent.Instance.TouchCellEvent.EventRaised += UpdateCellShow;
         }
 
         private void OnDisable()
@@ -62,6 +65,7 @@ namespace UI
             GameEvent.Instance.ClickGroundEvent0.EventRaised -= SetPlaceable;
             GameEvent.Instance.ClickGroundEvent1.EventRaised -= TryClosePlaceable;
             GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
+            GameEvent.Instance.TouchCellEvent.EventRaised -= UpdateCellShow;
         }
 
         private void Settle()
@@ -83,9 +87,15 @@ namespace UI
             _placeDone = false;
             _placeCost = cost;
             GameData.Instance.SetCurrentWork(cardData.ItemType);
+
             if (cardData.ItemType == ItemType.Building)
             {
                 _buildingShow = GameData.Instance.SpawnBuildingShow(cardData.ItemID);
+            }
+
+            if (!_cellPermitShow || !_cellPermitShow.enabled)
+            {
+                _cellPermitShow = GameData.Instance.SpawnCellPermitShow();
             }
         }
 
@@ -97,6 +107,11 @@ namespace UI
                 if (_buildingShow && _buildingShow.enabled)
                 {
                     _buildingShow.KillSelf();
+                }
+
+                if (_cellPermitShow && _cellPermitShow.enabled)
+                {
+                    _cellPermitShow.KillSelf();
                 }
             }
         }
@@ -224,14 +239,14 @@ namespace UI
                 {
                     foreach (var cell in TouchCells)
                     {
-                        cell.HexCellArea.SetHexStateTemp(HexCellTempState.Permitted);
+                        // cell.HexCellArea.SetHexStateTemp(PermitStatus.Permitted);
                     }
                 }
                 else
                 {
                     foreach (var cell in TouchCells)
                     {
-                        cell.HexCellArea.SetHexStateTemp(HexCellTempState.NotPermitted);
+                        // cell.HexCellArea.SetHexStateTemp(PermitStatus.NotPermitted);
                     }
                 }
             }
@@ -244,9 +259,9 @@ namespace UI
                     _findUnlocked = !cellHold.IsHolding;
                 }
 
-                cellHold.Cell.HexCellArea.SetHexStateTemp(_findUnlocked
-                    ? HexCellTempState.Permitted
-                    : HexCellTempState.NotPermitted);
+                // cellHold.Cell.HexCellArea.SetHexStateTemp(_findUnlocked
+                //     ? PermitStatus.Permitted
+                //     : PermitStatus.NotPermitted);
             }
         }
 
@@ -268,6 +283,18 @@ namespace UI
             var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
             addCoins.SetPos(pos);
             addCoins.SetCoins(coins);
+        }
+
+        private void UpdateCellShow(CellHold cellHold)
+        {
+            switch (GameData.Instance.CurrentPlace)
+            {
+                case ItemType.Crop:
+                    var isPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked &&
+                                      !cellHold.IsHolding;
+                    _cellPermitShow.SetStatus(isPermitted ? PermitStatus.Permitted : PermitStatus.NotPermitted);
+                    break;
+            }
         }
     }
 }
