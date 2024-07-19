@@ -30,8 +30,7 @@ namespace UI
         public void OnChooseItem()
         {
             GameUI.SetPlaceItem(CardData);
-            Owner.ClosePanel();
-            Owner.Place();
+            GameEvent.Instance.ChooseCardEvent.RaiseEvent();
         }
 
         public void SetGameUI(GameUI gameUI)

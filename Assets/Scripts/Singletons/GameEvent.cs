@@ -19,6 +19,8 @@ namespace Raccoon.Singletons
         public CellHoldEventChannelSo ClickCellEvent1;
         public StrEventChannelSo ShowTipEvent;
         public IntEventChannelSo GetFoodEvent;
+        public VoidEventChannelSo ChooseCardEvent;
+        public VoidEventChannelSo PlaceDoneEvent;
 
         public override void Init()
         {

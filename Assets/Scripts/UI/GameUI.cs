@@ -212,11 +212,10 @@ namespace UI
                 _current.PlaceStatus = PlaceStatus.AreaNotMatch;
             }
 
-
             switch (_current.PlaceStatus)
             {
                 case PlaceStatus.Done:
-                    _randomCardUI.PlaceComplete();
+                    GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     GameData.Instance.BuildingDataManager.RefreshCellState();
                     GameEvent.Instance.CellUpdateEvent.RaiseEvent();
                     if (_current.PlaceMode == PlaceMode.Once)

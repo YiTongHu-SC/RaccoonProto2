@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
@@ -85,20 +86,28 @@ namespace UI
             _cards.Add(card);
         }
 
-        public void ClosePanel()
-        {
-            SetPanel(false);
-        }
-
-        public void PlaceComplete()
+        private void PlaceComplete()
         {
             CloseCards();
             _taskManager.PlaceComplete();
         }
 
-        public void Place()
+        private void OnEnable()
+        {
+            GameEvent.Instance.ChooseCardEvent.EventRaised += OnChooseCard;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised += PlaceComplete;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.ChooseCardEvent.EventRaised -= OnChooseCard;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised -= PlaceComplete;
+        }
+
+        private void OnChooseCard()
         {
             _taskManager.Place();
+            SetPanel(false);
         }
     }
 }
