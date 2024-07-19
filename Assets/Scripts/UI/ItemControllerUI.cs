@@ -11,9 +11,9 @@ namespace UI
         [SerializeField] public Transform Socket;
         [SerializeField] public ItemType ItemType;
         private List<ItemSlot> ItemSlots { get; set; }
-        public List<ItemIcon> ItemIcons { get; private set; }
-        protected GameUI GameUI { get; private set; }
-        public int CurrentSelectItem { get; private set; }
+        private List<ItemIcon> ItemIcons { get; set; }
+        private GameUI GameUI { get; set; }
+        private int CurrentSelectItem { get; set; }
 
         private void Awake()
         {
@@ -22,13 +22,13 @@ namespace UI
             ItemSlots = GetComponentsInChildren<ItemSlot>().ToList();
         }
 
-        protected virtual void Start()
+        private void Start()
         {
             GameUI.RegisterController(this);
             AddItemIcons();
         }
 
-        protected virtual void AddItemIcons()
+        private void AddItemIcons()
         {
             List<int> itemids = new List<int>();
             switch (ItemType)

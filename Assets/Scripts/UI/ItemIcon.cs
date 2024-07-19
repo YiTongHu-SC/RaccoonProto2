@@ -12,15 +12,13 @@ namespace UI
         [SerializeField] protected Image IconImage;
         [SerializeField] private TextMeshProUGUI PriceText;
 
-        private ItemSlot Slot { get; set; }
         private Button _button;
+        private ItemSlot Slot { get; set; }
         private CardData CardData { get; set; }
-
         private GameUI GameUI { get; set; }
-
         private ItemControllerUI Owner { get; set; }
         public int ItemID => ItemData.ItemID;
-        private ItemData ItemData { get; set; }
+        private ItemData ItemData => CardData.ItemData;
         private ItemType ItemType => ItemData.ItemType;
         private int Value => ItemData.Value;
 
@@ -46,7 +44,6 @@ namespace UI
 
         public void SetItem(int itemId)
         {
-            ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
             PriceText.text = Value.ToString();
