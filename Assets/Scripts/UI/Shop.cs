@@ -1,4 +1,4 @@
-﻿using System;
+﻿using Raccoon.Singletons;
 using UnityEngine;
 
 namespace UI
@@ -20,6 +20,7 @@ namespace UI
             IsOpen = true;
             ShopPanel.SetActive(true);
             ShopMask.SetActive(true);
+            GameData.Instance.GameUI.SetItemSlot(false);
         }
 
         public void Close()
@@ -27,6 +28,7 @@ namespace UI
             IsOpen = false;
             ShopPanel.SetActive(false);
             ShopMask.SetActive(false);
+            GameData.Instance.GameUI.SetItemSlot(true);
         }
 
         public void ClickButton()
