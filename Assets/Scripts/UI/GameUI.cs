@@ -93,7 +93,7 @@ namespace UI
                 _buildingShow = GameData.Instance.SpawnBuildingShow(cardData.ItemID);
             }
 
-            if (!_cellPermitShow || !_cellPermitShow.enabled)
+            if (!_cellPermitShow || !_cellPermitShow.IsAlive)
             {
                 _cellPermitShow = GameData.Instance.SpawnCellPermitShow();
             }
@@ -104,12 +104,12 @@ namespace UI
             if (_buildingActive)
             {
                 _buildingActive = false;
-                if (_buildingShow && _buildingShow.enabled)
+                if (_buildingShow && _buildingShow.IsAlive)
                 {
                     _buildingShow.KillSelf();
                 }
 
-                if (_cellPermitShow && _cellPermitShow.enabled)
+                if (_cellPermitShow && _cellPermitShow.IsAlive)
                 {
                     _cellPermitShow.KillSelf();
                 }
@@ -234,21 +234,6 @@ namespace UI
                         _findUnlocked = true;
                     }
                 }
-
-                if (_findUnlockAble && !_findUnlocked)
-                {
-                    foreach (var cell in TouchCells)
-                    {
-                        // cell.HexCellArea.SetHexStateTemp(PermitStatus.Permitted);
-                    }
-                }
-                else
-                {
-                    foreach (var cell in TouchCells)
-                    {
-                        // cell.HexCellArea.SetHexStateTemp(PermitStatus.NotPermitted);
-                    }
-                }
             }
             else if (getCell)
             {
@@ -258,10 +243,6 @@ namespace UI
                 {
                     _findUnlocked = !cellHold.IsHolding;
                 }
-
-                // cellHold.Cell.HexCellArea.SetHexStateTemp(_findUnlocked
-                //     ? PermitStatus.Permitted
-                //     : PermitStatus.NotPermitted);
             }
         }
 
@@ -290,9 +271,17 @@ namespace UI
             switch (GameData.Instance.CurrentPlace)
             {
                 case ItemType.Crop:
-                    var isPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked &&
-                                      !cellHold.IsHolding;
-                    _cellPermitShow.SetStatus(isPermitted ? PermitStatus.Permitted : PermitStatus.NotPermitted);
+                    var isPermittedCrop = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked &&
+                                          !cellHold.IsHolding;
+                    _cellPermitShow.SetStatus(isPermittedCrop ? PermitStatus.Permitted : PermitStatus.NotPermitted);
+                    break;
+                case ItemType.Building:
+                case ItemType.Land:
+                    var isPermittedBuilding = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble &&
+                                              !cellHold.IsHolding;
+                    _cellPermitShow.SetStatus(isPermittedBuilding ? PermitStatus.Permitted : PermitStatus.NotPermitted);
+                    break;
+                default:
                     break;
             }
         }

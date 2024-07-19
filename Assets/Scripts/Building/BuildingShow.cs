@@ -10,6 +10,7 @@ namespace Raccoon.Core
     public class BuildingShow : MonoBehaviour, IPoolable
     {
         private List<SpriteRenderer> _sprites;
+        public bool IsAlive { get; set; }
 
         private void Awake()
         {
@@ -23,6 +24,7 @@ namespace Raccoon.Core
 
         public void OnSpawn()
         {
+            IsAlive = true;
             foreach (var sprite in _sprites)
             {
                 var c = sprite.color;
@@ -33,6 +35,7 @@ namespace Raccoon.Core
 
         public void OnDespawn()
         {
+            IsAlive = false;
         }
 
         private void Update()

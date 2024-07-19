@@ -19,6 +19,7 @@ namespace UI
         [SerializeField] private SpriteRenderer MainSprite;
         [SerializeField] private Color PermitColor;
         [SerializeField] private Color NotPermitColor;
+        public bool IsAlive { get; set; }
 
         private void SetPos(Vector3 pos)
         {
@@ -27,11 +28,12 @@ namespace UI
 
         public void OnSpawn()
         {
-            SetEnable(true);
+            IsAlive = true;
         }
 
         public void OnDespawn()
         {
+            IsAlive = false;
         }
 
         private void Update()
@@ -57,9 +59,9 @@ namespace UI
             }
         }
 
-        public void SetEnable(bool enable)
-        {
-            MainSprite.enabled = enable;
-        }
+        // public void SetEnable(bool enable)
+        // {
+        //     MainSprite.enabled = enable;
+        // }
     }
 }
