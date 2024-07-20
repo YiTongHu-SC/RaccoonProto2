@@ -1,4 +1,5 @@
-﻿using Lean.Pool;
+﻿using System;
+using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
@@ -12,22 +13,30 @@ namespace UI
         [SerializeField] private Image Icon;
         [SerializeField] private TextMeshProUGUI Content;
         [SerializeField] private TextMeshProUGUI Title;
+        private CoinsCostUI _cost;
         public bool IsAlive { get; private set; }
-        public ItemData ItemData { get; private set; }
+        private ItemData ItemData => CardData.ItemData;
         public int ItemID => ItemData.ItemID;
         public CardData CardData { get; private set; }
+        private bool EnableCost { get; set; }
+
+        private void Awake()
+        {
+            _cost = GetComponentInChildren<CoinsCostUI>();
+        }
 
         public void SetItem(int itemId)
         {
-            ItemData = GameData.Instance.ItemDataManager.GetItemData(itemId);
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             Icon.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
             Content.text = ItemData.Description;
             Title.text = ItemData.Name;
+            _cost.SetCoins(ItemData.Value);
         }
 
         public void OnChooseItem()
         {
+            // TODO: 检查是否满足金币消耗
             GameData.Instance.GameUI.SetPlaceItem(CardData);
             GameEvent.Instance.ChooseCardEvent.RaiseEvent();
             KillSelf();
@@ -47,6 +56,19 @@ namespace UI
         {
             if (!IsAlive) return;
             LeanPool.Despawn(this);
+        }
+
+        public void SetCostEnable(bool enable)
+        {
+            EnableCost = enable;
+            if (EnableCost)
+            {
+                _cost.gameObject.SetActive(true);
+            }
+            else
+            {
+                _cost.gameObject.SetActive(false);
+            }
         }
     }
 }

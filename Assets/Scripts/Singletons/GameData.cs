@@ -339,10 +339,11 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(CellPermitShowPrefab);
         }
 
-        public CardUI SpawnCard(int cardID, Transform parent)
+        public CardUI SpawnCard(int cardID, Transform parent, bool hasCost = false)
         {
             var card = LeanPool.Spawn(CardUIPrefab, parent, false);
             card.SetItem(cardID);
+            card.SetCostEnable(hasCost);
             return card;
         }
 

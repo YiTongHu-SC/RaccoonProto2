@@ -8,6 +8,7 @@ namespace UI
     public class Shop : MonoBehaviour
     {
         [SerializeField] private List<Transform> CardSockets;
+        [SerializeField] private List<CoinsCostUI> CoinsCosts;
         [SerializeField] private GameObject ShopPanel;
         [SerializeField] private GameObject ShopMask;
         [SerializeField] private Button RefreshButton;
@@ -24,9 +25,9 @@ namespace UI
 
         private void Start()
         {
-            CloseShop();
-            ResetCards();
+            OpenShop();
             RefreshShop();
+            CloseShop();
         }
 
         private void ResetCards()
@@ -122,7 +123,8 @@ namespace UI
 
             for (int i = 0; i < CardSockets.Count; i++)
             {
-                CurrentCards.Add(GameData.Instance.SpawnCard(CardIDs[i], CardSockets[i]));
+                var card = GameData.Instance.SpawnCard(CardIDs[i], CardSockets[i], true);
+                CurrentCards.Add(card);
             }
         }
     }
