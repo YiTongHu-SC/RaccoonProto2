@@ -36,10 +36,16 @@ namespace UI
 
         public void OnChooseItem()
         {
-            // TODO: 检查是否满足金币消耗
-            GameData.Instance.GameUI.SetPlaceItem(CardData);
-            GameEvent.Instance.ChooseCardEvent.RaiseEvent();
-            KillSelf();
+            if (GameData.Instance.TryCostCoins(ItemData.Value))
+            {
+                GameData.Instance.GameUI.SetPlaceItem(CardData);
+                GameEvent.Instance.ChooseCardEvent.RaiseEvent();
+                KillSelf();
+            }
+            else
+            {
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+            }
         }
 
         public void OnSpawn()

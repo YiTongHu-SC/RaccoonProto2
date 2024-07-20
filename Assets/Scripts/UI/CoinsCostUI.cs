@@ -6,16 +6,11 @@ namespace UI
 {
     public class CoinsCostUI : MonoBehaviour
     {
-        private TextMeshProUGUI _textMeshProUGUI;
-
-        private void Awake()
-        {
-            _textMeshProUGUI = GetComponentInChildren<TextMeshProUGUI>();
-        }
+        [SerializeField] private TextMeshProUGUI CoinsText;
 
         public void SetCoins(int num)
         {
-            _textMeshProUGUI.text = num.ToString();
+            CoinsText.text = num.ToString();
         }
     }
 }
