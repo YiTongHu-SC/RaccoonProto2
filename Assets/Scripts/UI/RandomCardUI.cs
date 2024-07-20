@@ -86,7 +86,7 @@ namespace UI
             _cards.Add(card);
         }
 
-        private void PlaceComplete()
+        private void OnPlaceDone()
         {
             CloseCards();
             _taskManager.PlaceComplete();
@@ -95,13 +95,13 @@ namespace UI
         private void OnEnable()
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised += OnChooseCard;
-            GameEvent.Instance.PlaceDoneEvent.EventRaised += PlaceComplete;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised += OnPlaceDone;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised -= OnChooseCard;
-            GameEvent.Instance.PlaceDoneEvent.EventRaised -= PlaceComplete;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised -= OnPlaceDone;
         }
 
         private void OnChooseCard()

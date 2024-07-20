@@ -1,4 +1,5 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace UI
@@ -12,35 +13,71 @@ namespace UI
 
         private void Start()
         {
-            Close();
+            CloseShop();
         }
 
-        public void Open()
+        private void OpenShop()
+        {
+            IsOpen = true;
+            OpenPanel();
+            GameData.Instance.GameUI.SetItemSlot(false);
+        }
+
+        public void CloseShop()
+        {
+            IsOpen = false;
+            ClosePanel();
+            GameData.Instance.GameUI.SetItemSlot(true);
+        }
+
+        private void OpenPanel()
         {
             IsOpen = true;
             ShopPanel.SetActive(true);
             ShopMask.SetActive(true);
-            GameData.Instance.GameUI.SetItemSlot(false);
         }
 
-        public void Close()
+        private void ClosePanel()
         {
             IsOpen = false;
             ShopPanel.SetActive(false);
             ShopMask.SetActive(false);
-            GameData.Instance.GameUI.SetItemSlot(true);
         }
 
         public void ClickButton()
         {
             if (IsOpen)
             {
-                Close();
+                CloseShop();
             }
             else
             {
-                Open();
+                OpenShop();
             }
+        }
+
+        private void OnEnable()
+        {
+            GameEvent.Instance.ChooseCardEvent.EventRaised += ChooseCard;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised += OnPlaceDone;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.ChooseCardEvent.EventRaised -= ChooseCard;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised -= OnPlaceDone;
+        }
+
+        private void ChooseCard()
+        {
+            if (!IsOpen) return;
+            ClosePanel();
+        }
+
+        private void OnPlaceDone()
+        {
+            if (!IsOpen) return;
+            OpenPanel();
         }
     }
 }
