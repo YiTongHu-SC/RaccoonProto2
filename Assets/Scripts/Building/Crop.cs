@@ -144,7 +144,6 @@ namespace Raccoon.Core
         {
             int num = CropData.FoodNum;
             int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
-            int exp = GameData.Instance.ItemDataManager.GetItemExp(CropData.FoodItemID);
             float mul = 1.0f;
             foreach (var multiplier in CurrentCell.PlaceableData.PriceMultipliers)
             {
@@ -153,7 +152,6 @@ namespace Raccoon.Core
 
             _addCoins = Mathf.RoundToInt(num * val * mul);
             GameData.Instance.AddCoins(_addCoins);
-            // GameData.Instance.AddExp(Mathf.RoundToInt(num * exp));
             for (int i = 0; i < num; i++)
             {
                 GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);

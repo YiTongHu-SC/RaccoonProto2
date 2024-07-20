@@ -27,7 +27,6 @@ namespace Raccoon.Core
         public string Description;
         public float Weight;
         public int Value;
-        public int Exp;
     }
 
     [Serializable]
@@ -205,7 +204,6 @@ namespace Raccoon.Core
                     Description = readItemData.Description,
                     Weight = readItemData.Weight,
                     Value = readItemData.Value,
-                    Exp = readItemData.Exp
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 FoodIDs.Add(itemData.ItemID);
@@ -270,11 +268,6 @@ namespace Raccoon.Core
         public CardData GetCardData(int itemId)
         {
             return CardDataDict[itemId];
-        }
-
-        public int GetItemExp(int cropDataFoodItemID)
-        {
-            return ItemDataDict.TryGetValue(cropDataFoodItemID, out var res) ? res.Exp : 0;
         }
 
         public int GetRandomBuilding()
