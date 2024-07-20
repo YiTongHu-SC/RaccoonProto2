@@ -12,8 +12,7 @@ namespace UI
         [SerializeField] private Image Icon;
         [SerializeField] private TextMeshProUGUI Content;
         [SerializeField] private TextMeshProUGUI Title;
-        private GameUI GameUI { get; set; }
-        private RandomCardUI Owner { get; set; }
+        public bool IsAlive { get; private set; }
         public ItemData ItemData { get; private set; }
         public int ItemID => ItemData.ItemID;
         public CardData CardData { get; private set; }
@@ -29,26 +28,25 @@ namespace UI
 
         public void OnChooseItem()
         {
-            GameUI.SetPlaceItem(CardData);
+            GameData.Instance.GameUI.SetPlaceItem(CardData);
             GameEvent.Instance.ChooseCardEvent.RaiseEvent();
-        }
-
-        public void SetGameUI(GameUI gameUI)
-        {
-            GameUI = gameUI;
-        }
-
-        public void SetOwner(RandomCardUI owner)
-        {
-            Owner = owner;
+            KillSelf();
         }
 
         public void OnSpawn()
         {
+            IsAlive = true;
         }
 
         public void OnDespawn()
         {
+            IsAlive = false;
+        }
+
+        public void KillSelf()
+        {
+            if (!IsAlive) return;
+            LeanPool.Despawn(this);
         }
     }
 }

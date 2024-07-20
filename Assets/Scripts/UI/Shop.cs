@@ -1,19 +1,43 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UI
 {
     public class Shop : MonoBehaviour
     {
+        [SerializeField] private List<Transform> CardSockets;
         [SerializeField] private GameObject ShopPanel;
         [SerializeField] private GameObject ShopMask;
+        [SerializeField] private Button RefreshButton;
+        private bool IsOpen { get; set; }
+        private List<int> CardIDs { get; set; }
+        private List<CardUI> CurrentCards { get; set; }
 
-        public bool IsOpen { get; private set; }
+        private void Awake()
+        {
+            CardIDs = new List<int>();
+            CurrentCards = new List<CardUI>();
+            GameData.Instance.RegisterShop(this);
+        }
 
         private void Start()
         {
             CloseShop();
+            ResetCards();
+            RefreshShop();
+        }
+
+        private void ResetCards()
+        {
+            foreach (var card in CurrentCards)
+            {
+                card.KillSelf();
+            }
+
+            CardIDs.Clear();
+            CurrentCards.Clear();
         }
 
         private void OpenShop()
@@ -21,6 +45,7 @@ namespace UI
             IsOpen = true;
             OpenPanel();
             GameData.Instance.GameUI.SetItemSlot(false);
+            GameData.Instance.TaskManager.SetCompleteEnable(!IsOpen);
         }
 
         public void CloseShop()
@@ -28,18 +53,17 @@ namespace UI
             IsOpen = false;
             ClosePanel();
             GameData.Instance.GameUI.SetItemSlot(true);
+            GameData.Instance.TaskManager.SetCompleteEnable(!IsOpen);
         }
 
         private void OpenPanel()
         {
-            IsOpen = true;
             ShopPanel.SetActive(true);
             ShopMask.SetActive(true);
         }
 
         private void ClosePanel()
         {
-            IsOpen = false;
             ShopPanel.SetActive(false);
             ShopMask.SetActive(false);
         }
@@ -76,8 +100,30 @@ namespace UI
 
         private void OnPlaceDone()
         {
+            Debug.Log("OnPlaceDone");
             if (!IsOpen) return;
             OpenPanel();
+        }
+
+        public void RefreshShop()
+        {
+            // TODO: 刷新商店卡牌,花费金币
+            // GameConfig.Instance.CoinsRefresh
+
+            ResetCards();
+            while (CardIDs.Count < CardSockets.Count)
+            {
+                int cardID = GameData.Instance.ItemDataManager.GetRandomBuilding();
+                if (!CardIDs.Contains(cardID))
+                {
+                    CardIDs.Add(cardID);
+                }
+            }
+
+            for (int i = 0; i < CardSockets.Count; i++)
+            {
+                CurrentCards.Add(GameData.Instance.SpawnCard(CardIDs[i], CardSockets[i]));
+            }
         }
     }
 }

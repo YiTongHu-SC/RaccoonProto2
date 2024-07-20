@@ -44,6 +44,8 @@ namespace Raccoon.Singletons
         public GameUI GameUI { get; private set; }
         public PlayerInput GamePlayerInput { get; private set; }
         public CellPermitShow CellPermitShowPrefab { get; private set; }
+        public Shop GameShop { get; private set; }
+        public TaskManager TaskManager { get; private set; }
 
         public GameData(int width)
         {
@@ -335,6 +337,23 @@ namespace Raccoon.Singletons
         public CellPermitShow SpawnCellPermitShow()
         {
             return LeanPool.Spawn(CellPermitShowPrefab);
+        }
+
+        public CardUI SpawnCard(int cardID, Transform parent)
+        {
+            var card = LeanPool.Spawn(CardUIPrefab, parent, false);
+            card.SetItem(cardID);
+            return card;
+        }
+
+        public void RegisterShop(Shop shop)
+        {
+            GameShop = shop;
+        }
+
+        public void RegisterTaskManager(TaskManager task)
+        {
+            TaskManager = task;
         }
     }
 }

@@ -39,6 +39,7 @@ namespace Raccoon.Core
             GetCardButton = GetComponentInChildren<Button>();
             _randomCardUI = GetComponent<RandomCardUI>();
             _progressMaterial = ProgressImage.material;
+            GameData.Instance.RegisterTaskManager(this);
         }
 
         private void Start()
@@ -53,6 +54,7 @@ namespace Raccoon.Core
             RefreshProgress();
             CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.CropID);
             TaskProgressText.text = $"收集{CurrentTaskData.MaxCount}";
+            SetCompleteEnable(true);
         }
 
         private void SetFlicker(bool enable)
@@ -159,6 +161,11 @@ namespace Raccoon.Core
             {
                 SetStatus(TaskStatus.Place);
             }
+        }
+
+        public void SetCompleteEnable(bool enable)
+        {
+            GetCardButton.interactable = enable;
         }
     }
 }

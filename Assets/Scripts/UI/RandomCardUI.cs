@@ -51,7 +51,7 @@ namespace UI
         {
             foreach (var card in _cards)
             {
-                LeanPool.Despawn(card);
+                card.KillSelf();
             }
 
             _cards.Clear();
@@ -73,17 +73,8 @@ namespace UI
 
             foreach (var cardID in CardIDs)
             {
-                AddCard(cardID);
+                _cards.Add(GameData.Instance.SpawnCard(cardID, CardSocket));
             }
-        }
-
-        private void AddCard(int cardId)
-        {
-            var card = LeanPool.Spawn(GameData.Instance.CardUIPrefab, CardSocket, false);
-            card.SetItem(cardId);
-            card.SetGameUI(_gameUI);
-            card.SetOwner(this);
-            _cards.Add(card);
         }
 
         private void OnPlaceDone()
