@@ -89,26 +89,19 @@ namespace UI
         private void OnEnable()
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised += ChooseCard;
-            GameEvent.Instance.PlaceDoneEvent.EventRaised += OnPlaceDone;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised += CloseShop;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised -= ChooseCard;
-            GameEvent.Instance.PlaceDoneEvent.EventRaised -= OnPlaceDone;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised -= CloseShop;
         }
 
         private void ChooseCard()
         {
             if (!IsOpen) return;
             ClosePanel();
-        }
-
-        private void OnPlaceDone()
-        {
-            Debug.Log("OnPlaceDone");
-            if (!IsOpen) return;
-            OpenPanel();
         }
 
         public void TryRefreshShop()
