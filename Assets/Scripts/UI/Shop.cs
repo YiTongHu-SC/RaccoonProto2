@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Raccoon.Singletons;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +14,7 @@ namespace UI
         [SerializeField] private GameObject ShopPanel;
         [SerializeField] private GameObject ShopMask;
         [SerializeField] private Button RefreshButton;
+        [SerializeField] private TextMeshProUGUI RefreshText;
         private bool IsOpen { get; set; }
         private List<int> CardIDs { get; set; }
         private List<CardUI> CurrentCards { get; set; }
@@ -108,11 +111,20 @@ namespace UI
             OpenPanel();
         }
 
-        public void RefreshShop()
+        public void TryRefreshShop()
         {
-            // TODO: 刷新商店卡牌,花费金币
-            // GameConfig.Instance.CoinsRefresh
+            if (GameData.Instance.TryCostCoins(GameConfig.Instance.CoinsRefresh))
+            {
+                RefreshShop();
+            }
+            else
+            {
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+            }
+        }
 
+        private void RefreshShop()
+        {
             ResetCards();
             while (CardIDs.Count < CardSockets.Count)
             {
@@ -128,6 +140,11 @@ namespace UI
                 var card = GameData.Instance.SpawnCard(CardIDs[i], CardSockets[i], true);
                 CurrentCards.Add(card);
             }
+        }
+
+        private void Update()
+        {
+            RefreshText.text = GameConfig.Instance.CoinsRefresh.ToString();
         }
     }
 }

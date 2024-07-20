@@ -5294,6 +5294,7 @@ MonoBehaviour:
   ShopPanel: {fileID: 357408715}
   ShopMask: {fileID: 1390661824}
   RefreshButton: {fileID: 1546267590}
+  RefreshText: {fileID: 2082660970}
 --- !u!1 &787272212
 GameObject:
   m_ObjectHideFlags: 0
@@ -14506,7 +14507,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 779957975}
         m_TargetAssemblyTypeName: UI.Shop, Assembly-CSharp
-        m_MethodName: RefreshShop
+        m_MethodName: TryRefreshShop
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
