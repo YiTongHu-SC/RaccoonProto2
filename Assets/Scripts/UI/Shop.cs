@@ -47,6 +47,7 @@ namespace UI
             OpenPanel();
             GameData.Instance.GameUI.SetItemSlot(false);
             GameData.Instance.TaskManager.SetCompleteEnable(!IsOpen);
+            GameData.Instance.GameManager.SetPauseGame(true);
         }
 
         public void CloseShop()
@@ -55,6 +56,7 @@ namespace UI
             ClosePanel();
             GameData.Instance.GameUI.SetItemSlot(true);
             GameData.Instance.TaskManager.SetCompleteEnable(!IsOpen);
+            GameData.Instance.GameManager.SetPauseGame(false);
         }
 
         private void OpenPanel()
