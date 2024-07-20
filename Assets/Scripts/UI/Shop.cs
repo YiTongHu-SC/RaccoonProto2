@@ -49,7 +49,7 @@ namespace UI
             IsOpen = true;
             OpenPanel();
             GameData.Instance.GameUI.SetItemSlot(false);
-            GameData.Instance.TaskManager.SetCompleteEnable(!IsOpen);
+            GameData.Instance.TaskManager.SetCompleteEnable(false);
             GameData.Instance.GameManager.SetPauseGame(true);
         }
 
@@ -58,7 +58,7 @@ namespace UI
             IsOpen = false;
             ClosePanel();
             GameData.Instance.GameUI.SetItemSlot(true);
-            GameData.Instance.TaskManager.SetCompleteEnable(!IsOpen);
+            GameData.Instance.TaskManager.SetCompleteEnable(true);
             GameData.Instance.GameManager.SetPauseGame(false);
         }
 
