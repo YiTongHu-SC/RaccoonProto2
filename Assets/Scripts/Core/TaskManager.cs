@@ -32,8 +32,7 @@ namespace Raccoon.Core
         {
             Idle,
             Complete,
-            Open,
-            Place
+            Open
         }
 
         private void Awake()
@@ -102,7 +101,7 @@ namespace Raccoon.Core
                 case TaskStatus.Idle:
                     TaskIcon.SetActive(false);
                     GiftIcon.SetActive(true);
-                    RefreshProgress();
+                    // RefreshProgress();
                     SetFlicker(false);
                     SetCompleteEnable(true);
                     GetCardButton.gameObject.SetActive(false);
@@ -160,8 +159,8 @@ namespace Raccoon.Core
             if (CurrentStatus == TaskStatus.Open)
             {
                 CurrentTaskID += 1;
-                RefreshTask();
                 SetStatus(TaskStatus.Idle);
+                RefreshTask();
             }
         }
 

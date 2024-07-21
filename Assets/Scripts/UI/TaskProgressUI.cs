@@ -13,20 +13,14 @@ namespace UI
         [SerializeField] private Image ProgressImage;
         [SerializeField] private TextMeshProUGUI ProgressText;
         [SerializeField] private Image TaskNeedImage;
-        public int MaxCount { get; private set; }
         public bool IsComplete { get; private set; }
-        public int Current { get; private set; }
-        private TaskManager Owner { get; set; }
+        private int MaxCount { get; set; }
+        private int Current { get; set; }
         private int CropID { get; set; }
 
-        private void Start()
+        private void Awake()
         {
             ResetTask();
-        }
-
-        public void SetOwner(TaskManager owner)
-        {
-            Owner = owner;
         }
 
         private void ResetTask()
