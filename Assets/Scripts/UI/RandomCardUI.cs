@@ -80,7 +80,7 @@ namespace UI
         private void OnPlaceDone()
         {
             CloseCards();
-            _taskManager.PlaceComplete();
+            // _taskManager.PlaceComplete();
         }
 
         private void OnEnable()
@@ -97,7 +97,7 @@ namespace UI
 
         private void OnChooseCard()
         {
-            _taskManager.Place();
+            // _taskManager.Place();
             SetPanel(false);
         }
     }

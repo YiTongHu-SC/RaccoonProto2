@@ -29,7 +29,7 @@ namespace UI
             Owner = owner;
         }
 
-        public void ResetTask()
+        private void ResetTask()
         {
             Current = 0;
             IsComplete = true;
@@ -37,6 +37,7 @@ namespace UI
 
         public void SetTask(TaskDataStruct taskData)
         {
+            ResetTask();
             CropID = taskData.CropID;
             MaxCount = taskData.MaxCount;
             TaskNeedImage.sprite = GameData.Instance.ItemDataManager.GetSprite(taskData.CropID);

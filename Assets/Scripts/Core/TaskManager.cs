@@ -14,10 +14,13 @@ namespace Raccoon.Core
         [SerializeField] private GameObject TaskDescription;
         [SerializeField] private GameObject GiftIcon;
         [SerializeField] private GameObject TaskIcon;
+        [SerializeField] private GameObject Reward;
+        [SerializeField] private GameObject RewardMask;
         [SerializeField] private TaskData TaskData;
         [SerializeField] private Button GetCardButton;
         [SerializeField] private Image TaskImage;
         [SerializeField] private Image UnlockImage;
+        [SerializeField] private Image RewardImage;
         private Material _progressMaterial;
         private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
         private int CurrentTaskID { get; set; }
@@ -104,6 +107,9 @@ namespace Raccoon.Core
                     SetCompleteEnable(true);
                     GetCardButton.gameObject.SetActive(false);
                     TaskDescription.SetActive(true);
+                    Reward.SetActive(false);
+                    RewardMask.SetActive(false);
+                    GameData.Instance.GameManager.SetPauseGame(false);
                     break;
                 case TaskStatus.Complete:
                     // TaskIcon.SetActive(false);
@@ -114,6 +120,8 @@ namespace Raccoon.Core
                     break;
                 case TaskStatus.Open:
                     // TODO: 奖励界面
+                    Reward.SetActive(true);
+                    RewardMask.SetActive(true);
                     GameData.Instance.GameManager.SetPauseGame(true);
                     break;
             }
@@ -135,6 +143,7 @@ namespace Raccoon.Core
             }
 
             UnlockImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.UnLockCrop);
+            RewardImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.UnLockCrop);
             RefreshProgress();
         }
 
@@ -146,22 +155,13 @@ namespace Raccoon.Core
             }
         }
 
-        public void PlaceComplete()
-        {
-            if (CurrentStatus == TaskStatus.Place)
-            {
-                CurrentTaskID += 1;
-                RefreshTask();
-                GameData.Instance.GameManager.SetPauseGame(false);
-                SetStatus(TaskStatus.Idle);
-            }
-        }
-
-        public void Place()
+        public void ConfirmReward()
         {
             if (CurrentStatus == TaskStatus.Open)
             {
-                SetStatus(TaskStatus.Place);
+                CurrentTaskID += 1;
+                RefreshTask();
+                SetStatus(TaskStatus.Idle);
             }
         }
 
