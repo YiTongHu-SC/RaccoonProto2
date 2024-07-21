@@ -5,6 +5,13 @@ using UnityEngine;
 namespace Raccoon
 {
     [Serializable]
+    public struct CompTaskDataStruct
+    {
+        public int UnLockCrop;
+        public List<TaskDataStruct> TaskDataStructs;
+    }
+
+    [Serializable]
     public struct TaskDataStruct
     {
         public int CropID;
@@ -14,6 +21,6 @@ namespace Raccoon
     [CreateAssetMenu(fileName = "TaskData", menuName = "Data/TaskData", order = 0)]
     public class TaskData : ScriptableObject
     {
-        public List<TaskDataStruct> TaskDataStructs;
+        public List<CompTaskDataStruct> AllTask;
     }
 }

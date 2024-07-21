@@ -12,14 +12,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f531be2c64c47059b3c84a39b73d8a0, type: 3}
   m_Name: TaskData
   m_EditorClassIdentifier: 
-  TaskDataStructs:
-  - CropID: 100000
-    MaxCount: 1
-  - CropID: 100001
-    MaxCount: 2
-  - CropID: 100002
-    MaxCount: 5
-  - CropID: 100003
-    MaxCount: 10
-  - CropID: 100004
-    MaxCount: 20
+  AllTask:
+  - UnLockCrop: 100001
+    TaskDataStructs:
+    - CropID: 100000
+      MaxCount: 3
+  - UnLockCrop: 100002
+    TaskDataStructs:
+    - CropID: 100000
+      MaxCount: 3
+    - CropID: 100001
+      MaxCount: 3
+  - UnLockCrop: 100003
+    TaskDataStructs:
+    - CropID: 100000
+      MaxCount: 10
+    - CropID: 100001
+      MaxCount: 10
+    - CropID: 100002
+      MaxCount: 10
+  - UnLockCrop: 100004
+    TaskDataStructs:
+    - CropID: 100001
+      MaxCount: 10
+    - CropID: 100002
+      MaxCount: 10
+    - CropID: 100003
+      MaxCount: 10

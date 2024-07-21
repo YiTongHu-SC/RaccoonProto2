@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Raccoon.Singletons;
 using TMPro;
 using UI;
@@ -9,24 +11,21 @@ namespace Raccoon.Core
 {
     public class TaskManager : MonoBehaviour
     {
-        [SerializeField] private Image ProgressImage;
+        [SerializeField] private GameObject TaskDescription;
         [SerializeField] private GameObject GiftIcon;
         [SerializeField] private GameObject TaskIcon;
-        [SerializeField] private GameObject TaskInfo;
-        [SerializeField] private GameObject GetGift;
-        [SerializeField] private TextMeshProUGUI TaskProgressText;
-        [SerializeField] private Image CropImage;
         [SerializeField] private TaskData TaskData;
         [SerializeField] private Button GetCardButton;
+        [SerializeField] private Image TaskImage;
+        [SerializeField] private Image UnlockImage;
         private Material _progressMaterial;
-        private RandomCardUI _randomCardUI;
         private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
         private int CurrentTaskID { get; set; }
-        private int CurrentTaskCount { get; set; }
-        private TaskDataStruct CurrentTaskData => TaskData.TaskDataStructs[CurrentTaskID];
-        private TaskStatus CurrentStatus { get; set; }
+        private CompTaskDataStruct CurrentTaskData => TaskData.AllTask[CurrentTaskID];
+        public TaskStatus CurrentStatus { get; private set; }
+        private List<TaskProgressUI> TaskProgressList { get; set; }
 
-        private enum TaskStatus
+        public enum TaskStatus
         {
             Idle,
             Complete,
@@ -36,25 +35,16 @@ namespace Raccoon.Core
 
         private void Awake()
         {
-            GetCardButton = GetComponentInChildren<Button>();
-            _randomCardUI = GetComponent<RandomCardUI>();
-            _progressMaterial = ProgressImage.material;
+            _progressMaterial = TaskImage.material;
             GameData.Instance.RegisterTaskManager(this);
+            TaskProgressList = GetComponentsInChildren<TaskProgressUI>().ToList();
         }
 
         private void Start()
         {
             CurrentTaskID = 0;
             SetStatus(TaskStatus.Idle);
-            Init();
-        }
-
-        private void Init()
-        {
-            RefreshProgress();
-            CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.CropID);
-            TaskProgressText.text = $"收集{CurrentTaskData.MaxCount}";
-            SetCompleteEnable(true);
+            RefreshTask();
         }
 
         private void SetFlicker(bool enable)
@@ -76,10 +66,14 @@ namespace Raccoon.Core
 
         private void GetFood(int foodID)
         {
-            if (foodID == CurrentTaskData.CropID)
+            foreach (var taskProgress in TaskProgressList)
             {
-                CurrentTaskCount += 1;
-                RefreshProgress();
+                taskProgress.UpdateProgress(foodID);
+            }
+
+            if (TaskProgressList.All(x => x.IsComplete))
+            {
+                SetStatus(TaskStatus.Complete);
             }
         }
 
@@ -88,12 +82,9 @@ namespace Raccoon.Core
             switch (CurrentStatus)
             {
                 case TaskStatus.Idle:
-                    ProgressImage.fillAmount =
-                        Mathf.Clamp01((float)CurrentTaskCount / CurrentTaskData.MaxCount);
-                    TaskProgressText.text = $"收集{CurrentTaskData.MaxCount - CurrentTaskCount}";
-                    if (CurrentTaskCount == CurrentTaskData.MaxCount)
+                    foreach (var taskProgress in TaskProgressList)
                     {
-                        SetStatus(TaskStatus.Complete);
+                        taskProgress.RefreshTask();
                     }
 
                     break;
@@ -106,23 +97,23 @@ namespace Raccoon.Core
             switch (CurrentStatus)
             {
                 case TaskStatus.Idle:
-                    TaskIcon.SetActive(true);
-                    GiftIcon.SetActive(false);
-                    TaskInfo.SetActive(true);
-                    GetGift.SetActive(false);
-                    CurrentTaskCount = 0;
-                    RefreshProgress();
-                    SetFlicker(false);
-                    break;
-                case TaskStatus.Complete:
                     TaskIcon.SetActive(false);
                     GiftIcon.SetActive(true);
-                    TaskInfo.SetActive(false);
-                    GetGift.SetActive(true);
+                    RefreshProgress();
+                    SetFlicker(false);
+                    SetCompleteEnable(true);
+                    GetCardButton.gameObject.SetActive(false);
+                    TaskDescription.SetActive(true);
+                    break;
+                case TaskStatus.Complete:
+                    // TaskIcon.SetActive(false);
+                    // GiftIcon.SetActive(true);
                     SetFlicker(true);
+                    GetCardButton.gameObject.SetActive(true);
+                    TaskDescription.SetActive(false);
                     break;
                 case TaskStatus.Open:
-                    _randomCardUI.GetRandomCards();
+                    // TODO: 奖励界面
                     GameData.Instance.GameManager.SetPauseGame(true);
                     break;
             }
@@ -130,11 +121,21 @@ namespace Raccoon.Core
 
         private void RefreshTask()
         {
-            CurrentTaskCount = 0;
-            CurrentTaskID += 1;
+            for (int i = 0; i < TaskProgressList.Count; i++)
+            {
+                if (i < CurrentTaskData.TaskDataStructs.Count)
+                {
+                    TaskProgressList[i].gameObject.SetActive(true);
+                    TaskProgressList[i].SetTask(CurrentTaskData.TaskDataStructs[i]);
+                }
+                else
+                {
+                    TaskProgressList[i].gameObject.SetActive(false);
+                }
+            }
+
+            UnlockImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.UnLockCrop);
             RefreshProgress();
-            CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.CropID);
-            TaskProgressText.text = $"收集{CurrentTaskData.MaxCount}";
         }
 
         private void CompleteTask()
@@ -149,6 +150,7 @@ namespace Raccoon.Core
         {
             if (CurrentStatus == TaskStatus.Place)
             {
+                CurrentTaskID += 1;
                 RefreshTask();
                 GameData.Instance.GameManager.SetPauseGame(false);
                 SetStatus(TaskStatus.Idle);
