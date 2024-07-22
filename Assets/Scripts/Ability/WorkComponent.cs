@@ -9,6 +9,7 @@ namespace Raccoon.Ability
         [SerializeField] private float Startup;
         [SerializeField] private float Cooldown;
         [SerializeField] private int WorkForce;
+        private static readonly int Work = Animator.StringToHash("Work");
         private bool IsWork { get; set; }
         private float _timer;
         private bool IsCooldown { get; set; }
@@ -33,6 +34,7 @@ namespace Raccoon.Ability
             {
                 Debug.Log("Work");
                 OnWork = true;
+                Animator.SetTrigger(Work);
             }
         }
 

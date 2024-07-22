@@ -16,7 +16,8 @@ namespace Raccoon.Ability
         [SerializeField] private float MoveSpeed = 3;
         private Vector2 _moveVector;
         private MoveState _currentMoveState;
-        private static readonly int Walking = Animator.StringToHash("Walking");
+        private static readonly int Idle = Animator.StringToHash("Idle");
+        private static readonly int Walk = Animator.StringToHash("Walk");
 
         public override void Init()
         {
@@ -56,10 +57,10 @@ namespace Raccoon.Ability
             switch (moveState)
             {
                 case MoveState.Idle:
-                    Animator.SetBool(Walking, false);
+                    Animator.SetTrigger(Idle);
                     break;
                 case MoveState.Move:
-                    Animator.SetBool(Walking, true);
+                    Animator.SetTrigger(Walk);
                     break;
             }
         }
