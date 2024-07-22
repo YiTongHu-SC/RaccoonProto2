@@ -38,6 +38,7 @@ namespace Raccoon.Core
             CameraMaxScale = GameConfig.Instance.CameraMaxScale;
             MoveSpeed = GameConfig.Instance.CameraMoveSpeed;
             GameData.Instance.RegisterCamera(this);
+            _camera.orthographicSize = GameConfig.Instance.CameraInitScale;
         }
 
         private void OnEnable()

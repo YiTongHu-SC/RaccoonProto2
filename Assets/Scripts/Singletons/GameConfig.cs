@@ -30,6 +30,7 @@ namespace Raccoon.Singletons
         public Color ColorPermitted;
         public Color ColorNotPermitted;
         public float CameraScaleSpeed = 1;
+        public float CameraInitScale = 4;
         public float CameraMaxScale = 10;
         public float CameraMinScale = 3;
         public float CameraMoveSpeed = 10;
