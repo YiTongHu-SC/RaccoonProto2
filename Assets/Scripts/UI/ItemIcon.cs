@@ -12,6 +12,7 @@ namespace UI
         [SerializeField] protected Image IconImage;
         [SerializeField] private Color UnlockColor;
         [SerializeField] private TextMeshProUGUI PriceText;
+        [SerializeField] private GameObject CoinIcon;
         private Material _unlockMaterial;
 
         private Button _button;
@@ -110,7 +111,9 @@ namespace UI
             Debug.Log($"SetUnlock {ItemID}:{unlockStatus}");
             _unlockStatus = unlockStatus;
             _unlockMaterial.SetColor(Color1,
-                unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
+                _unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
+            PriceText.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
+            CoinIcon.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
         }
 
         private void OnUnlockItem(int itemID)
