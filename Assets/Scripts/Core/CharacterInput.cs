@@ -105,15 +105,12 @@ namespace Raccoon.Core
 
         public void ResetBehaviours()
         {
+            Work = false;
             IsFindTarget = false;
             IsArriveTarget = false;
             IsWorkDone = true;
             IsAllWorkDone = false;
         }
-
-        private void Update()
-        {
-            // throw new NotImplementedException();
-        }
+        
     }
 }
