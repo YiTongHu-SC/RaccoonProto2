@@ -22,7 +22,7 @@ namespace Raccoon.Core
         private bool _faceRight;
         public PawnController Controller { get; private set; }
         public InputManager InputManager { get; private set; }
-        public BehaviourTreeOwner BehaviourTreeOwner { get; private set; }
+        public BehaviourTreeOwner BehaviourTreeOwner;
         private List<PawnComponent> PawnComponents { get; set; }
         public Vector2 Position => Controller.Position;
         public bool IsVisible { get; set; }
@@ -38,7 +38,7 @@ namespace Raccoon.Core
             Debug.Log("Pawn Awake");
             _modelScale = Model.localScale;
             Controller = GetComponent<PawnController>();
-            BehaviourTreeOwner = GetComponent<BehaviourTreeOwner>();
+            TryGetComponent(out BehaviourTreeOwner);
             ModelMaterial = Model.GetComponent<SpriteRenderer>().material;
         }
 
@@ -46,7 +46,7 @@ namespace Raccoon.Core
         {
             Debug.Log("Pawn Start");
             Controller.Init();
-            BehaviourTreeOwner.StartBehaviour();
+            BehaviourTreeOwner?.StartBehaviour();
         }
 
         protected virtual void Init()

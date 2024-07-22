@@ -19,38 +19,71 @@ namespace Raccoon.Core
 
     public class GameProcessManager
     {
-        private Dictionary<int, ItemStatusData> CropStatusData { get; set; }
+        private Dictionary<int, ItemStatusData> ItemStatusData { get; set; }
 
         public void Init()
         {
-            CropStatusData = new Dictionary<int, ItemStatusData>();
+            ItemStatusData = new Dictionary<int, ItemStatusData>();
             foreach (var cropID in GameData.Instance.ItemDataManager.CropIDs)
             {
-                CropStatusData.Add(cropID, new ItemStatusData()
+                ItemStatusData.Add(cropID, new ItemStatusData()
                 {
                     ItemID = cropID,
                     UnlockStatus = ItemUnlockStatus.Locked
                 });
             }
 
+            foreach (var buildID in GameData.Instance.ItemDataManager.BuildingIDs)
+            {
+                ItemStatusData.Add(buildID, new ItemStatusData()
+                {
+                    ItemID = buildID,
+                    UnlockStatus = ItemUnlockStatus.Locked
+                });
+            }
+
+            foreach (var landID in GameData.Instance.ItemDataManager.LandIDs)
+            {
+                ItemStatusData.Add(landID, new ItemStatusData()
+                {
+                    ItemID = landID,
+                    UnlockStatus = ItemUnlockStatus.Locked
+                });
+            }
+
             foreach (var crop in GameConfig.Instance.InitUnlockCrops)
             {
-                UnlockCrop(crop);
+                UnlockItem(crop);
             }
+
+            DebugUnlockAllBuildings();
         }
 
-        public void UnlockCrop(int cropID)
+        public void UnlockItem(int itemID)
         {
-            if (CropStatusData.TryGetValue(cropID, out var value))
+            if (ItemStatusData.TryGetValue(itemID, out var value))
             {
                 value.UnlockStatus = ItemUnlockStatus.Unlock;
-                GameEvent.Instance.ItemUnlockEvent.RaiseEvent(cropID);
+                GameEvent.Instance.ItemUnlockEvent.RaiseEvent(itemID);
             }
         }
 
         public ItemUnlockStatus GetItemStatus(int cropID)
         {
-            return CropStatusData.TryGetValue(cropID, out var value) ? value.UnlockStatus : ItemUnlockStatus.Locked;
+            return ItemStatusData.TryGetValue(cropID, out var value) ? value.UnlockStatus : ItemUnlockStatus.Locked;
+        }
+
+        private void DebugUnlockAllBuildings()
+        {
+            foreach (var building in GameData.Instance.ItemDataManager.BuildingIDs)
+            {
+                UnlockItem(building);
+            }
+
+            foreach (var land in GameData.Instance.ItemDataManager.LandIDs)
+            {
+                UnlockItem(land);
+            }
         }
     }
 }
