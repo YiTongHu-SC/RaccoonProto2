@@ -10,10 +10,14 @@ namespace UI
     public class ItemIcon : MonoBehaviour, IPoolable
     {
         [SerializeField] protected Image IconImage;
+        [SerializeField] private Color UnlockColor;
         [SerializeField] private TextMeshProUGUI PriceText;
-        private Material _material;
+        private Material _unlockMaterial;
+
         private Button _button;
-        private static readonly int GhostBlend = Shader.PropertyToID("_GhostBlend");
+
+        // private static readonly int GhostBlend = Shader.PropertyToID("_GhostBlend");
+        private static readonly int Color1 = Shader.PropertyToID("_Color");
         private ItemSlot Slot { get; set; }
         private CardData CardData { get; set; }
         private GameUI GameUI { get; set; }
@@ -22,12 +26,13 @@ namespace UI
         private ItemData ItemData => CardData.ItemData;
         private ItemType ItemType => ItemData.ItemType;
         private int Value => ItemData.Value;
+        private ItemUnlockStatus _unlockStatus;
 
         public virtual void Awake()
         {
             _button = GetComponentInChildren<Button>();
-            _material = Instantiate(IconImage.material);
-            IconImage.material = _material;
+            _unlockMaterial = Instantiate(IconImage.material);
+            IconImage.material = _unlockMaterial;
         }
 
         private void OnEnable()
@@ -67,6 +72,7 @@ namespace UI
 
         public void OnSpawn()
         {
+            _unlockStatus = ItemUnlockStatus.Locked;
         }
 
         public void OnDespawn()
@@ -76,6 +82,12 @@ namespace UI
 
         public virtual void OnChooseItem()
         {
+            if (_unlockStatus == ItemUnlockStatus.Locked)
+            {
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("完成任务解锁");
+                return;
+            }
+
             switch (ItemType)
             {
                 case ItemType.Land:
@@ -96,7 +108,9 @@ namespace UI
         public void SetUnlock(ItemUnlockStatus unlockStatus)
         {
             Debug.Log($"SetUnlock {ItemID}:{unlockStatus}");
-            _material.SetFloat(GhostBlend, unlockStatus == ItemUnlockStatus.Unlock ? 0 : 1);
+            _unlockStatus = unlockStatus;
+            _unlockMaterial.SetColor(Color1,
+                unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
         }
 
         private void OnUnlockItem(int itemID)

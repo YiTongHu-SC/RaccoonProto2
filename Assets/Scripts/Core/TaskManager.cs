@@ -21,8 +21,12 @@ namespace Raccoon.Core
         [SerializeField] private Image TaskImage;
         [SerializeField] private Image UnlockImage;
         [SerializeField] private Image RewardImage;
-        private Material _progressMaterial;
+        [SerializeField] private Color UnlockColor;
+        private Material _taskMaterial;
+        private Material _unlockMaterial;
         private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
+        private static readonly int GhostBlend = Shader.PropertyToID("_GhostBlend");
+        private static readonly int Color1 = Shader.PropertyToID("_Color");
         private int CurrentTaskID { get; set; }
         private CompTaskDataStruct CurrentTaskData => TaskData.AllTask[CurrentTaskID];
         public TaskStatus CurrentStatus { get; private set; }
@@ -37,7 +41,10 @@ namespace Raccoon.Core
 
         private void Awake()
         {
-            _progressMaterial = TaskImage.material;
+            _taskMaterial = Instantiate(TaskImage.material);
+            _unlockMaterial = Instantiate(UnlockImage.material);
+            TaskImage.material = _taskMaterial;
+            UnlockImage.material = _unlockMaterial;
             GameData.Instance.RegisterTaskManager(this);
             TaskProgressList = GetComponentsInChildren<TaskProgressUI>().ToList();
         }
@@ -51,7 +58,13 @@ namespace Raccoon.Core
 
         private void SetFlicker(bool enable)
         {
-            _progressMaterial.SetFloat(FlickerFreq, enable ? 0.8f : 0);
+            _taskMaterial.SetFloat(FlickerFreq, enable ? 0.8f : 0);
+        }
+
+        private void SetUnlock(ItemUnlockStatus unlockStatus)
+        {
+            _unlockMaterial.SetColor(Color1,
+                unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
         }
 
         private void OnEnable()
@@ -109,6 +122,7 @@ namespace Raccoon.Core
                     Reward.SetActive(false);
                     RewardMask.SetActive(false);
                     GameData.Instance.GameManager.SetPauseGame(false);
+                    SetUnlock(ItemUnlockStatus.Locked);
                     break;
                 case TaskStatus.Complete:
                     // TaskIcon.SetActive(false);
@@ -116,9 +130,9 @@ namespace Raccoon.Core
                     SetFlicker(true);
                     GetCardButton.gameObject.SetActive(true);
                     TaskDescription.SetActive(false);
+                    SetUnlock(ItemUnlockStatus.Unlock);
                     break;
                 case TaskStatus.Open:
-                    // TODO: 奖励界面
                     Reward.SetActive(true);
                     RewardMask.SetActive(true);
                     GameData.Instance.GameManager.SetPauseGame(true);
