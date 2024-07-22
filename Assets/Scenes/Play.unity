@@ -8142,12 +8142,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68e7b5097ece42dbb4d7629d05476b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CloudNum: 6
+  CloudNum: 3
   PropSocket: {fileID: 1211504117}
-  HorizontalOffset: 10
+  HorizontalOffset: 20
   CloudSpeedLimit: {x: 0.1, y: 0.3}
-  InitPosMin: {x: -10, y: -10}
-  InitPosMax: {x: 10, y: 10}
+  CloudZones:
+  - InitPosMin: {x: -20, y: -10}
+    InitPosMax: {x: 0, y: -5}
+  - InitPosMin: {x: -20, y: -5}
+    InitPosMax: {x: 0, y: 0}
+  - InitPosMin: {x: -20, y: 0}
+    InitPosMax: {x: 0, y: 5}
+  - InitPosMin: {x: -20, y: 5}
+    InitPosMax: {x: 0, y: 10}
 --- !u!1 &1220548821
 GameObject:
   m_ObjectHideFlags: 0

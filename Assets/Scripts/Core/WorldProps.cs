@@ -7,16 +7,22 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
+    [Serializable]
+    public struct CloudZone
+    {
+        public Vector2 InitPosMin;
+        public Vector2 InitPosMax;
+    }
+
     public class WorldProps : MonoBehaviour
     {
         [SerializeField] private int CloudNum = 3;
         [SerializeField] private Transform PropSocket;
         [SerializeField] private float HorizontalOffset = 5;
         [SerializeField] private Vector2 CloudSpeedLimit;
-        [SerializeField] private Vector2 InitPosMin;
-        [SerializeField] private Vector2 InitPosMax;
+        [SerializeField] private List<CloudZone> CloudZones;
+        private List<List<GameObject>> _clouds;
         private List<GameObject> CloudPrefabs { get; set; }
-        private List<GameObject> Clouds { get; set; }
         private List<float> CloudSpeed { get; set; }
         private float MaxCoordX => GameData.Instance.CameraController.GameViewMinPos.x + HorizontalOffset;
         private float MinCoordX => GameData.Instance.CameraController.GameViewMinPos.x - HorizontalOffset;
@@ -25,26 +31,34 @@ namespace Raccoon.Core
 
         private void Awake()
         {
+            _clouds = new List<List<GameObject>>();
             CloudPrefabs = new List<GameObject>();
-            Clouds = new List<GameObject>();
             CloudSpeed = new List<float>();
         }
 
         private void Start()
         {
+            for (int i = 0; i < CloudZones.Count; i++)
+            {
+                _clouds.Add(new List<GameObject>());
+            }
+
             LoadData();
             SpawnClouds();
         }
 
         private void SpawnClouds()
         {
-            for (int i = 0; i < CloudNum; i++)
+            for (int i = 0; i < CloudZones.Count; i++)
             {
-                int ci = Random.Range(0, 3);
-                var cloud = LeanPool.Spawn(CloudPrefabs[ci], PropSocket, false);
-                cloud.transform.position = GetRandomInitPos();
-                Clouds.Add(cloud);
-                CloudSpeed.Add(GetRandomSpeed());
+                for (int j = 0; j < CloudNum; j++)
+                {
+                    int ci = Random.Range(0, CloudPrefabs.Count);
+                    var cloud = LeanPool.Spawn(CloudPrefabs[ci], PropSocket, false);
+                    cloud.transform.position = GetRandomInitPos(CloudZones[i]);
+                    _clouds[i].Add(cloud);
+                    CloudSpeed.Add(GetRandomSpeed());
+                }
             }
         }
 
@@ -57,37 +71,48 @@ namespace Raccoon.Core
 
         private void Update()
         {
-            for (int i = 0; i < Clouds.Count; i++)
+            int index = 0;
+            foreach (var cloudsList in _clouds)
             {
-                Clouds[i].transform.position += Time.deltaTime * CloudSpeed[i] * Vector3.right;
+                foreach (var cloudGameObject in cloudsList)
+                {
+                    cloudGameObject.transform.position += Time.deltaTime * CloudSpeed[index] * Vector3.right;
+                    index++;
+                }
             }
 
-            for (int i = 0; i < Clouds.Count; i++)
+            index = 0;
+            for (var i = 0; i < _clouds.Count; i++)
             {
-                if (Clouds[i].transform.position.x > MaxCoordX)
+                for (var j = 0; j < _clouds[i].Count; j++)
                 {
-                    LeanPool.Despawn(Clouds[i]);
-                    int ci = Random.Range(0, 3);
-                    Clouds[i] = LeanPool.Spawn(CloudPrefabs[ci]);
-                    Clouds[i].transform.position = GetRandomLeftPos();
-                    CloudSpeed[i] = GetRandomSpeed();
+                    if (_clouds[i][j].transform.position.x > MaxCoordX)
+                    {
+                        LeanPool.Despawn(_clouds[i][j]);
+                        var ci = Random.Range(0, CloudPrefabs.Count);
+                        _clouds[i][j] = LeanPool.Spawn(CloudPrefabs[ci]);
+                        _clouds[i][j].transform.position = GetRandomLeftPos(CloudZones[i]);
+                        CloudSpeed[i] = GetRandomSpeed();
+                    }
+
+                    index++;
                 }
             }
         }
 
-        private Vector3 GetRandomLeftPos()
+        private Vector3 GetRandomLeftPos(CloudZone zone)
         {
             Vector3 initPos = Vector3.zero;
             initPos.x = MinCoordX;
-            initPos.y = Random.Range(MinCoordY, MaxCoordY);
+            initPos.y = Random.Range(zone.InitPosMin.y, zone.InitPosMax.y);
             return initPos;
         }
 
-        private Vector3 GetRandomInitPos()
+        private Vector3 GetRandomInitPos(CloudZone zone)
         {
             Vector3 initPos = Vector3.zero;
-            initPos.x = Random.Range(InitPosMin.x, InitPosMax.x);
-            initPos.y = Random.Range(InitPosMin.y, InitPosMax.y);
+            initPos.x = Random.Range(zone.InitPosMin.x, zone.InitPosMax.x);
+            initPos.y = Random.Range(zone.InitPosMin.y, zone.InitPosMax.y);
             return initPos;
         }
 
