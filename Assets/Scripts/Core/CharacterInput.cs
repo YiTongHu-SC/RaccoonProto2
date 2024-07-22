@@ -14,13 +14,15 @@ namespace Raccoon.Core
         private Vector2 _target;
         public Vector2 WorkPos => CurrentPlaceable.CurrentCell.Coord.Position;
         public float TargetDistance => (_target - Owner.Position).magnitude;
-        private bool IsOnFindWork { get; set; }
-        public bool HasTarget { get; set; }
-        public bool FindTarget { get; private set; }
-        public bool ArriveTarget { get; set; }
-        private int PathIndex { get; set; }
-        private HexCell CurrentCell { get; set; }
+        public bool IsFindTarget;
+        public bool IsArriveTarget;
+        public bool IsWorkDone;
+        public bool IsAllWorkDone;
+        private int PathIndex;
+        private HexCell _currentCell;
         public bool IsTired => _characterOwner.IsTired;
+        public bool IsActive => _characterOwner.IsActive;
+        public bool IsOnRest => _characterOwner.IsOnRest;
 
         private void Awake()
         {
@@ -30,10 +32,7 @@ namespace Raccoon.Core
 
         private void Start()
         {
-            HasTarget = false;
-            FindTarget = false;
-            ArriveTarget = false;
-            IsOnFindWork = false;
+            ResetBehaviours();
         }
 
         public void SetTarget(Vector2 targetPos)
@@ -47,25 +46,28 @@ namespace Raccoon.Core
         }
 
         // 行为树调用
-        public void SetIdle()
+        public void SetCharacterStand()
         {
             Move = Vector2.zero;
         }
 
         public void TryFindWork()
         {
-            FindTarget = _findPathComponent.TryFindTargetPlace();
-            if (!FindTarget) return;
-            PathIndex = _findPathComponent.Path.Count - 1;
-            SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
-            ArriveTarget = false;
-            IsOnFindWork = false;
-            HasTarget = true;
+            IsFindTarget = _findPathComponent.TryFindTargetPlace();
+            if (IsFindTarget)
+            {
+                PathIndex = _findPathComponent.Path.Count - 1;
+                SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
+                IsArriveTarget = false;
+                IsWorkDone = false;
+            }
+
+            IsAllWorkDone = _findPathComponent.FindType == FindType.FindWork && !IsFindTarget;
         }
 
         public void PathMove()
         {
-            if (ArriveTarget) return;
+            if (IsArriveTarget) return;
             // 更新目标地点
             if (TargetDistance < RaccoonMath.MoveEpsilon)
             {
@@ -76,9 +78,9 @@ namespace Raccoon.Core
                 }
                 else
                 {
-                    ArriveTarget = true;
-                    CurrentCell = _findPathComponent.Path[PathIndex].CurrentCell;
-                    SetIdle();
+                    IsArriveTarget = true;
+                    _currentCell = _findPathComponent.Path[PathIndex].CurrentCell;
+                    SetCharacterStand();
                     return;
                 }
             }
@@ -88,7 +90,7 @@ namespace Raccoon.Core
 
         public void DoWork()
         {
-            if (GameData.Instance.BuildingDataManager.TryGetWork(CurrentCell, out Placeable placeable))
+            if (GameData.Instance.BuildingDataManager.TryGetWork(_currentCell, out Placeable placeable))
             {
                 if (placeable.WorkState != WorkState.Done)
                 {
@@ -98,7 +100,15 @@ namespace Raccoon.Core
             }
 
             Work = false;
-            HasTarget = false;
+            ResetBehaviours();
+        }
+
+        public void ResetBehaviours()
+        {
+            IsFindTarget = false;
+            IsArriveTarget = false;
+            IsWorkDone = true;
+            IsAllWorkDone = false;
         }
     }
 }

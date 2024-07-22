@@ -6,6 +6,8 @@ namespace Raccoon.Core
     {
         public int MaxStamina = 100;
         public bool IsTired { get; private set; }
+        public bool IsActive { get; private set; }
+        public bool IsOnRest { get; private set; }
         public Tent Home { get; private set; }
         public int CurrentStamina { get; set; }
         private int RealMaxStamina { get; set; }
@@ -14,6 +16,8 @@ namespace Raccoon.Core
         {
             base.OnSpawn();
             IsTired = false;
+            IsActive = false;
+            IsOnRest = false;
             RealMaxStamina = MaxStamina * RaccoonMath.IntRate;
             CurrentStamina = RealMaxStamina;
         }
@@ -34,12 +38,28 @@ namespace Raccoon.Core
             else if (CurrentStamina == RealMaxStamina)
             {
                 IsTired = false;
+                IsOnRest = false;
             }
         }
 
         public void TriggerTent()
         {
             Home.TriggerBounce();
+        }
+
+        public void OnBackHome()
+        {
+            IsOnRest = true;
+            IsActive = false;
+            SetVisibility(false);
+            TriggerTent();
+        }
+
+        public void OnOutHome()
+        {
+            IsActive = true;
+            SetVisibility(true);
+            TriggerTent();
         }
     }
 }
