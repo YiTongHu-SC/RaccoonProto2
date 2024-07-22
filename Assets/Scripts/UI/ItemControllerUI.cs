@@ -52,7 +52,7 @@ namespace UI
                 itemIcon.SetItem(itemId);
                 itemIcon.SetGameUI(GameUI);
                 itemIcon.SetOwner(this);
-                itemIcon.SetUnlock(false);
+                itemIcon.SetUnlock(GameData.Instance.GameProcessManager.GetItemStatus(itemId));
                 ItemSlots[i].SetItem(itemIcon);
                 ItemIcons.Add(itemIcon);
             }

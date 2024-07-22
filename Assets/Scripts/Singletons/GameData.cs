@@ -46,6 +46,7 @@ namespace Raccoon.Singletons
         public CellPermitShow CellPermitShowPrefab { get; private set; }
         public Shop GameShop { get; private set; }
         public TaskManager TaskManager { get; private set; }
+        public GameProcessManager GameProcessManager { get; private set; }
 
         public GameData(int width)
         {
@@ -69,8 +70,10 @@ namespace Raccoon.Singletons
             Pawns = new List<Pawn>();
             BuildingDataManager = new BuildingDataManager();
             ItemDataManager = new ItemDataManager();
+            GameProcessManager = new GameProcessManager();
             LandMassData.Init();
             ItemDataManager.Init();
+            GameProcessManager.Init();
             InitItemNums();
             Coins = GameConfig.Instance.InitCoins;
             Exp = GameConfig.Instance.InitExp;

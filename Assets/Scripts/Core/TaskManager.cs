@@ -151,6 +151,7 @@ namespace Raccoon.Core
             if (CurrentStatus == TaskStatus.Complete)
             {
                 SetStatus(TaskStatus.Open);
+                GameData.Instance.GameProcessManager.UnlockCrop(CurrentTaskData.UnLockCrop);
             }
         }
 

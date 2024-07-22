@@ -26,17 +26,21 @@ namespace UI
         public virtual void Awake()
         {
             _button = GetComponentInChildren<Button>();
-            _material = IconImage.material;
+            _material = Instantiate(IconImage.material);
+            IconImage.material = _material;
         }
 
         private void OnEnable()
         {
             _button.onClick.AddListener(OnChooseItem);
+            GameEvent.Instance.ItemUnlockEvent.EventRaised += OnUnlockItem;
         }
+
 
         private void OnDisable()
         {
             _button.onClick.RemoveListener(OnChooseItem);
+            GameEvent.Instance.ItemUnlockEvent.EventRaised -= OnUnlockItem;
         }
 
         public void SetSlot(ItemSlot slot)
@@ -89,9 +93,18 @@ namespace UI
             LeanPool.Despawn(this);
         }
 
-        public void SetUnlock(bool enable)
+        public void SetUnlock(ItemUnlockStatus unlockStatus)
         {
-            _material.SetFloat(GhostBlend, enable ? 0 : 1);
+            Debug.Log($"SetUnlock {ItemID}:{unlockStatus}");
+            _material.SetFloat(GhostBlend, unlockStatus == ItemUnlockStatus.Unlock ? 0 : 1);
+        }
+
+        private void OnUnlockItem(int itemID)
+        {
+            if (itemID == ItemID)
+            {
+                SetUnlock(ItemUnlockStatus.Unlock);
+            }
         }
     }
 }
