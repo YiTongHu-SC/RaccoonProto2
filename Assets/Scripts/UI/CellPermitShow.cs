@@ -38,7 +38,7 @@ namespace UI
 
         private void Update()
         {
-            SetPos(GameData.Instance.GamePlayerInput.CurrentCoord.Position);
+            UpdatePos();
         }
 
         public void KillSelf()
@@ -59,9 +59,9 @@ namespace UI
             }
         }
 
-        // public void SetEnable(bool enable)
-        // {
-        //     MainSprite.enabled = enable;
-        // }
+        public void UpdatePos()
+        {
+            SetPos(GameData.Instance.GamePlayerInput.CurrentCoord.Position);
+        }
     }
 }

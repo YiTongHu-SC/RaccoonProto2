@@ -117,6 +117,7 @@ namespace UI
             if (!_cellPermitShow || !_cellPermitShow.IsAlive)
             {
                 _cellPermitShow = GameData.Instance.SpawnCellPermitShow();
+                _cellPermitShow.UpdatePos();
             }
         }
 
