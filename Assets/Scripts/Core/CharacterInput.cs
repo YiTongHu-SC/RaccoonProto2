@@ -110,5 +110,10 @@ namespace Raccoon.Core
             IsWorkDone = true;
             IsAllWorkDone = false;
         }
+
+        private void Update()
+        {
+            // throw new NotImplementedException();
+        }
     }
 }

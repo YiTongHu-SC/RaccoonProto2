@@ -128,7 +128,10 @@ namespace UI
                 }
             }
 
-            for (int i = 0; i < CardSockets.Count; i++)
+            // DEBUG: 固定第一个商品是帐篷
+            var tenp = GameData.Instance.SpawnCard(200000, CardSockets[0], true);
+            CurrentCards.Add(tenp);
+            for (int i = 1; i < CardSockets.Count; i++)
             {
                 var card = GameData.Instance.SpawnCard(CardIDs[i], CardSockets[i], true);
                 CurrentCards.Add(card);
