@@ -52,6 +52,7 @@ namespace UI
                 itemIcon.SetItem(itemId);
                 itemIcon.SetGameUI(GameUI);
                 itemIcon.SetOwner(this);
+                itemIcon.SetUnlock(false);
                 ItemSlots[i].SetItem(itemIcon);
                 ItemIcons.Add(itemIcon);
             }

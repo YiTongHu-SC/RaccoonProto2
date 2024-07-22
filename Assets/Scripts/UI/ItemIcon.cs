@@ -11,8 +11,9 @@ namespace UI
     {
         [SerializeField] protected Image IconImage;
         [SerializeField] private TextMeshProUGUI PriceText;
-
+        private Material _material;
         private Button _button;
+        private static readonly int GhostBlend = Shader.PropertyToID("_GhostBlend");
         private ItemSlot Slot { get; set; }
         private CardData CardData { get; set; }
         private GameUI GameUI { get; set; }
@@ -25,6 +26,7 @@ namespace UI
         public virtual void Awake()
         {
             _button = GetComponentInChildren<Button>();
+            _material = IconImage.material;
         }
 
         private void OnEnable()
@@ -85,6 +87,11 @@ namespace UI
         public void DespawnSelf()
         {
             LeanPool.Despawn(this);
+        }
+
+        public void SetUnlock(bool enable)
+        {
+            _material.SetFloat(GhostBlend, enable ? 0 : 1);
         }
     }
 }
