@@ -56,9 +56,17 @@ namespace UI
             ResetPool();
             foreach (var shopCard in _shopCards)
             {
-                int cardID = GameData.Instance.ItemDataManager.GetRandomBuilding();
-                shopCard.Card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, true);
-                _currentCardIDs.Add(cardID);
+                var isFindCard = false;
+                while (!isFindCard)
+                {
+                    int cardID = GameData.Instance.ItemDataManager.GetRandomBuilding();
+                    if (!_currentCardIDs.Contains(cardID))
+                    {
+                        shopCard.Card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, true);
+                        _currentCardIDs.Add(cardID);
+                        isFindCard = true;
+                    }
+                }
             }
         }
     }
