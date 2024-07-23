@@ -12,11 +12,20 @@ namespace UI
     {
         public Transform Socket;
         public CardUI Card;
-        public bool IsLocked = false;
+        public bool IsLocked => _isActive && Card.IsLockedInShop;
+        private bool _isActive = false;
+
+        public void SetCard(CardUI card)
+        {
+            Card = card;
+            _isActive = true;
+        }
 
         public void Reset()
         {
+            if (IsLocked) return;
             Card?.KillSelf();
+            _isActive = false;
         }
     }
 
@@ -56,13 +65,15 @@ namespace UI
             ResetPool();
             foreach (var shopCard in _shopCards)
             {
+                if (shopCard.IsLocked) continue;
                 var isFindCard = false;
                 while (!isFindCard)
                 {
                     int cardID = GameData.Instance.ItemDataManager.GetRandomBuilding();
                     if (!_currentCardIDs.Contains(cardID))
                     {
-                        shopCard.Card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, true);
+                        var card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, true);
+                        shopCard.SetCard(card);
                         _currentCardIDs.Add(cardID);
                         isFindCard = true;
                     }
