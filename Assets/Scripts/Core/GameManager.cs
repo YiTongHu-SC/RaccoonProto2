@@ -1,4 +1,5 @@
 ﻿using Matrix.Tools;
+using ParadoxNotion;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -94,7 +95,7 @@ namespace Raccoon.Core
         private void OnEnable()
         {
             GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
-            GameEvent.Instance.ClickGroundEvent0.EventRaised += PlayerWork;
+            GameEvent.Instance.ClickCellEvent0.EventRaised += PlayerWork;
         }
 
 
@@ -106,7 +107,7 @@ namespace Raccoon.Core
         private void OnDisable()
         {
             GameEvent.Instance.GameContinueEvent.EventRaised -= Continue;
-            GameEvent.Instance.ClickGroundEvent0.EventRaised -= PlayerWork;
+            GameEvent.Instance.ClickCellEvent0.EventRaised -= PlayerWork;
         }
 
         private class IdleState : FsmState<GameManager, GameState, GameTransition>
@@ -242,24 +243,45 @@ namespace Raccoon.Core
             }
         }
 
-        private void PlayerWork(Vector3 pos)
+        private void PlayerWork(CellHold cellHold)
         {
             if (!_workPermitted) return;
-            HexCoordinates coord = HexCoordinates.FromPosition(pos);
             // 显示当前Hex
-            var isGetPlace = GameData.Instance.BuildingDataManager.TryGetWork(coord, out var placeable);
-            if (isGetPlace && placeable is Crop crop)
+            if (cellHold.IsHolding)
             {
-                if (crop.WorkState == WorkState.Idle)
+                switch (GameData.Instance.CurrentPlace)
                 {
-                    crop.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
-                }
-                else
-                {
-                    crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
-                }
+                    case ItemType.None:
+                    case ItemType.Crop:
+                        switch (cellHold.CurrentPlaceable.ItemType)
+                        {
+                            case ItemType.Crop:
+                                var crop = (Crop)cellHold.CurrentPlaceable;
+                                if (crop.WorkState == WorkState.Idle)
+                                {
+                                    crop.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                                }
+                                else
+                                {
+                                    crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                                }
 
-                GameData.Instance.ClosePlaceable();
+                                GameData.Instance.ClosePlaceable();
+                                break;
+                            case ItemType.Building:
+                                if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
+                                {
+                                    cellHold.CurrentPlaceable.DoWork(GameConfig.Instance.ClickWorkForce *
+                                                                     RaccoonMath.IntRate);
+                                }
+
+                                break;
+                        }
+
+                        break;
+                    default:
+                        break;
+                }
             }
         }
     }
