@@ -30,7 +30,7 @@ namespace Raccoon.Ability
             }
 
             IsWork = Owner.InputManager.Work;
-            if (IsWork)
+            if (IsWork && !OnWork)
             {
                 Debug.Log("Work");
                 OnWork = true;
