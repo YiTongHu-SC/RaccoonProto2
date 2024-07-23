@@ -46,7 +46,7 @@ namespace Raccoon.Core
         {
             Debug.Log("Pawn Start");
             Controller.Init();
-            BehaviourTreeOwner?.StartBehaviour();
+            // BehaviourTreeOwner?.StartBehaviour();
         }
 
         protected virtual void Init()
