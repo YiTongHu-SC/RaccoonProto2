@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Raccoon;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -7,6 +8,61 @@ using UnityEngine.UI;
 
 namespace UI
 {
+    public class ShopCard
+    {
+        public Transform Socket;
+        public CardUI Card;
+        public bool IsLocked = false;
+
+        public void Reset()
+        {
+            Card?.KillSelf();
+        }
+    }
+
+    public class ShopCardPool
+    {
+        public List<Transform> CardSockets = new();
+        private readonly List<int> _currentCardIDs = new();
+        private readonly List<ShopCard> _shopCards = new();
+        public int CardNum { get; private set; }
+        public CardPoolData CardPoolData;
+
+        public void Init()
+        {
+            foreach (var socket in CardSockets)
+            {
+                _shopCards.Add(new ShopCard()
+                {
+                    Socket = socket
+                });
+            }
+
+            CardNum = CardSockets.Count;
+        }
+
+        private void ResetPool()
+        {
+            foreach (var shopCard in _shopCards)
+            {
+                shopCard.Reset();
+            }
+
+            _currentCardIDs.Clear();
+        }
+
+        public void RefreshCards()
+        {
+            ResetPool();
+            foreach (var shopCard in _shopCards)
+            {
+                int cardID = GameData.Instance.ItemDataManager.GetRandomBuilding();
+                shopCard.Card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, true);
+                _currentCardIDs.Add(cardID);
+            }
+        }
+    }
+
     public class Shop : MonoBehaviour
     {
         [SerializeField] private List<Transform> CardSockets;
@@ -15,33 +71,39 @@ namespace UI
         [SerializeField] private GameObject ShopMask;
         [SerializeField] private Button RefreshButton;
         [SerializeField] private TextMeshProUGUI RefreshText;
+        [SerializeField] private CardPoolData CardPoolDataRare;
+        [SerializeField] private CardPoolData CardPoolDataCommon;
+        private ShopCardPool _cardPoolRare;
+        private ShopCardPool _cardPoolCommon;
         private bool IsOpen { get; set; }
-        private List<int> CardIDs { get; set; }
-        private List<CardUI> CurrentCards { get; set; }
 
         private void Awake()
         {
-            CardIDs = new List<int>();
-            CurrentCards = new List<CardUI>();
             GameData.Instance.RegisterShop(this);
+            _cardPoolRare = new ShopCardPool();
+            _cardPoolCommon = new ShopCardPool();
         }
 
         private void Start()
         {
+            Init();
             OpenShop();
             RefreshShop();
             CloseShop();
         }
 
-        private void ResetCards()
+        private void Init()
         {
-            foreach (var card in CurrentCards)
+            _cardPoolRare.CardPoolData = CardPoolDataRare;
+            _cardPoolCommon.CardPoolData = CardPoolDataCommon;
+            _cardPoolRare.CardSockets.Add(CardSockets[0]);
+            for (int i = 1; i < CardSockets.Count; i++)
             {
-                card.KillSelf();
+                _cardPoolCommon.CardSockets.Add(CardSockets[i]);
             }
 
-            CardIDs.Clear();
-            CurrentCards.Clear();
+            _cardPoolRare.Init();
+            _cardPoolCommon.Init();
         }
 
         private void OpenShop()
@@ -116,26 +178,13 @@ namespace UI
             }
         }
 
+        /// <summary>
+        /// 刷新商店道具
+        /// </summary>
         private void RefreshShop()
         {
-            ResetCards();
-            while (CardIDs.Count < CardSockets.Count)
-            {
-                int cardID = GameData.Instance.ItemDataManager.GetRandomBuilding();
-                if (!CardIDs.Contains(cardID))
-                {
-                    CardIDs.Add(cardID);
-                }
-            }
-
-            // DEBUG: 固定第一个商品是帐篷
-            var tenp = GameData.Instance.SpawnCard(200000, CardSockets[0], true);
-            CurrentCards.Add(tenp);
-            for (int i = 1; i < CardSockets.Count; i++)
-            {
-                var card = GameData.Instance.SpawnCard(CardIDs[i], CardSockets[i], true);
-                CurrentCards.Add(card);
-            }
+            _cardPoolRare.RefreshCards();
+            _cardPoolCommon.RefreshCards();
         }
 
         private void Update()

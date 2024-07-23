@@ -16,20 +16,19 @@ namespace UI
         private List<GameDebugInputData> _debugInputData;
         private bool _isOnGm;
         private static readonly int IsOpen = Animator.StringToHash("IsOpen");
-        private int ItemID { get; set; }
-        private int ItemNum { get; set; }
         private bool IsOpenDebugItem { get; set; }
 
         private void Awake()
         {
-            _debugInputData = GetComponentsInChildren<GameDebugInputData>().ToList();
         }
 
         private void Start()
         {
             _isOnGm = false;
-            DebugPanel.SetActive(_isOnGm);
             IsOpenDebugItem = false;
+            OpenGm();
+            _debugInputData = GetComponentsInChildren<GameDebugInputData>().ToList();
+            CloseGm();
         }
 
         private void Update()
