@@ -15,14 +15,15 @@ namespace Raccoon.Core
 
     public class Crop : Placeable
     {
+        [SerializeField] private GameObject SeedGo;
+        [SerializeField] private SpriteResolver ResolverSeed;
+        [SerializeField] private SpriteResolver ResolverCrop;
         public int GrowSpeed;
         public int SeedVal { get; private set; }
         public int GrowVal { get; private set; }
         public int HarvestVal { get; private set; }
-
         private PlantStatus PlantState { get; set; }
         private float Progress { get; set; }
-        private SpriteResolver _spriteResolver;
         public CropData CropData { get; private set; }
         private int Loop { get; set; }
         private int _addCoins;
@@ -30,7 +31,6 @@ namespace Raccoon.Core
         protected override void Awake()
         {
             base.Awake();
-            _spriteResolver = GetComponentInChildren<SpriteResolver>();
         }
 
         public override void OnSpawn()
@@ -38,6 +38,8 @@ namespace Raccoon.Core
             base.OnSpawn();
             Loop = 0;
             _addCoins = 0;
+            SeedGo.SetActive(true);
+            SetVisibility(false);
             SetWorkState(WorkState.Done);
             SetCropState(PlantStatus.Init);
         }
@@ -104,20 +106,23 @@ namespace Raccoon.Core
             {
                 case PlantStatus.Init:
                     Progress = 0;
-                    _spriteResolver.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
+                    ResolverCrop.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
+                    ResolverSeed.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
                     break;
                 case PlantStatus.Grow:
                     Progress = 0;
-                    _spriteResolver.SetCategoryAndLabel("Grow", ItemData.ItemID.ToString());
+                    SetVisibility(true);
+                    SeedGo.SetActive(false);
+                    ResolverCrop.SetCategoryAndLabel("Grow", ItemData.ItemID.ToString());
                     TriggerBounce();
                     break;
                 case PlantStatus.Ripe:
                     Progress = 0;
-                    _spriteResolver.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
+                    ResolverCrop.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
                     TriggerBounce();
                     break;
                 case PlantStatus.Harvest:
-                    _spriteResolver.SetCategoryAndLabel("Harvest", ItemData.ItemID.ToString());
+                    ResolverCrop.SetCategoryAndLabel("Harvest", ItemData.ItemID.ToString());
                     TriggerBounce();
                     ResetWork();
                     break;
