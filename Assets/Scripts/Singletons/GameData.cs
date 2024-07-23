@@ -34,7 +34,6 @@ namespace Raccoon.Singletons
         public List<HexCell> Cells { get; private set; }
         private int Height { get; set; }
         private int Width { get; set; }
-        public LandMassData LandMassData { get; private set; }
         public CardUI CardUIPrefab { get; private set; }
         public List<Vector2Int> NeighbourVec { get; private set; }
         public CameraController CameraController { get; private set; }
@@ -71,7 +70,6 @@ namespace Raccoon.Singletons
             BuildingDataManager = new BuildingDataManager();
             ItemDataManager = new ItemDataManager();
             GameProcessManager = new GameProcessManager();
-            LandMassData.Init();
             ItemDataManager.Init();
             GameProcessManager.Init();
             InitItemNums();
@@ -109,7 +107,6 @@ namespace Raccoon.Singletons
             BuildingIconPrefab = Resources.Load<ItemIcon>("Prefab/BuildingIcon");
             HexCellAreaPrefab = Resources.Load<HexCellArea>("Prefab/HexCellArea");
             CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
-            LandMassData = Resources.Load<LandMassData>("Data/LandMassData");
             CardUIPrefab = Resources.Load<CardUI>("Prefab/CardUIPrefab");
             TipUIPrefab = Resources.Load<TipUI>("Prefab/TipUI");
             AddCoinsPrefab = Resources.Load<AddCoinsUI>("Prefab/AddCoinsUI");

@@ -45,7 +45,6 @@ namespace Raccoon.Core
     public class CardData
     {
         public ItemData ItemData;
-        public LandMass LandMass;
         public GameObject PlaceablePrefab;
         public int ItemID => ItemData.ItemID;
         public ItemType ItemType => ItemData.ItemType;
@@ -230,13 +229,6 @@ namespace Raccoon.Core
                     ItemData = ItemDataDict[itemId],
                     PlaceablePrefab = GetItemPrefab(itemId),
                 });
-                switch (CardDataDict[itemId].ItemType)
-                {
-                    case ItemType.Land:
-                    case ItemType.Building:
-                        CardDataDict[itemId].LandMass = GameData.Instance.LandMassData.GetLandData(itemId);
-                        break;
-                }
             }
         }
 
