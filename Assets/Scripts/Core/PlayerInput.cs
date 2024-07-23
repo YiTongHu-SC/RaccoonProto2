@@ -121,24 +121,34 @@ namespace Raccoon.Core
             // 更新鼠标状态
             if (cellHold.IsHolding)
             {
-                // 非空地块
-                switch (cellHold.CurrentPlaceable.ItemType)
+                switch (GameData.Instance.CurrentPlace)
                 {
                     case ItemType.Crop:
-                        if (cellHold.CurrentPlaceable.IsDead)
+                    case ItemType.None:
+                        // 非空地块
+                        switch (cellHold.CurrentPlaceable.ItemType)
                         {
-                            GameCursor.SetStatus(PointerStatus.Pointer);
-                        }
-                        else
-                        {
-                            if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
-                            {
-                                GameCursor.SetStatus(PointerStatus.Harvest);
-                            }
-                            else
-                            {
-                                GameCursor.SetStatus(PointerStatus.Grow);
-                            }
+                            case ItemType.Crop:
+                                if (cellHold.CurrentPlaceable.IsDead)
+                                {
+                                    GameCursor.SetStatus(PointerStatus.Pointer);
+                                }
+                                else
+                                {
+                                    if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
+                                    {
+                                        GameCursor.SetStatus(PointerStatus.Harvest);
+                                    }
+                                    else
+                                    {
+                                        GameCursor.SetStatus(PointerStatus.Grow);
+                                    }
+                                }
+
+                                break;
+                            default:
+                                GameCursor.SetStatus(PointerStatus.Pointer);
+                                break;
                         }
 
                         break;
