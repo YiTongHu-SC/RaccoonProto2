@@ -15,8 +15,9 @@ namespace UI
         [SerializeField] private TextMeshProUGUI Title;
         private CardLockUI _cardLockUI;
         private CoinsCostUI _cost;
+        private CardComponent _cardComponent;
         public bool IsAlive { get; private set; }
-        private ItemData ItemData => CardData.ItemData;
+        public ItemData ItemData => CardData.ItemData;
         public int ItemID => ItemData.ItemID;
         public CardData CardData { get; private set; }
         private bool EnableCost { get; set; }
@@ -26,6 +27,13 @@ namespace UI
         {
             _cost = GetComponentInChildren<CoinsCostUI>();
             _cardLockUI = GetComponentInChildren<CardLockUI>();
+            _cardComponent = GetComponent<CardComponent>();
+        }
+
+        private void Start()
+        {
+            _cardComponent.SetOwner(this);
+            IsLockedInShop = false;
         }
 
         public void SetItem(int itemId)
@@ -37,29 +45,16 @@ namespace UI
             _cost.SetCoins(ItemData.Value);
         }
 
-        public void OnChooseItem()
-        {
-            if (GameData.Instance.TryCostCoins(ItemData.Value))
-            {
-                GameData.Instance.GameUI.SetPlaceItem(CardData);
-                GameEvent.Instance.ChooseCardEvent.RaiseEvent();
-                KillSelf();
-            }
-            else
-            {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
-            }
-        }
-
         public void OnSpawn()
         {
             IsAlive = true;
-            IsLockedInShop = false;
         }
 
         public void OnDespawn()
         {
             IsAlive = false;
+            IsLockedInShop = false;
+            _cardLockUI.SetStatus(IsLockedInShop);
         }
 
         public void KillSelf()
