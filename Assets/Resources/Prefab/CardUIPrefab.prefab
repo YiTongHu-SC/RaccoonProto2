@@ -141,7 +141,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 521943812, guid: 582d63742daaffb4a85dbb2979f80c6e, type: 3}
+  m_Sprite: {fileID: 686243674, guid: 582d63742daaffb4a85dbb2979f80c6e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2024,7 +2024,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b5b931955dd4c12a52f141a25b9895a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ButtonImage: {fileID: 1941699602084236216}
   LockText: {fileID: 3995959040977748153}
+  LockedColor: {r: 1, g: 1, b: 1, a: 1}
+  UnLockedColor: {r: 0.53071487, g: 1, b: 0.2783019, a: 1}
+  LockIcon: {fileID: 1130734305546907468}
 --- !u!1 &7517930250191118443
 GameObject:
   m_ObjectHideFlags: 0
@@ -2267,8 +2271,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 8.47998, y: 0}
-  m_SizeDelta: {x: -16.960037, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4920641721136002315
 CanvasRenderer:
