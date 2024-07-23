@@ -35,6 +35,7 @@ namespace Raccoon.Singletons
         private int Height { get; set; }
         private int Width { get; set; }
         public CardUI CardUIPrefab { get; private set; }
+        public CardUI CardPackPrefab { get; private set; }
         public List<Vector2Int> NeighbourVec { get; private set; }
         public CameraController CameraController { get; private set; }
         public TipUI TipUIPrefab { get; private set; }
@@ -108,6 +109,7 @@ namespace Raccoon.Singletons
             HexCellAreaPrefab = Resources.Load<HexCellArea>("Prefab/HexCellArea");
             CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
             CardUIPrefab = Resources.Load<CardUI>("Prefab/CardUIPrefab");
+            CardPackPrefab = Resources.Load<CardUI>("Prefab/CardPackPrefab");
             TipUIPrefab = Resources.Load<TipUI>("Prefab/TipUI");
             AddCoinsPrefab = Resources.Load<AddCoinsUI>("Prefab/AddCoinsUI");
             CellPermitShowPrefab = Resources.Load<CellPermitShow>("Prefab/CellPermitShowPrefab");

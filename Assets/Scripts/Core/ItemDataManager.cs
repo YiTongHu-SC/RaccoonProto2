@@ -13,7 +13,8 @@ namespace Raccoon.Core
         Land,
         Building,
         Crop,
-        Food
+        Food,
+        CardPack
     }
 
     [Serializable]
@@ -61,6 +62,7 @@ namespace Raccoon.Core
         public Dictionary<int, float> BuildingWeights { get; private set; } = new();
         public Dictionary<int, float> ResWeights { get; private set; } = new();
         public Dictionary<int, float> LandWeights { get; private set; } = new();
+        public List<int> CardPackIDs { get; private set; } = new();
         public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
         public List<int> CropIDs { get; private set; } = new();
@@ -69,6 +71,30 @@ namespace Raccoon.Core
         public void Init()
         {
             float totalWeight = 0;
+            // 加载卡包数据
+            var cardPackTable = Resources.Load<TextAsset>("Data/ItemData_CardPack");
+            var cardPackDataList = CSVSerializer.Deserialize<ItemData>(cardPackTable.text);
+            foreach (var readItemData in cardPackDataList)
+            {
+                var itemData = new ItemData()
+                {
+                    ItemID = readItemData.ItemID,
+                    ItemType = ItemType.CardPack,
+                    Name = readItemData.Name,
+                    SpritePath = readItemData.SpritePath,
+                    GameObjectPath = readItemData.GameObjectPath,
+                    Description = readItemData.Description,
+                    Weight = readItemData.Weight,
+                    Value = readItemData.Value
+                };
+                ItemDataDict.Add(itemData.ItemID, itemData);
+                CardPackIDs.Add(itemData.ItemID);
+                var sp = Resources.Load<Sprite>(itemData.SpritePath);
+                ItemSpriteDict.Add(itemData.ItemID, sp);
+                var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
+                ItemPrefabs.Add(itemData.ItemID, itemGo);
+            }
+
             // 加载地块表
             var landTable = Resources.Load<TextAsset>("Data/ItemData_Land");
             var landDataList = CSVSerializer.Deserialize<ItemData>(landTable.text);
@@ -222,6 +248,7 @@ namespace Raccoon.Core
                 CropDataDict.Add(cropData.CropItemID, cropData);
             }
 
+            // 卡牌数据
             foreach (var itemId in ItemDataDict.Keys)
             {
                 CardDataDict.Add(itemId, new CardData()
