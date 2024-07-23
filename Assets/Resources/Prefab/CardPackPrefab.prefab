@@ -618,9 +618,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8230093408216613656}
-        m_TargetAssemblyTypeName: UI.CardUI, Assembly-CSharp
-        m_MethodName: OnChooseItem
+      - m_Target: {fileID: 7778360502389589073}
+        m_TargetAssemblyTypeName: Raccoon.Core.CardPack, Assembly-CSharp
+        m_MethodName: OnPurchase
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2115,6 +2115,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5440061827633802014}
   - component: {fileID: 8230093408216613656}
+  - component: {fileID: 7778360502389589073}
   m_Layer: 5
   m_Name: CardPackPrefab
   m_TagString: Untagged
@@ -2161,6 +2162,20 @@ MonoBehaviour:
   Icon: {fileID: 3120668546153701418}
   Content: {fileID: 7314586308742334539}
   Title: {fileID: 5384239557459276484}
+  CardLockUI: {fileID: 7494857394565002537}
+  HasCardLock: 0
+--- !u!114 &7778360502389589073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8281353621464635336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c30543ee00a4c9cb457c4e425418810, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8649395776074333594
 GameObject:
   m_ObjectHideFlags: 0

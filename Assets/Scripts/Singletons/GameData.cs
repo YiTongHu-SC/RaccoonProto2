@@ -349,6 +349,14 @@ namespace Raccoon.Singletons
             return card;
         }
 
+        public CardUI SpawnCardPack(int cardID, Transform parent, bool hasCost = false)
+        {
+            var card = LeanPool.Spawn(CardPackPrefab, parent, false);
+            card.SetItem(cardID);
+            card.SetCostEnable(hasCost);
+            return card;
+        }
+
         public void RegisterShop(Shop shop)
         {
             GameShop = shop;

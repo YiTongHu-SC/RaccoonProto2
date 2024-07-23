@@ -12,20 +12,64 @@ namespace UI
     {
         public Transform Socket;
         public CardUI Card;
-        public bool IsLocked => _isActive && Card.IsLockedInShop;
-        private bool _isActive = false;
+        public bool IsLocked => IsActive && Card.IsLockedInShop;
+        public bool IsActive { get; private set; }
 
         public void SetCard(CardUI card)
         {
             Card = card;
-            _isActive = true;
+            IsActive = true;
         }
 
         public void Reset()
         {
             if (IsLocked) return;
             Card?.KillSelf();
-            _isActive = false;
+            IsActive = false;
+        }
+    }
+
+    public class ShopCardPackPool
+    {
+        public List<Transform> CardSockets = new();
+        private readonly List<ShopCard> _shopCards = new();
+        private readonly List<int> _currentCardIDs = new();
+        public int CardNum { get; private set; }
+
+        public void Init()
+        {
+            foreach (var socket in CardSockets)
+            {
+                _shopCards.Add(new ShopCard()
+                {
+                    Socket = socket
+                });
+            }
+
+            CardNum = CardSockets.Count;
+        }
+
+        private void ResetPool()
+        {
+            foreach (var shopCard in _shopCards)
+            {
+                shopCard.Reset();
+            }
+
+            _currentCardIDs.Clear();
+        }
+
+        public void RefreshCards()
+        {
+            // TODO: 刷新卡包
+            foreach (var shopCard in _shopCards)
+            {
+                if (shopCard.IsActive) continue;
+                int cardID = 500000;
+                var card = GameData.Instance.SpawnCardPack(cardID, shopCard.Socket, true);
+                shopCard.SetCard(card);
+                _currentCardIDs.Add(cardID);
+            }
         }
     }
 
@@ -94,6 +138,7 @@ namespace UI
         [SerializeField] private CardPoolData CardPoolDataCommon;
         private ShopCardPool _cardPoolRare;
         private ShopCardPool _cardPoolCommon;
+        private ShopCardPackPool _cardPackPool;
         private bool IsOpen { get; set; }
 
         private void Awake()
@@ -101,6 +146,7 @@ namespace UI
             GameData.Instance.RegisterShop(this);
             _cardPoolRare = new ShopCardPool();
             _cardPoolCommon = new ShopCardPool();
+            _cardPackPool = new ShopCardPackPool();
         }
 
         private void Start()
@@ -115,14 +161,17 @@ namespace UI
         {
             _cardPoolRare.CardPoolData = CardPoolDataRare;
             _cardPoolCommon.CardPoolData = CardPoolDataCommon;
-            _cardPoolRare.CardSockets.Add(CardSockets[0]);
-            for (int i = 1; i < CardSockets.Count; i++)
+            // socket
+            _cardPackPool.CardSockets.Add(CardSockets[0]);
+            _cardPoolRare.CardSockets.Add(CardSockets[1]);
+            for (int i = 2; i < CardSockets.Count; i++)
             {
                 _cardPoolCommon.CardSockets.Add(CardSockets[i]);
             }
 
             _cardPoolRare.Init();
             _cardPoolCommon.Init();
+            _cardPackPool.Init();
         }
 
         private void OpenShop()
@@ -204,6 +253,7 @@ namespace UI
         {
             _cardPoolRare.RefreshCards();
             _cardPoolCommon.RefreshCards();
+            _cardPackPool.RefreshCards();
         }
 
         private void Update()

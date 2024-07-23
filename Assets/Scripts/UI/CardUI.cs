@@ -13,7 +13,8 @@ namespace UI
         [SerializeField] private Image Icon;
         [SerializeField] private TextMeshProUGUI Content;
         [SerializeField] private TextMeshProUGUI Title;
-        private CardLockUI _cardLockUI;
+        [SerializeField] private CardLockUI CardLockUI;
+        [SerializeField] private bool HasCardLock;
         private CoinsCostUI _cost;
         private CardComponent _cardComponent;
         public bool IsAlive { get; private set; }
@@ -26,7 +27,6 @@ namespace UI
         private void Awake()
         {
             _cost = GetComponentInChildren<CoinsCostUI>();
-            _cardLockUI = GetComponentInChildren<CardLockUI>();
             _cardComponent = GetComponent<CardComponent>();
         }
 
@@ -34,6 +34,7 @@ namespace UI
         {
             _cardComponent.SetOwner(this);
             IsLockedInShop = false;
+            CardLockUI.gameObject.SetActive(HasCardLock);
         }
 
         public void SetItem(int itemId)
@@ -54,7 +55,7 @@ namespace UI
         {
             IsAlive = false;
             IsLockedInShop = false;
-            _cardLockUI.SetStatus(IsLockedInShop);
+            CardLockUI.SetStatus(IsLockedInShop);
         }
 
         public void KillSelf()
@@ -79,7 +80,7 @@ namespace UI
         public void LockCard()
         {
             IsLockedInShop = !IsLockedInShop;
-            _cardLockUI.SetStatus(IsLockedInShop);
+            CardLockUI.SetStatus(IsLockedInShop);
         }
     }
 }
