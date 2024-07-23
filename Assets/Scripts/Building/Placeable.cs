@@ -41,6 +41,7 @@ namespace Raccoon.Core
         public CellHold CellHold { get; private set; }
         public ItemData ItemData { get; private set; }
         public ItemType ItemType => ItemData.ItemType;
+        public Pawn CurrentWorker;
 
         protected Animator PawnAnimator { get; private set; }
 
@@ -56,6 +57,7 @@ namespace Raccoon.Core
         {
             base.Start();
             InputMode = InputMode.None;
+            CurrentWorker = null;
         }
 
         public virtual void SetItemData(int itemId)
@@ -121,6 +123,7 @@ namespace Raccoon.Core
         protected virtual void WorkDone()
         {
             SetWorkState(WorkState.Done);
+            SetWorker(null);
         }
 
         public void SetWorkState(WorkState w)
@@ -155,6 +158,11 @@ namespace Raccoon.Core
         {
             WorkLoad = workLoad;
             RealWorkLoad = WorkLoad * RaccoonMath.IntRate;
+        }
+
+        public void SetWorker(Pawn pawn)
+        {
+            CurrentWorker = pawn;
         }
     }
 }

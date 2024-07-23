@@ -137,8 +137,10 @@ namespace Raccoon.Ability
                 case FindType.FindWork:
                     if (GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork))
                     {
-                        if (findWork.WorkState != WorkState.Done)
+                        if (findWork.WorkState != WorkState.Done &&
+                            (!findWork.CurrentWorker || findWork.CurrentWorker == _owner))
                         {
+                            findWork.SetWorker(_owner);
                             return true;
                         }
                     }
