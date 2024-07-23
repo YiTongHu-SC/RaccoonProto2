@@ -92,7 +92,13 @@ namespace UI
             switch (ItemType)
             {
                 case ItemType.Land:
+                    GameData.Instance.GameUI.SetPlaceItem(CardData);
+                    GameEvent.Instance.ChooseCardEvent.RaiseEvent();
+                    break;
                 case ItemType.Building:
+                    GameData.Instance.GameUI.SetPlaceItem(CardData);
+                    GameEvent.Instance.ChooseCardEvent.RaiseEvent();
+                    break;
                 case ItemType.Crop:
                     GameUI.SetPlaceItem(this.CardData, PlaceMode.Multi, Value);
                     Owner.CloseSlotHighlight();
