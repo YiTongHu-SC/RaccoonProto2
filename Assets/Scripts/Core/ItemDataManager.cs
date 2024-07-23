@@ -71,7 +71,7 @@ namespace Raccoon.Core
         {
             float totalWeight = 0;
             // 加载地块表
-            var landTable = Resources.Load<TextAsset>("Data/GameLand");
+            var landTable = Resources.Load<TextAsset>("Data/ItemData_Land");
             var landDataList = CSVSerializer.Deserialize<ItemData>(landTable.text);
             foreach (var readItemData in landDataList)
             {
@@ -111,7 +111,7 @@ namespace Raccoon.Core
 
             // 加载建筑表
             // 加载建筑表,道具对应sprite
-            var itemTableData = Resources.Load<TextAsset>("Data/GameBuilding");
+            var itemTableData = Resources.Load<TextAsset>("Data/ItemData_Building");
             var itemDataList = CSVSerializer.Deserialize<ItemData>(itemTableData.text);
             foreach (var readItemData in itemDataList)
             {
@@ -152,7 +152,7 @@ namespace Raccoon.Core
 
             // 加载作物表
             // 加载作物表
-            var resTableData = Resources.Load<TextAsset>("Data/GameCrop");
+            var resTableData = Resources.Load<TextAsset>("Data/ItemData_Crop");
             var resDataList = CSVSerializer.Deserialize<ItemData>(resTableData.text);
             foreach (var readItemData in resDataList)
             {
@@ -190,7 +190,7 @@ namespace Raccoon.Core
             }
 
             // 加载食物表
-            var foodTableData = Resources.Load<TextAsset>("Data/Food");
+            var foodTableData = Resources.Load<TextAsset>("Data/ItemData_Food");
             var foodDataList = CSVSerializer.Deserialize<ItemData>(foodTableData.text);
             foreach (var readItemData in foodDataList)
             {
@@ -216,7 +216,7 @@ namespace Raccoon.Core
             FoodIDs.Sort();
 
             // 加载作物配置
-            var cropTable = Resources.Load<TextAsset>("Data/CropFood");
+            var cropTable = Resources.Load<TextAsset>("Data/CropFoodData");
             var cropDataList = CSVSerializer.Deserialize<CropData>(cropTable.text);
             foreach (var cropData in cropDataList)
             {
