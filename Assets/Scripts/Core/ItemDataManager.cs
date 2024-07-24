@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using Raccoon.Singletons;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -26,7 +24,6 @@ namespace Raccoon.Core
         public string SpritePath;
         public string GameObjectPath;
         public string Description;
-        public float Weight;
         public int Value;
     }
 
@@ -60,8 +57,6 @@ namespace Raccoon.Core
         public Dictionary<int, GameObject> ItemPrefabs { get; private set; } = new();
         public Dictionary<int, GameObject> BuildingShowPrefabs { get; private set; } = new();
         public Dictionary<int, float> BuildingWeights { get; private set; } = new();
-        public Dictionary<int, float> ResWeights { get; private set; } = new();
-        public Dictionary<int, float> LandWeights { get; private set; } = new();
         public List<int> CardPackIDs { get; private set; } = new();
         public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
@@ -84,7 +79,6 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
-                    Weight = readItemData.Weight,
                     Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
@@ -108,7 +102,6 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
-                    Weight = readItemData.Weight,
                     Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
@@ -120,19 +113,6 @@ namespace Raccoon.Core
             }
 
             LandIDs.Sort();
-
-            // 权重计算
-            totalWeight = 0;
-            foreach (var itemId in LandIDs)
-            {
-                totalWeight += ItemDataDict[itemId].Weight;
-                LandWeights.Add(itemId, totalWeight);
-            }
-
-            foreach (var itemId in LandIDs)
-            {
-                LandWeights[itemId] /= totalWeight;
-            }
 
             // 加载建筑表
             // 加载建筑表,道具对应sprite
@@ -148,7 +128,6 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
-                    Weight = readItemData.Weight,
                     Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
@@ -166,7 +145,7 @@ namespace Raccoon.Core
             totalWeight = 0;
             foreach (var itemId in BuildingIDs)
             {
-                totalWeight += ItemDataDict[itemId].Weight;
+                totalWeight += 1;
                 BuildingWeights.Add(itemId, totalWeight);
             }
 
@@ -189,7 +168,6 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
-                    Weight = readItemData.Weight,
                     Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
@@ -201,18 +179,6 @@ namespace Raccoon.Core
             }
 
             CropIDs.Sort();
-            // 权重计算
-            totalWeight = 0;
-            foreach (var itemId in CropIDs)
-            {
-                totalWeight += ItemDataDict[itemId].Weight;
-                ResWeights.Add(itemId, totalWeight);
-            }
-
-            foreach (var itemId in CropIDs)
-            {
-                ResWeights[itemId] /= totalWeight;
-            }
 
             // 加载食物表
             var foodTableData = Resources.Load<TextAsset>("Data/ItemData_Food");
@@ -227,7 +193,6 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
-                    Weight = readItemData.Weight,
                     Value = readItemData.Value,
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);

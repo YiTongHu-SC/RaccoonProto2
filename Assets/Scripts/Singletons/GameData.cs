@@ -171,40 +171,6 @@ namespace Raccoon.Singletons
             AddItem(ItemDataManager.BuildingIDs[-1], 1);
         }
 
-        public void GetRandomCrop()
-        {
-            var r = Random.value;
-            foreach (var itemId in ItemDataManager.CropIDs)
-            {
-                if (r < ItemDataManager.ResWeights[itemId])
-                {
-                    Debug.Log($"GetRandomItem: {itemId}");
-                    AddItem(itemId, 1);
-                    return;
-                }
-            }
-
-            Debug.Log($"GetRandomItem: {ItemDataManager.CropIDs[-1]}");
-            AddItem(ItemDataManager.CropIDs[-1], 1);
-        }
-
-        public void GetRandomLand()
-        {
-            var r = Random.value;
-            foreach (var itemId in ItemDataManager.LandIDs)
-            {
-                if (r < ItemDataManager.LandWeights[itemId])
-                {
-                    Debug.Log($"GetRandomItem: {itemId}");
-                    AddItem(itemId, 1);
-                    return;
-                }
-            }
-
-            Debug.Log($"GetRandomItem: {ItemDataManager.LandIDs[-1]}");
-            AddItem(ItemDataManager.LandIDs[-1], 1);
-        }
-
         public ItemIcon SpawnItemIcon(ItemType itemType)
         {
             switch (itemType)
