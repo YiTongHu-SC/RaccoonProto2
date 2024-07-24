@@ -5,6 +5,13 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
+    public enum ItemQuality
+    {
+        Common,
+        UnCommon,
+        Rare
+    }
+
     public enum ItemType
     {
         None,
@@ -24,6 +31,7 @@ namespace Raccoon.Core
         public string SpritePath;
         public string GameObjectPath;
         public string Description;
+        public ItemQuality Quality;
         public int Value;
     }
 
@@ -56,7 +64,6 @@ namespace Raccoon.Core
         public Dictionary<int, Sprite> ItemSpriteDict { get; private set; } = new();
         public Dictionary<int, GameObject> ItemPrefabs { get; private set; } = new();
         public Dictionary<int, GameObject> BuildingShowPrefabs { get; private set; } = new();
-        public Dictionary<int, float> BuildingWeights { get; private set; } = new();
         public List<int> CardPackIDs { get; private set; } = new();
         public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
@@ -65,7 +72,6 @@ namespace Raccoon.Core
 
         public void Init()
         {
-            float totalWeight = 0;
             // 加载卡包数据
             var cardPackTable = Resources.Load<TextAsset>("Data/ItemData_CardPack");
             var cardPackDataList = CSVSerializer.Deserialize<ItemData>(cardPackTable.text);
@@ -79,6 +85,7 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
+                    Quality = readItemData.Quality,
                     Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
@@ -128,6 +135,7 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
+                    Quality = readItemData.Quality,
                     Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
@@ -141,20 +149,7 @@ namespace Raccoon.Core
             }
 
             BuildingIDs.Sort();
-            // 权重计算
-            totalWeight = 0;
-            foreach (var itemId in BuildingIDs)
-            {
-                totalWeight += 1;
-                BuildingWeights.Add(itemId, totalWeight);
-            }
 
-            foreach (var itemId in BuildingIDs)
-            {
-                BuildingWeights[itemId] /= totalWeight;
-            }
-
-            // 加载作物表
             // 加载作物表
             var resTableData = Resources.Load<TextAsset>("Data/ItemData_Crop");
             var resDataList = CSVSerializer.Deserialize<ItemData>(resTableData.text);
@@ -252,20 +247,6 @@ namespace Raccoon.Core
         public CardData GetCardData(int itemId)
         {
             return CardDataDict[itemId];
-        }
-
-        public int GetRandomBuilding()
-        {
-            float rnd = Random.value;
-            foreach (var weight in BuildingWeights)
-            {
-                if (weight.Value > rnd)
-                {
-                    return weight.Key;
-                }
-            }
-
-            return BuildingIDs[0];
         }
     }
 }

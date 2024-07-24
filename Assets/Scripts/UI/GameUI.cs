@@ -43,7 +43,6 @@ namespace UI
     {
         [SerializeField] private GameObject SettlePanel;
         private Animator ItemSlotAnimator { get; set; }
-        private RandomCardUI _randomCardUI;
         private bool IsPlaceActive { get; set; }
         private List<ItemControllerUI> _itemControllerUis;
         private BuildingShow _buildingShow;
@@ -54,7 +53,6 @@ namespace UI
         private void Awake()
         {
             ItemSlotAnimator = GetComponent<Animator>();
-            _randomCardUI = GetComponentInChildren<RandomCardUI>();
             _itemControllerUis = new List<ItemControllerUI>();
         }
 

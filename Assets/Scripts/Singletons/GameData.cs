@@ -12,6 +12,9 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
+        [SerializeField] private CardPoolData CardPoolDataCommon;
+        [SerializeField] private CardPoolData CardPoolDataRare;
+
         private Character HeroPrefab { get; set; }
         private Crop CropPrefab { get; set; }
         public Placeable PlaceablePrefab { get; private set; }
@@ -47,6 +50,8 @@ namespace Raccoon.Singletons
         public Shop GameShop { get; private set; }
         public TaskManager TaskManager { get; private set; }
         public GameProcessManager GameProcessManager { get; private set; }
+        public RandomCardPool RandomCardPoolCommon { get; private set; }
+        public RandomCardPool RandomCardPoolRare { get; private set; }
 
         public GameData(int width)
         {
@@ -77,6 +82,10 @@ namespace Raccoon.Singletons
             Coins = GameConfig.Instance.InitCoins;
             Exp = GameConfig.Instance.InitExp;
             CurrentPlace = ItemType.None;
+            RandomCardPoolCommon = new RandomCardPool(CardPoolDataCommon);
+            RandomCardPoolRare = new RandomCardPool(CardPoolDataRare);
+            RandomCardPoolCommon.Init();
+            RandomCardPoolRare.Init();
         }
 
         private void InitItemNums()
@@ -152,23 +161,6 @@ namespace Raccoon.Singletons
         {
             var work = LeanPool.Spawn(placeableGo, WorldSocket);
             return work;
-        }
-
-        public void GetRandomBuilding()
-        {
-            var r = Random.value;
-            foreach (var itemId in ItemDataManager.BuildingIDs)
-            {
-                if (r < ItemDataManager.BuildingWeights[itemId])
-                {
-                    Debug.Log($"GetRandomItem: {itemId}");
-                    AddItem(itemId, 1);
-                    return;
-                }
-            }
-
-            Debug.Log($"GetRandomItem: {ItemDataManager.BuildingIDs[-1]}");
-            AddItem(ItemDataManager.BuildingIDs[-1], 1);
         }
 
         public ItemIcon SpawnItemIcon(ItemType itemType)

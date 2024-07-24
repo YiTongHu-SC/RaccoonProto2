@@ -1,6 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using Raccoon;
+﻿using System.Collections.Generic;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -78,8 +77,12 @@ namespace UI
         public List<Transform> CardSockets = new();
         private readonly List<int> _currentCardIDs = new();
         private readonly List<ShopCard> _shopCards = new();
-        public int CardNum { get; private set; }
-        public CardPoolData CardPoolData;
+        private readonly RandomCardPool _randomCardPool;
+
+        public ShopCardPool(RandomCardPool randomCardPool)
+        {
+            _randomCardPool = randomCardPool;
+        }
 
         public void Init()
         {
@@ -90,8 +93,6 @@ namespace UI
                     Socket = socket
                 });
             }
-
-            CardNum = CardSockets.Count;
         }
 
         private void ResetPool()
@@ -113,7 +114,7 @@ namespace UI
                 var isFindCard = false;
                 while (!isFindCard)
                 {
-                    int cardID = GameData.Instance.ItemDataManager.GetRandomBuilding();
+                    int cardID = _randomCardPool.GetRandomCard(out var itemType);
                     if (!_currentCardIDs.Contains(cardID))
                     {
                         var card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, true);
@@ -134,8 +135,6 @@ namespace UI
         [SerializeField] private GameObject ShopMask;
         [SerializeField] private Button RefreshButton;
         [SerializeField] private TextMeshProUGUI RefreshText;
-        [SerializeField] private CardPoolData CardPoolDataRare;
-        [SerializeField] private CardPoolData CardPoolDataCommon;
         private ShopCardPool _cardPoolRare;
         private ShopCardPool _cardPoolCommon;
         private ShopCardPackPool _cardPackPool;
@@ -144,9 +143,6 @@ namespace UI
         private void Awake()
         {
             GameData.Instance.RegisterShop(this);
-            _cardPoolRare = new ShopCardPool();
-            _cardPoolCommon = new ShopCardPool();
-            _cardPackPool = new ShopCardPackPool();
         }
 
         private void Start()
@@ -159,8 +155,9 @@ namespace UI
 
         private void Init()
         {
-            _cardPoolRare.CardPoolData = CardPoolDataRare;
-            _cardPoolCommon.CardPoolData = CardPoolDataCommon;
+            _cardPoolRare = new ShopCardPool(GameData.Instance.RandomCardPoolRare);
+            _cardPoolCommon = new ShopCardPool(GameData.Instance.RandomCardPoolCommon);
+            _cardPackPool = new ShopCardPackPool();
             // socket
             _cardPackPool.CardSockets.Add(CardSockets[0]);
             _cardPoolRare.CardSockets.Add(CardSockets[1]);
