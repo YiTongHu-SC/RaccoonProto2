@@ -67,6 +67,9 @@ namespace Raccoon.Core
         public List<int> CardPackIDs { get; private set; } = new();
         public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
+        public List<int> CommonBuildingIDs { get; private set; } = new();
+        public List<int> UnCommonBuildingIDs { get; private set; } = new();
+        public List<int> RareBuildingIDs { get; private set; } = new();
         public List<int> CropIDs { get; private set; } = new();
         public List<int> FoodIDs { get; private set; } = new();
 
@@ -140,6 +143,19 @@ namespace Raccoon.Core
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 BuildingIDs.Add(itemData.ItemID);
+                switch (itemData.Quality)
+                {
+                    case ItemQuality.Common:
+                        CommonBuildingIDs.Add(itemData.ItemID);
+                        break;
+                    case ItemQuality.UnCommon:
+                        UnCommonBuildingIDs.Add(itemData.ItemID);
+                        break;
+                    case ItemQuality.Rare:
+                        RareBuildingIDs.Add(itemData.ItemID);
+                        break;
+                }
+
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
@@ -149,6 +165,9 @@ namespace Raccoon.Core
             }
 
             BuildingIDs.Sort();
+            CommonBuildingIDs.Sort();
+            UnCommonBuildingIDs.Sort();
+            RareBuildingIDs.Sort();
 
             // 加载作物表
             var resTableData = Resources.Load<TextAsset>("Data/ItemData_Crop");

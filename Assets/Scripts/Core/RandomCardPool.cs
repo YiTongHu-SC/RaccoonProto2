@@ -36,27 +36,32 @@ namespace Raccoon.Core
             UnCommonWeight = CardPoolData.CValUnCommon;
             RareWeight = CardPoolData.CValRare;
 
+            CValBuildingCommon = GameData.Instance.ItemDataManager.CommonBuildingIDs.Count;
+            CValBuildingUnCommon = GameData.Instance.ItemDataManager.UnCommonBuildingIDs.Count;
+            CValBuildingRareCommon = GameData.Instance.ItemDataManager.RareBuildingIDs.Count;
             // Building Weights
             foreach (var itemId in Buildings)
             {
-                BuildingWeights.Add(itemId, 1);
+                var cval = 0f;
                 switch (GameData.Instance.ItemDataManager.GetItemData(itemId).Quality)
                 {
                     case ItemQuality.Common:
-                        UnitBuildingWeightsCommon.Add(itemId, 0);
+                        cval = 1f / CValBuildingCommon;
+                        BuildingWeights.Add(itemId, cval);
+                        UnitBuildingWeightsCommon.Add(itemId, cval);
                         break;
                     case ItemQuality.UnCommon:
-                        UnitBuildingWeightsUnCommon.Add(itemId, 0);
+                        cval = 1f / CValBuildingUnCommon;
+                        BuildingWeights.Add(itemId, cval);
+                        UnitBuildingWeightsUnCommon.Add(itemId, cval);
                         break;
                     case ItemQuality.Rare:
-                        UnitBuildingWeightsRare.Add(itemId, 0);
+                        cval = 1f / CValBuildingRareCommon;
+                        BuildingWeights.Add(itemId, cval);
+                        UnitBuildingWeightsRare.Add(itemId, cval);
                         break;
                 }
             }
-
-            CValBuildingCommon = UnitBuildingWeightsCommon.Count;
-            CValBuildingUnCommon = UnitBuildingWeightsUnCommon.Count;
-            CValBuildingRareCommon = UnitBuildingWeightsRare.Count;
         }
 
         private void RefreshBuildingWeights()
@@ -67,7 +72,8 @@ namespace Raccoon.Core
                 itemId => GameData.Instance.ItemDataManager.GetItemData(itemId).Quality == ItemQuality.Common
                     ? BuildingWeights[itemId]
                     : 0);
-            foreach (var itemId in UnitBuildingWeightsCommon.Keys)
+            var commonBuildings = UnitBuildingWeightsCommon.Keys.ToList();
+            foreach (var itemId in commonBuildings)
             {
                 UnitBuildingWeightsCommon[itemId] = BuildingWeights[itemId] / totalWeight;
             }
@@ -76,7 +82,8 @@ namespace Raccoon.Core
                 itemId => GameData.Instance.ItemDataManager.GetItemData(itemId).Quality == ItemQuality.UnCommon
                     ? BuildingWeights[itemId]
                     : 0);
-            foreach (var itemId in UnitBuildingWeightsUnCommon.Keys)
+            var uncommonBuildings = UnitBuildingWeightsUnCommon.Keys.ToList();
+            foreach (var itemId in uncommonBuildings)
             {
                 UnitBuildingWeightsUnCommon[itemId] = BuildingWeights[itemId] / totalWeight;
             }
@@ -85,7 +92,8 @@ namespace Raccoon.Core
                 itemId => GameData.Instance.ItemDataManager.GetItemData(itemId).Quality == ItemQuality.Rare
                     ? BuildingWeights[itemId]
                     : 0);
-            foreach (var itemId in UnitBuildingWeightsRare.Keys)
+            var rareBuildings = UnitBuildingWeightsRare.Keys.ToList();
+            foreach (var itemId in rareBuildings)
             {
                 UnitBuildingWeightsRare[itemId] = BuildingWeights[itemId] / totalWeight;
             }
@@ -194,32 +202,30 @@ namespace Raccoon.Core
             return Buildings[0];
         }
 
-        public void UpdateWeights(int updateId, ItemQuality quality)
+        private void UpdateWeights(int updateId, ItemQuality quality)
         {
-            var cval = 0f;
+            var val = 0f;
             switch (quality)
             {
                 case ItemQuality.Common:
-                    cval = 1 / CValBuildingCommon;
+                    val = 1 / CValBuildingCommon;
                     break;
                 case ItemQuality.UnCommon:
-                    cval = 1 / CValBuildingUnCommon;
+                    val = 1 / CValBuildingUnCommon;
                     break;
                 case ItemQuality.Rare:
-                    cval = 1 / CValBuildingRareCommon;
+                    val = 1 / CValBuildingRareCommon;
                     break;
             }
 
-            foreach (var buildingId in BuildingWeights.Keys)
+            foreach (var buildingId in Buildings.Where(
+                         buildingId => buildingId != updateId &&
+                                       GameData.Instance.ItemDataManager.GetItemData(buildingId).Quality == quality))
             {
-                if (buildingId != updateId &&
-                    GameData.Instance.ItemDataManager.GetItemData(buildingId).Quality == quality)
-                {
-                    BuildingWeights[buildingId] += cval;
-                }
+                BuildingWeights[buildingId] += val;
             }
 
-            BuildingWeights[updateId] = cval;
+            BuildingWeights[updateId] = val;
         }
     }
 }
