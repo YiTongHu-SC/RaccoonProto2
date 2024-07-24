@@ -7,31 +7,39 @@ using UnityEngine.UI;
 
 namespace UI
 {
-    public class ShopCard
+    public class ShopSlot
     {
         public Transform Socket;
         public CardUI Card;
-        public bool IsLocked => IsActive && Card.IsLockedInShop;
-        public bool IsActive { get; private set; }
+        public bool IsLocked => Card && Card.IsAlive && Card.IsLockedInShop;
+        public bool HasCard { get; set; }
 
         public void SetCard(CardUI card)
         {
             Card = card;
-            IsActive = true;
+            HasCard = true;
+            Card.RegisterSlot(this);
         }
 
         public void Reset()
         {
-            if (IsLocked) return;
-            Card?.KillSelf();
-            IsActive = false;
+            if (HasCard && IsLocked) return;
+            if (HasCard)
+            {
+                Card.KillSelf();
+                Card = null;
+            }
+            else
+            {
+                Card = null;
+            }
         }
     }
 
     public class ShopCardPackPool
     {
         public List<Transform> CardSockets = new();
-        private readonly List<ShopCard> _shopCards = new();
+        private readonly List<ShopSlot> _shopCards = new();
         private readonly List<int> _currentCardIDs = new();
         public int CardNum { get; private set; }
 
@@ -39,7 +47,7 @@ namespace UI
         {
             foreach (var socket in CardSockets)
             {
-                _shopCards.Add(new ShopCard()
+                _shopCards.Add(new ShopSlot()
                 {
                     Socket = socket
                 });
@@ -60,10 +68,11 @@ namespace UI
 
         public void RefreshCards()
         {
+            return;
             // TODO: 刷新卡包
             foreach (var shopCard in _shopCards)
             {
-                if (shopCard.IsActive) continue;
+                if (shopCard.HasCard) continue;
                 int cardID = 500000;
                 var card = GameData.Instance.SpawnCardPack(cardID, shopCard.Socket, true);
                 shopCard.SetCard(card);
@@ -76,7 +85,7 @@ namespace UI
     {
         public List<Transform> CardSockets = new();
         private readonly List<int> _currentCardIDs = new();
-        private readonly List<ShopCard> _shopCards = new();
+        private readonly List<ShopSlot> _shopCards = new();
         private readonly RandomCardPool _randomCardPool;
 
         public ShopCardPool(RandomCardPool randomCardPool)
@@ -88,7 +97,7 @@ namespace UI
         {
             foreach (var socket in CardSockets)
             {
-                _shopCards.Add(new ShopCard()
+                _shopCards.Add(new ShopSlot()
                 {
                     Socket = socket
                 });
@@ -107,6 +116,7 @@ namespace UI
 
         public void RefreshCards()
         {
+            Debug.Log($"RefreshCards {this.GetHashCode()}");
             ResetPool();
             foreach (var shopCard in _shopCards)
             {

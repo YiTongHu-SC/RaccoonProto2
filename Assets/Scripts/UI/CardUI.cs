@@ -15,6 +15,7 @@ namespace UI
         [SerializeField] private TextMeshProUGUI Title;
         [SerializeField] private CardLockUI CardLockUI;
         [SerializeField] private bool HasCardLock;
+        private ShopSlot _shopSlot;
         private CoinsCostUI _cost;
         private CardComponent _cardComponent;
         public bool IsAlive { get; private set; }
@@ -37,6 +38,11 @@ namespace UI
             CardLockUI.gameObject.SetActive(HasCardLock);
         }
 
+        public void RegisterSlot(ShopSlot shopSlot)
+        {
+            _shopSlot = shopSlot;
+        }
+
         public void SetItem(int itemId)
         {
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
@@ -44,6 +50,7 @@ namespace UI
             Content.text = ItemData.Description;
             Title.text = ItemData.Name;
             _cost.SetCoins(ItemData.Value);
+            Debug.Log($"SpawnCard : {ItemID}");
         }
 
         public void OnSpawn()
@@ -53,9 +60,11 @@ namespace UI
 
         public void OnDespawn()
         {
+            Debug.Log($"DeSpawnCard : {ItemID}");
             IsAlive = false;
             IsLockedInShop = false;
             CardLockUI.SetStatus(IsLockedInShop);
+            _shopSlot.HasCard = false;
         }
 
         public void KillSelf()
