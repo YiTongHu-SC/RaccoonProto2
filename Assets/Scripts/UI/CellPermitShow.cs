@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
+using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -38,8 +39,20 @@ namespace UI
 
         private void Update()
         {
-            if (GameData.Instance.GameManager.GamePaused) return;
-            UpdatePos();
+            switch (GameData.Instance.CurrentPlace)
+            {
+                case ItemType.Land:
+                case ItemType.Building:
+                    UpdatePos();
+                    break;
+                default:
+                    if (!GameData.Instance.GameManager.GamePaused)
+                    {
+                        UpdatePos();
+                    }
+
+                    break;
+            }
         }
 
         public void KillSelf()
