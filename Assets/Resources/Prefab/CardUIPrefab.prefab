@@ -1675,6 +1675,7 @@ GameObject:
   m_Component:
   - component: {fileID: 139693950074740133}
   - component: {fileID: 1508375013533408051}
+  - component: {fileID: 4212672112907685028}
   m_Layer: 5
   m_Name: BG
   m_TagString: Untagged
@@ -1712,6 +1713,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5783962140413136645}
   m_CullTransparentMesh: 1
+--- !u!114 &4212672112907685028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5783962140413136645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b0ce708dd9a4075afd21d1783584a84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ModelCommon: {fileID: 5376601008019546008}
+  ModelUnCommon: {fileID: 3025332559378161442}
+  ModelRare: {fileID: 8649395776074333594}
+  ContentCommon: {fileID: 7314586308742334539}
+  ContentUnCommon: {fileID: 6112337135935891168}
+  ContentRare: {fileID: 1655660243027456919}
 --- !u!1 &6280339387493929269
 GameObject:
   m_ObjectHideFlags: 0
@@ -2160,10 +2179,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Icon: {fileID: 3120668546153701418}
-  Content: {fileID: 7314586308742334539}
   Title: {fileID: 5384239557459276484}
   CardLockUI: {fileID: 7494857394565002537}
   HasCardLock: 1
+  CardBgUI: {fileID: 4212672112907685028}
 --- !u!114 &698610738720897364
 MonoBehaviour:
   m_ObjectHideFlags: 0

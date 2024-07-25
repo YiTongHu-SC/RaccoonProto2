@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
@@ -11,10 +12,10 @@ namespace UI
     public class CardUI : MonoBehaviour, IPoolable
     {
         [SerializeField] private Image Icon;
-        [SerializeField] private TextMeshProUGUI Content;
         [SerializeField] private TextMeshProUGUI Title;
         [SerializeField] private CardLockUI CardLockUI;
         [SerializeField] private bool HasCardLock;
+        [SerializeField] private CardBgUI CardBgUI;
         private ShopSlot _shopSlot;
         private CoinsCostUI _cost;
         private CardComponent _cardComponent;
@@ -47,10 +48,10 @@ namespace UI
         {
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             Icon.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
-            Content.text = ItemData.Description;
             Title.text = ItemData.Name;
             _cost.SetCoins(ItemData.Value);
             Debug.Log($"SpawnCard : {ItemID}");
+            CardBgUI.SetCard(ItemData);
         }
 
         public void OnSpawn()
