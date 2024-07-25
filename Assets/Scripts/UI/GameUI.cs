@@ -165,6 +165,7 @@ namespace UI
                 {
                     case ItemType.Land:
                         cellHold.Cell.UnLockArea();
+                        GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
                         _current.PlaceStatus = PlaceStatus.Done;
                         break;
                     case ItemType.Building:
@@ -173,6 +174,7 @@ namespace UI
                         var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab);
                         building.SetItemData(_current.ItemData.ItemID);
                         cellHold.SetPlaceable(building);
+                        GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
                         _current.PlaceStatus = PlaceStatus.Done;
                         break;
                     case ItemType.Crop:

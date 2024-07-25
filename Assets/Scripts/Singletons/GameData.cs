@@ -6,6 +6,7 @@ using Raccoon.Core;
 using Raccoon.Grid;
 using UnityEngine;
 using UI;
+using Unity.Mathematics;
 
 namespace Raccoon.Singletons
 {
@@ -53,6 +54,7 @@ namespace Raccoon.Singletons
         public RandomCardPool RandomCardPoolCommon { get; private set; }
         public RandomCardPool RandomCardPoolRare { get; private set; }
         public GameCardRecord GameCardRecord { get; private set; }
+        public PlaceVFX FogVfxPrefab { get; private set; }
 
         public GameData(int width)
         {
@@ -125,6 +127,7 @@ namespace Raccoon.Singletons
             TipUIPrefab = Resources.Load<TipUI>("Prefab/TipUI");
             AddCoinsPrefab = Resources.Load<AddCoinsUI>("Prefab/AddCoinsUI");
             CellPermitShowPrefab = Resources.Load<CellPermitShow>("Prefab/CellPermitShowPrefab");
+            FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
         }
 
         public Character SpawnHeroAt(Transform socket)
@@ -326,6 +329,11 @@ namespace Raccoon.Singletons
         public void RegisterTaskManager(TaskManager task)
         {
             TaskManager = task;
+        }
+
+        public void SpawnVfx(Vector2 pos)
+        {
+            LeanPool.Spawn(FogVfxPrefab, pos, Quaternion.identity);
         }
     }
 }
