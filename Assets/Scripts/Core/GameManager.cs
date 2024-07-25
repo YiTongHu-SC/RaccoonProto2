@@ -205,6 +205,7 @@ namespace Raccoon.Core
             {
                 Context.DayTimer = 0;
                 Context.Date++;
+                GameEvent.Instance.DayStartEvent.RaiseEvent();
             }
 
             public override void Exit()

@@ -10,11 +10,28 @@ namespace UI
     {
         [SerializeField] private Image DayImage;
         [SerializeField] private TextMeshProUGUI DateText;
+        [SerializeField] private Animator Animator;
+        private static readonly int Start = Animator.StringToHash("Start");
 
         private void Update()
         {
             DayImage.fillAmount = GameData.Instance.GameManager.TimeProgress;
             DateText.text = $"第{GameData.Instance.GameManager.Date}天";
+        }
+
+        private void TriggerStart()
+        {
+            Animator.SetTrigger(Start);
+        }
+
+        private void OnEnable()
+        {
+            GameEvent.Instance.DayStartEvent.EventRaised += TriggerStart;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.DayStartEvent.EventRaised -= TriggerStart;
         }
     }
 }

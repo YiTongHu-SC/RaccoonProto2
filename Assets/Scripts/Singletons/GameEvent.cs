@@ -22,6 +22,7 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo ChooseCardEvent;
         public VoidEventChannelSo PlaceDoneEvent;
         public IntEventChannelSo ItemUnlockEvent;
+        public VoidEventChannelSo DayStartEvent;
 
         public override void Init()
         {
