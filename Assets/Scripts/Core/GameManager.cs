@@ -17,7 +17,7 @@ namespace Raccoon.Core
     public enum GameTransition
     {
         Start,
-        Pause,
+        Settle,
         Next
     }
 
@@ -26,11 +26,15 @@ namespace Raccoon.Core
         [SerializeField] private Transform WorldSocket;
         private SpawnSocket HeroSocket { get; set; }
         private InputManager InputManager { get; set; }
-
+        private GameState CurrentState => StateMachine.CurrentStateID;
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
-        private bool _workPermitted;
-        private float _workTimer;
+        private bool WorkPermitted { get; set; }
+        private float ClickTimer { get; set; }
         public bool GamePaused { get; private set; }
+        private float DayTimer { get; set; }
+        private float MaxDayTime { get; set; }
+        public float TimeProgress => Mathf.Clamp01(1 - DayTimer / MaxDayTime);
+        public int Date = 0;
 
         private void Awake()
         {
@@ -53,15 +57,18 @@ namespace Raccoon.Core
             var settle = new SettleState(GameState.Settle);
             idle.AddTransition(GameTransition.Start, GameState.Init);
             init.AddTransition(GameTransition.Start, GameState.Start);
-            start.AddTransition(GameTransition.Pause, GameState.Settle);
+            start.AddTransition(GameTransition.Settle, GameState.Settle);
             settle.AddTransition(GameTransition.Next, GameState.Start);
             StateMachine.AddState(idle);
             StateMachine.AddState(init);
             StateMachine.AddState(start);
             StateMachine.AddState(settle);
             StateMachine.SetCurrent(GameState.Idle);
-            _workTimer = 0;
-            _workPermitted = true;
+            ClickTimer = 0;
+            WorkPermitted = true;
+            DayTimer = 0;
+            MaxDayTime = GameConfig.Instance.DayDuration * 60;
+            Date = 0;
         }
 
         private void Update()
@@ -72,18 +79,25 @@ namespace Raccoon.Core
         private void FixedUpdate()
         {
             if (GamePaused) return;
-            switch (StateMachine.CurrentStateID)
+            switch (CurrentState)
             {
                 case GameState.Start:
                     GameData.Instance.FixedTick(Time.fixedDeltaTime);
-                    break;
-            }
 
-            _workTimer += Time.fixedDeltaTime;
-            if (_workTimer > GameConfig.Instance.ClickWorkInterval)
-            {
-                _workPermitted = true;
-                _workTimer = 0;
+                    ClickTimer += Time.fixedDeltaTime;
+                    if (ClickTimer > GameConfig.Instance.ClickWorkInterval)
+                    {
+                        WorkPermitted = true;
+                        ClickTimer = 0;
+                    }
+
+                    DayTimer += Time.fixedDeltaTime;
+                    if (DayTimer > MaxDayTime)
+                    {
+                        StateMachine.PerformTransition(GameTransition.Settle);
+                    }
+
+                    break;
             }
         }
 
@@ -97,7 +111,6 @@ namespace Raccoon.Core
             GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
             GameEvent.Instance.ClickCellEvent0.EventRaised += PlayerWork;
         }
-
 
         private void Continue()
         {
@@ -120,7 +133,6 @@ namespace Raccoon.Core
             {
                 GameData.Instance.InputManager = Context.InputManager;
                 GameData.Instance.WorldSocket = Context.WorldSocket;
-                // var hero = GameData.Instance.SpawnHeroAt(Context.HeroSocket.transform);
             }
 
             public override void Exit()
@@ -185,17 +197,14 @@ namespace Raccoon.Core
 
         private class StartState : FsmState<GameManager, GameState, GameTransition>
         {
-            private float _timer;
-            private float _timeThreshold;
-
             public StartState(GameState stateId) : base(stateId)
             {
             }
 
             public override void Enter()
             {
-                _timer = 0;
-                _timeThreshold = GameConfig.Instance.DayDuration * 60;
+                Context.DayTimer = 0;
+                Context.Date++;
             }
 
             public override void Exit()
@@ -204,7 +213,6 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
-                _timer += deltaTime;
                 // TODO: 切状态
                 // if (_timer > _timeThreshold)
                 // {
@@ -245,7 +253,7 @@ namespace Raccoon.Core
 
         private void PlayerWork(CellHold cellHold)
         {
-            if (!_workPermitted) return;
+            if (!WorkPermitted) return;
             // 显示当前Hex
             if (cellHold.IsHolding)
             {
@@ -256,6 +264,7 @@ namespace Raccoon.Core
                         switch (cellHold.CurrentPlaceable.ItemType)
                         {
                             case ItemType.Crop:
+                                WorkPermitted = false;
                                 var crop = (Crop)cellHold.CurrentPlaceable;
                                 if (crop.WorkState == WorkState.Idle)
                                 {
@@ -269,6 +278,7 @@ namespace Raccoon.Core
                                 GameData.Instance.ClosePlaceable();
                                 break;
                             case ItemType.Building:
+                                WorkPermitted = false;
                                 if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
                                 {
                                     cellHold.CurrentPlaceable.DoWork(GameConfig.Instance.ClickWorkForce *

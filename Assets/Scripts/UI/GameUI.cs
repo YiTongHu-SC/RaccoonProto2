@@ -41,7 +41,6 @@ namespace UI
 
     public class GameUI : MonoBehaviour
     {
-        [SerializeField] private GameObject SettlePanel;
         private Animator ItemSlotAnimator { get; set; }
         private bool IsPlaceActive { get; set; }
         private List<ItemControllerUI> _itemControllerUis;
@@ -63,14 +62,12 @@ namespace UI
                 CardData = new CardData(),
                 IsPermitted = false,
             };
-            SettlePanel.SetActive(false);
             IsPlaceActive = false;
             GameData.Instance.RegisterGameUI(this);
         }
 
         private void OnEnable()
         {
-            GameEvent.Instance.GameSettleEvent.EventRaised += Settle;
             GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised += UpdateCellStatus;
             GameEvent.Instance.ClickCellEvent0.EventRaised += PlaceCurrent;
@@ -79,22 +76,10 @@ namespace UI
 
         private void OnDisable()
         {
-            GameEvent.Instance.GameSettleEvent.EventRaised -= Settle;
             GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised -= UpdateCellStatus;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= PlaceCurrent;
             GameEvent.Instance.ClickCellEvent1.EventRaised -= TryClosePlaceable;
-        }
-
-        private void Settle()
-        {
-            SettlePanel.SetActive(true);
-        }
-
-        public void Continue()
-        {
-            SettlePanel.SetActive(false);
-            GameEvent.Instance.GameContinueEvent.RaiseEvent();
         }
 
         public void SetPlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)

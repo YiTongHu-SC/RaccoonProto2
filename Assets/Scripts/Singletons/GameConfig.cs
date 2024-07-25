@@ -42,6 +42,7 @@ namespace Raccoon.Singletons
         public int InitExp = 0;
         public List<int> InitUnlockCrops;
         public CardPriceData CardPriceData;
+        public List<string> Tips;
 
         public override void Init()
         {
