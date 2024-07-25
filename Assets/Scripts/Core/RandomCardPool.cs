@@ -176,9 +176,9 @@ namespace Raccoon.Core
 
                     break;
                 case ItemQuality.UnCommon:
-                    foreach (var buildingId in UnitBuildingWeightsCommon.Keys)
+                    foreach (var buildingId in UnitBuildingWeightsUnCommon.Keys)
                     {
-                        val += UnitBuildingWeightsCommon[buildingId];
+                        val += UnitBuildingWeightsUnCommon[buildingId];
                         if (rndBuilding < val)
                         {
                             return buildingId;
@@ -187,9 +187,9 @@ namespace Raccoon.Core
 
                     break;
                 case ItemQuality.Rare:
-                    foreach (var buildingId in UnitBuildingWeightsCommon.Keys)
+                    foreach (var buildingId in UnitBuildingWeightsRare.Keys)
                     {
-                        val += UnitBuildingWeightsCommon[buildingId];
+                        val += UnitBuildingWeightsRare[buildingId];
                         if (rndBuilding < val)
                         {
                             return buildingId;
