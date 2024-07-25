@@ -9,6 +9,7 @@ namespace Raccoon.Core
         private CardPriceData _cardPriceData;
         private readonly Dictionary<int, int> _purchaseBuildingNum = new();
         private readonly Dictionary<int, int> _purchaseLandNum = new();
+        private int CurrentRefreshPrice { get; set; }
 
         public GameCardRecord(CardPriceData data)
         {
@@ -26,9 +27,11 @@ namespace Raccoon.Core
             {
                 _purchaseLandNum.Add(itemId, 0);
             }
+
+            ResetRefresh();
         }
 
-        public void AddCardNum(int itemId)
+        public void UpdateCardNum(int itemId)
         {
             if (_purchaseBuildingNum.ContainsKey(itemId))
             {
@@ -38,6 +41,16 @@ namespace Raccoon.Core
             {
                 _purchaseLandNum[itemId] += 1;
             }
+        }
+
+        public void UpdateRefresh()
+        {
+            CurrentRefreshPrice *= 2;
+        }
+
+        public void ResetRefresh()
+        {
+            CurrentRefreshPrice = _cardPriceData.ShopRefreshPrice;
         }
 
         public int GetPrice(ItemData itemData)
@@ -76,7 +89,7 @@ namespace Raccoon.Core
 
         public int GetRefreshPrice()
         {
-            return _cardPriceData.ShopRefreshPrice;
+            return CurrentRefreshPrice;
         }
     }
 }

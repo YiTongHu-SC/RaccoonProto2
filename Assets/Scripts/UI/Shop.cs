@@ -264,6 +264,7 @@ namespace UI
             _cardPoolRare.RefreshCards();
             _cardPoolCommon.RefreshCards();
             _cardPackPool.RefreshCards();
+            GameData.Instance.GameCardRecord.UpdateRefresh();
         }
 
         private void Update()
@@ -273,6 +274,7 @@ namespace UI
 
         private void OnDayStart()
         {
+            GameData.Instance.GameCardRecord.ResetRefresh();
             RefreshShop();
         }
     }
