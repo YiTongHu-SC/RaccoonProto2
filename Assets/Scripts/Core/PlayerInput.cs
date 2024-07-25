@@ -100,16 +100,21 @@ namespace Raccoon.Core
                     var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                     if (getCell)
                     {
-                        GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
-                        if (!EventSystem.current.IsPointerOverGameObject() && Input.GetMouseButtonDown(0))
+                        GameCursor.SetStatus(PointerStatus.Pointer);
+                        if (!EventSystem.current.IsPointerOverGameObject())
                         {
-                            GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
-                            GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
-                        }
-                        else if (Input.GetMouseButtonDown(1))
-                        {
-                            GameEvent.Instance.ClickGroundEvent1.RaiseEvent(hit.point);
-                            GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
+                            GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
+
+                            if (Input.GetMouseButtonDown(0))
+                            {
+                                GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
+                                GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
+                            }
+                            else if (Input.GetMouseButtonDown(1))
+                            {
+                                GameEvent.Instance.ClickGroundEvent1.RaiseEvent(hit.point);
+                                GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
+                            }
                         }
                     }
                 }

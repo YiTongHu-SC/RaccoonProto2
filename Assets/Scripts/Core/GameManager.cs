@@ -260,6 +260,7 @@ namespace Raccoon.Core
                         switch (cellHold.CurrentPlaceable.ItemType)
                         {
                             case ItemType.Crop:
+                                Debug.Log("ClickWork");
                                 WorkPermitted = false;
                                 var crop = (Crop)cellHold.CurrentPlaceable;
                                 if (crop.WorkState == WorkState.Idle)
