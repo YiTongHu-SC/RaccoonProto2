@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Raccoon.Singletons;
+using UnityEngine;
 
 namespace Raccoon.Core
 {
@@ -23,7 +24,7 @@ namespace Raccoon.Core
 
             foreach (var itemId in GameData.Instance.ItemDataManager.LandIDs)
             {
-                _purchaseBuildingNum.Add(itemId, 0);
+                _purchaseLandNum.Add(itemId, 0);
             }
         }
 
@@ -41,13 +42,32 @@ namespace Raccoon.Core
 
         public int GetPrice(ItemData itemData)
         {
+            var num = 0;
+
             switch (itemData.ItemType)
             {
                 case ItemType.Land:
-                    return itemData.Value;
+                    num = _purchaseLandNum[itemData.ItemID];
+                    var growLand = _cardPriceData.LandPriceGrow;
+                    return Mathf.FloorToInt(itemData.Value * Mathf.Pow(growLand, num));
                     break;
                 case ItemType.Building:
-                    return itemData.Value;
+                    var grow = 1;
+                    num = _purchaseBuildingNum[itemData.ItemID];
+                    switch (itemData.Quality)
+                    {
+                        case ItemQuality.Common:
+                            grow = _cardPriceData.BuildingPriceGrowCommon;
+                            break;
+                        case ItemQuality.UnCommon:
+                            grow = _cardPriceData.BuildingPriceGrowUnCommon;
+                            break;
+                        case ItemQuality.Rare:
+                            grow = _cardPriceData.BuildingPriceGrowRare;
+                            break;
+                    }
+
+                    return itemData.Value + grow * num * (num + 1) / 2;
                     break;
             }
 

@@ -9,6 +9,7 @@ namespace Raccoon.Core
         {
             if (GameData.Instance.TryCostCoins(Owner.CurrentPrice))
             {
+                GameData.Instance.GameCardRecord.AddCardNum(Owner.ItemID);
                 GameData.Instance.GameUI.SetPlaceItem(Owner.CardData);
                 GameEvent.Instance.ChooseCardEvent.RaiseEvent();
                 Owner.KillSelf();
