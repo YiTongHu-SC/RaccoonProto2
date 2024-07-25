@@ -46,6 +46,7 @@ namespace Raccoon.Core
         public void UpdateRefresh()
         {
             CurrentRefreshPrice *= 2;
+            CurrentRefreshPrice = Mathf.Clamp(CurrentRefreshPrice, 0, _cardPriceData.MaxShopRefreshPrice);
         }
 
         public void ResetRefresh()
