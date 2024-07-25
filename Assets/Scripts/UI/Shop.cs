@@ -243,7 +243,7 @@ namespace UI
 
         public void TryRefreshShop()
         {
-            if (GameData.Instance.TryCostCoins(GameConfig.Instance.CoinsRefresh))
+            if (GameData.Instance.TryCostCoins(GameData.Instance.GameCardRecord.GetRefreshPrice()))
             {
                 RefreshShop();
             }
@@ -265,7 +265,7 @@ namespace UI
 
         private void Update()
         {
-            RefreshText.text = GameConfig.Instance.CoinsRefresh.ToString();
+            RefreshText.text = GameData.Instance.GameCardRecord.GetRefreshPrice().ToString();
         }
     }
 }

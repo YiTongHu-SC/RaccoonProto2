@@ -73,5 +73,10 @@ namespace Raccoon.Core
 
             return 99;
         }
+
+        public int GetRefreshPrice()
+        {
+            return _cardPriceData.ShopRefreshPrice;
+        }
     }
 }
