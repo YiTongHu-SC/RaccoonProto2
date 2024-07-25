@@ -25,6 +25,7 @@ namespace UI
         public CardData CardData { get; private set; }
         private bool EnableCost { get; set; }
         public bool IsLockedInShop { get; private set; }
+        public int CurrentPrice { get; private set; }
 
         private void Awake()
         {
@@ -49,8 +50,8 @@ namespace UI
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             Icon.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
             Title.text = ItemData.Name;
-            _cost.SetCoins(ItemData.Value);
-            Debug.Log($"SpawnCard : {ItemID}");
+            CurrentPrice = GameData.Instance.GameCardRecord.GetPrice(ItemData);
+            _cost.SetCoins(CurrentPrice);
             CardBgUI.SetCard(ItemData);
         }
 

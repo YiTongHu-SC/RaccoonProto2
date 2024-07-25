@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Matrix;
 using Matrix.Tools;
+using Raccoon.Core;
 using UnityEngine;
 
 namespace Raccoon.Singletons
@@ -42,6 +43,7 @@ namespace Raccoon.Singletons
         public int CoinsBuyLand = 100;
         public int CoinsRefresh = 100;
         public List<int> InitUnlockCrops;
+        public CardPriceData CardPriceData;
 
         public override void Init()
         {

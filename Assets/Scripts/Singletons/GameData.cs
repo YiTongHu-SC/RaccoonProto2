@@ -52,6 +52,7 @@ namespace Raccoon.Singletons
         public GameProcessManager GameProcessManager { get; private set; }
         public RandomCardPool RandomCardPoolCommon { get; private set; }
         public RandomCardPool RandomCardPoolRare { get; private set; }
+        public GameCardRecord GameCardRecord { get; private set; }
 
         public GameData(int width)
         {
@@ -86,6 +87,8 @@ namespace Raccoon.Singletons
             RandomCardPoolRare = new RandomCardPool(CardPoolDataRare);
             RandomCardPoolCommon.Init();
             RandomCardPoolRare.Init();
+            GameCardRecord = new GameCardRecord(GameConfig.Instance.CardPriceData);
+            GameCardRecord.Init();
         }
 
         private void InitItemNums()

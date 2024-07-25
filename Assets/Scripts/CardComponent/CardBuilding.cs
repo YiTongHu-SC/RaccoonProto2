@@ -7,7 +7,7 @@ namespace Raccoon.Core
     {
         public override void OnPurchase()
         {
-            if (GameData.Instance.TryCostCoins(Owner.ItemData.Value))
+            if (GameData.Instance.TryCostCoins(Owner.CurrentPrice))
             {
                 GameData.Instance.GameUI.SetPlaceItem(Owner.CardData);
                 GameEvent.Instance.ChooseCardEvent.RaiseEvent();
