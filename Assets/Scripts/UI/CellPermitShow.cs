@@ -38,6 +38,7 @@ namespace UI
 
         private void Update()
         {
+            if (GameData.Instance.GameManager.GamePaused) return;
             UpdatePos();
         }
 
