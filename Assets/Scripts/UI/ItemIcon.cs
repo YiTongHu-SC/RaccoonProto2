@@ -13,6 +13,7 @@ namespace UI
         [SerializeField] private Color UnlockColor;
         [SerializeField] private TextMeshProUGUI PriceText;
         [SerializeField] private GameObject CoinIcon;
+        private Animator _animator;
         private Material _unlockMaterial;
 
         private Button _button;
@@ -28,12 +29,14 @@ namespace UI
         private ItemType ItemType => ItemData.ItemType;
         private int Value => ItemData.Value;
         private ItemUnlockStatus _unlockStatus;
+        private static readonly int Bounce = Animator.StringToHash("Bounce");
 
         public virtual void Awake()
         {
             _button = GetComponentInChildren<Button>();
             _unlockMaterial = Instantiate(IconImage.material);
             IconImage.material = _unlockMaterial;
+            _animator = GetComponentInChildren<Animator>();
         }
 
         private void OnEnable()
@@ -105,6 +108,8 @@ namespace UI
                     Slot.SetHighlight(true);
                     break;
             }
+
+            _animator.SetTrigger(Bounce);
         }
 
         public void DespawnSelf()

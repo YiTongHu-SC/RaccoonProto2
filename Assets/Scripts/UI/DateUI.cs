@@ -11,7 +11,7 @@ namespace UI
         [SerializeField] private Image DayImage;
         [SerializeField] private TextMeshProUGUI DateText;
         [SerializeField] private Animator Animator;
-        private static readonly int Start = Animator.StringToHash("Start");
+        private static readonly int Bounce = Animator.StringToHash("Bounce");
 
         private void Update()
         {
@@ -21,7 +21,7 @@ namespace UI
 
         private void TriggerStart()
         {
-            Animator.SetTrigger(Start);
+            Animator.SetTrigger(Bounce);
         }
 
         private void OnEnable()
