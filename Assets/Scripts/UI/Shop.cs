@@ -227,12 +227,15 @@ namespace UI
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised += ChooseCard;
             GameEvent.Instance.PlaceDoneEvent.EventRaised += CloseShop;
+            GameEvent.Instance.DayStartEvent.EventRaised += OnDayStart;
         }
+
 
         private void OnDisable()
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised -= ChooseCard;
             GameEvent.Instance.PlaceDoneEvent.EventRaised -= CloseShop;
+            GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
         }
 
         private void ChooseCard()
@@ -266,6 +269,11 @@ namespace UI
         private void Update()
         {
             RefreshText.text = GameData.Instance.GameCardRecord.GetRefreshPrice().ToString();
+        }
+
+        private void OnDayStart()
+        {
+            RefreshShop();
         }
     }
 }
