@@ -14,6 +14,49 @@ namespace Raccoon.Core
         public List<int> FoodNumAddons { get; private set; } = new();
         public List<float> GrowSpeedMultipliers { get; private set; } = new();
 
+        public List<float> MoveSpeedUpMultipliers { get; private set; } = new();
+        public List<float> WorkSpeedUpMultipliers { get; private set; } = new();
+
+        public float GetTotalPriceMultiplier()
+        {
+            return 1f + PriceMultipliers.Sum();
+        }
+
+        public int GetTotalPriceAddon()
+        {
+            return PriceAddons.Sum();
+        }
+
+        public int GetTotalFoodNumAddon()
+        {
+            return FoodNumAddons.Sum();
+        }
+
+        public float GetTotalGrowSpeedMultiplier()
+        {
+            return 1f + GrowSpeedMultipliers.Sum();
+        }
+
+        public float GetTotalMoveSpeedUpMultiplier()
+        {
+            return MoveSpeedUpMultipliers.Sum();
+        }
+
+        public float GetTotalWorkSpeedUpMultiplier()
+        {
+            return WorkSpeedUpMultipliers.Sum();
+        }
+
+        public void AddMoveSpeedUpMultipliers(float val)
+        {
+            MoveSpeedUpMultipliers.Add(val);
+        }
+
+        public void AddWorkSpeedUpMultipliers(float val)
+        {
+            WorkSpeedUpMultipliers.Add(val);
+        }
+
         public void AddGrowSpeedMultipliers(float val)
         {
             GrowSpeedMultipliers.Add(val);

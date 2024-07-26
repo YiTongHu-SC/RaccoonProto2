@@ -6,7 +6,7 @@ namespace Raccoon.Core
 {
     public class MultiplierCropGrowComponent : PawnComponent
     {
-        public float Multiplier = 1.5f;
+        public float Multiplier = 0.5f;
         private Placeable PlaceOwner { get; set; }
 
         private void AddMultipliers()

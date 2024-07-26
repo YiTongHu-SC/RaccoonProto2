@@ -63,12 +63,7 @@ namespace Raccoon.Core
         {
             if (IsDead) return;
             base.FixedTick(deltaTime);
-            float mul = 1.0f;
-            foreach (var multiplier in CurrentCell.PlaceableData.GrowSpeedMultipliers)
-            {
-                mul *= multiplier;
-            }
-
+            float mul = CurrentCell.PlaceableData.GetTotalGrowSpeedMultiplier();
             switch (PlantState)
             {
                 case PlantStatus.Init:
@@ -148,22 +143,12 @@ namespace Raccoon.Core
         private void TakeFoodValue()
         {
             int num = CropData.FoodNum;
-            foreach (var addon in CurrentCell.PlaceableData.FoodNumAddons)
-            {
-                num += addon;
-            }
+            num += CurrentCell.PlaceableData.GetTotalFoodNumAddon();
 
             int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
-            foreach (var addon in CurrentCell.PlaceableData.PriceAddons)
-            {
-                val += addon;
-            }
+            val += CurrentCell.PlaceableData.GetTotalPriceAddon();
 
-            float mul = 1.0f;
-            foreach (var multiplier in CurrentCell.PlaceableData.PriceMultipliers)
-            {
-                mul *= multiplier;
-            }
+            float mul = CurrentCell.PlaceableData.GetTotalPriceMultiplier();
 
             _addCoins = Mathf.RoundToInt(num * val * mul);
             GameData.Instance.AddCoins(_addCoins);
