@@ -188,6 +188,7 @@ namespace Raccoon.Core
 
         protected virtual void WorkDone()
         {
+            if (IsDead) return;
             SetWorkState(WorkState.Done);
             SetWorker(null);
         }

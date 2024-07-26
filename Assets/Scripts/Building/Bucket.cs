@@ -46,8 +46,8 @@ namespace Raccoon.Core
                 {
                     if (crop.WorkState == WorkState.Idle)
                     {
-                        FoodValue = crop.GetFoodValue();
-                        crop.DoWork(999999);
+                        FoodValue = 2 * crop.GetFoodValue();
+                        crop.TakeFoodOnly();
                         IsWorking = true;
                         return;
                     }

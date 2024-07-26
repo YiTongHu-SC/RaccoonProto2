@@ -26,6 +26,7 @@ namespace Raccoon.Core
         public CropData CropData { get; private set; }
         private int Loop { get; set; }
         private int _addCoins;
+        private int _foodNum;
 
         public override void OnSpawn()
         {
@@ -113,16 +114,17 @@ namespace Raccoon.Core
             }
         }
 
-        protected override void WorkDone()
+        public void TakeFoodOnly()
         {
-            if (IsDead) return;
             base.WorkDone();
-            Debug.Log("OnWorkDone");
+            if (IsDead) return;
             SetCropState(PlantStatus.Ripe);
-            // 获得食物价值的金币
-            TakeFoodValue();
-            GameData.Instance.AddCoins(_addCoins);
-            GameData.Instance.GameUI.ShowAddCoins(_addCoins, this.transform.position);
+            _addCoins = GetFoodValue();
+            for (int i = 0; i < _foodNum; i++)
+            {
+                GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);
+            }
+
             Loop += 1;
             if (Loop == CropData.LoopNum)
             {
@@ -130,15 +132,12 @@ namespace Raccoon.Core
             }
         }
 
-        private void TakeFoodValue()
+        protected override void WorkDone()
         {
-            int num = CropData.FoodNum;
-            num += CurrentCell.PlaceableData.TotalFoodNumAddon;
-            _addCoins = GetFoodValue();
-            for (int i = 0; i < num; i++)
-            {
-                GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);
-            }
+            if (IsDead) return;
+            TakeFoodOnly();
+            GameData.Instance.AddCoins(_addCoins);
+            GameData.Instance.GameUI.ShowAddCoins(_addCoins, this.transform.position);
         }
 
         public int GetFoodValue()
