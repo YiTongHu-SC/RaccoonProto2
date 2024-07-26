@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Grid;
@@ -18,19 +19,14 @@ namespace UI
 
     public class PlaceData
     {
-        public CardData CardData;
+        public CardData CardData = new();
         public bool IsPermitted;
         public PlaceMode PlaceMode;
-        public PlaceStatus PlaceStatus;
+        public PlaceStatus PlaceStatus = PlaceStatus.None;
         public int Cost;
+        public int Scope = 0;
         public ItemData ItemData => CardData.ItemData;
         public ItemType ItemType => CardData.ItemType;
-
-        public PlaceData()
-        {
-            CardData = new CardData();
-            PlaceStatus = PlaceStatus.None;
-        }
     }
 
     public enum PlaceMode
@@ -47,12 +43,13 @@ namespace UI
         private BuildingShow _buildingShow;
         private PlaceData _current;
         private static readonly int IsOpen = Animator.StringToHash("IsOpen");
-        private CellHold _lastHold;
+        private List<HexCell> _activeCells;
 
         private void Awake()
         {
             ItemSlotAnimator = GetComponent<Animator>();
             _itemControllerUis = new List<ItemControllerUI>();
+            _activeCells = new List<HexCell>();
         }
 
         private void Start()
@@ -90,6 +87,7 @@ namespace UI
             _current.PlaceMode = placeMode;
             _current.PlaceStatus = PlaceStatus.Ongoing;
             _current.Cost = cost;
+            _current.Scope = cardData.ItemData.Scope;
             GameData.Instance.SetCurrentWork(cardData.ItemType);
 
             if (cardData.ItemType == ItemType.Building)
@@ -231,12 +229,17 @@ namespace UI
 
         private void UpdateCellStatus(CellHold cellHold)
         {
-            _lastHold?.Cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
+            foreach (var cell in _activeCells)
+            {
+                cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
+            }
 
+            _activeCells.Clear();
             if (!IsPlaceActive) return;
             switch (GameData.Instance.CurrentPlace)
             {
                 case ItemType.Crop:
+                    _activeCells.Add(cellHold.Cell);
                     _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked &&
                                            !cellHold.IsHolding;
                     cellHold.Cell.HexCellArea.SetPermitShow(_current.IsPermitted
@@ -245,15 +248,35 @@ namespace UI
                     break;
                 case ItemType.Building:
                 case ItemType.Land:
+                    _activeCells.Add(cellHold.Cell);
+                    int iter = 0;
+                    while (iter < _current.Scope)
+                    {
+                        foreach (var cell in _activeCells.ToList())
+                        {
+                            foreach (var neighbour in cell.Neighbours)
+                            {
+                                if (!_activeCells.Contains(neighbour))
+                                {
+                                    _activeCells.Add(neighbour);
+                                }
+                            }
+                        }
+
+                        iter++;
+                    }
+
                     _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble &&
                                            !cellHold.IsHolding;
-                    cellHold.Cell.HexCellArea.SetPermitShow(_current.IsPermitted
-                        ? PermitStatus.Permitted
-                        : PermitStatus.NotPermitted);
+                    foreach (var cell in _activeCells)
+                    {
+                        cell.HexCellArea.SetPermitShow(_current.IsPermitted
+                            ? PermitStatus.Permitted
+                            : PermitStatus.NotPermitted);
+                    }
+
                     break;
             }
-
-            _lastHold = cellHold;
         }
 
         public void SetItemSlot(bool enable)

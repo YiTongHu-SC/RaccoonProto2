@@ -33,6 +33,7 @@ namespace Raccoon.Core
         public string Description;
         public ItemQuality Quality;
         public int Value;
+        public int Scope;
     }
 
     [Serializable]
@@ -89,7 +90,8 @@ namespace Raccoon.Core
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Quality = readItemData.Quality,
-                    Value = readItemData.Value
+                    Value = readItemData.Value,
+                    Scope = 0
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CardPackIDs.Add(itemData.ItemID);
@@ -112,7 +114,8 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
-                    Value = readItemData.Value
+                    Value = readItemData.Value,
+                    Scope = 0
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 LandIDs.Add(itemData.ItemID);
@@ -139,7 +142,8 @@ namespace Raccoon.Core
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Quality = readItemData.Quality,
-                    Value = readItemData.Value
+                    Value = readItemData.Value,
+                    Scope = readItemData.Scope
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 BuildingIDs.Add(itemData.ItemID);
@@ -182,7 +186,8 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
-                    Value = readItemData.Value
+                    Value = readItemData.Value,
+                    Scope = 0
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CropIDs.Add(itemData.ItemID);
@@ -207,7 +212,7 @@ namespace Raccoon.Core
                     SpritePath = readItemData.SpritePath,
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
-                    Value = readItemData.Value,
+                    Value = readItemData.Value
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 FoodIDs.Add(itemData.ItemID);
