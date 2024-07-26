@@ -1,4 +1,5 @@
 ﻿using Raccoon.Singletons;
+using UI;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -7,8 +8,7 @@ namespace Raccoon.Core
     {
         public override void OnPurchase()
         {
-            GameData.Instance.GameCardRecord.UpdateCardNum(Owner.ItemID);
-            GameData.Instance.GameUI.SetPlaceItem(Owner.CardData);
+            GameData.Instance.GameUI.SetPlaceItem(Owner.CardData, PlaceMode.Once, 0);
             GameEvent.Instance.ChooseCardEvent.RaiseEvent();
             Owner.KillSelf();
         }

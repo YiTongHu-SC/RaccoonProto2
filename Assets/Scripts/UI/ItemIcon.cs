@@ -24,7 +24,7 @@ namespace UI
         public int ItemID => ItemData.ItemID;
         private ItemData ItemData => CardData.ItemData;
         private ItemType ItemType => ItemData.ItemType;
-        private int Value => ItemData.Value;
+        private int Cost => GameData.Instance.GameCardRecord.GetPrice(ItemData);
         private ItemUnlockStatus _unlockStatus;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
 
@@ -58,7 +58,7 @@ namespace UI
         {
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
-            PriceText.text = Value.ToString();
+            RefreshPrice();
         }
 
         public void SetGameUI(GameUI gameUI)
@@ -92,13 +92,11 @@ namespace UI
             switch (ItemType)
             {
                 case ItemType.Land:
-                    GameUI.SetPlaceItem(CardData, PlaceMode.Multi, Value);
-                    break;
                 case ItemType.Building:
-                    GameUI.SetPlaceItem(CardData, PlaceMode.Multi, Value);
+                    GameUI.SetPlaceItem(CardData, PlaceMode.Once, Cost);
                     break;
                 case ItemType.Crop:
-                    GameUI.SetPlaceItem(this.CardData, PlaceMode.Multi, Value);
+                    GameUI.SetPlaceItem(CardData, PlaceMode.Multi, Cost);
                     break;
             }
 
@@ -128,6 +126,11 @@ namespace UI
             {
                 SetUnlock(ItemUnlockStatus.Unlock);
             }
+        }
+
+        public void RefreshPrice()
+        {
+            PriceText.text = Cost.ToString();
         }
     }
 }

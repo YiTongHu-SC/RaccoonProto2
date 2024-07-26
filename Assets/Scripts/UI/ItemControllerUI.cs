@@ -67,5 +67,13 @@ namespace UI
                 itemSlot.SetHighlight(false);
             }
         }
+
+        public void RefreshSlotPrice()
+        {
+            foreach (var itemIcon in ItemIcons)
+            {
+                itemIcon.RefreshPrice();
+            }
+        }
     }
 }

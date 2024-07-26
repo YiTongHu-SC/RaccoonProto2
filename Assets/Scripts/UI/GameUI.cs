@@ -127,14 +127,15 @@ namespace UI
             GameData.Instance.SetCurrentWork(ItemType.None);
             GameData.Instance.BuildingDataManager.ResetAllCellState();
             ClosePlaceShow();
-            CloseItemSlotHighLight();
+            RefreshItemSlot();
         }
 
-        private void CloseItemSlotHighLight()
+        private void RefreshItemSlot()
         {
             foreach (var itemController in _itemControllerUis)
             {
                 itemController.CloseSlotHighlight();
+                itemController.RefreshSlotPrice();
             }
         }
 
@@ -156,6 +157,7 @@ namespace UI
                             cellHold.Cell.UnLockArea();
                             GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
                             _current.PlaceStatus = PlaceStatus.Done;
+                            GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
                         }
                         else
                         {
@@ -173,6 +175,7 @@ namespace UI
                             cellHold.SetPlaceable(building);
                             GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
                             _current.PlaceStatus = PlaceStatus.Done;
+                            GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
                         }
                         else
                         {

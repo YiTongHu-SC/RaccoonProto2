@@ -1,9 +1,7 @@
 ﻿using System.Collections.Generic;
 using Raccoon.Core;
 using Raccoon.Singletons;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace UI
 {
@@ -127,7 +125,7 @@ namespace UI
                     int cardID = _randomCardPool.GetRandomCard(out var itemType);
                     if (!_currentCardIDs.Contains(cardID))
                     {
-                        var card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, true);
+                        var card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, false);
                         shopCard.SetCard(card);
                         _currentCardIDs.Add(cardID);
                         isFindCard = true;
@@ -140,17 +138,11 @@ namespace UI
     public class Shop : MonoBehaviour
     {
         [SerializeField] private List<Transform> CardSockets;
-
-        // [SerializeField] private List<CoinsCostUI> CoinsCosts;
         [SerializeField] private GameObject ShopPanel;
         [SerializeField] private GameObject ShopMask;
 
-        // [SerializeField] private Button RefreshButton;
-        // [SerializeField] private TextMeshProUGUI RefreshText;
-        // private ShopCardPool _cardPoolRare;
         private ShopCardPool _cardPoolCommon;
 
-        // private ShopCardPackPool _cardPackPool;
         private bool IsOpen { get; set; }
         private bool IsActive { get; set; }
 
@@ -170,20 +162,13 @@ namespace UI
         private void Init()
         {
             IsActive = false;
-            // _cardPoolRare = new ShopCardPool(GameData.Instance.RandomCardPoolRare);
             _cardPoolCommon = new ShopCardPool(GameData.Instance.RandomCardPoolCommon);
-            // _cardPackPool = new ShopCardPackPool();
-            // socket
-            // _cardPackPool.CardSockets.Add(CardSockets[0]);
-            // _cardPoolRare.CardSockets.Add(CardSockets[1]);
             for (int i = 2; i < CardSockets.Count; i++)
             {
                 _cardPoolCommon.CardSockets.Add(CardSockets[i]);
             }
 
             _cardPoolCommon.Init();
-            // _cardPoolRare.Init();
-            // _cardPackPool.Init();
         }
 
         private void OpenShop()
@@ -252,17 +237,6 @@ namespace UI
             ClosePanel();
         }
 
-        public void TryRefreshShop()
-        {
-            // if (GameData.Instance.TryCostCoins(GameData.Instance.GameCardRecord.GetRefreshPrice()))
-            // {
-            //     RefreshShop();
-            // }
-            // else
-            // {
-            //     GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
-            // }
-        }
 
         /// <summary>
         /// 刷新商店道具
@@ -270,20 +244,12 @@ namespace UI
         private void RefreshShop()
         {
             Debug.Log("RefreshShop");
-            // _cardPoolRare.RefreshCards();
             _cardPoolCommon.RefreshCards();
-            // _cardPackPool.RefreshCards();
-            // GameData.Instance.GameCardRecord.UpdateRefresh();
         }
 
-        private void Update()
-        {
-            // RefreshText.text = GameData.Instance.GameCardRecord.GetRefreshPrice().ToString();
-        }
 
         private void OnDayStart()
         {
-            // GameData.Instance.GameCardRecord.ResetRefresh();
             OpenShop();
             RefreshShop();
         }
