@@ -11,9 +11,8 @@ namespace Raccoon.Core
 
         private void AddMultipliers()
         {
-            foreach (var neighbour in GameData.Instance.NeighbourVec)
+            foreach (var cell in PlaceOwner.CurrentCell.Neighbours)
             {
-                var cell = GameData.Instance.BuildingDataManager.GetNeighbourCell(PlaceOwner.CurrentCell, neighbour);
                 cell.PlaceableData.AddPriceMultiplier(Multiplier);
             }
         }
