@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 1795871661129284242}
   - component: {fileID: 6056746920107803249}
   - component: {fileID: 8269804265100642742}
-  - component: {fileID: 5553675451741463315}
+  - component: {fileID: 6484909156832159367}
   - component: {fileID: 4497772191651564032}
   m_Layer: 0
   m_Name: Building_200003
@@ -161,7 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8081f6cd5fa4bb3af5a3115c5221750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5553675451741463315
+--- !u!114 &6484909156832159367
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -170,14 +170,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 7646505826448333097}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70ed6925445d40b594b9a396548bc4a3, type: 3}
+  m_Script: {fileID: 11500000, guid: f5a83ce0bd2b4e5eaf5546d6e0039bf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Model: {fileID: 2647414072263918064}
   FlipWhenMove: 0
   InputMode: 0
-  InitWorkDone: 1
+  InitWorkDone: 0
   WorkLoad: 100
+  CurrentWorker: {fileID: 0}
 --- !u!114 &4497772191651564032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,7 +191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89b6787e4d4d4a7da299a913f793f488, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Animator: {fileID: 0}
+  Animator: {fileID: 8132797221117193508}
   Multiplier: 1.5
 --- !u!1 &8739646500560543306
 GameObject:
