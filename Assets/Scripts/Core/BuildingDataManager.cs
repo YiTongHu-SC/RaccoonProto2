@@ -38,6 +38,7 @@ namespace Raccoon.Core
             foreach (var cell in GameData.Instance.GameGrid.Cells)
             {
                 CellHolds.Add(cell, new CellHold() { Cell = cell });
+                cell.SetCellHold(CellHolds[cell]);
                 if (HexMath.Length(cell.Coord) == 0)
                 {
                     OriginCell = cell;

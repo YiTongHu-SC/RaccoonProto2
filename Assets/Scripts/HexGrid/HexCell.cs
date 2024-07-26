@@ -16,6 +16,7 @@ namespace Raccoon.Grid
         public HexCellArea HexCellArea { get; private set; }
         public PlaceableData PlaceableData { get; private set; }
         public List<HexCell> Neighbours { get; private set; }
+        public CellHold CellHold { get; private set; }
 
         private void Awake()
         {
@@ -28,6 +29,11 @@ namespace Raccoon.Grid
             HexCellArea.ReSetPosition();
             SetPosition(Coord);
             PlaceableData = new PlaceableData();
+        }
+
+        public void SetCellHold(CellHold cellHold)
+        {
+            CellHold = cellHold;
         }
 
         private void SetPosition(HexCoordinates coord)
