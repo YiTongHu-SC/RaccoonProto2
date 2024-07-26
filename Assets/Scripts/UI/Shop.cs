@@ -140,15 +140,19 @@ namespace UI
     public class Shop : MonoBehaviour
     {
         [SerializeField] private List<Transform> CardSockets;
-        [SerializeField] private List<CoinsCostUI> CoinsCosts;
+
+        // [SerializeField] private List<CoinsCostUI> CoinsCosts;
         [SerializeField] private GameObject ShopPanel;
         [SerializeField] private GameObject ShopMask;
-        [SerializeField] private Button RefreshButton;
-        [SerializeField] private TextMeshProUGUI RefreshText;
-        private ShopCardPool _cardPoolRare;
+
+        // [SerializeField] private Button RefreshButton;
+        // [SerializeField] private TextMeshProUGUI RefreshText;
+        // private ShopCardPool _cardPoolRare;
         private ShopCardPool _cardPoolCommon;
-        private ShopCardPackPool _cardPackPool;
+
+        // private ShopCardPackPool _cardPackPool;
         private bool IsOpen { get; set; }
+        private bool IsActive { get; set; }
 
         private void Awake()
         {
@@ -165,25 +169,26 @@ namespace UI
 
         private void Init()
         {
-            _cardPoolRare = new ShopCardPool(GameData.Instance.RandomCardPoolRare);
+            IsActive = false;
+            // _cardPoolRare = new ShopCardPool(GameData.Instance.RandomCardPoolRare);
             _cardPoolCommon = new ShopCardPool(GameData.Instance.RandomCardPoolCommon);
-            _cardPackPool = new ShopCardPackPool();
+            // _cardPackPool = new ShopCardPackPool();
             // socket
-            _cardPackPool.CardSockets.Add(CardSockets[0]);
-            _cardPoolRare.CardSockets.Add(CardSockets[1]);
+            // _cardPackPool.CardSockets.Add(CardSockets[0]);
+            // _cardPoolRare.CardSockets.Add(CardSockets[1]);
             for (int i = 2; i < CardSockets.Count; i++)
             {
                 _cardPoolCommon.CardSockets.Add(CardSockets[i]);
             }
 
-            _cardPoolRare.Init();
             _cardPoolCommon.Init();
-            _cardPackPool.Init();
+            // _cardPoolRare.Init();
+            // _cardPackPool.Init();
         }
 
         private void OpenShop()
         {
-            IsOpen = true;
+            IsActive = true;
             OpenPanel();
             GameData.Instance.GameUI.SetItemSlot(false);
             GameData.Instance.TaskManager.SetCompleteEnable(false);
@@ -192,7 +197,7 @@ namespace UI
 
         public void CloseShop()
         {
-            IsOpen = false;
+            IsActive = false;
             ClosePanel();
             GameData.Instance.GameUI.SetItemSlot(true);
             GameData.Instance.TaskManager.SetCompleteEnable(true);
@@ -201,25 +206,28 @@ namespace UI
 
         private void OpenPanel()
         {
-            ShopPanel.SetActive(true);
-            ShopMask.SetActive(true);
+            IsOpen = true;
+            ShopPanel.SetActive(IsOpen);
+            ShopMask.SetActive(IsOpen);
         }
 
         private void ClosePanel()
         {
-            ShopPanel.SetActive(false);
-            ShopMask.SetActive(false);
+            IsOpen = false;
+            ShopPanel.SetActive(IsOpen);
+            ShopMask.SetActive(IsOpen);
         }
 
         public void ClickButton()
         {
+            if (!IsActive) return;
             if (IsOpen)
             {
-                CloseShop();
+                ClosePanel();
             }
             else
             {
-                OpenShop();
+                OpenPanel();
             }
         }
 
@@ -246,14 +254,14 @@ namespace UI
 
         public void TryRefreshShop()
         {
-            if (GameData.Instance.TryCostCoins(GameData.Instance.GameCardRecord.GetRefreshPrice()))
-            {
-                RefreshShop();
-            }
-            else
-            {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
-            }
+            // if (GameData.Instance.TryCostCoins(GameData.Instance.GameCardRecord.GetRefreshPrice()))
+            // {
+            //     RefreshShop();
+            // }
+            // else
+            // {
+            //     GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+            // }
         }
 
         /// <summary>
@@ -261,20 +269,22 @@ namespace UI
         /// </summary>
         private void RefreshShop()
         {
-            _cardPoolRare.RefreshCards();
+            Debug.Log("RefreshShop");
+            // _cardPoolRare.RefreshCards();
             _cardPoolCommon.RefreshCards();
-            _cardPackPool.RefreshCards();
-            GameData.Instance.GameCardRecord.UpdateRefresh();
+            // _cardPackPool.RefreshCards();
+            // GameData.Instance.GameCardRecord.UpdateRefresh();
         }
 
         private void Update()
         {
-            RefreshText.text = GameData.Instance.GameCardRecord.GetRefreshPrice().ToString();
+            // RefreshText.text = GameData.Instance.GameCardRecord.GetRefreshPrice().ToString();
         }
 
         private void OnDayStart()
         {
-            GameData.Instance.GameCardRecord.ResetRefresh();
+            // GameData.Instance.GameCardRecord.ResetRefresh();
+            OpenShop();
             RefreshShop();
         }
     }

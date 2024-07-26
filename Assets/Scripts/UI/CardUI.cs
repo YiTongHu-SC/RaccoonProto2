@@ -13,11 +13,11 @@ namespace UI
     {
         [SerializeField] private Image Icon;
         [SerializeField] private TextMeshProUGUI Title;
-        [SerializeField] private CardLockUI CardLockUI;
+        // [SerializeField] private CardLockUI CardLockUI;
         [SerializeField] private bool HasCardLock;
         [SerializeField] private CardBgUI CardBgUI;
         private ShopSlot _shopSlot;
-        private CoinsCostUI _cost;
+        // private CoinsCostUI _cost;
         private CardComponent _cardComponent;
         public bool IsAlive { get; private set; }
         public ItemData ItemData => CardData.ItemData;
@@ -25,11 +25,11 @@ namespace UI
         public CardData CardData { get; private set; }
         private bool EnableCost { get; set; }
         public bool IsLockedInShop { get; private set; }
-        public int CurrentPrice { get; private set; }
+        // public int CurrentPrice { get; private set; }
 
         private void Awake()
         {
-            _cost = GetComponentInChildren<CoinsCostUI>();
+            // _cost = GetComponentInChildren<CoinsCostUI>();
             _cardComponent = GetComponent<CardComponent>();
         }
 
@@ -37,7 +37,7 @@ namespace UI
         {
             _cardComponent.SetOwner(this);
             IsLockedInShop = false;
-            CardLockUI.gameObject.SetActive(HasCardLock);
+            // CardLockUI.gameObject.SetActive(HasCardLock);
         }
 
         public void RegisterSlot(ShopSlot shopSlot)
@@ -50,8 +50,8 @@ namespace UI
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             Icon.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
             Title.text = ItemData.Name;
-            CurrentPrice = GameData.Instance.GameCardRecord.GetPrice(ItemData);
-            _cost.SetCoins(CurrentPrice);
+            // CurrentPrice = GameData.Instance.GameCardRecord.GetPrice(ItemData);
+            // _cost.SetCoins(CurrentPrice);
             CardBgUI.SetCard(ItemData);
         }
 
@@ -65,7 +65,7 @@ namespace UI
             Debug.Log($"DeSpawnCard : {ItemID}");
             IsAlive = false;
             IsLockedInShop = false;
-            CardLockUI.SetStatus(IsLockedInShop);
+            // CardLockUI.SetStatus(IsLockedInShop);
             _shopSlot.HasCard = false;
         }
 
@@ -78,20 +78,20 @@ namespace UI
         public void SetCostEnable(bool enable)
         {
             EnableCost = enable;
-            if (EnableCost)
-            {
-                _cost.gameObject.SetActive(true);
-            }
-            else
-            {
-                _cost.gameObject.SetActive(false);
-            }
+            // if (EnableCost)
+            // {
+            //     _cost.gameObject.SetActive(true);
+            // }
+            // else
+            // {
+            //     _cost.gameObject.SetActive(false);
+            // }
         }
 
         public void LockCard()
         {
-            IsLockedInShop = !IsLockedInShop;
-            CardLockUI.SetStatus(IsLockedInShop);
+            // IsLockedInShop = !IsLockedInShop;
+            // CardLockUI.SetStatus(IsLockedInShop);
         }
     }
 }
