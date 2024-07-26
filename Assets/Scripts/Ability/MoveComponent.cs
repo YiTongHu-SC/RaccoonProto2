@@ -29,7 +29,7 @@ namespace Raccoon.Ability
         {
             // MoveBuff
             var currentCell = GameData.Instance.GetCell(Owner.Position);
-            var moveSpeed = MoveSpeed * currentCell.PlaceableData.GetTotalMoveSpeedUpMultiplier();
+            var moveSpeed = MoveSpeed * currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
             _moveVector = moveSpeed * Owner.InputManager.Move.normalized;
             if (_currentMoveState == MoveState.Idle && _moveVector.magnitude > RaccoonMath.Epsilon)
             {

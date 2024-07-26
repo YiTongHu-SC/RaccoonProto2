@@ -76,7 +76,7 @@ namespace Raccoon.Ability
             if (GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
             {
                 var multiplier = GameData.Instance.GetCell(Owner.Position).PlaceableData
-                    .GetTotalWorkSpeedUpMultiplier();
+                    .TotalWorkSpeedUpMultiplier;
                 var realWorkForce = Mathf.RoundToInt(RaccoonMath.IntRate * WorkForce * multiplier);
                 work.DoWork(realWorkForce);
                 CharacterOwner.AddStamina(-realWorkForce);

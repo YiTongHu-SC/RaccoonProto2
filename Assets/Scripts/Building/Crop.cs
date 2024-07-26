@@ -1,5 +1,4 @@
-﻿using Raccoon.Grid;
-using Raccoon.Singletons;
+﻿using Raccoon.Singletons;
 using UnityEngine;
 using UnityEngine.U2D.Animation;
 
@@ -28,11 +27,6 @@ namespace Raccoon.Core
         private int Loop { get; set; }
         private int _addCoins;
 
-        protected override void Awake()
-        {
-            base.Awake();
-        }
-
         public override void OnSpawn()
         {
             base.OnSpawn();
@@ -42,11 +36,6 @@ namespace Raccoon.Core
             SetVisibility(false);
             SetWorkState(WorkState.Done);
             SetCropState(PlantStatus.Init);
-        }
-
-        public override void OnDespawn()
-        {
-            base.OnDespawn();
         }
 
         public override void SetItemData(int itemId)
@@ -63,7 +52,7 @@ namespace Raccoon.Core
         {
             if (IsDead) return;
             base.FixedTick(deltaTime);
-            float mul = CurrentCell.PlaceableData.GetTotalGrowSpeedMultiplier();
+            float mul = CurrentCell.PlaceableData.TotalGrowSpeedMultiplier;
             switch (PlantState)
             {
                 case PlantStatus.Init:
@@ -143,12 +132,12 @@ namespace Raccoon.Core
         private void TakeFoodValue()
         {
             int num = CropData.FoodNum;
-            num += CurrentCell.PlaceableData.GetTotalFoodNumAddon();
+            num += CurrentCell.PlaceableData.TotalFoodNumAddon;
 
             int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
-            val += CurrentCell.PlaceableData.GetTotalPriceAddon();
+            val += CurrentCell.PlaceableData.TotalPriceAddon;
 
-            float mul = CurrentCell.PlaceableData.GetTotalPriceMultiplier();
+            float mul = CurrentCell.PlaceableData.TotalPriceMultiplier;
 
             _addCoins = Mathf.RoundToInt(num * val * mul);
             GameData.Instance.AddCoins(_addCoins);

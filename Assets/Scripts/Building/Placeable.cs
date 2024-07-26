@@ -16,35 +16,41 @@ namespace Raccoon.Core
 
         public List<float> MoveSpeedUpMultipliers { get; private set; } = new();
         public List<float> WorkSpeedUpMultipliers { get; private set; } = new();
+        public List<float> BuildingBuffMultipliers { get; private set; } = new();
 
-        public float GetTotalPriceMultiplier()
+        public float TotalPriceMultiplier
         {
-            return 1f + PriceMultipliers.Sum();
+            get { return 1f + PriceMultipliers.Sum() * TotalBuildingBuffMultiplier; }
         }
 
-        public int GetTotalPriceAddon()
+        public int TotalPriceAddon
         {
-            return PriceAddons.Sum();
+            get { return Mathf.RoundToInt(PriceAddons.Sum() * TotalBuildingBuffMultiplier); }
         }
 
-        public int GetTotalFoodNumAddon()
+        public int TotalFoodNumAddon
         {
-            return FoodNumAddons.Sum();
+            get { return Mathf.RoundToInt(FoodNumAddons.Sum() * TotalBuildingBuffMultiplier); }
         }
 
-        public float GetTotalGrowSpeedMultiplier()
+        public float TotalGrowSpeedMultiplier
         {
-            return 1f + GrowSpeedMultipliers.Sum();
+            get { return 1f + GrowSpeedMultipliers.Sum() * TotalBuildingBuffMultiplier; }
         }
 
-        public float GetTotalMoveSpeedUpMultiplier()
+        public float TotalMoveSpeedUpMultiplier
         {
-            return 1f + MoveSpeedUpMultipliers.Sum();
+            get { return 1f + MoveSpeedUpMultipliers.Sum() * TotalBuildingBuffMultiplier; }
         }
 
-        public float GetTotalWorkSpeedUpMultiplier()
+        public float TotalWorkSpeedUpMultiplier
         {
-            return 1f + WorkSpeedUpMultipliers.Sum();
+            get { return 1f + WorkSpeedUpMultipliers.Sum() * TotalBuildingBuffMultiplier; }
+        }
+
+        private float TotalBuildingBuffMultiplier
+        {
+            get { return 1f + BuildingBuffMultipliers.Sum(); }
         }
 
         public void AddMoveSpeedUpMultipliers(float val)
@@ -75,6 +81,11 @@ namespace Raccoon.Core
         public void AddFoodNumAddon(int addon)
         {
             FoodNumAddons.Add(addon);
+        }
+
+        public void AddBuildingBuffMultiplier(float multiplier)
+        {
+            BuildingBuffMultipliers.Add(multiplier);
         }
     }
 
