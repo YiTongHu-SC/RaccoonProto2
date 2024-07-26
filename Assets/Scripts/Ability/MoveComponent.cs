@@ -31,7 +31,6 @@ namespace Raccoon.Ability
             var currentCell = GameData.Instance.GetCell(Owner.Position);
             var moveSpeed = MoveSpeed * currentCell.PlaceableData.GetTotalMoveSpeedUpMultiplier();
             _moveVector = moveSpeed * Owner.InputManager.Move.normalized;
-            Animator.speed = moveSpeed * RootMotion;
             if (_currentMoveState == MoveState.Idle && _moveVector.magnitude > RaccoonMath.Epsilon)
             {
                 SetMoveState(MoveState.Move);
@@ -45,6 +44,17 @@ namespace Raccoon.Ability
 
         public override void Tick(float deltaTime)
         {
+            switch (_currentMoveState)
+            {
+                case MoveState.Idle:
+                    Animator.speed = MoveSpeed;
+                    break;
+                case MoveState.Move:
+                    Owner.Controller.Movement = _moveVector;
+                    Animator.speed = _moveVector.magnitude * RootMotion;
+                    break;
+            }
+
             if (_currentMoveState == MoveState.Move)
             {
                 Owner.Controller.Movement = _moveVector;
