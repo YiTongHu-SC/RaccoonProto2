@@ -8,8 +8,7 @@ namespace UI
         [SerializeField] private Animator SwitchItemAnimator;
         [SerializeField] private Transform PackSocket;
         [SerializeField] private Transform HammerSocket;
-        private static readonly int Crop = Animator.StringToHash("Crop");
-        private static readonly int Build = Animator.StringToHash("Build");
+        private static readonly int IsCrop = Animator.StringToHash("IsCrop");
         private Animator SwitchIconAnimator { get; set; }
         private BuildState Current { get; set; }
 
@@ -44,16 +43,16 @@ namespace UI
 
         private void SetCrop()
         {
-            SwitchIconAnimator.SetTrigger(Crop);
-            SwitchItemAnimator.SetTrigger(Crop);
+            SwitchIconAnimator.SetBool(IsCrop, true);
+            SwitchItemAnimator.SetBool(IsCrop, true);
             Debug.Log("SetCrop");
             Current = BuildState.Crop;
         }
 
         private void SetBuild()
         {
-            SwitchIconAnimator.SetTrigger(Build);
-            SwitchItemAnimator.SetTrigger(Build);
+            SwitchIconAnimator.SetBool(IsCrop, false);
+            SwitchItemAnimator.SetBool(IsCrop, false);
             Debug.Log("SetBuild");
             Current = BuildState.Building;
         }
