@@ -10,7 +10,7 @@ namespace UI
         [SerializeField] private Transform HammerSocket;
         private static readonly int Crop = Animator.StringToHash("Crop");
         private static readonly int Build = Animator.StringToHash("Build");
-        private Animator SwitchAnimator { get; set; }
+        private Animator SwitchIconAnimator { get; set; }
         private BuildState Current { get; set; }
 
         private enum BuildState
@@ -21,7 +21,7 @@ namespace UI
 
         private void Awake()
         {
-            SwitchAnimator = GetComponentInChildren<Animator>();
+            SwitchIconAnimator = GetComponent<Animator>();
         }
 
         private void Start()
@@ -44,7 +44,7 @@ namespace UI
 
         private void SetCrop()
         {
-            SwitchAnimator.SetTrigger(Crop);
+            SwitchIconAnimator.SetTrigger(Crop);
             SwitchItemAnimator.SetTrigger(Crop);
             Debug.Log("SetCrop");
             Current = BuildState.Crop;
@@ -52,7 +52,7 @@ namespace UI
 
         private void SetBuild()
         {
-            SwitchAnimator.SetTrigger(Build);
+            SwitchIconAnimator.SetTrigger(Build);
             SwitchItemAnimator.SetTrigger(Build);
             Debug.Log("SetBuild");
             Current = BuildState.Building;
