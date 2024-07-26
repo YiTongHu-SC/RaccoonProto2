@@ -17,7 +17,8 @@ namespace Raccoon.Core
 
         private void AddAddons()
         {
-            foreach (var cell in PlaceOwner.CurrentCell.Neighbours)
+            var neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope);
+            foreach (var cell in neighbours)
             {
                 cell.PlaceableData.AddFoodNumAddon(Addon);
             }

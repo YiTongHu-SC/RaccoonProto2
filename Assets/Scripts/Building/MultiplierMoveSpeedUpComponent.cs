@@ -1,4 +1,5 @@
 ﻿using Raccoon.Ability;
+using Raccoon.Singletons;
 
 namespace Raccoon.Core
 {
@@ -9,7 +10,8 @@ namespace Raccoon.Core
 
         private void AddMultipliers()
         {
-            foreach (var cell in PlaceOwner.CurrentCell.Neighbours)
+            var neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope);
+            foreach (var cell in neighbours)
             {
                 cell.PlaceableData.AddMoveSpeedUpMultipliers(Multiplier);
             }

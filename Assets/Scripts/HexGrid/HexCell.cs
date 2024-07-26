@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Lean.Pool;
 using Raccoon.Core;
 using UnityEngine;
@@ -51,6 +52,26 @@ namespace Raccoon.Grid
         public void UnLockArea()
         {
             HexCellArea.SetHexState(HexCellState.UnLocked);
+        }
+
+        public List<HexCell> GetNeighbours(int r)
+        {
+            var cells = new List<HexCell> { this };
+            for (var i = 0; i < r; i++)
+            {
+                foreach (var cell in cells.ToList())
+                {
+                    foreach (var neighbour in cell.Neighbours)
+                    {
+                        if (!cells.Contains(neighbour))
+                        {
+                            cells.Add(neighbour);
+                        }
+                    }
+                }
+            }
+
+            return cells;
         }
     }
 }
