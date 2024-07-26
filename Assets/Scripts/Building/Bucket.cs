@@ -13,7 +13,8 @@ namespace Raccoon.Core
         public override void OnPlacePawn()
         {
             base.OnPlacePawn();
-            IsWorking = true;
+            IsWorking = false;
+            Timer = 0;
         }
 
         public override void FixedTick(float deltaTime)
@@ -32,11 +33,11 @@ namespace Raccoon.Core
             }
             else
             {
-                ChecCrop();
+                CheckCrop();
             }
         }
 
-        private void ChecCrop()
+        private void CheckCrop()
         {
             var neighbours = CurrentCell.GetNeighbours(ItemData.Scope);
             foreach (var cell in neighbours)
@@ -45,8 +46,9 @@ namespace Raccoon.Core
                 {
                     if (crop.WorkState == WorkState.Idle)
                     {
-                        crop.DoWork(999);
                         FoodValue = crop.GetFoodValue();
+                        crop.DoWork(999999);
+                        IsWorking = true;
                         return;
                     }
                 }
