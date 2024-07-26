@@ -40,7 +40,7 @@ namespace UI
         public void SetContent(string content)
         {
             _textMeshProUGUI.text = content;
-            _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + 80, 0.5f);
+            _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + 50, 0.5f);
         }
     }
 }

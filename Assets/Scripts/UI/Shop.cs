@@ -2,6 +2,7 @@
 using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UI
 {
@@ -140,8 +141,13 @@ namespace UI
         [SerializeField] private List<Transform> CardSockets;
         [SerializeField] private GameObject ShopPanel;
         [SerializeField] private GameObject ShopMask;
+        [SerializeField] private GameObject GiftGo;
+        [SerializeField] private Color ColorDeActive;
 
+        private Animator _giftAnimator;
+        private Image _giftImage;
         private ShopCardPool _cardPoolCommon;
+        private static readonly int GiftActive = Animator.StringToHash("IsActive");
 
         private bool IsOpen { get; set; }
         private bool IsActive { get; set; }
@@ -149,6 +155,8 @@ namespace UI
         private void Awake()
         {
             GameData.Instance.RegisterShop(this);
+            _giftAnimator = GiftGo.GetComponent<Animator>();
+            _giftImage = GiftGo.GetComponent<Image>();
         }
 
         private void Start()
@@ -161,7 +169,7 @@ namespace UI
 
         private void Init()
         {
-            IsActive = false;
+            SetActive(false);
             _cardPoolCommon = new ShopCardPool(GameData.Instance.RandomCardPoolCommon);
             for (int i = 2; i < CardSockets.Count; i++)
             {
@@ -173,7 +181,7 @@ namespace UI
 
         private void OpenShop()
         {
-            IsActive = true;
+            SetActive(true);
             OpenPanel();
             GameData.Instance.GameUI.SetItemSlot(false);
             GameData.Instance.TaskManager.SetCompleteEnable(false);
@@ -182,7 +190,7 @@ namespace UI
 
         public void CloseShop()
         {
-            IsActive = false;
+            SetActive(false);
             ClosePanel();
             GameData.Instance.GameUI.SetItemSlot(true);
             GameData.Instance.TaskManager.SetCompleteEnable(true);
@@ -205,7 +213,12 @@ namespace UI
 
         public void ClickButton()
         {
-            if (!IsActive) return;
+            if (!IsActive)
+            {
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("每天开始时领取奖励卡牌");
+                return;
+            }
+
             if (IsOpen)
             {
                 ClosePanel();
@@ -252,6 +265,13 @@ namespace UI
         {
             OpenShop();
             RefreshShop();
+        }
+
+        private void SetActive(bool active)
+        {
+            IsActive = active;
+            _giftImage.color = IsActive ? Color.white : ColorDeActive;
+            _giftAnimator.SetBool(GiftActive, active);
         }
     }
 }
