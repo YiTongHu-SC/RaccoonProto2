@@ -26,7 +26,7 @@ namespace Raccoon.Core
         public CropData CropData { get; private set; }
         private int Loop { get; set; }
         private int _addCoins;
-        private int _foodNum;
+        public int FoodNum { get; private set; }
 
         public override void OnSpawn()
         {
@@ -120,7 +120,7 @@ namespace Raccoon.Core
             if (IsDead) return;
             SetCropState(PlantStatus.Ripe);
             _addCoins = GetFoodValue();
-            for (int i = 0; i < _foodNum; i++)
+            for (int i = 0; i < FoodNum; i++)
             {
                 GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);
             }
@@ -142,15 +142,15 @@ namespace Raccoon.Core
 
         public int GetFoodValue()
         {
-            int num = CropData.FoodNum;
-            num += CurrentCell.PlaceableData.TotalFoodNumAddon;
+            FoodNum = CropData.FoodNum;
+            FoodNum += CurrentCell.PlaceableData.TotalFoodNumAddon;
 
             int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
             val += CurrentCell.PlaceableData.TotalPriceAddon;
 
             float mul = CurrentCell.PlaceableData.TotalPriceMultiplier;
 
-            return Mathf.RoundToInt(num * val * mul);
+            return Mathf.RoundToInt(FoodNum * val * mul);
         }
 
         protected override void OverrideWork(int val)
