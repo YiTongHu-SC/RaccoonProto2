@@ -17,18 +17,18 @@ namespace Raccoon.Core
         [SerializeField] private Transform Model;
         [SerializeField] private bool FlipWhenMove;
         [SerializeField] public InputMode InputMode;
-        public Material ModelMaterial { get; private set; }
+        private Material ModelMaterial { get; set; }
         private Vector3 _modelScale;
         private bool _faceRight;
         public PawnController Controller { get; private set; }
         public InputManager InputManager { get; private set; }
-        public BehaviourTreeOwner BehaviourTreeOwner;
+        private BehaviourTreeOwner _behaviourTreeOwner;
         private List<PawnComponent> PawnComponents { get; set; }
         public Vector2 Position => Controller.Position;
-        public bool IsVisible { get; set; }
+        private bool IsVisible { get; set; }
 
-        private static Vector3 _left = new Vector3(-1, 1, 1);
-        private static Vector3 _right = new Vector3(1, 1, 1);
+        private static readonly Vector3 Left = new Vector3(-1, 1, 1);
+        private static readonly Vector3 Right = new Vector3(1, 1, 1);
         private static readonly int Alpha = Shader.PropertyToID("_Alpha");
         private static readonly int OutlineWidth = Shader.PropertyToID("_OutlineWidth");
         public bool IsDead { get; set; }
@@ -38,7 +38,7 @@ namespace Raccoon.Core
             Debug.Log("Pawn Awake");
             _modelScale = Model.localScale;
             Controller = GetComponent<PawnController>();
-            TryGetComponent(out BehaviourTreeOwner);
+            TryGetComponent(out _behaviourTreeOwner);
             ModelMaterial = Model.GetComponent<SpriteRenderer>().material;
         }
 
@@ -46,7 +46,6 @@ namespace Raccoon.Core
         {
             Debug.Log("Pawn Start");
             Controller.Init();
-            // BehaviourTreeOwner?.StartBehaviour();
         }
 
         protected virtual void Init()
@@ -75,14 +74,14 @@ namespace Raccoon.Core
             }
         }
 
-        public void SetModelFace(Vector3 face)
+        private void SetModelFace(Vector3 face)
         {
             var scale = _modelScale;
             scale.Scale(face);
             Model.localScale = scale;
         }
 
-        public void SetInput(InputManager inputManager)
+        private void SetInput(InputManager inputManager)
         {
             InputManager = inputManager;
         }
@@ -93,12 +92,12 @@ namespace Raccoon.Core
             {
                 if (_faceRight && Controller.Movement.x < 0)
                 {
-                    SetModelFace(_left);
+                    SetModelFace(Left);
                     _faceRight = false;
                 }
                 else if (!_faceRight && Controller.Movement.x > 0)
                 {
-                    SetModelFace(_right);
+                    SetModelFace(Right);
                     _faceRight = true;
                 }
             }
@@ -117,7 +116,7 @@ namespace Raccoon.Core
 
         public virtual void Tick(float deltaTime)
         {
-            BehaviourTreeOwner?.Tick();
+            _behaviourTreeOwner?.Tick();
 
             foreach (var component in PawnComponents)
             {
@@ -158,12 +157,12 @@ namespace Raccoon.Core
             ModelMaterial.SetFloat(Alpha, IsVisible ? 1 : 0);
         }
 
-        public virtual void SetOutline(bool enable)
+        protected virtual void SetOutline(bool enable)
         {
             ModelMaterial.SetFloat(OutlineWidth, enable ? 0.006f : 0);
         }
 
-        public void KillSelfDelay(float delay)
+        protected void KillSelfDelay(float delay)
         {
             StartCoroutine(DelayKillSelfCoro(delay));
         }
