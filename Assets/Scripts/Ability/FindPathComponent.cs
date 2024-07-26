@@ -53,7 +53,7 @@ namespace Raccoon.Ability
 
         private void Start()
         {
-            Distance = _owner.Home.WorkScope + 1;
+            Distance = _owner.Home.ItemData.Scope + 1;
         }
 
         private void SetStartCell()
