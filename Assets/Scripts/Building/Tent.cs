@@ -6,9 +6,7 @@ namespace Raccoon.Core
     public class Tent : Placeable
     {
         [Tooltip("每秒回复体力")] public int StaminaRecoverSpeed = 30;
-        private Animator BuildingAnimator { get; set; }
         private Character _character;
-        private float _timer;
 
         public override void OnPlacePawn()
         {
