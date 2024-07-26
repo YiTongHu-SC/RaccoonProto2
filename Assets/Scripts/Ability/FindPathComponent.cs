@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Raccoon.Core;
 using Raccoon.Grid;
@@ -33,7 +34,7 @@ namespace Raccoon.Ability
 
     public class FindPathComponent : MonoBehaviour
     {
-        private const int MAX_ITER_NUM = 3;
+        private int Distance { get; set; }
         private Character _owner;
         public List<PathNode> Path;
         public List<PathNode> OpenPathNodes;
@@ -48,6 +49,11 @@ namespace Raccoon.Ability
             OpenPathNodes = new List<PathNode>();
             CloseCells = new List<HexCell>();
             _owner = GetComponent<Character>();
+        }
+
+        private void Start()
+        {
+            Distance = _owner.Home.WorkScope + 1;
         }
 
         private void SetStartCell()
@@ -72,7 +78,7 @@ namespace Raccoon.Ability
             OpenPathNodes.Add(initNode);
             int iter = 0;
             bool canFindNewCells = true;
-            while (iter < MAX_ITER_NUM && canFindNewCells)
+            while (iter < Distance && canFindNewCells)
             {
                 iter += 1;
                 // 检查是否有可工作地点
@@ -127,7 +133,7 @@ namespace Raccoon.Ability
         {
             // 限定搜索范围在帐篷附近
             var dist = HexMath.Distance(cell.Coord, _owner.Home.CurrentCell.Coord);
-            if (dist > MAX_ITER_NUM - 1) return false;
+            if (dist >= Distance) return false;
             // 检查目标类型
             switch (FindType)
             {
