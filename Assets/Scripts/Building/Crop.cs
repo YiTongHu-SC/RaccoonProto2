@@ -149,6 +149,11 @@ namespace Raccoon.Core
         {
             int num = CropData.FoodNum;
             int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
+            foreach (var addon in CurrentCell.PlaceableData.PriceAddons)
+            {
+                val += addon;
+            }
+
             float mul = 1.0f;
             foreach (var multiplier in CurrentCell.PlaceableData.PriceMultipliers)
             {

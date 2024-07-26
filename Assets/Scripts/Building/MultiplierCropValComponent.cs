@@ -4,22 +4,17 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public class AddCropGrowComponent : PawnComponent
+    public class MultiplierCropValComponent : PawnComponent
     {
         public float Multiplier = 1.5f;
-        public Placeable PlaceOwner { get; private set; }
-
-        public override void Init()
-        {
-            base.Init();
-        }
+        private Placeable PlaceOwner { get; set; }
 
         private void AddMultipliers()
         {
             foreach (var neighbour in GameData.Instance.NeighbourVec)
             {
                 var cell = GameData.Instance.BuildingDataManager.GetNeighbourCell(PlaceOwner.CurrentCell, neighbour);
-                cell.PlaceableData.AddGrowSpeedMultipliers(Multiplier);
+                cell.PlaceableData.AddPriceMultiplier(Multiplier);
             }
         }
 

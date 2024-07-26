@@ -10,6 +10,7 @@ namespace Raccoon.Core
     public class PlaceableData
     {
         public List<float> PriceMultipliers { get; private set; } = new();
+        public List<int> PriceAddons { get; private set; } = new();
         public List<float> GrowSpeedMultipliers { get; private set; } = new();
 
         public void AddGrowSpeedMultipliers(float val)
@@ -20,6 +21,11 @@ namespace Raccoon.Core
         public void AddPriceMultiplier(float val)
         {
             PriceMultipliers.Add(val);
+        }
+
+        public void AddPriceAddon(int addon)
+        {
+            PriceAddons.Add(addon);
         }
     }
 
