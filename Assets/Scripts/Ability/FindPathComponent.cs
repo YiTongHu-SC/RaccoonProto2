@@ -53,11 +53,11 @@ namespace Raccoon.Ability
         private void SetStartCell()
         {
             // 以角色的帐篷为搜索中心
-            StartCell = _owner.Home.CurrentCell;
+            // StartCell = _owner.Home.CurrentCell;
             // 以角色本身为搜索中心
-            // HexCoordinates coordinates = HexCoordinates.FromPosition(_owner.Controller.Position);
-            // int index = GameData.Instance.GetCellIndex(coordinates);
-            // StartCell = GameData.Instance.GameGrid.Cells[index];
+            HexCoordinates coordinates = HexCoordinates.FromPosition(_owner.Controller.Position);
+            int index = GameData.Instance.GetCellIndex(coordinates);
+            StartCell = GameData.Instance.GameGrid.Cells[index];
         }
 
         public bool TryFindTargetPlace()
@@ -125,6 +125,10 @@ namespace Raccoon.Ability
 
         private bool CheckHasTarget(HexCell cell)
         {
+            // 限定搜索范围在帐篷附近
+            var dist = HexMath.Distance(cell.Coord, _owner.Home.CurrentCell.Coord);
+            if (dist > MAX_ITER_NUM - 1) return false;
+            // 检查目标类型
             switch (FindType)
             {
                 case FindType.FindTent:
