@@ -33,7 +33,7 @@ namespace Raccoon.Ability
 
     public class FindPathComponent : MonoBehaviour
     {
-        private const int MAX_ITER_NUM = 10;
+        private const int MAX_ITER_NUM = 3;
         private Character _owner;
         public List<PathNode> Path;
         public List<PathNode> OpenPathNodes;
@@ -50,11 +50,14 @@ namespace Raccoon.Ability
             _owner = GetComponent<Character>();
         }
 
-        public void SetStartCell()
+        private void SetStartCell()
         {
-            HexCoordinates coordinates = HexCoordinates.FromPosition(_owner.Controller.Position);
-            int index = GameData.Instance.GetCellIndex(coordinates);
-            StartCell = GameData.Instance.GameGrid.Cells[index];
+            // 以角色的帐篷为搜索中心
+            StartCell = _owner.Home.CurrentCell;
+            // 以角色本身为搜索中心
+            // HexCoordinates coordinates = HexCoordinates.FromPosition(_owner.Controller.Position);
+            // int index = GameData.Instance.GetCellIndex(coordinates);
+            // StartCell = GameData.Instance.GameGrid.Cells[index];
         }
 
         public bool TryFindTargetPlace()
