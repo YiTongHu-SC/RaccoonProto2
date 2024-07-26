@@ -11,6 +11,7 @@ namespace Raccoon.Core
     {
         public List<float> PriceMultipliers { get; private set; } = new();
         public List<int> PriceAddons { get; private set; } = new();
+        public List<int> FoodNumAddons { get; private set; } = new();
         public List<float> GrowSpeedMultipliers { get; private set; } = new();
 
         public void AddGrowSpeedMultipliers(float val)
@@ -26,6 +27,11 @@ namespace Raccoon.Core
         public void AddPriceAddon(int addon)
         {
             PriceAddons.Add(addon);
+        }
+
+        public void AddFoodNumAddon(int addon)
+        {
+            FoodNumAddons.Add(addon);
         }
     }
 
