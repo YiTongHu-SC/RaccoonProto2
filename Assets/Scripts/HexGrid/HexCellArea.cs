@@ -1,6 +1,8 @@
-﻿using Lean.Pool;
+﻿using System;
+using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
+using UI;
 using UnityEngine;
 
 namespace Raccoon.Grid
@@ -18,6 +20,18 @@ namespace Raccoon.Grid
         [SerializeField] private RandomLandShow ShowUnlockAble;
         [SerializeField] private RandomLandShow ShowLocked;
         [SerializeField] private RandomLandShow ShowUnlocked;
+        private CellPermitShow _cellPermitShow;
+
+        private void Awake()
+        {
+            _cellPermitShow = GetComponentInChildren<CellPermitShow>();
+        }
+
+        private void Start()
+        {
+            _cellPermitShow.SetStatus(PermitStatus.DeActive);
+        }
+
         public HexCellState HexCellState { get; private set; }
 
         public void SetHexState(HexCellState hexCellState)
@@ -54,6 +68,7 @@ namespace Raccoon.Grid
             ShowLocked.InitRandomPic();
             ShowUnlocked.InitRandomPic();
             SetHexState(HexCellState.Locked);
+            _cellPermitShow.SetStatus(PermitStatus.DeActive);
         }
 
         public void OnDespawn()
@@ -63,6 +78,11 @@ namespace Raccoon.Grid
         public void ResetHexState()
         {
             SetHexState(HexCellState);
+        }
+
+        public void SetPermitShow(PermitStatus status)
+        {
+            _cellPermitShow.SetStatus(status);
         }
     }
 }

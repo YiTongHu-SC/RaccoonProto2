@@ -45,9 +45,9 @@ namespace UI
         private bool IsPlaceActive { get; set; }
         private List<ItemControllerUI> _itemControllerUis;
         private BuildingShow _buildingShow;
-        private CellPermitShow _cellPermitShow;
         private PlaceData _current;
         private static readonly int IsOpen = Animator.StringToHash("IsOpen");
+        private CellHold _lastHold;
 
         private void Awake()
         {
@@ -96,12 +96,6 @@ namespace UI
             {
                 _buildingShow = GameData.Instance.SpawnBuildingShow(cardData.ItemID);
             }
-
-            if (!_cellPermitShow || !_cellPermitShow.IsAlive)
-            {
-                _cellPermitShow = GameData.Instance.SpawnCellPermitShow();
-                _cellPermitShow.UpdatePos();
-            }
         }
 
         private void ClosePlaceShow()
@@ -112,11 +106,6 @@ namespace UI
                 if (_buildingShow && _buildingShow.IsAlive)
                 {
                     _buildingShow.KillSelf();
-                }
-
-                if (_cellPermitShow && _cellPermitShow.IsAlive)
-                {
-                    _cellPermitShow.KillSelf();
                 }
             }
         }
@@ -242,13 +231,15 @@ namespace UI
 
         private void UpdateCellStatus(CellHold cellHold)
         {
+            _lastHold?.Cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
+
             if (!IsPlaceActive) return;
             switch (GameData.Instance.CurrentPlace)
             {
                 case ItemType.Crop:
                     _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked &&
                                            !cellHold.IsHolding;
-                    _cellPermitShow.SetStatus(_current.IsPermitted
+                    cellHold.Cell.HexCellArea.SetPermitShow(_current.IsPermitted
                         ? PermitStatus.Permitted
                         : PermitStatus.NotPermitted);
                     break;
@@ -256,11 +247,13 @@ namespace UI
                 case ItemType.Land:
                     _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble &&
                                            !cellHold.IsHolding;
-                    _cellPermitShow.SetStatus(_current.IsPermitted
+                    cellHold.Cell.HexCellArea.SetPermitShow(_current.IsPermitted
                         ? PermitStatus.Permitted
                         : PermitStatus.NotPermitted);
                     break;
             }
+
+            _lastHold = cellHold;
         }
 
         public void SetItemSlot(bool enable)
