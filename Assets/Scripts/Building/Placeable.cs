@@ -39,12 +39,12 @@ namespace Raccoon.Core
 
         public float GetTotalMoveSpeedUpMultiplier()
         {
-            return MoveSpeedUpMultipliers.Sum();
+            return 1f + MoveSpeedUpMultipliers.Sum();
         }
 
         public float GetTotalWorkSpeedUpMultiplier()
         {
-            return WorkSpeedUpMultipliers.Sum();
+            return 1f + WorkSpeedUpMultipliers.Sum();
         }
 
         public void AddMoveSpeedUpMultipliers(float val)

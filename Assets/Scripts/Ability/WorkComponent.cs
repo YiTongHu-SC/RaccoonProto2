@@ -75,8 +75,11 @@ namespace Raccoon.Ability
             var coord = Owner.GetCurrentCoord();
             if (GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
             {
-                work.DoWork(RaccoonMath.IntRate * WorkForce);
-                CharacterOwner.AddStamina(-RaccoonMath.IntRate * WorkForce);
+                var multiplier = GameData.Instance.GetCell(Owner.Position).PlaceableData
+                    .GetTotalWorkSpeedUpMultiplier();
+                var realWorkForce = Mathf.RoundToInt(RaccoonMath.IntRate * WorkForce * multiplier);
+                work.DoWork(realWorkForce);
+                CharacterOwner.AddStamina(-realWorkForce);
             }
         }
 

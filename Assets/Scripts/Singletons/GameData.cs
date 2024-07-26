@@ -214,6 +214,18 @@ namespace Raccoon.Singletons
             Exp = Mathf.Max(Exp, 0);
         }
 
+        public HexCell GetCell(Vector2 pos)
+        {
+            var coord = HexCoordinates.FromPosition(pos);
+            var index = GetCellIndex(coord);
+            if (index >= 0 && index < Cells.Count)
+            {
+                return Cells[index];
+            }
+
+            return null;
+        }
+
         public HexCell GetCell(HexCoordinates coordinates)
         {
             var index = GetCellIndex(coordinates);
