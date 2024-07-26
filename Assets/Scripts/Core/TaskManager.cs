@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Raccoon.Singletons;
-using TMPro;
 using UI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,8 +10,8 @@ namespace Raccoon.Core
     public class TaskManager : MonoBehaviour
     {
         [SerializeField] private GameObject TaskDescription;
-        [SerializeField] private GameObject GiftIcon;
-        [SerializeField] private GameObject TaskIcon;
+        // [SerializeField] private GameObject GiftIcon;
+        // [SerializeField] private GameObject TaskIcon;
         [SerializeField] private GameObject Reward;
         [SerializeField] private GameObject RewardMask;
         [SerializeField] private TaskData TaskData;
@@ -112,8 +110,8 @@ namespace Raccoon.Core
             switch (CurrentStatus)
             {
                 case TaskStatus.Idle:
-                    TaskIcon.SetActive(false);
-                    GiftIcon.SetActive(true);
+                    // TaskIcon.SetActive(false);
+                    // GiftIcon.SetActive(true);
                     // RefreshProgress();
                     SetFlicker(false);
                     SetCompleteEnable(true);
