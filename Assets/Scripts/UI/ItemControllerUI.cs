@@ -40,7 +40,8 @@ namespace UI
                     itemids = GameData.Instance.ItemDataManager.CropIDs;
                     break;
                 case ItemType.Building:
-                    itemids = GameData.Instance.ItemDataManager.BuildingIDs;
+                    itemids = GameData.Instance.ItemDataManager.LandIDs;
+                    itemids.AddRange(GameData.Instance.ItemDataManager.BuildingIDs);
                     break;
             }
 
