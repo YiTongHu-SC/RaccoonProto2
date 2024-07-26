@@ -40,7 +40,7 @@ namespace Raccoon.Singletons
         public int ClickWorkForce = 10;
         public int ClickWorkInterval = 0;
         public int InitExp = 0;
-        public List<int> InitUnlockCrops;
+        public List<int> InitUnlock;
         public CardPriceData CardPriceData;
         public List<string> Tips;
 

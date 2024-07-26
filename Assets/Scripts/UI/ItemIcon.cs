@@ -85,7 +85,7 @@ namespace UI
         {
             if (_unlockStatus == ItemUnlockStatus.Locked)
             {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("完成任务解锁");
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("未解锁");
                 return;
             }
 

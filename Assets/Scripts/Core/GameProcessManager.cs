@@ -51,12 +51,12 @@ namespace Raccoon.Core
                 });
             }
 
-            foreach (var crop in GameConfig.Instance.InitUnlockCrops)
+            foreach (var itemID in GameConfig.Instance.InitUnlock)
             {
-                UnlockItem(crop);
+                UnlockItem(itemID);
             }
 
-            DebugUnlockAllBuildings();
+            // DebugUnlockAllBuildings();
         }
 
         public void UnlockItem(int itemID)
