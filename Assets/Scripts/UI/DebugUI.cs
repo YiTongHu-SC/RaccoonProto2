@@ -10,7 +10,7 @@ namespace UI
     public class DebugUI : MonoBehaviour
     {
         [SerializeField] private GameObject DebugPanel;
-        // [SerializeField] private Animator DebugBuildingUIAnimator;
+        [SerializeField] private Animator DebugBuildingUIAnimator;
         [SerializeField] private Animator DebugLandUIAnimator;
 
         private List<GameDebugInputData> _debugInputData;
@@ -41,7 +41,7 @@ namespace UI
             if (Input.GetKeyDown(KeyCode.H))
             {
                 IsOpenDebugItem = !IsOpenDebugItem;
-                // DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
+                DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
                 DebugLandUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
             }
         }
