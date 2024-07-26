@@ -15,10 +15,7 @@ namespace UI
         [SerializeField] private GameObject CoinIcon;
         private Animator _animator;
         private Material _unlockMaterial;
-
         private Button _button;
-
-        // private static readonly int GhostBlend = Shader.PropertyToID("_GhostBlend");
         private static readonly int Color1 = Shader.PropertyToID("_Color");
         private ItemSlot Slot { get; set; }
         private CardData CardData { get; set; }
@@ -84,7 +81,7 @@ namespace UI
             transform.SetParent(null);
         }
 
-        public virtual void OnChooseItem()
+        protected virtual void OnChooseItem()
         {
             if (_unlockStatus == ItemUnlockStatus.Locked)
             {
@@ -95,20 +92,18 @@ namespace UI
             switch (ItemType)
             {
                 case ItemType.Land:
-                    GameData.Instance.GameUI.SetPlaceItem(CardData);
-                    GameEvent.Instance.ChooseCardEvent.RaiseEvent();
+                    GameUI.SetPlaceItem(CardData, PlaceMode.Multi, Value);
                     break;
                 case ItemType.Building:
-                    GameData.Instance.GameUI.SetPlaceItem(CardData);
-                    GameEvent.Instance.ChooseCardEvent.RaiseEvent();
+                    GameUI.SetPlaceItem(CardData, PlaceMode.Multi, Value);
                     break;
                 case ItemType.Crop:
                     GameUI.SetPlaceItem(this.CardData, PlaceMode.Multi, Value);
-                    Owner.CloseSlotHighlight();
-                    Slot.SetHighlight(true);
                     break;
             }
 
+            Owner.CloseSlotHighlight();
+            Slot.SetHighlight(true);
             _animator.SetTrigger(Bounce);
         }
 

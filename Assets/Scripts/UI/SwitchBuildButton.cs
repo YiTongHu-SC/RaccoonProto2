@@ -1,4 +1,5 @@
 ﻿using System;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace UI
@@ -30,6 +31,7 @@ namespace UI
 
         public void OnPerform()
         {
+            GameData.Instance.ClosePlaceable();
             switch (Current)
             {
                 case BuildState.Crop:

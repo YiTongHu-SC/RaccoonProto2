@@ -111,7 +111,7 @@ namespace UI
         private void TryClosePlaceable(CellHold cellHold)
         {
             if (!IsPlaceActive) return;
-            if (_current.ItemType == ItemType.Building) return;
+            // if (_current.ItemType == ItemType.Building) return;
             ClosePlaceable(cellHold);
         }
 
@@ -151,18 +151,34 @@ namespace UI
                 switch (_current.ItemType)
                 {
                     case ItemType.Land:
-                        cellHold.Cell.UnLockArea();
-                        GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
-                        _current.PlaceStatus = PlaceStatus.Done;
+                        if (GameData.Instance.TryCostCoins(_current.Cost))
+                        {
+                            cellHold.Cell.UnLockArea();
+                            GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
+                            _current.PlaceStatus = PlaceStatus.Done;
+                        }
+                        else
+                        {
+                            _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                        }
+
                         break;
                     case ItemType.Building:
-                        Debug.Log($"Place Building {_current.ItemData.Name}");
-                        cellHold.Cell.UnLockArea();
-                        var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab);
-                        building.SetItemData(_current.ItemData.ItemID);
-                        cellHold.SetPlaceable(building);
-                        GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
-                        _current.PlaceStatus = PlaceStatus.Done;
+                        if (GameData.Instance.TryCostCoins(_current.Cost))
+                        {
+                            Debug.Log($"Place Building {_current.ItemData.Name}");
+                            cellHold.Cell.UnLockArea();
+                            var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab);
+                            building.SetItemData(_current.ItemData.ItemID);
+                            cellHold.SetPlaceable(building);
+                            GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
+                            _current.PlaceStatus = PlaceStatus.Done;
+                        }
+                        else
+                        {
+                            _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                        }
+
                         break;
                     case ItemType.Crop:
                         if (GameData.Instance.TryCostCoins(_current.Cost))
