@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1905866993199599032}
   - component: {fileID: 2911241398059175199}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96,7 +96,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5280458451683334846}
   - component: {fileID: 4923355475330000818}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4711523130119665080}
   - component: {fileID: 9111540951084346018}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Sea_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -233,7 +233,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6924367338917629884}
   - component: {fileID: 6460990544792107657}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Grass
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -284,7 +284,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7164298465936178066}
   - component: {fileID: 4530563745519202637}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HexCellArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -335,7 +335,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7890413257232996315}
   - component: {fileID: 8621225994419545456}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -421,7 +421,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1028090766559523287}
   - component: {fileID: 6673123263824525735}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -507,7 +507,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4598452079847427938}
   - component: {fileID: 7294085822562990124}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -593,7 +593,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2837652155190282160}
   - component: {fileID: 7409439698305308201}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -680,7 +680,7 @@ GameObject:
   - component: {fileID: 6033330534018373881}
   - component: {fileID: 5235474080085319659}
   - component: {fileID: 6321677306275339667}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -782,7 +782,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2487323394530698694}
   - component: {fileID: 3663235300005047736}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Sea_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -833,7 +833,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6470575122004873400}
   - component: {fileID: 2691367140108991426}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -919,7 +919,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8684426217991771804}
   - component: {fileID: 2568271726784400766}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Land_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1003,9 +1003,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7164298465936178066}
     m_Modifications:
+    - target: {fileID: 1395140731563845692, guid: 1a9e824648e40ea499726fdad0d91682, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3407548611358020692, guid: 1a9e824648e40ea499726fdad0d91682, type: 3}
       propertyPath: m_Name
       value: CellPermitShowPrefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 3407548611358020692, guid: 1a9e824648e40ea499726fdad0d91682, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7174579165302332041, guid: 1a9e824648e40ea499726fdad0d91682, type: 3}
       propertyPath: m_LocalPosition.x
