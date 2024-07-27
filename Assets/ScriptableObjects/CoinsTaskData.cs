@@ -7,7 +7,7 @@ namespace Raccoon
     [Serializable]
     public struct CardPackDataStruct
     {
-        public int Cost;
+        public bool IsFinalLevel;
         public int CardPackID;
         public List<int> UnLockCards;
     }

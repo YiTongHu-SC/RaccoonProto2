@@ -40,6 +40,12 @@ namespace Raccoon.Core
             }
         }
 
+        public int GetPrice(int itemID)
+        {
+            var itemData = GameData.Instance.ItemDataManager.GetItemData(itemID);
+            return GetPrice(itemData);
+        }
+
         public int GetPrice(ItemData itemData)
         {
             var num = 0;

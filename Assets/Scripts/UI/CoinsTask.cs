@@ -18,21 +18,21 @@ namespace UI
         private bool IsActive { get; set; }
         private bool IsPanelOpen { get; set; }
         private CardPackDataStruct CurrentCardPack => CoinsTaskData.CardPackDataStructs[TaskID];
+        private int _currentCost;
 
         private void Start()
         {
             TaskID = 0;
-            CoinsCost.text = CoinsTaskData.CardPackDataStructs[TaskID].Cost.ToString();
+            RefreshTask();
             SetActive(false);
             CloseCardPackPanel();
-            RefreshTask();
         }
 
         private void Update()
         {
             if (!IsActive)
             {
-                if (GameData.Instance.Coins >= CoinsTaskData.CardPackDataStructs[TaskID].Cost)
+                if (GameData.Instance.Coins >= _currentCost)
                 {
                     SetActive(true);
                 }
@@ -47,7 +47,8 @@ namespace UI
 
         private void RefreshTask()
         {
-            CoinsCost.text = CoinsTaskData.CardPackDataStructs[TaskID].Cost.ToString();
+            _currentCost = GameData.Instance.GameCardRecord.GetPrice(CurrentCardPack.CardPackID);
+            CoinsCost.text = _currentCost.ToString();
             GameData.Instance.SpawnCardPack(CurrentCardPack.CardPackID, CardPackSocket, true);
         }
 
@@ -81,8 +82,8 @@ namespace UI
 
         private void OnPurchaseCardPack()
         {
-            TaskID++;
             UnlockCards();
+            TaskID++;
             RefreshTask();
             CloseCardPackPanel();
         }
