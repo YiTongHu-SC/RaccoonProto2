@@ -36,12 +36,12 @@ namespace UI
 
         private void OnEnable()
         {
-            GameEvent.Instance.GameSettleEvent.EventRaised += Open;
+            // GameEvent.Instance.GameSettleEvent.EventRaised += Open;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.GameSettleEvent.EventRaised -= Open;
+            // GameEvent.Instance.GameSettleEvent.EventRaised -= Open;
         }
     }
 }

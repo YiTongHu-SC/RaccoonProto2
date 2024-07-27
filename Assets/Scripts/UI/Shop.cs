@@ -212,7 +212,7 @@ namespace UI
         {
             if (!IsActive)
             {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("每天开始时领取奖励卡牌");
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("已领取");
                 return;
             }
 
@@ -260,7 +260,8 @@ namespace UI
 
         private void OnDayStart()
         {
-            OpenShop();
+            // OpenShop();
+            SetActive(true);
             RefreshShop();
         }
 

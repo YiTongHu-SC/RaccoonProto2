@@ -31,7 +31,7 @@ namespace Raccoon.Core
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
         private bool WorkPermitted { get; set; }
         private float ClickTimer { get; set; }
-        public bool GamePaused { get; private set; }
+        private bool GamePaused { get; set; }
         private float DayTimer { get; set; }
         private float MaxDayTime { get; set; }
         public float TimeProgress => Mathf.Clamp01(1 - DayTimer / MaxDayTime);
@@ -234,12 +234,15 @@ namespace Raccoon.Core
 
         private class SettleState : FsmState<GameManager, GameState, GameTransition>
         {
+            private bool IsTriggered { get; set; }
+
             public SettleState(GameState stateId) : base(stateId)
             {
             }
 
             public override void Enter()
             {
+                IsTriggered = false;
                 GameEvent.Instance.GameSettleEvent.RaiseEvent();
             }
 
@@ -249,6 +252,11 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
+                if (!IsTriggered)
+                {
+                    IsTriggered = true;
+                    Context.Continue();
+                }
             }
 
             public override void Act(float deltaTime = 0)
@@ -301,7 +309,7 @@ namespace Raccoon.Core
             }
         }
 
-        public IEnumerator DoDelayCoroutine(DoDelay doDelay, float delay)
+        private IEnumerator DoDelayCoroutine(DoDelay doDelay, float delay)
         {
             yield return new WaitForSeconds(delay);
             doDelay.Invoke();

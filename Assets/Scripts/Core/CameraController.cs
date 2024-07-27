@@ -1,7 +1,11 @@
-﻿using DG.Tweening;
+﻿using System.Collections.Generic;
+using DG.Tweening;
+using FullscreenEditor;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace Raccoon.Core
 {
@@ -22,6 +26,8 @@ namespace Raccoon.Core
         private Vector3 CameraOrigin { get; set; }
         public Vector2 GameViewMinPos;
         public Vector2 GameViewMaxPos;
+        public Volume GamePostProcessingVolume;
+        private List<VolumeComponent> _postProcessingComponents;
 
         private void Awake()
         {
@@ -39,6 +45,7 @@ namespace Raccoon.Core
             GameData.Instance.RegisterCamera(this);
             MainCamera.orthographicSize = GameConfig.Instance.CameraInitScale;
             UICamera.orthographicSize = GameConfig.Instance.CameraInitScale;
+            _postProcessingComponents = GamePostProcessingVolume.profile.components;
         }
 
         private void OnEnable()
@@ -53,6 +60,7 @@ namespace Raccoon.Core
 
         private void Update()
         {
+            // 鼠标控制
             float scrollDelta = CameraScaleSpeed * Input.mouseScrollDelta.y;
             if (Mathf.Abs(scrollDelta) > RaccoonMath.Epsilon)
             {
@@ -144,6 +152,14 @@ namespace Raccoon.Core
                         GameViewMaxPos.y = cell.Coord.Position.y;
                     }
                 }
+            }
+        }
+
+        private void Dark(float val)
+        {
+            if (GamePostProcessingVolume.profile.TryGet(out Vignette vignette))
+            {
+                vignette.intensity.value = val;
             }
         }
     }
