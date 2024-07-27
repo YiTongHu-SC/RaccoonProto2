@@ -14,6 +14,8 @@ namespace UI
         [SerializeField] private TextMeshProUGUI ContentCommon;
         [SerializeField] private TextMeshProUGUI ContentUnCommon;
         [SerializeField] private TextMeshProUGUI ContentRare;
+        [SerializeField] private GameObject ModelCardPack;
+        [SerializeField] private TextMeshProUGUI ContentCardPack;
 
         public void SetCard(ItemData itemData)
         {
@@ -59,6 +61,9 @@ namespace UI
                             break;
                     }
 
+                    break;
+                case ItemType.CardPack:
+                    ContentCardPack.SetText(itemData.Description);
                     break;
             }
         }

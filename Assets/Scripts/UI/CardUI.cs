@@ -12,12 +12,14 @@ namespace UI
     public class CardUI : MonoBehaviour, IPoolable
     {
         [SerializeField] private Image Icon;
+
         [SerializeField] private TextMeshProUGUI Title;
+
         // [SerializeField] private CardLockUI CardLockUI;
         [SerializeField] private bool HasCardLock;
         [SerializeField] private CardBgUI CardBgUI;
         private ShopSlot _shopSlot;
-        // private CoinsCostUI _cost;
+        [SerializeField] private CoinsCostUI Cost;
         private CardComponent _cardComponent;
         public bool IsAlive { get; private set; }
         public ItemData ItemData => CardData.ItemData;
@@ -29,7 +31,6 @@ namespace UI
 
         private void Awake()
         {
-            // _cost = GetComponentInChildren<CoinsCostUI>();
             _cardComponent = GetComponent<CardComponent>();
         }
 
@@ -78,20 +79,14 @@ namespace UI
         public void SetCostEnable(bool enable)
         {
             EnableCost = enable;
-            // if (EnableCost)
-            // {
-            //     _cost.gameObject.SetActive(true);
-            // }
-            // else
-            // {
-            //     _cost.gameObject.SetActive(false);
-            // }
-        }
-
-        public void LockCard()
-        {
-            // IsLockedInShop = !IsLockedInShop;
-            // CardLockUI.SetStatus(IsLockedInShop);
+            if (EnableCost)
+            {
+                Cost.gameObject.SetActive(true);
+            }
+            else
+            {
+                Cost.gameObject.SetActive(false);
+            }
         }
     }
 }

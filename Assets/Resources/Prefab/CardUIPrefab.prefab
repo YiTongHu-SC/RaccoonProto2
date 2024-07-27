@@ -1501,6 +1501,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8157761865010844237}
+  - component: {fileID: 11814251349628375}
   m_Layer: 5
   m_Name: Coins
   m_TagString: Untagged
@@ -1529,6 +1530,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 85.5}
   m_SizeDelta: {x: 219.6, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &11814251349628375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4882734300366764215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 726485d8e9da416baa227089579f32da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CoinsText: {fileID: 6021627126515093254}
 --- !u!1 &5376601008019546008
 GameObject:
   m_ObjectHideFlags: 0
@@ -2243,7 +2257,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2685153574564139146}
-  - component: {fileID: 4032971242676740368}
   m_Layer: 5
   m_Name: Purchase
   m_TagString: Untagged
@@ -2272,19 +2285,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -280}
   m_SizeDelta: {x: 205.5, y: 93.1}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &4032971242676740368
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7109675132564594179}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 726485d8e9da416baa227089579f32da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CoinsText: {fileID: 6021627126515093254}
 --- !u!1 &7121682694523195238
 GameObject:
   m_ObjectHideFlags: 0
@@ -2471,9 +2471,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Icon: {fileID: 3120668546153701418}
   Title: {fileID: 5384239557459276484}
-  CardLockUI: {fileID: 7494857394565002537}
   HasCardLock: 1
   CardBgUI: {fileID: 4212672112907685028}
+  Cost: {fileID: 11814251349628375}
 --- !u!114 &698610738720897364
 MonoBehaviour:
   m_ObjectHideFlags: 0
