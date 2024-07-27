@@ -76,7 +76,7 @@ namespace Raccoon.Core
             if (GameData.Instance.UICamera != null)
             {
                 // 更新鼠标状态
-                Vector2 mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition);
+                var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition);
                 GameCursor.SetPosition(mousePos);
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
                 {

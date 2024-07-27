@@ -10,8 +10,8 @@ namespace UI
     {
         [SerializeField] private float TipDuration = 1;
         private TextMeshProUGUI _textMeshProUGUI;
-        private float _timer;
         private RectTransform _rectTransform;
+        private float _timer;
 
         private void Awake()
         {
@@ -41,6 +41,11 @@ namespace UI
         {
             _textMeshProUGUI.text = content;
             _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + 50, 0.5f);
+        }
+
+        public void SetPos(Vector2 pos)
+        {
+            transform.position = pos;
         }
     }
 }
