@@ -1,4 +1,5 @@
-﻿using Matrix.Tools;
+﻿using System.Collections;
+using Matrix.Tools;
 using ParadoxNotion;
 using Raccoon.Grid;
 using Raccoon.Singletons;
@@ -35,6 +36,9 @@ namespace Raccoon.Core
         private float MaxDayTime { get; set; }
         public float TimeProgress => Mathf.Clamp01(1 - DayTimer / MaxDayTime);
         public int Date = 0;
+        public float StartDayDelay = 1f;
+
+        public delegate void DoDelay();
 
         private void Awake()
         {
@@ -114,7 +118,9 @@ namespace Raccoon.Core
 
         private void Continue()
         {
-            StateMachine.PerformTransition(GameTransition.Next);
+            GameEvent.Instance.DayEndEvent.RaiseEvent();
+            StartCoroutine(DoDelayCoroutine(
+                () => StateMachine.PerformTransition(GameTransition.Next), StartDayDelay));
         }
 
         private void OnDisable()
@@ -293,6 +299,12 @@ namespace Raccoon.Core
                         break;
                 }
             }
+        }
+
+        public IEnumerator DoDelayCoroutine(DoDelay doDelay, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            doDelay.Invoke();
         }
     }
 }
