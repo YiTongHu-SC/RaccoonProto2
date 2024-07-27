@@ -11,7 +11,6 @@ namespace Raccoon.Core
     {
         [SerializeField] private GameCursor GameCursor;
         [SerializeField] private LayerMask BackLayerMask; // UI
-        private static readonly int PressOn = Animator.StringToHash("Press_On");
         public HexCoordinates CurrentCoord { get; private set; }
 
         private void Start()
@@ -74,10 +73,10 @@ namespace Raccoon.Core
             }
 
             // 检测玩家鼠标交互
-            if (Camera.main != null)
+            if (GameData.Instance.UICamera != null)
             {
                 // 更新鼠标状态
-                Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Vector2 mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition);
                 GameCursor.SetPosition(mousePos);
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
                 {
@@ -91,7 +90,7 @@ namespace Raccoon.Core
                 }
 
                 // 鼠标地块交互
-                Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+                Ray inputRay = GameData.Instance.MainCamera.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
                 {
                     // 显示当前Hex

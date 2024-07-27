@@ -55,6 +55,8 @@ namespace Raccoon.Singletons
         public RandomCardPool RandomCardPoolRare { get; private set; }
         public GameCardRecord GameCardRecord { get; private set; }
         public PlaceVFX FogVfxPrefab { get; private set; }
+        public Camera UICamera => CameraController.UICamera;
+        public Camera MainCamera => CameraController.MainCamera;
 
         public GameData(int width)
         {

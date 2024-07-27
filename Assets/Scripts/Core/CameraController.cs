@@ -10,8 +10,9 @@ namespace Raccoon.Core
     {
         [SerializeField] private bool UseAbsMovePos = true;
         [SerializeField] private bool SpaceHardMove = false;
+        [SerializeField] public Camera UICamera;
+        [SerializeField] public Camera MainCamera;
         public float ViewBackSpeed = 30;
-        private Camera _camera;
         public float CameraScaleSpeed { get; set; }
         public float CameraMaxScale { get; set; }
         public float CameraMinScale { get; set; }
@@ -25,7 +26,6 @@ namespace Raccoon.Core
 
         private void Awake()
         {
-            _camera = GetComponent<Camera>();
             GameViewMinPos = new Vector2();
             GameViewMaxPos = new Vector2();
         }
@@ -38,7 +38,8 @@ namespace Raccoon.Core
             CameraMaxScale = GameConfig.Instance.CameraMaxScale;
             MoveSpeed = GameConfig.Instance.CameraMoveSpeed;
             GameData.Instance.RegisterCamera(this);
-            _camera.orthographicSize = GameConfig.Instance.CameraInitScale;
+            MainCamera.orthographicSize = GameConfig.Instance.CameraInitScale;
+            UICamera.orthographicSize = GameConfig.Instance.CameraInitScale;
         }
 
         private void OnEnable()
@@ -56,20 +57,21 @@ namespace Raccoon.Core
             float scrollDelta = CameraScaleSpeed * Input.mouseScrollDelta.y;
             if (Mathf.Abs(scrollDelta) > RaccoonMath.Epsilon)
             {
-                _camera.orthographicSize += scrollDelta;
-                _camera.orthographicSize = Mathf.Clamp(_camera.orthographicSize, CameraMinScale, CameraMaxScale);
+                MainCamera.orthographicSize += scrollDelta;
+                MainCamera.orthographicSize =
+                    Mathf.Clamp(MainCamera.orthographicSize, CameraMinScale, CameraMaxScale);
             }
 
             if (UseAbsMovePos && (Input.GetMouseButtonDown(2) || Input.GetMouseButtonDown(1)))
             {
-                MouseMoveOrigin = _camera.ScreenToWorldPoint(Input.mousePosition);
+                MouseMoveOrigin = MainCamera.ScreenToWorldPoint(Input.mousePosition);
             }
 
             if (Input.GetMouseButton(2) || Input.GetMouseButton(1))
             {
                 if (UseAbsMovePos)
                 {
-                    var mouseTarget = _camera.ScreenToWorldPoint(Input.mousePosition);
+                    var mouseTarget = MainCamera.ScreenToWorldPoint(Input.mousePosition);
                     transform.position += (MouseMoveOrigin - mouseTarget) * (MoveSpeed * Time.deltaTime);
                 }
                 else
