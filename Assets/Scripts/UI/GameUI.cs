@@ -242,8 +242,10 @@ namespace UI
         public void ShowAddCoins(int coins, Vector3 pos)
         {
             var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
-            addCoins.SetPos(pos);
             addCoins.SetCoins(coins);
+            var screenPos = GameData.Instance.MainCamera.WorldToScreenPoint(pos);
+            var uiPos = GameData.Instance.UICamera.ScreenToWorldPoint(screenPos);
+            addCoins.SetPos(uiPos);
         }
 
         private void UpdateCellStatus(CellHold cellHold)

@@ -41,12 +41,12 @@ namespace UI
         public void SetCoins(int num)
         {
             _coinsText.text = $"+{num}";
-            _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + Jump, 0.2f);
         }
 
         public void SetPos(Vector3 pos)
         {
             transform.position = pos + Offset * Vector3.up;
+            _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + Jump, 0.2f);
         }
     }
 }
