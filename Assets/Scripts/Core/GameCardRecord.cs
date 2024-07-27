@@ -72,6 +72,9 @@ namespace Raccoon.Core
                 case ItemType.Crop:
                     return itemData.Value;
                     break;
+                case ItemType.CardPack:
+                    return itemData.Value;
+                    break;
             }
 
             return 99;

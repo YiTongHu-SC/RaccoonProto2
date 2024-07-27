@@ -10,7 +10,6 @@ namespace UI
     {
         public Transform Socket;
         public CardUI Card;
-        public bool IsLocked => Card && Card.IsAlive && Card.IsLockedInShop;
         public bool HasCard { get; set; }
 
         public void SetCard(CardUI card)
@@ -22,7 +21,6 @@ namespace UI
 
         public void Reset()
         {
-            if (HasCard && IsLocked) return;
             if (HasCard)
             {
                 Card.KillSelf();
@@ -119,7 +117,6 @@ namespace UI
             ResetPool();
             foreach (var shopCard in _shopCards)
             {
-                if (shopCard.IsLocked) continue;
                 var isFindCard = false;
                 while (!isFindCard)
                 {

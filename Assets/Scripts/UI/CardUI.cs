@@ -26,8 +26,6 @@ namespace UI
         public int ItemID => ItemData.ItemID;
         public CardData CardData { get; private set; }
         private bool EnableCost { get; set; }
-        public bool IsLockedInShop { get; private set; }
-        // public int CurrentPrice { get; private set; }
 
         private void Awake()
         {
@@ -37,8 +35,6 @@ namespace UI
         private void Start()
         {
             _cardComponent.SetOwner(this);
-            IsLockedInShop = false;
-            // CardLockUI.gameObject.SetActive(HasCardLock);
         }
 
         public void RegisterSlot(ShopSlot shopSlot)
@@ -51,8 +47,6 @@ namespace UI
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             Icon.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
             Title.text = ItemData.Name;
-            // CurrentPrice = GameData.Instance.GameCardRecord.GetPrice(ItemData);
-            // _cost.SetCoins(CurrentPrice);
             CardBgUI.SetCard(ItemData);
         }
 
@@ -65,9 +59,10 @@ namespace UI
         {
             Debug.Log($"DeSpawnCard : {ItemID}");
             IsAlive = false;
-            IsLockedInShop = false;
-            // CardLockUI.SetStatus(IsLockedInShop);
-            _shopSlot.HasCard = false;
+            if (_shopSlot != null)
+            {
+                _shopSlot.HasCard = false;
+            }
         }
 
         public void KillSelf()
@@ -82,6 +77,7 @@ namespace UI
             if (EnableCost)
             {
                 Cost.gameObject.SetActive(true);
+                Cost.SetCoins(GameData.Instance.GameCardRecord.GetPrice(ItemData));
             }
             else
             {
