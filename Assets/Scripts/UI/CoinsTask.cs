@@ -51,11 +51,6 @@ namespace UI
             GameData.Instance.SpawnCardPack(CurrentCardPack.CardPackID, CardPackSocket, true);
         }
 
-        public void OnPurchase()
-        {
-            // TODO: 解锁卡牌
-        }
-
         public void TriggerCardPackTask()
         {
             if (IsPanelOpen)
@@ -82,6 +77,32 @@ namespace UI
             TaskPanel.SetActive(false);
             CardPackSocket.gameObject.SetActive(false);
             GameData.Instance.GameManager.SetPauseGame(false);
+        }
+
+        private void OnPurchaseCardPack()
+        {
+            TaskID++;
+            UnlockCards();
+            RefreshTask();
+            CloseCardPackPanel();
+        }
+
+        private void UnlockCards()
+        {
+            foreach (var cardIds in CurrentCardPack.UnLockCards)
+            {
+                GameData.Instance.GameProcessManager.UnlockItem(cardIds);
+            }
+        }
+
+        private void OnEnable()
+        {
+            GameEvent.Instance.OnPurchaseCardPack.EventRaised += OnPurchaseCardPack;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.OnPurchaseCardPack.EventRaised -= OnPurchaseCardPack;
         }
     }
 }

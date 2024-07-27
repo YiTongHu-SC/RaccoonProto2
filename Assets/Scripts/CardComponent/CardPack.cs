@@ -9,6 +9,7 @@ namespace Raccoon.Core
             if (GameData.Instance.TryCostCoins(Owner.ItemData.Value))
             {
                 // TODO: 购买卡包
+                GameEvent.Instance.OnPurchaseCardPack.RaiseEvent();
                 Owner.KillSelf();
             }
             else
