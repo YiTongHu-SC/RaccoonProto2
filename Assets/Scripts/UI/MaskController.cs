@@ -17,7 +17,7 @@ namespace UI
 
         private void Start()
         {
-            _duration = GameData.Instance.GameManager.StartDayDelay / 2;
+            _duration = 0.5f * GameData.Instance.GameManager.StartDayDelay;
             MaskT.localScale = MaxSize * Vector3.one;
         }
 

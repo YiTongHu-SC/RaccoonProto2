@@ -27,7 +27,8 @@ namespace Raccoon.Core
         public Vector2 GameViewMinPos;
         public Vector2 GameViewMaxPos;
         public Volume GamePostProcessingVolume;
-        private List<VolumeComponent> _postProcessingComponents;
+        private VolumeProfile _volumeProfile;
+        private float TimeProcess => GameData.Instance.GameManager.TimeProgress;
 
         private void Awake()
         {
@@ -45,7 +46,7 @@ namespace Raccoon.Core
             GameData.Instance.RegisterCamera(this);
             MainCamera.orthographicSize = GameConfig.Instance.CameraInitScale;
             UICamera.orthographicSize = GameConfig.Instance.CameraInitScale;
-            _postProcessingComponents = GamePostProcessingVolume.profile.components;
+            _volumeProfile = GamePostProcessingVolume.profile;
         }
 
         private void OnEnable()
@@ -124,6 +125,17 @@ namespace Raccoon.Core
             }
 
             transform.position = new Vector3(currentPos.x, currentPos.y, transform.position.z);
+
+            // PostProcessing 天气效果
+            // UpdateDayTimePostProcessing();
+        }
+
+        public void SetVignette(float val)
+        {
+            if (_volumeProfile.TryGet(out Vignette vignette))
+            {
+                vignette.intensity.value = val;
+            }
         }
 
         private void UpdateGameViewScope()
@@ -152,14 +164,6 @@ namespace Raccoon.Core
                         GameViewMaxPos.y = cell.Coord.Position.y;
                     }
                 }
-            }
-        }
-
-        private void Dark(float val)
-        {
-            if (GamePostProcessingVolume.profile.TryGet(out Vignette vignette))
-            {
-                vignette.intensity.value = val;
             }
         }
     }

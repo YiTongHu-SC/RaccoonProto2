@@ -15,7 +15,7 @@ namespace UI
 
         private void Update()
         {
-            DayImage.fillAmount = GameData.Instance.GameManager.TimeProgress;
+            DayImage.fillAmount = 1 - GameData.Instance.GameManager.TimeProgress;
             DateText.text = $"第{GameData.Instance.GameManager.Date}天";
         }
 

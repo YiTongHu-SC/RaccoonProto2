@@ -10,13 +10,6 @@ namespace Raccoon.Singletons
     public class GameConfig : SingletonScriptableObject<GameConfig>
     {
         [Header("一天时长（分钟）")] public float DayDuration = 8.0f;
-        public float TimeNode1 = 0.1f;
-        public float TimeNode2 = 0.6f;
-        public float TimeNode3 = 0.8f;
-        public float TimeNode4 = 1f;
-        public float Light0 = 0.6f;
-        public float Light1 = 1.0f;
-        public float Light2 = 0f;
         public int MaxSlots = 12;
         public Vector2 Offset;
         public float HoldScale = 2.0f;
@@ -43,32 +36,31 @@ namespace Raccoon.Singletons
         public List<int> InitUnlock;
         public CardPriceData CardPriceData;
         public List<string> Tips;
+        public List<Vector2> DayVignetteParameters;
 
         public override void Init()
         {
         }
 
-        public float TimeToLight(float val)
+        public float TimeToVignette(float t)
         {
-            var light = 0f;
-            if (val < TimeNode1)
+            var t0 = 0f;
+            var start = 0f;
+            foreach (var parameter in DayVignetteParameters)
             {
-                light = Mathf.Lerp(Light0, Light1, val / TimeNode1);
-            }
-            else if (val < TimeNode2)
-            {
-                light = Light1;
-            }
-            else if (val < TimeNode3)
-            {
-                light = Mathf.Lerp(Light1, Light2, (val - TimeNode2) / (TimeNode3 - TimeNode2));
-            }
-            else
-            {
-                light = Light2;
+                if (t < parameter.x)
+                {
+                    var intensity = Mathf.Lerp(start, parameter.y, (t - t0) / (parameter.x - t0));
+                    return intensity;
+                }
+                else
+                {
+                    t0 = parameter.x;
+                    start = parameter.y;
+                }
             }
 
-            return light;
+            return 0;
         }
     }
 }

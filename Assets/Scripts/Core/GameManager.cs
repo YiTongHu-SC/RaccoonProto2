@@ -27,14 +27,14 @@ namespace Raccoon.Core
         [SerializeField] private Transform WorldSocket;
         private SpawnSocket HeroSocket { get; set; }
         private InputManager InputManager { get; set; }
-        private GameState CurrentState => StateMachine.CurrentStateID;
+        public GameState CurrentState => StateMachine.CurrentStateID;
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
         private bool WorkPermitted { get; set; }
         private float ClickTimer { get; set; }
         private bool GamePaused { get; set; }
         private float DayTimer { get; set; }
         private float MaxDayTime { get; set; }
-        public float TimeProgress => Mathf.Clamp01(1 - DayTimer / MaxDayTime);
+        public float TimeProgress => Mathf.Clamp01(DayTimer / MaxDayTime);
         public int Date = 0;
         public float StartDayDelay = 1f;
 
@@ -121,6 +121,8 @@ namespace Raccoon.Core
             GameEvent.Instance.DayEndEvent.RaiseEvent();
             StartCoroutine(DoDelayCoroutine(
                 () => StateMachine.PerformTransition(GameTransition.Next), StartDayDelay));
+            StartCoroutine(DoDelayCoroutine(
+                () => GameData.Instance.CameraController.SetVignette(0), 0.5f * StartDayDelay));
         }
 
         private void OnDisable()
@@ -229,6 +231,8 @@ namespace Raccoon.Core
             {
                 if (Context.GamePaused) return;
                 GameData.Instance.Tick(deltaTime);
+                var intensity = GameConfig.Instance.TimeToVignette(Context.TimeProgress);
+                GameData.Instance.CameraController.SetVignette(intensity);
             }
         }
 
