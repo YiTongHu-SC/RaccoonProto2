@@ -184,7 +184,8 @@ namespace UI
             ShopPanel.SetActive(enable);
             ShopMask.SetActive(enable);
             GameData.Instance.GameUI.SetItemSlot(!enable);
-            GameData.Instance.TaskManager.SetCompleteEnable(!enable);
+            GameData.Instance.TaskManager.EnableTrigger(!enable);
+            GameData.Instance.CoinsTask.EnableTrigger(!enable);
             GameData.Instance.GameManager.SetPauseGame(enable);
         }
 

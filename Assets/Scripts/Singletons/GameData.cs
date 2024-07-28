@@ -57,6 +57,7 @@ namespace Raccoon.Singletons
         public PlaceVFX FogVfxPrefab { get; private set; }
         public Camera UICamera => CameraController.UICamera;
         public Camera MainCamera => CameraController.MainCamera;
+        public CoinsTask CoinsTask { get; private set; }
 
         public GameData(int width)
         {
@@ -343,6 +344,11 @@ namespace Raccoon.Singletons
         public void RegisterTaskManager(TaskManager task)
         {
             TaskManager = task;
+        }
+
+        public void RegisterTaskCoins(CoinsTask coinsTask)
+        {
+            CoinsTask = coinsTask;
         }
 
         public void SpawnVfx(Vector2 pos)

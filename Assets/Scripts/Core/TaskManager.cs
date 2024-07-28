@@ -114,7 +114,7 @@ namespace Raccoon.Core
                     // GiftIcon.SetActive(true);
                     // RefreshProgress();
                     SetFlicker(false);
-                    SetCompleteEnable(true);
+                    EnableTrigger(true);
                     GetCardButton.gameObject.SetActive(false);
                     TaskDescription.SetActive(true);
                     Reward.SetActive(false);
@@ -177,7 +177,7 @@ namespace Raccoon.Core
             }
         }
 
-        public void SetCompleteEnable(bool enable)
+        public void EnableTrigger(bool enable)
         {
             GetCardButton.interactable = enable;
         }

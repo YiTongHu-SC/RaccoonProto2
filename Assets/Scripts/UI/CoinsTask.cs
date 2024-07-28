@@ -3,6 +3,7 @@ using Raccoon;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UI
 {
@@ -14,6 +15,7 @@ namespace UI
         [SerializeField] private CoinsTaskData CoinsTaskData;
         [SerializeField] private GameObject TaskPanel;
         [SerializeField] private Transform CardPackSocket;
+        [SerializeField] private Button TaskButton;
         private int TaskID { get; set; }
         private bool IsActive { get; set; }
         private bool IsPanelOpen { get; set; }
@@ -26,6 +28,7 @@ namespace UI
             RefreshTask();
             SetActive(false);
             CloseCardPackPanel();
+            GameData.Instance.RegisterTaskCoins(this);
         }
 
         private void Update()
@@ -104,6 +107,11 @@ namespace UI
         private void OnDisable()
         {
             GameEvent.Instance.OnPurchaseCardPack.EventRaised -= OnPurchaseCardPack;
+        }
+
+        public void EnableTrigger(bool enable)
+        {
+            TaskButton.interactable = enable;
         }
     }
 }
