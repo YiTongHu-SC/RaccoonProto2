@@ -210,6 +210,7 @@ namespace UI
         private void CloseShop()
         {
             IsOpen = false;
+            SetActive(false);
             ShopPanel.SetActive(false);
             ShopMask.SetActive(false);
         }
