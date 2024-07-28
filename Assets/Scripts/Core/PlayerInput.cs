@@ -12,6 +12,9 @@ namespace Raccoon.Core
         [SerializeField] private GameCursor GameCursor;
         [SerializeField] private LayerMask BackLayerMask; // UI
         public HexCoordinates CurrentCoord { get; private set; }
+        public Vector2 InputPos { get; set; }
+        public bool IsSelected { get; set; }
+        public bool IsCanceled { get; set; }
 
         private void Start()
         {
@@ -19,6 +22,7 @@ namespace Raccoon.Core
             GameCursor.gameObject.SetActive(true);
             GameCursor.SetStatus(PointerStatus.Pointer);
             GameData.Instance.RegisterInput(this);
+            InputPos = Vector2.zero;
         }
 
         private void OnEnable()
@@ -36,6 +40,7 @@ namespace Raccoon.Core
         {
             Move = Vector2.zero;
 
+#if UNITY_EDITOR
             if (Input.GetKey(KeyCode.U))
             {
                 GameData.Instance.GameUI.SetItemSlot(true);
@@ -71,12 +76,35 @@ namespace Raccoon.Core
             {
                 Work = true;
             }
+#endif
+
+            // 检查触控操作
+            if (Application.isMobilePlatform)
+            {
+                switch (Input.touchCount)
+                {
+                    case 0:
+                        break;
+                    case 1:
+                        var touch = Input.GetTouch(0);
+                        if (touch.phase == TouchPhase.Began)
+                        {
+                            InputPos = touch.position;
+                        }
+
+                        break;
+                }
+            }
+            else
+            {
+                InputPos = Input.mousePosition;
+            }
 
             // 检测玩家鼠标交互
             if (GameData.Instance.UICamera != null)
             {
                 // 更新鼠标状态
-                var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition);
+                var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(InputPos);
                 GameCursor.SetPosition(mousePos);
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
                 {
@@ -90,7 +118,7 @@ namespace Raccoon.Core
                 }
 
                 // 鼠标地块交互
-                Ray inputRay = GameData.Instance.MainCamera.ScreenPointToRay(Input.mousePosition);
+                Ray inputRay = GameData.Instance.MainCamera.ScreenPointToRay(InputPos);
                 if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
                 {
                     // 显示当前Hex
