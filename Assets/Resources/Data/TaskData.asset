@@ -34,8 +34,40 @@ MonoBehaviour:
   - UnLockCrop: 100004
     TaskDataStructs:
     - CropID: 100001
-      MaxCount: 10
+      MaxCount: 15
     - CropID: 100002
-      MaxCount: 10
+      MaxCount: 15
     - CropID: 100003
-      MaxCount: 10
+      MaxCount: 15
+  - UnLockCrop: 100005
+    TaskDataStructs:
+    - CropID: 100004
+      MaxCount: 20
+    - CropID: 100003
+      MaxCount: 20
+    - CropID: 100001
+      MaxCount: 30
+  - UnLockCrop: 100006
+    TaskDataStructs:
+    - CropID: 100005
+      MaxCount: 30
+    - CropID: 100004
+      MaxCount: 30
+    - CropID: 100002
+      MaxCount: 40
+  - UnLockCrop: 100007
+    TaskDataStructs:
+    - CropID: 100006
+      MaxCount: 40
+    - CropID: 100004
+      MaxCount: 30
+    - CropID: 100003
+      MaxCount: 20
+  - UnLockCrop: 100008
+    TaskDataStructs:
+    - CropID: 100007
+      MaxCount: 100
+    - CropID: 100006
+      MaxCount: 100
+    - CropID: 100005
+      MaxCount: 100
