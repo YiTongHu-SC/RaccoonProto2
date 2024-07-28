@@ -159,9 +159,11 @@ namespace UI
         private void Start()
         {
             Init();
-            OpenShop();
+            SetActive(true);
+            SetPanelOpen(true);
             RefreshShop();
-            CloseShop();
+            SetActive(false);
+            SetPanelOpen(false);
         }
 
         private void Init()
@@ -176,36 +178,14 @@ namespace UI
             _cardPoolCommon.Init();
         }
 
-        private void OpenShop()
+        private void SetPanelOpen(bool enable)
         {
-            SetActive(true);
-            OpenPanel();
-            GameData.Instance.GameUI.SetItemSlot(false);
-            GameData.Instance.TaskManager.SetCompleteEnable(false);
-            GameData.Instance.GameManager.SetPauseGame(true);
-        }
-
-        public void CloseShop()
-        {
-            SetActive(false);
-            ClosePanel();
-            GameData.Instance.GameUI.SetItemSlot(true);
-            GameData.Instance.TaskManager.SetCompleteEnable(true);
-            GameData.Instance.GameManager.SetPauseGame(false);
-        }
-
-        private void OpenPanel()
-        {
-            IsOpen = true;
-            ShopPanel.SetActive(IsOpen);
-            ShopMask.SetActive(IsOpen);
-        }
-
-        private void ClosePanel()
-        {
-            IsOpen = false;
-            ShopPanel.SetActive(IsOpen);
-            ShopMask.SetActive(IsOpen);
+            IsOpen = enable;
+            ShopPanel.SetActive(enable);
+            ShopMask.SetActive(enable);
+            GameData.Instance.GameUI.SetItemSlot(!enable);
+            GameData.Instance.TaskManager.SetCompleteEnable(!enable);
+            GameData.Instance.GameManager.SetPauseGame(enable);
         }
 
         public void ClickButton()
@@ -216,14 +196,7 @@ namespace UI
                 return;
             }
 
-            if (IsOpen)
-            {
-                ClosePanel();
-            }
-            else
-            {
-                OpenPanel();
-            }
+            SetPanelOpen(!IsOpen);
         }
 
         private void OnEnable()
@@ -231,6 +204,13 @@ namespace UI
             GameEvent.Instance.ChooseCardEvent.EventRaised += ChooseCard;
             GameEvent.Instance.PlaceDoneEvent.EventRaised += CloseShop;
             GameEvent.Instance.DayStartEvent.EventRaised += OnDayStart;
+        }
+
+        private void CloseShop()
+        {
+            IsOpen = false;
+            ShopPanel.SetActive(false);
+            ShopMask.SetActive(false);
         }
 
 
@@ -244,9 +224,8 @@ namespace UI
         private void ChooseCard()
         {
             if (!IsOpen) return;
-            ClosePanel();
+            SetPanelOpen(false);
         }
-
 
         /// <summary>
         /// 刷新商店道具
@@ -257,10 +236,8 @@ namespace UI
             _cardPoolCommon.RefreshCards();
         }
 
-
         private void OnDayStart()
         {
-            // OpenShop();
             SetActive(true);
             RefreshShop();
         }
