@@ -20,9 +20,7 @@ namespace Raccoon.Singletons
         private Crop CropPrefab { get; set; }
         public Placeable PlaceablePrefab { get; private set; }
         public HexCellArea HexCellAreaPrefab { get; private set; }
-        public ItemIcon BuildingIconPrefab { get; private set; }
-        public ItemIcon CropIconPrefab { get; private set; }
-        public ItemIcon LandIconPrefab { get; private set; }
+        public ItemIcon ItemIconPrefab { get; private set; }
         public HexCell CellPrefab { get; set; }
         public HexGrid GameGrid { get; private set; }
         public GameManager GameManager { get; set; }
@@ -120,9 +118,7 @@ namespace Raccoon.Singletons
             HeroPrefab = Resources.Load<Character>("Prefab/Hero");
             CropPrefab = Resources.Load<Crop>("Prefab/Crop");
             PlaceablePrefab = Resources.Load<Placeable>("Prefab/Work");
-            CropIconPrefab = Resources.Load<ItemIcon>("Prefab/CropIcon");
-            LandIconPrefab = Resources.Load<ItemIcon>("Prefab/LandIcon");
-            BuildingIconPrefab = Resources.Load<ItemIcon>("Prefab/BuildingIcon");
+            ItemIconPrefab = Resources.Load<ItemIcon>("Prefab/ItemIcon");
             HexCellAreaPrefab = Resources.Load<HexCellArea>("Prefab/HexCellArea");
             CellPrefab = Resources.Load<HexCell>("Prefab/HexCell");
             CardUIPrefab = Resources.Load<CardUI>("Prefab/CardUIPrefab");
@@ -177,11 +173,9 @@ namespace Raccoon.Singletons
             switch (itemType)
             {
                 case ItemType.Land:
-                    return LeanPool.Spawn(LandIconPrefab);
                 case ItemType.Crop:
-                    return LeanPool.Spawn(CropIconPrefab);
                 case ItemType.Building:
-                    return LeanPool.Spawn(BuildingIconPrefab);
+                    return LeanPool.Spawn(ItemIconPrefab);
                 case ItemType.Food:
                     break;
             }
