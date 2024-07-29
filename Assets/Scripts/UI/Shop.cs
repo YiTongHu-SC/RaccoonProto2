@@ -33,51 +33,6 @@ namespace UI
         }
     }
 
-    public class ShopCardPackPool
-    {
-        public List<Transform> CardSockets = new();
-        private readonly List<ShopSlot> _shopCards = new();
-        private readonly List<int> _currentCardIDs = new();
-        public int CardNum { get; private set; }
-
-        public void Init()
-        {
-            foreach (var socket in CardSockets)
-            {
-                _shopCards.Add(new ShopSlot()
-                {
-                    Socket = socket
-                });
-            }
-
-            CardNum = CardSockets.Count;
-        }
-
-        private void ResetPool()
-        {
-            foreach (var shopCard in _shopCards)
-            {
-                shopCard.Reset();
-            }
-
-            _currentCardIDs.Clear();
-        }
-
-        public void RefreshCards()
-        {
-            return;
-            // TODO: 刷新卡包
-            foreach (var shopCard in _shopCards)
-            {
-                if (shopCard.HasCard) continue;
-                int cardID = 500000;
-                var card = GameData.Instance.SpawnCardPack(cardID, shopCard.Socket, true);
-                shopCard.SetCard(card);
-                _currentCardIDs.Add(cardID);
-            }
-        }
-    }
-
     public class ShopCardPool
     {
         public List<Transform> CardSockets = new();
@@ -123,7 +78,7 @@ namespace UI
                     int cardID = _randomCardPool.GetRandomCard(out var itemType);
                     if (!_currentCardIDs.Contains(cardID))
                     {
-                        var card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, false);
+                        var card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, false, true);
                         shopCard.SetCard(card);
                         _currentCardIDs.Add(cardID);
                         isFindCard = true;

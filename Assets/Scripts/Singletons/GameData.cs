@@ -314,19 +314,21 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(CellPermitShowPrefab);
         }
 
-        public CardUI SpawnCard(int cardID, Transform parent, bool hasCost = false)
+        public CardUI SpawnCard(int cardID, Transform parent, bool hasCost = false, bool hasChoose = false)
         {
             var card = LeanPool.Spawn(CardUIPrefab, parent, false);
             card.SetItem(cardID);
             card.SetCostEnable(hasCost);
+            card.SetChooseEnable(hasChoose);
             return card;
         }
 
-        public CardUI SpawnCardPack(int cardID, Transform parent, bool hasCost = false)
+        public CardUI SpawnCardPack(int cardID, Transform parent, bool hasCost = true)
         {
             var card = LeanPool.Spawn(CardPackPrefab, parent, false);
             card.SetItem(cardID);
             card.SetCostEnable(hasCost);
+            card.SetChooseEnable(true);
             return card;
         }
 

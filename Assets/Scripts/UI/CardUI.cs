@@ -18,8 +18,9 @@ namespace UI
         // [SerializeField] private CardLockUI CardLockUI;
         [SerializeField] private bool HasCardLock;
         [SerializeField] private CardBgUI CardBgUI;
-        private ShopSlot _shopSlot;
         [SerializeField] private CoinsCostUI Cost;
+        [SerializeField] private Button ChooseButton;
+        private ShopSlot _shopSlot;
         private CardComponent _cardComponent;
         public bool IsAlive { get; private set; }
         public ItemData ItemData => CardData.ItemData;
@@ -71,6 +72,12 @@ namespace UI
             LeanPool.Despawn(this);
         }
 
+        public void ForceKillSelf()
+        {
+            IsAlive = false;
+            LeanPool.Despawn(this);
+        }
+
         public void SetCostEnable(bool enable)
         {
             EnableCost = enable;
@@ -83,6 +90,11 @@ namespace UI
             {
                 Cost.gameObject.SetActive(false);
             }
+        }
+
+        public void SetChooseEnable(bool hasChoose)
+        {
+            ChooseButton.gameObject.SetActive(hasChoose);
         }
     }
 }

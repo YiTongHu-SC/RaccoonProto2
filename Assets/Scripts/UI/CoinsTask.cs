@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Raccoon;
 using Raccoon.Singletons;
 using TMPro;
@@ -15,18 +16,27 @@ namespace UI
         [SerializeField] private CoinsTaskData CoinsTaskData;
         [SerializeField] private GameObject TaskPanel;
         [SerializeField] private Transform CardPackSocket;
+        [SerializeField] private Transform CardSocket;
         [SerializeField] private Button TaskButton;
+        [SerializeField] private Button ConfirmButton;
+        private List<CardUI> _unlockCards;
         private int TaskID { get; set; }
         private bool IsActive { get; set; }
         private bool IsPanelOpen { get; set; }
         private CardPackDataStruct CurrentCardPack => CoinsTaskData.CardPackDataStructs[TaskID];
         private int _currentCost;
 
+        private void Awake()
+        {
+            _unlockCards = new List<CardUI>();
+        }
+
         private void Start()
         {
             TaskID = 0;
             RefreshTask();
             SetActive(false);
+            ConfirmButton.gameObject.SetActive(false);
             CloseCardPackPanel();
             GameData.Instance.RegisterTaskCoins(this);
         }
@@ -52,7 +62,7 @@ namespace UI
         {
             _currentCost = GameData.Instance.GameCardRecord.GetPrice(CurrentCardPack.CardPackID);
             CoinsCost.text = _currentCost.ToString();
-            GameData.Instance.SpawnCardPack(CurrentCardPack.CardPackID, CardPackSocket, true);
+            GameData.Instance.SpawnCardPack(CurrentCardPack.CardPackID, CardPackSocket);
         }
 
         public void TriggerCardPackTask()
@@ -86,9 +96,7 @@ namespace UI
         private void OnPurchaseCardPack()
         {
             UnlockCards();
-            TaskID++;
-            RefreshTask();
-            CloseCardPackPanel();
+            ConfirmButton.gameObject.SetActive(true);
         }
 
         private void UnlockCards()
@@ -96,7 +104,22 @@ namespace UI
             foreach (var cardIds in CurrentCardPack.UnLockCards)
             {
                 GameData.Instance.GameProcessManager.UnlockItem(cardIds);
+                _unlockCards.Add(GameData.Instance.SpawnCard(cardIds, CardSocket));
             }
+        }
+
+        public void OnConfirm()
+        {
+            ConfirmButton.gameObject.SetActive(false);
+            foreach (var card in _unlockCards)
+            {
+                card.KillSelf();
+            }
+
+            _unlockCards.Clear();
+            TaskID++;
+            RefreshTask();
+            CloseCardPackPanel();
         }
 
         private void OnEnable()
