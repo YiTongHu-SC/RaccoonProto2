@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Raccoon;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace UI
         [SerializeField] private Transform CardSocket;
         [SerializeField] private Button TaskButton;
         [SerializeField] private Button ConfirmButton;
+
+        private PlaceVFX _placeVfx;
         private List<CardUI> _unlockCards;
         private int TaskID { get; set; }
         private bool IsActive { get; set; }
@@ -97,6 +100,7 @@ namespace UI
         {
             UnlockCards();
             ConfirmButton.gameObject.SetActive(true);
+            _placeVfx = GameData.Instance.SpawnVfxCelebrate(Vector2.zero);
         }
 
         private void UnlockCards()
@@ -112,6 +116,7 @@ namespace UI
 
         public void OnConfirm()
         {
+            _placeVfx.KillSelf();
             ConfirmButton.gameObject.SetActive(false);
             foreach (var card in _unlockCards)
             {

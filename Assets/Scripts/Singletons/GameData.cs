@@ -53,9 +53,11 @@ namespace Raccoon.Singletons
         public RandomCardPool RandomCardPoolRare { get; private set; }
         public GameCardRecord GameCardRecord { get; private set; }
         public PlaceVFX FogVfxPrefab { get; private set; }
+        public PlaceVFX CelebrateFireworkVfxPrefab { get; private set; }
         public Camera UICamera => CameraController.UICamera;
         public Camera MainCamera => CameraController.MainCamera;
         public CoinsTask CoinsTask { get; private set; }
+        public Camera OverlayCamera { get; set; }
 
         public GameData(int width)
         {
@@ -66,12 +68,12 @@ namespace Raccoon.Singletons
         {
             NeighbourVec = new List<Vector2Int>
             {
-                new Vector2Int(0, 1),
-                new Vector2Int(-1, 1),
-                new Vector2Int(-1, 0),
-                new Vector2Int(0, -1),
-                new Vector2Int(1, -1),
-                new Vector2Int(1, 0)
+                new(0, 1),
+                new(-1, 1),
+                new(-1, 0),
+                new(0, -1),
+                new(1, -1),
+                new(1, 0)
             };
             LoadData();
             InitHexMapSuccess = false;
@@ -127,6 +129,7 @@ namespace Raccoon.Singletons
             AddCoinsPrefab = Resources.Load<AddCoinsUI>("Prefab/AddCoinsUI");
             CellPermitShowPrefab = Resources.Load<CellPermitShow>("Prefab/CellPermitShowPrefab");
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
+            CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
         }
 
         public Character SpawnHeroAt(Transform socket)
@@ -347,9 +350,16 @@ namespace Raccoon.Singletons
             CoinsTask = coinsTask;
         }
 
-        public void SpawnVfx(Vector2 pos)
+        public PlaceVFX SpawnVfx(Vector2 pos)
         {
-            LeanPool.Spawn(FogVfxPrefab, pos, Quaternion.identity);
+            return LeanPool.Spawn(FogVfxPrefab, pos, Quaternion.identity);
+        }
+
+        public PlaceVFX SpawnVfxCelebrate(Vector2 pos)
+        {
+            var vfx = LeanPool.Spawn(CelebrateFireworkVfxPrefab, OverlayCamera.transform);
+            vfx.transform.localPosition = pos;
+            return vfx;
         }
     }
 }
