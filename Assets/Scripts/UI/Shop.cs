@@ -148,6 +148,7 @@ namespace UI
 
         private bool IsOpen { get; set; }
         private bool IsActive { get; set; }
+        private bool HasChooseCard { get; set; }
 
         private void Awake()
         {
@@ -168,6 +169,7 @@ namespace UI
 
         private void Init()
         {
+            HasChooseCard = false;
             SetActive(false);
             _cardPoolCommon = new ShopCardPool(GameData.Instance.RandomCardPoolCommon);
             for (int i = 2; i < CardSockets.Count; i++)
@@ -191,6 +193,7 @@ namespace UI
 
         public void ClickButton()
         {
+            if (HasChooseCard) return;
             if (!IsActive)
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("已领取");
@@ -203,8 +206,14 @@ namespace UI
         private void OnEnable()
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised += ChooseCard;
-            GameEvent.Instance.PlaceDoneEvent.EventRaised += CloseShop;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised += OnPlaceDone;
             GameEvent.Instance.DayStartEvent.EventRaised += OnDayStart;
+        }
+
+        private void OnPlaceDone()
+        {
+            if (!HasChooseCard) return;
+            CloseShop();
         }
 
         private void CloseShop()
@@ -215,17 +224,17 @@ namespace UI
             ShopMask.SetActive(false);
         }
 
-
         private void OnDisable()
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised -= ChooseCard;
-            GameEvent.Instance.PlaceDoneEvent.EventRaised -= CloseShop;
+            GameEvent.Instance.PlaceDoneEvent.EventRaised -= OnPlaceDone;
             GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
         }
 
         private void ChooseCard()
         {
             if (!IsOpen) return;
+            HasChooseCard = true;
             SetPanelOpen(false);
         }
 
