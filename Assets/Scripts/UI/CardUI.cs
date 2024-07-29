@@ -20,6 +20,7 @@ namespace UI
         [SerializeField] private CardBgUI CardBgUI;
         [SerializeField] private CoinsCostUI Cost;
         [SerializeField] private Button ChooseButton;
+        [SerializeField] private GameObject UnlockGo;
         private ShopSlot _shopSlot;
         private CardComponent _cardComponent;
         public bool IsAlive { get; private set; }
@@ -54,6 +55,7 @@ namespace UI
         public void OnSpawn()
         {
             IsAlive = true;
+            UnlockGo.SetActive(false);
         }
 
         public void OnDespawn()
@@ -95,6 +97,11 @@ namespace UI
         public void SetChooseEnable(bool hasChoose)
         {
             ChooseButton.gameObject.SetActive(hasChoose);
+        }
+
+        public void EnableUnlockIcon()
+        {
+            UnlockGo.SetActive(true);
         }
     }
 }

@@ -104,7 +104,9 @@ namespace UI
             foreach (var cardIds in CurrentCardPack.UnLockCards)
             {
                 GameData.Instance.GameProcessManager.UnlockItem(cardIds);
-                _unlockCards.Add(GameData.Instance.SpawnCard(cardIds, CardSocket));
+                var card = GameData.Instance.SpawnCard(cardIds, CardSocket);
+                card.EnableUnlockIcon();
+                _unlockCards.Add(card);
             }
         }
 

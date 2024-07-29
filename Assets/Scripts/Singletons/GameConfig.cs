@@ -37,6 +37,10 @@ namespace Raccoon.Singletons
         public CardPriceData CardPriceData;
         public List<string> Tips;
         public List<Vector2> DayVignetteParameters;
+        public Color GreenColor;
+        public Color RedColor;
+        public Color BlackColor;
+        public Color WhiteColor;
 
         public override void Init()
         {
