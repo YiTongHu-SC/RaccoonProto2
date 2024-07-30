@@ -3,11 +3,13 @@ using Lean.Pool;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Raccoon.Core
 {
     public class CropDetail : MonoBehaviour, IPoolable
     {
+        [SerializeField] private Image IconImage;
         [SerializeField] private TextMeshProUGUI TitleText;
         [SerializeField] private TextMeshProUGUI ValueText;
         [SerializeField] private TextMeshProUGUI FoodNumText;
@@ -37,6 +39,7 @@ namespace Raccoon.Core
             LoopTimesText.text = $"收获次数：{loopTimes}";
             HarvestDurationText.text = $"成熟时间：{harvestDuration}秒";
 
+            IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(itemData.ItemID);
             UpdatePos();
         }
 
