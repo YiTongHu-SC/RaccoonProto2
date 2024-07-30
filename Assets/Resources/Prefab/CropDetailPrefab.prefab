@@ -695,7 +695,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2975090208371101674}
-  - component: {fileID: 9010974770781187169}
+  - component: {fileID: 7768529435222875895}
+  - component: {fileID: 3196184944914207656}
   m_Layer: 5
   m_Name: CropDetailPrefab
   m_TagString: Untagged
@@ -724,7 +725,7 @@ RectTransform:
   m_AnchoredPosition: {x: -246.17004, y: -258.87552}
   m_SizeDelta: {x: 456.4, y: 471.1}
   m_Pivot: {x: -0.039373457, y: -0.049512807}
---- !u!114 &9010974770781187169
+--- !u!114 &7768529435222875895
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -733,7 +734,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5752634171095493934}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d2f5f2b970a4bae8d9c7a5a599f9b5d, type: 3}
+  m_Script: {fileID: 11500000, guid: 1b66d283b5b841b58fbfc70a19910769, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   IconImage: {fileID: 8932933855066108324}
@@ -742,6 +743,18 @@ MonoBehaviour:
   FoodNumText: {fileID: 5136120166037559651}
   LoopTimesText: {fileID: 4678292972022626993}
   HarvestDurationText: {fileID: 5873916572032090023}
+--- !u!114 &3196184944914207656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5752634171095493934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19181efc0de047eea08433710e5adc9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6175682133523395404
 GameObject:
   m_ObjectHideFlags: 0

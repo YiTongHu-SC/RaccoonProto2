@@ -22,8 +22,8 @@ namespace Raccoon.Singletons
         public HexCellArea HexCellAreaPrefab { get; private set; }
         public ItemIcon ItemIconPrefab { get; private set; }
         public HexCell CellPrefab { get; set; }
-        public CropDetail CropDetailPrefab { get; set; }
-        public BuildingDetail BuildingDetailPrefab { get; set; }
+        public DetailUI CropDetailPrefab { get; set; }
+        public DetailUI BuildingDetailPrefab { get; set; }
         public HexGrid GameGrid { get; private set; }
         public GameManager GameManager { get; set; }
         public InputManager InputManager { get; set; }
@@ -136,8 +136,8 @@ namespace Raccoon.Singletons
             CellPermitShowPrefab = Resources.Load<CellPermitShow>("Prefab/CellPermitShowPrefab");
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
-            CropDetailPrefab = Resources.Load<CropDetail>("Prefab/CropDetailPrefab");
-            BuildingDetailPrefab = Resources.Load<BuildingDetail>("Prefab/BuildingDetailPrefab");
+            CropDetailPrefab = Resources.Load<DetailUI>("Prefab/CropDetailPrefab");
+            BuildingDetailPrefab = Resources.Load<DetailUI>("Prefab/BuildingDetailPrefab");
         }
 
         public Character SpawnHeroAt(Transform socket)
@@ -370,12 +370,12 @@ namespace Raccoon.Singletons
             return vfx;
         }
 
-        public CropDetail SpawnCropDetail()
+        public DetailUI SpawnCropDetail()
         {
             return LeanPool.Spawn(CropDetailPrefab, GameUI.DetailSocket, false);
         }
 
-        public BuildingDetail SpawnBuildingDetail()
+        public DetailUI SpawnBuildingDetail()
         {
             return LeanPool.Spawn(BuildingDetailPrefab, GameUI.DetailSocket, false);
         }

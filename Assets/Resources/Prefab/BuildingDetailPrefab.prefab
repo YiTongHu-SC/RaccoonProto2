@@ -531,7 +531,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2975090208371101674}
-  - component: {fileID: 393161892877366571}
+  - component: {fileID: 1250181101167844260}
+  - component: {fileID: 1898989324104920041}
   m_Layer: 5
   m_Name: BuildingDetailPrefab
   m_TagString: Untagged
@@ -560,7 +561,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 456.4, y: 471.1}
   m_Pivot: {x: -0.039373457, y: -0.049512807}
---- !u!114 &393161892877366571
+--- !u!114 &1250181101167844260
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -569,12 +570,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 5752634171095493934}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5acea40faebd46aab20d319fc6ddea42, type: 3}
+  m_Script: {fileID: 11500000, guid: 1aa3821a2e194c70a6675400ed45b949, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   TitleText: {fileID: 4704764008727701686}
   ContentText: {fileID: 4678292972022626993}
   ScopeText: {fileID: 6398270994729498978}
+--- !u!114 &1898989324104920041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5752634171095493934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19181efc0de047eea08433710e5adc9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7706883055817588327
 GameObject:
   m_ObjectHideFlags: 0

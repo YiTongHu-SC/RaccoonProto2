@@ -26,8 +26,7 @@ namespace UI
         private int Cost => GameData.Instance.GameCardRecord.GetPrice(ItemData);
         private ItemUnlockStatus _unlockStatus;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
-        private CropDetail _cropDetail;
-        private BuildingDetail _buildingDetail;
+        private DetailUI _detailUI;
 
         public virtual void Awake()
         {
@@ -137,35 +136,30 @@ namespace UI
             switch (ItemType)
             {
                 case ItemType.Crop:
-                    if (!_cropDetail || !_cropDetail.IsAlive)
+                    if (!_detailUI || !_detailUI.IsAlive)
                     {
-                        _cropDetail = GameData.Instance.SpawnCropDetail();
+                        _detailUI = GameData.Instance.SpawnCropDetail();
                     }
 
-                    _cropDetail.SetItem(ItemData);
+                    _detailUI.SetItem(ItemData);
                     break;
                 case ItemType.Building:
                 case ItemType.Land:
-                    if (!_buildingDetail || !_buildingDetail.IsAlive)
+                    if (!_detailUI || !_detailUI.IsAlive)
                     {
-                        _buildingDetail = GameData.Instance.SpawnBuildingDetail();
+                        _detailUI = GameData.Instance.SpawnBuildingDetail();
                     }
 
-                    _buildingDetail.SetItem(ItemData);
+                    _detailUI.SetItem(ItemData);
                     break;
             }
         }
 
         public void CloseDetail()
         {
-            if (_cropDetail)
+            if (_detailUI)
             {
-                _cropDetail.KillSelf();
-            }
-
-            if (_buildingDetail)
-            {
-                _buildingDetail.KillSelf();
+                _detailUI.KillSelf();
             }
         }
     }

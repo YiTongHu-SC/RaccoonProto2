@@ -2,37 +2,33 @@
 using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
-using TMPro;
 using UnityEngine;
 
 namespace UI
 {
-    public class BuildingDetail : MonoBehaviour, IPoolable
+    public class DetailUI : MonoBehaviour, IPoolable
     {
-        [SerializeField] private TextMeshProUGUI TitleText;
-        [SerializeField] private TextMeshProUGUI ContentText;
-        [SerializeField] private TextMeshProUGUI ScopeText;
+        private IItemSetter _itemSetter;
         private RectTransform _rectTransform;
         private RectTransform _canvasRectTransform;
         public bool IsAlive { get; set; }
 
         private void Awake()
         {
+            _itemSetter = GetComponent<IItemSetter>();
             _rectTransform = GetComponent<RectTransform>();
             _canvasRectTransform = GameData.Instance.GameUI.GetComponent<RectTransform>();
         }
 
         public void SetItem(ItemData itemData)
         {
-            TitleText.text = itemData.Name;
-            ContentText.text = itemData.Description;
-            ScopeText.text = $"作用范围：{itemData.Scope}";
-            UpdatePos();
+            _itemSetter.SetItem(itemData);
         }
 
         public void OnSpawn()
         {
             IsAlive = true;
+            UpdatePos();
         }
 
         public void OnDespawn()

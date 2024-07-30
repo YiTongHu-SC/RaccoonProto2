@@ -1,13 +1,12 @@
-﻿using System;
-using Lean.Pool;
+﻿using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Raccoon.Core
+namespace UI
 {
-    public class CropDetail : MonoBehaviour, IPoolable
+    public class CropDetailSetter : MonoBehaviour, IItemSetter
     {
         [SerializeField] private Image IconImage;
         [SerializeField] private TextMeshProUGUI TitleText;
@@ -15,15 +14,6 @@ namespace Raccoon.Core
         [SerializeField] private TextMeshProUGUI FoodNumText;
         [SerializeField] private TextMeshProUGUI LoopTimesText;
         [SerializeField] private TextMeshProUGUI HarvestDurationText;
-        private RectTransform _rectTransform;
-        private RectTransform _canvasRectTransform;
-        public bool IsAlive { get; set; }
-
-        private void Awake()
-        {
-            _rectTransform = GetComponent<RectTransform>();
-            _canvasRectTransform = GameData.Instance.GameUI.GetComponent<RectTransform>();
-        }
 
         public void SetItem(ItemData itemData)
         {
@@ -40,36 +30,6 @@ namespace Raccoon.Core
             HarvestDurationText.text = $"成熟时间：{harvestDuration}秒";
 
             IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(itemData.ItemID);
-            UpdatePos();
-        }
-
-        public void OnSpawn()
-        {
-            IsAlive = true;
-        }
-
-        public void OnDespawn()
-        {
-            IsAlive = false;
-        }
-
-        private void Update()
-        {
-            UpdatePos();
-        }
-
-        private void UpdatePos()
-        {
-            // 跟随指针位置
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasRectTransform, Input.mousePosition,
-                GameData.Instance.UICamera, out var pos);
-            _rectTransform.anchoredPosition = pos + GameConfig.Instance.DetailOffset;
-        }
-
-        public void KillSelf()
-        {
-            if (!IsAlive) return;
-            LeanPool.Despawn(this);
         }
     }
 }

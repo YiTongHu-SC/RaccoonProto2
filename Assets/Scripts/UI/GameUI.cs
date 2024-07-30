@@ -51,8 +51,7 @@ namespace UI
         private HexCell _touchCell;
         private bool IsOnTouchCell { get; set; }
         private bool IsOnTriggerEnterCell { get; set; }
-        private CropDetail _cropDetail;
-        private BuildingDetail _buildingDetail;
+        private DetailUI _detailUI;
 
         private void Awake()
         {
@@ -108,14 +107,9 @@ namespace UI
             if (GameData.Instance.GameUI.IsPlaceActive) return;
             if (EventSystem.current.IsPointerOverGameObject())
             {
-                if (_cropDetail)
+                if (_detailUI)
                 {
-                    _cropDetail.KillSelf();
-                }
-
-                if (_buildingDetail)
-                {
-                    _buildingDetail.KillSelf();
+                    _detailUI.KillSelf();
                 }
 
                 return;
@@ -135,14 +129,9 @@ namespace UI
                 TouchCellTimer = 0;
                 IsOnTriggerEnterCell = false;
                 // 关闭显示
-                if (_cropDetail)
+                if (_detailUI)
                 {
-                    _cropDetail.KillSelf();
-                }
-
-                if (_buildingDetail)
-                {
-                    _buildingDetail.KillSelf();
+                    _detailUI.KillSelf();
                 }
             }
             else
@@ -163,21 +152,21 @@ namespace UI
                         }
 
                         // 显示建筑详情信息
-                        if (!_buildingDetail || !_buildingDetail.IsAlive)
+                        if (!_detailUI || !_detailUI.IsAlive)
                         {
-                            _buildingDetail = GameData.Instance.SpawnBuildingDetail();
+                            _detailUI = GameData.Instance.SpawnBuildingDetail();
                         }
 
-                        _buildingDetail.SetItem(cellHold.CurrentPlaceable.ItemData);
+                        _detailUI.SetItem(cellHold.CurrentPlaceable.ItemData);
                         break;
                     case ItemType.Crop:
                         // 显示作物信息
-                        if (!_cropDetail || !_cropDetail.IsAlive)
+                        if (!_detailUI || !_detailUI.IsAlive)
                         {
-                            _cropDetail = GameData.Instance.SpawnCropDetail();
+                            _detailUI = GameData.Instance.SpawnCropDetail();
                         }
 
-                        _cropDetail.SetItem(cellHold.CurrentPlaceable.ItemData);
+                        _detailUI.SetItem(cellHold.CurrentPlaceable.ItemData);
 
                         break;
                 }
