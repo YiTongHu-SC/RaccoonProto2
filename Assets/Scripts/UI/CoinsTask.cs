@@ -20,7 +20,7 @@ namespace UI
         [SerializeField] private Transform CardSocket;
         [SerializeField] private Button TaskButton;
         [SerializeField] private Button ConfirmButton;
-
+        [SerializeField] private GameObject GameCompleteTest;
         private PlaceVFX _placeVfx;
         private List<CardUI> _unlockCards;
         private int TaskID { get; set; }
@@ -28,6 +28,7 @@ namespace UI
         private bool IsPanelOpen { get; set; }
         private CardPackDataStruct CurrentCardPack => CoinsTaskData.CardPackDataStructs[TaskID];
         private int _currentCost;
+        private int _maxTaskID;
 
         private void Awake()
         {
@@ -37,9 +38,11 @@ namespace UI
         private void Start()
         {
             TaskID = 0;
+            _maxTaskID = CoinsTaskData.CardPackDataStructs.Count - 1;
             RefreshTask();
             SetActive(false);
             ConfirmButton.gameObject.SetActive(false);
+            GameCompleteTest.gameObject.SetActive(false);
             CloseCardPackPanel();
             GameData.Instance.RegisterTaskCoins(this);
         }
@@ -100,6 +103,11 @@ namespace UI
         {
             UnlockCards();
             ConfirmButton.gameObject.SetActive(true);
+            if (TaskID == _maxTaskID)
+            {
+                GameCompleteTest.gameObject.SetActive(true);
+            }
+
             _placeVfx = GameData.Instance.SpawnVfxCelebrate(Vector2.zero);
         }
 
@@ -118,6 +126,7 @@ namespace UI
         {
             _placeVfx.KillSelf();
             ConfirmButton.gameObject.SetActive(false);
+            GameCompleteTest.gameObject.SetActive(false);
             foreach (var card in _unlockCards)
             {
                 card.KillSelf();
@@ -125,6 +134,7 @@ namespace UI
 
             _unlockCards.Clear();
             TaskID++;
+            TaskID = Mathf.Clamp(TaskID, 0, _maxTaskID);
             RefreshTask();
             CloseCardPackPanel();
         }
