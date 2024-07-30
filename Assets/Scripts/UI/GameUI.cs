@@ -269,24 +269,7 @@ namespace UI
                     break;
                 case ItemType.Building:
                 case ItemType.Land:
-                    _activeCells.Add(cellHold.Cell);
-                    int iter = 0;
-                    while (iter < _current.Scope)
-                    {
-                        foreach (var cell in _activeCells.ToList())
-                        {
-                            foreach (var neighbour in cell.Neighbours)
-                            {
-                                if (!_activeCells.Contains(neighbour))
-                                {
-                                    _activeCells.Add(neighbour);
-                                }
-                            }
-                        }
-
-                        iter++;
-                    }
-
+                    _activeCells = cellHold.Cell.GetNeighbours(_current.Scope);
                     _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble &&
                                            !cellHold.IsHolding;
                     foreach (var cell in _activeCells)
