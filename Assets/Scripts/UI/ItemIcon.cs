@@ -15,7 +15,6 @@ namespace UI
         [SerializeField] private GameObject CoinIcon;
         private Animator _animator;
         private Material _unlockMaterial;
-        private Button _button;
         private static readonly int Color1 = Shader.PropertyToID("_Color");
         private ItemSlot Slot { get; set; }
         private CardData CardData { get; set; }
@@ -27,10 +26,10 @@ namespace UI
         private int Cost => GameData.Instance.GameCardRecord.GetPrice(ItemData);
         private ItemUnlockStatus _unlockStatus;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
+        private CropDetail _cropDetail;
 
         public virtual void Awake()
         {
-            _button = GetComponentInChildren<Button>();
             _unlockMaterial = Instantiate(IconImage.material);
             IconImage.material = _unlockMaterial;
             _animator = GetComponentInChildren<Animator>();
@@ -38,14 +37,12 @@ namespace UI
 
         private void OnEnable()
         {
-            _button.onClick.AddListener(OnChooseItem);
             GameEvent.Instance.ItemUnlockEvent.EventRaised += OnUnlockItem;
         }
 
 
         private void OnDisable()
         {
-            _button.onClick.RemoveListener(OnChooseItem);
             GameEvent.Instance.ItemUnlockEvent.EventRaised -= OnUnlockItem;
         }
 
@@ -81,7 +78,7 @@ namespace UI
             transform.SetParent(null);
         }
 
-        protected virtual void OnChooseItem()
+        public virtual void OnChooseItem()
         {
             if (_unlockStatus == ItemUnlockStatus.Locked)
             {
@@ -131,6 +128,30 @@ namespace UI
         public void RefreshPrice()
         {
             PriceText.text = Cost.ToString();
+        }
+
+        public void ShowDetail()
+        {
+            if (_unlockStatus == ItemUnlockStatus.Locked) return;
+            switch (ItemType)
+            {
+                case ItemType.Crop:
+                    if (!_cropDetail || !_cropDetail.IsAlive)
+                    {
+                        _cropDetail = GameData.Instance.SpawnCropDetail();
+                    }
+
+                    _cropDetail.SetItem(ItemData);
+                    break;
+            }
+        }
+
+        public void CloseDetail()
+        {
+            if (_cropDetail)
+            {
+                _cropDetail.KillSelf();
+            }
         }
     }
 }

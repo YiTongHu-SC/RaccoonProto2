@@ -6,6 +6,7 @@ using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace UI
 {
@@ -38,6 +39,7 @@ namespace UI
 
     public class GameUI : MonoBehaviour
     {
+        [SerializeField] public Transform DetailSocket;
         private Animator ItemSlotAnimator { get; set; }
         public bool IsPlaceActive { get; set; }
         private List<ItemControllerUI> _itemControllerUis;
@@ -49,6 +51,7 @@ namespace UI
         private HexCell _touchCell;
         private bool IsOnTouchCell { get; set; }
         private bool IsOnTriggerEnterCell { get; set; }
+        private CropDetail _cropDetail;
 
         private void Awake()
         {
@@ -102,6 +105,16 @@ namespace UI
         {
             IsOnTouchCell = false;
             if (GameData.Instance.GameUI.IsPlaceActive) return;
+            if (EventSystem.current.IsPointerOverGameObject())
+            {
+                if (_cropDetail)
+                {
+                    _cropDetail.KillSelf();
+                }
+
+                return;
+            }
+
             foreach (var cell in ActiveCells)
             {
                 cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
@@ -115,6 +128,11 @@ namespace UI
                 IsOnTouchCell = true;
                 TouchCellTimer = 0;
                 IsOnTriggerEnterCell = false;
+                // 关闭显示
+                if (_cropDetail)
+                {
+                    _cropDetail.KillSelf();
+                }
             }
             else
             {
@@ -123,13 +141,26 @@ namespace UI
 
             if (IsOnTriggerEnterCell && cellHold.IsHolding)
             {
-                if (cellHold.CurrentPlaceable.ItemType == ItemType.Building)
+                switch (cellHold.CurrentPlaceable.ItemType)
                 {
-                    ActiveCells = cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
-                    foreach (var cell in ActiveCells)
-                    {
-                        cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
-                    }
+                    case ItemType.Building:
+                        ActiveCells = cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
+                        foreach (var cell in ActiveCells)
+                        {
+                            cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
+                        }
+
+                        break;
+                    case ItemType.Crop:
+                        // 显示作物信息
+                        if (!_cropDetail || !_cropDetail.IsAlive)
+                        {
+                            _cropDetail = GameData.Instance.SpawnCropDetail();
+                        }
+
+                        _cropDetail.SetItem(cellHold.CurrentPlaceable.ItemData);
+
+                        break;
                 }
             }
         }
@@ -197,8 +228,6 @@ namespace UI
             _current.PlaceStatus = PlaceStatus.None;
             GameData.Instance.SetCurrentWork(ItemType.None);
             // GameData.Instance.BuildingDataManager.ResetAllCellState();
-
-
             ClosePlaceShow();
             RefreshItemSlot();
         }

@@ -35,6 +35,7 @@ namespace Raccoon.Singletons
         public Color BlackColor;
         public Color WhiteColor;
         public float TouchDuration = 0.8f;
+        public Vector2 DetailOffset;
 
         public override void Init()
         {
