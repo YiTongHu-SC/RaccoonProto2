@@ -27,6 +27,7 @@ namespace UI
         private ItemUnlockStatus _unlockStatus;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
         private CropDetail _cropDetail;
+        private BuildingDetail _buildingDetail;
 
         public virtual void Awake()
         {
@@ -143,6 +144,15 @@ namespace UI
 
                     _cropDetail.SetItem(ItemData);
                     break;
+                case ItemType.Building:
+                case ItemType.Land:
+                    if (!_buildingDetail || !_buildingDetail.IsAlive)
+                    {
+                        _buildingDetail = GameData.Instance.SpawnBuildingDetail();
+                    }
+
+                    _buildingDetail.SetItem(ItemData);
+                    break;
             }
         }
 
@@ -151,6 +161,11 @@ namespace UI
             if (_cropDetail)
             {
                 _cropDetail.KillSelf();
+            }
+
+            if (_buildingDetail)
+            {
+                _buildingDetail.KillSelf();
             }
         }
     }

@@ -23,6 +23,7 @@ namespace Raccoon.Singletons
         public ItemIcon ItemIconPrefab { get; private set; }
         public HexCell CellPrefab { get; set; }
         public CropDetail CropDetailPrefab { get; set; }
+        public BuildingDetail BuildingDetailPrefab { get; set; }
         public HexGrid GameGrid { get; private set; }
         public GameManager GameManager { get; set; }
         public InputManager InputManager { get; set; }
@@ -136,6 +137,7 @@ namespace Raccoon.Singletons
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
             CropDetailPrefab = Resources.Load<CropDetail>("Prefab/CropDetailPrefab");
+            BuildingDetailPrefab = Resources.Load<BuildingDetail>("Prefab/BuildingDetailPrefab");
         }
 
         public Character SpawnHeroAt(Transform socket)
@@ -371,6 +373,11 @@ namespace Raccoon.Singletons
         public CropDetail SpawnCropDetail()
         {
             return LeanPool.Spawn(CropDetailPrefab, GameUI.DetailSocket, false);
+        }
+
+        public BuildingDetail SpawnBuildingDetail()
+        {
+            return LeanPool.Spawn(BuildingDetailPrefab, GameUI.DetailSocket, false);
         }
     }
 }
