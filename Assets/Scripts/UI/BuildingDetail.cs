@@ -1,4 +1,5 @@
-﻿using Lean.Pool;
+﻿using System;
+using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
@@ -37,6 +38,11 @@ namespace UI
         public void OnDespawn()
         {
             IsAlive = false;
+        }
+
+        private void Update()
+        {
+            UpdatePos();
         }
 
         private void UpdatePos()

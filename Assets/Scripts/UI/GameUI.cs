@@ -52,6 +52,7 @@ namespace UI
         private bool IsOnTouchCell { get; set; }
         private bool IsOnTriggerEnterCell { get; set; }
         private CropDetail _cropDetail;
+        private BuildingDetail _buildingDetail;
 
         private void Awake()
         {
@@ -112,6 +113,11 @@ namespace UI
                     _cropDetail.KillSelf();
                 }
 
+                if (_buildingDetail)
+                {
+                    _buildingDetail.KillSelf();
+                }
+
                 return;
             }
 
@@ -133,6 +139,11 @@ namespace UI
                 {
                     _cropDetail.KillSelf();
                 }
+
+                if (_buildingDetail)
+                {
+                    _buildingDetail.KillSelf();
+                }
             }
             else
             {
@@ -144,12 +155,20 @@ namespace UI
                 switch (cellHold.CurrentPlaceable.ItemType)
                 {
                     case ItemType.Building:
+                        // 显示建筑作用范围
                         ActiveCells = cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
                         foreach (var cell in ActiveCells)
                         {
                             cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
                         }
 
+                        // 显示建筑详情信息
+                        if (!_buildingDetail || !_buildingDetail.IsAlive)
+                        {
+                            _buildingDetail = GameData.Instance.SpawnBuildingDetail();
+                        }
+
+                        _buildingDetail.SetItem(cellHold.CurrentPlaceable.ItemData);
                         break;
                     case ItemType.Crop:
                         // 显示作物信息
