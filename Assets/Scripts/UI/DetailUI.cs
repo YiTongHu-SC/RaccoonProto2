@@ -28,6 +28,7 @@ namespace UI
         public void OnSpawn()
         {
             IsAlive = true;
+            UpdatePivot();
             UpdatePos();
         }
 
@@ -38,6 +39,7 @@ namespace UI
 
         private void Update()
         {
+            UpdatePivot();
             UpdatePos();
         }
 
@@ -46,7 +48,22 @@ namespace UI
             // 跟随指针位置
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasRectTransform, Input.mousePosition,
                 GameData.Instance.UICamera, out var pos);
-            _rectTransform.anchoredPosition = pos + GameConfig.Instance.DetailOffset;
+            _rectTransform.anchoredPosition = pos;
+        }
+
+        /// <summary>
+        /// 防止详情显示超出屏幕范围
+        /// </summary>
+        private void UpdatePivot()
+        {
+            if (Input.mousePosition.y < GameConfig.Instance.DetailPosLimit.y)
+            {
+                _rectTransform.pivot = new Vector2(-0.05f, -0.05f);
+            }
+            else
+            {
+                _rectTransform.pivot = new Vector2(-0.05f, +1.05f);
+            }
         }
 
         public void KillSelf()
