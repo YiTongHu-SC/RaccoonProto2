@@ -3,6 +3,7 @@ using Matrix.Tools;
 using ParadoxNotion;
 using Raccoon.Grid;
 using Raccoon.Singletons;
+using UI;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -29,7 +30,7 @@ namespace Raccoon.Core
         private InputManager InputManager { get; set; }
         public GameState CurrentState => StateMachine.CurrentStateID;
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
-        private bool WorkPermitted { get; set; }
+        public bool WorkPermitted { get; set; }
         private float ClickTimer { get; set; }
         private bool GamePaused { get; set; }
         private float DayTimer { get; set; }
@@ -120,7 +121,6 @@ namespace Raccoon.Core
         private void OnEnable()
         {
             GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
-            GameEvent.Instance.ClickCellEvent0.EventRaised += PlayerWork;
         }
 
         private void Continue()
@@ -135,7 +135,6 @@ namespace Raccoon.Core
         private void OnDisable()
         {
             GameEvent.Instance.GameContinueEvent.EventRaised -= Continue;
-            GameEvent.Instance.ClickCellEvent0.EventRaised -= PlayerWork;
         }
 
         private class IdleState : FsmState<GameManager, GameState, GameTransition>
@@ -273,61 +272,6 @@ namespace Raccoon.Core
 
             public override void Act(float deltaTime = 0)
             {
-            }
-        }
-
-        private void PlayerWork(CellHold cellHold)
-        {
-            if (!WorkPermitted) return;
-            // 显示当前Hex
-            if (cellHold.IsHolding)
-            {
-                switch (GameData.Instance.CurrentPlace)
-                {
-                    case ItemType.None:
-                    case ItemType.Crop:
-                        switch (cellHold.CurrentPlaceable.ItemType)
-                        {
-                            case ItemType.Crop:
-                                if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                                     RaccoonMath.IntRate))
-                                {
-                                    Debug.Log("ClickWork");
-                                    WorkPermitted = false;
-                                    var crop = (Crop)cellHold.CurrentPlaceable;
-                                    if (crop.WorkState == WorkState.Idle)
-                                    {
-                                        crop.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
-                                    }
-                                    else
-                                    {
-                                        crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
-                                    }
-
-                                    GameData.Instance.ClosePlaceable();
-                                }
-                                else
-                                {
-                                    GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
-                                }
-
-                                break;
-                            case ItemType.Building:
-                                // 禁止点击建筑工作
-                                // WorkPermitted = false;
-                                // if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
-                                // {
-                                //     cellHold.CurrentPlaceable.DoWork(GameConfig.Instance.ClickWorkForce *
-                                //                                      RaccoonMath.IntRate);
-                                // }
-
-                                break;
-                        }
-
-                        break;
-                    default:
-                        break;
-                }
             }
         }
 
