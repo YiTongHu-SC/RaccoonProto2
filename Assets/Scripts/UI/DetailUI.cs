@@ -56,7 +56,7 @@ namespace UI
         /// </summary>
         private void UpdatePivot()
         {
-            if (Input.mousePosition.y < GameConfig.Instance.DetailPosLimit.y)
+            if (Input.mousePosition.y < GameConfig.Instance.DetailPosLimit.y * Screen.height)
             {
                 _rectTransform.pivot = new Vector2(-0.05f, -0.05f);
             }
