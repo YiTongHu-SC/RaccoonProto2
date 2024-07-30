@@ -103,7 +103,7 @@ namespace UI
 
         private bool IsOpen { get; set; }
         private bool IsActive { get; set; }
-        private bool HasChooseCard { get; set; }
+        public bool HasChooseCard { get; set; }
 
         private void Awake()
         {
@@ -115,17 +115,16 @@ namespace UI
         private void Start()
         {
             Init();
-            SetActive(true);
             SetPanelOpen(true);
-            RefreshShop();
+            // RefreshShop();
             SetActive(false);
             SetPanelOpen(false);
         }
 
         private void Init()
         {
+            GameData.Instance.Shop = this;
             HasChooseCard = false;
-            SetActive(false);
             _cardPoolCommon = new ShopCardPool(GameData.Instance.RandomCardPoolCommon);
             for (int i = 2; i < CardSockets.Count; i++)
             {
@@ -151,7 +150,7 @@ namespace UI
             if (HasChooseCard) return;
             if (!IsActive)
             {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("已领取");
+                // GameEvent.Instance.ShowTipEvent.RaiseEvent("已领取");
                 return;
             }
 
@@ -168,6 +167,7 @@ namespace UI
         private void OnPlaceDone()
         {
             if (!HasChooseCard) return;
+            HasChooseCard = false;
             CloseShop();
         }
 
@@ -198,14 +198,15 @@ namespace UI
         /// </summary>
         private void RefreshShop()
         {
+            if (IsActive) return;
             Debug.Log("RefreshShop");
             _cardPoolCommon.RefreshCards();
         }
 
         private void OnDayStart()
         {
-            SetActive(true);
             RefreshShop();
+            SetActive(true);
         }
 
         private void SetActive(bool active)

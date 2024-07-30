@@ -60,6 +60,7 @@ namespace Raccoon.Singletons
         public int Stamina { get; set; }
         public int RealMaxStamina { get; private set; }
         public float StaminaProcess => Mathf.Clamp01((float)Stamina / RealMaxStamina);
+        public Shop Shop { get; set; }
 
         public GameData(int width)
         {
