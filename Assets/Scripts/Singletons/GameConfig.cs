@@ -19,6 +19,10 @@ namespace Raccoon.Singletons
         public float CameraMinScale = 3;
         public float CameraMoveSpeed = 10;
         public int InitCoins = 10;
+        public int InitStamina = 10;
+        public int MaxStamina = 10;
+        public int StaminaRecovery = 10;
+        public int ClickStamina = 10;
         public int ClickWorkForce = 10;
         public int ClickWorkInterval = 0;
         public int InitExp = 0;

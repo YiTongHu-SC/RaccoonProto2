@@ -111,7 +111,6 @@ namespace UI
         private void TryClosePlaceable(CellHold cellHold)
         {
             if (!IsPlaceActive) return;
-            // if (_current.ItemType == ItemType.Building) return;
             ClosePlaceable(cellHold);
         }
 

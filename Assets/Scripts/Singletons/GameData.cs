@@ -29,7 +29,6 @@ namespace Raccoon.Singletons
         public ItemDataManager ItemDataManager { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
         private List<Pawn> Pawns { get; set; }
-        public int Exp { get; private set; }
         public int Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
         public Transform WorldSocket { get; set; }
@@ -58,6 +57,9 @@ namespace Raccoon.Singletons
         public Camera MainCamera => CameraController.MainCamera;
         public CoinsTask CoinsTask { get; private set; }
         public Camera OverlayCamera { get; set; }
+        public int Stamina { get; set; }
+        public int RealMaxStamina { get; private set; }
+        public float StaminaProcess => Mathf.Clamp01((float)Stamina / RealMaxStamina);
 
         public GameData(int width)
         {
@@ -86,7 +88,8 @@ namespace Raccoon.Singletons
             GameProcessManager.Init();
             InitItemNums();
             Coins = GameConfig.Instance.InitCoins;
-            Exp = GameConfig.Instance.InitExp;
+            Stamina = GameConfig.Instance.InitStamina * RaccoonMath.IntRate;
+            RealMaxStamina = GameConfig.Instance.MaxStamina * RaccoonMath.IntRate;
             CurrentPlace = ItemType.None;
             RandomCardPoolCommon = new RandomCardPool(CardPoolDataCommon);
             RandomCardPoolRare = new RandomCardPool(CardPoolDataRare);
@@ -208,10 +211,10 @@ namespace Raccoon.Singletons
             Coins = Mathf.Max(Coins, 0);
         }
 
-        public void AddExp(int num)
+        public void AddStamina(int num)
         {
-            Exp += num;
-            Exp = Mathf.Max(Exp, 0);
+            Stamina += num;
+            Stamina = Mathf.Clamp(Stamina, 0, RealMaxStamina);
         }
 
         public HexCell GetCell(Vector2 pos)
@@ -265,10 +268,10 @@ namespace Raccoon.Singletons
             return true;
         }
 
-        public bool TryCostExp(int cost)
+        public bool TryCostStamina(int cost)
         {
-            if (cost > Exp) return false;
-            AddExp(-cost);
+            if (cost > Stamina) return false;
+            AddStamina(-cost);
             return true;
         }
 

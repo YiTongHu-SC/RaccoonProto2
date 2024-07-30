@@ -101,8 +101,15 @@ namespace Raccoon.Core
                         StateMachine.PerformTransition(GameTransition.Settle);
                     }
 
+                    RecoverStamina(
+                        (int)(GameConfig.Instance.StaminaRecovery * RaccoonMath.IntRate * Time.fixedDeltaTime));
                     break;
             }
+        }
+
+        private void RecoverStamina(int val)
+        {
+            GameData.Instance.AddStamina(val);
         }
 
         public void SetPauseGame(bool pause)
@@ -281,27 +288,37 @@ namespace Raccoon.Core
                         switch (cellHold.CurrentPlaceable.ItemType)
                         {
                             case ItemType.Crop:
-                                Debug.Log("ClickWork");
-                                WorkPermitted = false;
-                                var crop = (Crop)cellHold.CurrentPlaceable;
-                                if (crop.WorkState == WorkState.Idle)
+                                if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                                     RaccoonMath.IntRate))
                                 {
-                                    crop.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                                    Debug.Log("ClickWork");
+                                    WorkPermitted = false;
+                                    var crop = (Crop)cellHold.CurrentPlaceable;
+                                    if (crop.WorkState == WorkState.Idle)
+                                    {
+                                        crop.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                                    }
+                                    else
+                                    {
+                                        crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                                    }
+
+                                    GameData.Instance.ClosePlaceable();
                                 }
                                 else
                                 {
-                                    crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                                    GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
                                 }
 
-                                GameData.Instance.ClosePlaceable();
                                 break;
                             case ItemType.Building:
-                                WorkPermitted = false;
-                                if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
-                                {
-                                    cellHold.CurrentPlaceable.DoWork(GameConfig.Instance.ClickWorkForce *
-                                                                     RaccoonMath.IntRate);
-                                }
+                                // 禁止点击建筑工作
+                                // WorkPermitted = false;
+                                // if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
+                                // {
+                                //     cellHold.CurrentPlaceable.DoWork(GameConfig.Instance.ClickWorkForce *
+                                //                                      RaccoonMath.IntRate);
+                                // }
 
                                 break;
                         }
