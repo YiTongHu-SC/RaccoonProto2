@@ -215,7 +215,7 @@ namespace UI
         private void OnClosePlaceable(CellHold cellHold)
         {
             CloseDetail();
-            if (!IsPlaceActive) return;
+            // if (!IsPlaceActive) return;
             if (GameData.Instance.Shop.HasChooseCard) return;
             ClosePlaceable(cellHold);
         }
@@ -228,7 +228,7 @@ namespace UI
 
         private void ClosePlaceable(CellHold cellHold)
         {
-            if (!IsPlaceActive) return;
+            // if (!IsPlaceActive) return;
             _current.PlaceStatus = PlaceStatus.None;
             GameData.Instance.SetCurrentWork(ItemType.None);
             // GameData.Instance.BuildingDataManager.ResetAllCellState();

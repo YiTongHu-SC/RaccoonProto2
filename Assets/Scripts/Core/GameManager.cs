@@ -238,8 +238,8 @@ namespace Raccoon.Core
             {
                 if (Context.GamePaused) return;
                 GameData.Instance.Tick(deltaTime);
-                var intensity = GameConfig.Instance.TimeToVignette(Context.TimeProgress);
-                GameData.Instance.CameraController.SetVignette(intensity);
+                // var intensity = GameConfig.Instance.TimeToVignette(Context.TimeProgress);
+                // GameData.Instance.CameraController.SetVignette(intensity);
             }
         }
 
