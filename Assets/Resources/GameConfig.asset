@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75af99d0ee5e4ab0994b45a6f792bc98, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
-  DayDuration: 0.1
+  DayDuration: 1
   CoordW: 20
   CoordH: 20
   InitCellRange: 1
@@ -22,9 +22,9 @@ MonoBehaviour:
   CameraMinScale: 3
   CameraMoveSpeed: 10
   InitCoins: 0
-  InitStamina: 100
-  MaxStamina: 100
-  StaminaRecovery: 5
+  InitStamina: 50
+  MaxStamina: 50
+  StaminaRecovery: 2
   ClickStamina: 10
   ClickWorkForce: 2
   ClickWorkInterval: 0
@@ -39,7 +39,7 @@ MonoBehaviour:
   DayVignetteParameters:
   - {x: 0.1, y: 0.3}
   - {x: 0.8, y: 0.4}
-  - {x: 1, y: 0.45}
+  - {x: 1, y: 0.5}
   GreenColor: {r: 0.49411765, g: 0.92156863, b: 0.49411765, a: 1}
   RedColor: {r: 0.8509804, g: 0.26666668, b: 0.13333334, a: 1}
   BlackColor: {r: 0.14899999, g: 0.14899999, b: 0.14899999, a: 1}
