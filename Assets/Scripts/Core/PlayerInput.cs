@@ -150,6 +150,12 @@ namespace Raccoon.Core
 
         private void UpdateCursor(CellHold cellHold)
         {
+            if (GameData.Instance.IsOnDetail)
+            {
+                GameCursor.SetStatus(PointerStatus.Check);
+                return;
+            }
+
             // 更新鼠标状态
             if (cellHold.IsHolding)
             {

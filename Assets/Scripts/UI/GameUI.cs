@@ -52,7 +52,6 @@ namespace UI
         private bool IsOnTouchCell { get; set; }
         private bool IsOnTriggerEnterCell { get; set; }
         private DetailUI _detailUI;
-        private bool IsEnableDetail { get; set; }
 
         private void Awake()
         {
@@ -105,7 +104,7 @@ namespace UI
         private void OnTouchCell(CellHold cellHold)
         {
             IsOnTouchCell = false;
-            if (!IsEnableDetail) return;
+            if (!GameData.Instance.IsOnDetail) return;
             if (GameData.Instance.GameUI.IsPlaceActive) return;
             if (EventSystem.current.IsPointerOverGameObject())
             {
@@ -470,12 +469,12 @@ namespace UI
 
         public void OpenDetail()
         {
-            IsEnableDetail = true;
+            GameData.Instance.IsOnDetail = true;
         }
 
         private void CloseDetail()
         {
-            IsEnableDetail = false;
+            GameData.Instance.IsOnDetail = false;
             if (_detailUI)
             {
                 _detailUI.KillSelf();

@@ -10,7 +10,8 @@ namespace UI
         Plant = 1,
         Grow = 2,
         Harvest = 3,
-        Build = 4
+        Build = 4,
+        Check = 5
     }
 
     public class GameCursor : MonoBehaviour
