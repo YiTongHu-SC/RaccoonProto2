@@ -8,7 +8,7 @@ namespace Raccoon.Ability
     {
         [SerializeField] private float Startup;
         [SerializeField] private float Cooldown;
-        [SerializeField] private int WorkForce;
+        [SerializeField] private float WorkForce;
         private static readonly int Work = Animator.StringToHash("Work");
         private bool IsWork { get; set; }
         private float _timer;
