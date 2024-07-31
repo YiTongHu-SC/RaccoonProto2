@@ -36,9 +36,11 @@ namespace Raccoon.Singletons
         public Color WhiteColor;
         public float TouchDuration = 0.8f;
         public Vector2 DetailPosLimit;
+        public int MaxStaminaCount { get; private set; }
 
         public override void Init()
         {
+            MaxStaminaCount = MaxStamina / ClickStamina;
         }
 
         public float TimeToVignette(float t)

@@ -59,9 +59,10 @@ namespace Raccoon.Singletons
         public Camera MainCamera => CameraController.MainCamera;
         public CoinsTask CoinsTask { get; private set; }
         public Camera OverlayCamera { get; set; }
-        public int Stamina { get; set; }
-        public int RealMaxStamina { get; private set; }
-        public float StaminaProcess => Mathf.Clamp01((float)Stamina / RealMaxStamina);
+        private int RealStamina { get; set; }
+        private int RealMaxStamina { get; set; }
+        public int CurrentStaminaCount => RealStamina / (GameConfig.Instance.ClickStamina * RaccoonMath.IntRate);
+
         public Shop Shop { get; set; }
         public bool IsOnDetail { get; set; }
 
@@ -92,7 +93,7 @@ namespace Raccoon.Singletons
             GameProcessManager.Init();
             InitItemNums();
             Coins = GameConfig.Instance.InitCoins;
-            Stamina = GameConfig.Instance.InitStamina * RaccoonMath.IntRate;
+            RealStamina = GameConfig.Instance.InitStamina * RaccoonMath.IntRate;
             RealMaxStamina = GameConfig.Instance.MaxStamina * RaccoonMath.IntRate;
             CurrentPlace = ItemType.None;
             RandomCardPoolCommon = new RandomCardPool(CardPoolDataCommon);
@@ -219,8 +220,8 @@ namespace Raccoon.Singletons
 
         public void AddStamina(int num)
         {
-            Stamina += num;
-            Stamina = Mathf.Clamp(Stamina, 0, RealMaxStamina);
+            RealStamina += num;
+            RealStamina = Mathf.Clamp(RealStamina, 0, RealMaxStamina);
         }
 
         public HexCell GetCell(Vector2 pos)
@@ -276,7 +277,7 @@ namespace Raccoon.Singletons
 
         public bool TryCostStamina(int cost)
         {
-            if (cost > Stamina) return false;
+            if (cost > RealStamina) return false;
             AddStamina(-cost);
             return true;
         }

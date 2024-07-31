@@ -9,13 +9,15 @@ namespace UI
 {
     public class StaminaUI : MonoBehaviour
     {
-        [SerializeField] private Image ProgressImage;
+        // [SerializeField] private Image ProgressImage;
+        [SerializeField] private Slider StaminaSlider;
         [SerializeField] private TextMeshProUGUI ShowTipText;
         [SerializeField] private float FadeDuration = 2f;
         [SerializeField] private float Delay = 1f;
         [SerializeField] private float JumpPower = 1f;
         [SerializeField] private float JumpVal = 1f;
         [SerializeField] private float JumpDuration = 1f;
+        private int _maxSliderVal;
         private float FadeTimer { get; set; }
         private bool IsOnDayStart { get; set; }
 
@@ -26,11 +28,14 @@ namespace UI
             ShowTipText.color = c;
             FadeTimer = 0;
             IsOnDayStart = false;
+            _maxSliderVal = GameConfig.Instance.MaxStamina / GameConfig.Instance.ClickStamina;
+            StaminaSlider.maxValue = _maxSliderVal;
         }
 
         private void Update()
         {
-            ProgressImage.fillAmount = GameData.Instance.StaminaProcess;
+            StaminaSlider.value = GameData.Instance.CurrentStaminaCount;
+            // ProgressImage.fillAmount = GameData.Instance.StaminaProcess;
             if (IsOnDayStart)
             {
                 FadeTimer += Time.deltaTime;
