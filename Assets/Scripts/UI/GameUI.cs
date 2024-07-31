@@ -52,6 +52,7 @@ namespace UI
         private bool IsOnTouchCell { get; set; }
         private bool IsOnTriggerEnterCell { get; set; }
         private DetailUI _detailUI;
+        private bool IsEnableDetail { get; set; }
 
         private void Awake()
         {
@@ -104,6 +105,7 @@ namespace UI
         private void OnTouchCell(CellHold cellHold)
         {
             IsOnTouchCell = false;
+            if (!IsEnableDetail) return;
             if (GameData.Instance.GameUI.IsPlaceActive) return;
             if (EventSystem.current.IsPointerOverGameObject())
             {
@@ -220,6 +222,7 @@ namespace UI
 
         private void OnClosePlaceable(CellHold cellHold)
         {
+            CloseDetail();
             if (!IsPlaceActive) return;
             if (GameData.Instance.Shop.HasChooseCard) return;
             ClosePlaceable(cellHold);
@@ -227,6 +230,7 @@ namespace UI
 
         public void ClosePlaceable()
         {
+            CloseDetail();
             ClosePlaceable(GameData.Instance.BuildingDataManager.OriginCellHold);
         }
 
@@ -426,7 +430,7 @@ namespace UI
                                         crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
                                     }
 
-                                    GameData.Instance.ClosePlaceable();
+                                    ClosePlaceable();
                                 }
                                 else
                                 {
@@ -458,6 +462,20 @@ namespace UI
                     default:
                         break;
                 }
+            }
+        }
+
+        public void OpenDetail()
+        {
+            IsEnableDetail = true;
+        }
+
+        private void CloseDetail()
+        {
+            IsEnableDetail = false;
+            if (_detailUI)
+            {
+                _detailUI.KillSelf();
             }
         }
     }
