@@ -24,7 +24,7 @@ namespace UI
         private PlaceVFX _placeVfx;
         private List<CardUI> _unlockCards;
         private int TaskID { get; set; }
-        private bool IsActive { get; set; }
+        private bool IsCoinsEnough { get; set; }
         private bool IsPanelOpen { get; set; }
         private CardPackDataStruct CurrentCardPack => CoinsTaskData.CardPackDataStructs[TaskID];
         private int _currentCost;
@@ -40,7 +40,7 @@ namespace UI
             TaskID = 0;
             _maxTaskID = CoinsTaskData.CardPackDataStructs.Count - 1;
             RefreshTask();
-            SetActive(false);
+            UpdateCoinsStatus(false);
             ConfirmButton.gameObject.SetActive(false);
             GameCompleteTest.gameObject.SetActive(false);
             CloseCardPackPanel();
@@ -49,19 +49,13 @@ namespace UI
 
         private void Update()
         {
-            if (!IsActive)
-            {
-                if (GameData.Instance.Coins >= _currentCost)
-                {
-                    SetActive(true);
-                }
-            }
+            UpdateCoinsStatus(GameData.Instance.Coins >= _currentCost);
         }
 
-        private void SetActive(bool active)
+        private void UpdateCoinsStatus(bool active)
         {
-            IsActive = active;
-            CoinsCost.color = IsActive ? ColorActive : ColorDeActive;
+            IsCoinsEnough = active;
+            CoinsCost.color = IsCoinsEnough ? ColorActive : ColorDeActive;
         }
 
         private void RefreshTask()

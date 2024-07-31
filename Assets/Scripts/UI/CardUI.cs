@@ -23,6 +23,7 @@ namespace UI
         [SerializeField] private GameObject UnlockGo;
         private ShopSlot _shopSlot;
         private CardComponent _cardComponent;
+        private RectTransform _rectTransform;
         public bool IsAlive { get; private set; }
         public ItemData ItemData => CardData.ItemData;
         public int ItemID => ItemData.ItemID;
@@ -56,6 +57,8 @@ namespace UI
         {
             IsAlive = true;
             UnlockGo.SetActive(false);
+            _rectTransform = GetComponent<RectTransform>();
+            ResetAnchor();
         }
 
         public void OnDespawn()
@@ -102,6 +105,12 @@ namespace UI
         public void EnableUnlockIcon()
         {
             UnlockGo.SetActive(true);
+        }
+
+        public void ResetAnchor()
+        {
+            _rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+            _rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
         }
     }
 }
