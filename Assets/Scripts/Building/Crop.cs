@@ -36,7 +36,7 @@ namespace Raccoon.Core
             SeedGo.SetActive(true);
             SetVisibility(false);
             SetWorkState(WorkState.Done);
-            SetCropState(PlantStatus.Init);
+            // SetCropState(PlantStatus.Init);
         }
 
         public override void SetItemData(int itemId)
@@ -47,6 +47,7 @@ namespace Raccoon.Core
             GrowVal = CropData.Grow2 * RaccoonMath.IntRate;
             HarvestVal = CropData.Grow3 * RaccoonMath.IntRate;
             SetWorkLoad(CropData.Grow4);
+            SetCropState(PlantStatus.Init);
         }
 
         public override void FixedTick(float deltaTime)
