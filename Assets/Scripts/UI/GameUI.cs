@@ -423,13 +423,16 @@ namespace UI
                                     Debug.Log("ClickWork");
                                     GameData.Instance.GameManager.WorkPermitted = false;
                                     var crop = (Crop)cellHold.CurrentPlaceable;
+                                    int workForce = GameConfig.Instance.ClickWorkForce > 0
+                                        ? GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate
+                                        : int.MaxValue;
                                     if (crop.WorkState == WorkState.Idle)
                                     {
-                                        crop.DoWork(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                                        crop.DoWork(workForce);
                                     }
                                     else
                                     {
-                                        crop.Grow(GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate);
+                                        crop.Grow(workForce);
                                     }
 
                                     ClosePlaceable();
