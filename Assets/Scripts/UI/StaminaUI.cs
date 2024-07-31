@@ -9,7 +9,7 @@ namespace UI
 {
     public class StaminaUI : MonoBehaviour
     {
-        // [SerializeField] private Image ProgressImage;
+        [SerializeField] private RawImage BarTopImage;
         [SerializeField] private Slider StaminaSlider;
         [SerializeField] private TextMeshProUGUI ShowTipText;
         [SerializeField] private float FadeDuration = 2f;
@@ -30,6 +30,7 @@ namespace UI
             IsOnDayStart = false;
             _maxSliderVal = GameConfig.Instance.MaxStamina / GameConfig.Instance.ClickStamina;
             StaminaSlider.maxValue = _maxSliderVal;
+            BarTopImage.uvRect = new Rect(0, 0, _maxSliderVal, 1);
         }
 
         private void Update()
