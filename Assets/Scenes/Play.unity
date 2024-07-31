@@ -882,7 +882,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: -140.9, y: 0}
+  m_AnchoredPosition: {x: -140.89996, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &117595658
@@ -2031,7 +2031,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &257848095
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5647,10 +5647,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: close
+  m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
+  m_sharedMaterial: {fileID: -7128298009395139046, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8016,6 +8016,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48b740898fc196549966cd5542a8edf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DefaultParameters: []
   InputList:
   - {fileID: 215287162}
   - {fileID: 1611902741}
@@ -8328,10 +8329,10 @@ RectTransform:
   - {fileID: 590067183}
   m_Father: {fileID: 257848095}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1066, y: 576}
-  m_SizeDelta: {x: 160, y: 80}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 109.58, y: -67.1}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &863362345
 MonoBehaviour:
@@ -8409,8 +8410,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -1150159015, guid: 582d63742daaffb4a85dbb2979f80c6e, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -10830,8 +10831,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -582.2, y: 246.8}
-  m_SizeDelta: {x: 812.3, y: 492.6}
+  m_AnchoredPosition: {x: -145.8, y: 34.71}
+  m_SizeDelta: {x: 812.30005, y: 492.59998}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1196823859
 GameObject:
@@ -18751,6 +18752,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48b740898fc196549966cd5542a8edf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DefaultParameters:
+  - 100
   InputList:
   - {fileID: 404425543}
 --- !u!1 &1611902739
