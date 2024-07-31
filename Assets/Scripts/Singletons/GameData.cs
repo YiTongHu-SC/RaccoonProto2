@@ -145,7 +145,7 @@ namespace Raccoon.Singletons
         public Character SpawnHeroAt(Transform socket)
         {
             var hero = LeanPool.Spawn(HeroPrefab, socket.position, socket.rotation);
-            Pawns.Add(hero);
+            TryAddPawn(hero);
             return hero;
         }
 
@@ -161,7 +161,10 @@ namespace Raccoon.Singletons
         {
             for (int i = 0; i < Pawns.Count; i++)
             {
-                Pawns[i].FixedTick(deltaTime);
+                if (Pawns[i] && !Pawns[i].IsDead)
+                {
+                    Pawns[i].FixedTick(deltaTime);
+                }
             }
         }
 
@@ -257,14 +260,14 @@ namespace Raccoon.Singletons
         public Placeable SpawnBuilding(GameObject prefab)
         {
             var pawn = LeanPool.Spawn(prefab).GetComponent<Placeable>();
-            Pawns.Add(pawn);
+            TryAddPawn(pawn);
             return pawn;
         }
 
         public Placeable SpawnCrop()
         {
             var pawn = LeanPool.Spawn(CropPrefab).GetComponent<Placeable>();
-            Pawns.Add(pawn);
+            TryAddPawn(pawn);
             return pawn;
         }
 
@@ -382,6 +385,13 @@ namespace Raccoon.Singletons
         public DetailUI SpawnBuildingDetail()
         {
             return LeanPool.Spawn(BuildingDetailPrefab, GameUI.DetailSocket, false);
+        }
+
+        public bool TryAddPawn(Pawn pawn)
+        {
+            if (Pawns.Contains(pawn)) return false;
+            Pawns.Add(pawn);
+            return true;
         }
     }
 }
