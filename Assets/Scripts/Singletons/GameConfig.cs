@@ -40,7 +40,7 @@ namespace Raccoon.Singletons
 
         public override void Init()
         {
-            MaxStaminaCount = MaxStamina / ClickStamina;
+            // MaxStaminaCount = MaxStamina / ClickStamina;
         }
 
         public float TimeToVignette(float t)
