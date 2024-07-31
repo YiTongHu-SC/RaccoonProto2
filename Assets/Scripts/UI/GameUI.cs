@@ -93,7 +93,7 @@ namespace UI
             GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised += UpdateCellStatus;
             GameEvent.Instance.TouchCellEvent.EventRaised += OnTouchCell;
-            GameEvent.Instance.ClickCellEvent0.EventRaised += PlayerWork;
+            GameEvent.Instance.ClickCellEvent0.EventRaised += PlayerClick;
             GameEvent.Instance.ClickCellEvent0.EventRaised += PlaceCurrent;
             GameEvent.Instance.ClickCellEvent1.EventRaised += OnClosePlaceable;
         }
@@ -146,13 +146,6 @@ namespace UI
                 switch (cellHold.CurrentPlaceable.ItemType)
                 {
                     case ItemType.Building:
-                        // 显示建筑作用范围
-                        ActiveCells = cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
-                        foreach (var cell in ActiveCells)
-                        {
-                            cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
-                        }
-
                         // 显示建筑详情信息
                         if (!_detailUI || !_detailUI.IsAlive)
                         {
@@ -402,14 +395,24 @@ namespace UI
             ItemSlotAnimator.SetBool(IsOpen, enable);
         }
 
-        private void PlayerWork(CellHold cellHold)
+        private void PlayerClick(CellHold cellHold)
         {
+            ClearActiveCell();
             if (!GameData.Instance.GameManager.WorkPermitted) return;
             // 显示当前Hex
             if (cellHold.IsHolding)
             {
                 switch (GameData.Instance.CurrentPlace)
                 {
+                    case ItemType.Building:
+                        // 显示建筑作用范围
+                        ActiveCells = cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
+                        foreach (var cell in ActiveCells)
+                        {
+                            cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
+                        }
+
+                        break;
                     case ItemType.None:
                     case ItemType.Crop:
                         switch (cellHold.CurrentPlaceable.ItemType)
@@ -477,6 +480,16 @@ namespace UI
             {
                 _detailUI.KillSelf();
             }
+        }
+
+        private void ClearActiveCell()
+        {
+            foreach (var cell in ActiveCells)
+            {
+                cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
+            }
+
+            ActiveCells.Clear();
         }
     }
 }
