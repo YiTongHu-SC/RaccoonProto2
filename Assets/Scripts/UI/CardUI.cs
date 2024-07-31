@@ -68,6 +68,7 @@ namespace UI
             if (_shopSlot != null)
             {
                 _shopSlot.HasCard = false;
+                _shopSlot = null;
             }
         }
 

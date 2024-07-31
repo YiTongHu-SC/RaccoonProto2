@@ -14,8 +14,8 @@ namespace UI
 
         public void SetCard(CardUI card)
         {
-            Card = card;
             HasCard = true;
+            Card = card;
             Card.RegisterSlot(this);
         }
 
