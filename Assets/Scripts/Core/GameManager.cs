@@ -96,14 +96,14 @@ namespace Raccoon.Core
                         ClickTimer = 0;
                     }
 
-                    DayTimer += Time.fixedDeltaTime;
-                    if (DayTimer > MaxDayTime)
-                    {
-                        StateMachine.PerformTransition(GameTransition.Settle);
-                    }
+                    // DayTimer += Time.fixedDeltaTime;
+                    // if (DayTimer > MaxDayTime)
+                    // {
+                    //     StateMachine.PerformTransition(GameTransition.Settle);
+                    // }
 
-                    RecoverStamina(
-                        (int)(GameConfig.Instance.StaminaRecovery * RaccoonMath.IntRate * Time.fixedDeltaTime));
+                    // RecoverStamina(
+                        // (int)(GameConfig.Instance.StaminaRecovery * RaccoonMath.IntRate * Time.fixedDeltaTime));
                     break;
             }
         }
@@ -219,11 +219,11 @@ namespace Raccoon.Core
             {
                 Context.DayTimer = 0;
                 Context.Date++;
-                GameData.Instance.AddStamina(GameConfig.Instance.MaxStamina * RaccoonMath.IntRate);
-                if (Context.Date > 1)
-                {
-                    GameEvent.Instance.DayStartEvent.RaiseEvent();
-                }
+                // GameData.Instance.AddStamina(GameConfig.Instance.MaxStamina * RaccoonMath.IntRate);
+                // if (Context.Date > 1)
+                // {
+                //     GameEvent.Instance.DayStartEvent.RaiseEvent();
+                // }
             }
 
             public override void Exit()
