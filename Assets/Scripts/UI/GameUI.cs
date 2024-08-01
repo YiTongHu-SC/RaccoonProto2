@@ -216,7 +216,7 @@ namespace UI
         {
             CloseDetail();
             // if (!IsPlaceActive) return;
-            if (GameData.Instance.Shop.HasChooseCard) return;
+            // if (GameData.Instance.Shop.HasChooseCard) return;
             ClosePlaceable(cellHold);
         }
 
@@ -436,6 +436,7 @@ namespace UI
                                     }
 
                                     ClosePlaceable();
+                                    GameData.Instance.GameManager.TriggerSfxWork();
                                 }
                                 else
                                 {

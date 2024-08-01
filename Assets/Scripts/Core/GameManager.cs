@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using FMODUnity;
 using Matrix.Tools;
 using ParadoxNotion;
 using Raccoon.Grid;
@@ -26,6 +27,7 @@ namespace Raccoon.Core
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private Transform WorldSocket;
+        [SerializeField] private StudioEventEmitter WorkEventEmitter;
         private SpawnSocket HeroSocket { get; set; }
         private InputManager InputManager { get; set; }
         public GameState CurrentState => StateMachine.CurrentStateID;
@@ -279,6 +281,20 @@ namespace Raccoon.Core
         {
             yield return new WaitForSeconds(delay);
             doDelay.Invoke();
+        }
+
+        public void TriggerSfxWork()
+        {
+            var c = Random.Range(1, 5);
+            WorkEventEmitter.SetParameter("Click",c);
+            WorkEventEmitter.Play();
+        }
+
+        public void TriggerSfxPlace()
+        {
+            var c = 0;
+            WorkEventEmitter.SetParameter("Click",c);
+            WorkEventEmitter.Play();
         }
     }
 }
