@@ -11568,10 +11568,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1058030804}
   - component: {fileID: 1058030803}
-  - component: {fileID: 1058030802}
   - component: {fileID: 1058030805}
   - component: {fileID: 1058030806}
   - component: {fileID: 1058030807}
+  - component: {fileID: 1058030808}
   m_Layer: 8
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -11579,14 +11579,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &1058030802
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1058030801}
-  m_Enabled: 1
 --- !u!20 &1058030803
 Camera:
   m_ObjectHideFlags: 0
@@ -11737,6 +11729,21 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 885c238a894a6b744ac697ee070ae3ab, type: 2}
+--- !u!114 &1058030808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058030801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attenuationObject: {fileID: 0}
+  rigidBody: {fileID: 0}
+  rigidBody2D: {fileID: 0}
 --- !u!1 &1066750105
 GameObject:
   m_ObjectHideFlags: 0
