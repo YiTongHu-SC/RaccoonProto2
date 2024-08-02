@@ -132,7 +132,6 @@ namespace UI
             IsOpen = enable;
             ShopPanel.SetActive(enable);
             ShopMask.SetActive(enable);
-            GameData.Instance.GameUI.SetItemSlot(!enable);
             GameData.Instance.TaskManager.EnableTrigger(!enable);
             GameData.Instance.CoinsTask.EnableTrigger(!enable);
             GameData.Instance.GameManager.SetPauseGame(enable);
@@ -147,7 +146,8 @@ namespace UI
                 return;
             }
 
-            SetPanelOpen(!IsOpen);
+            GameData.Instance.GameUI.SetItemSlot(false);
+            SetPanelOpen(true);
         }
 
         private void OnEnable()
@@ -162,6 +162,7 @@ namespace UI
             if (!HasChooseCard) return;
             HasChooseCard = false;
             GameData.Instance.TaskManager.ConfirmReward();
+            GameData.Instance.GameUI.SetItemSlot(true);
             CloseShop();
         }
 
