@@ -24,7 +24,7 @@ namespace Raccoon.Singletons
         public int StaminaRecovery = 10;
         public int ClickStamina = 10;
         public int ClickWorkForce = 10;
-        public int ClickWorkInterval = 0;
+        public float ClickWorkInterval = 0;
         public int InitExp = 0;
         public List<int> InitUnlock;
         public CardPriceData CardPriceData;
@@ -40,7 +40,7 @@ namespace Raccoon.Singletons
 
         public override void Init()
         {
-            // MaxStaminaCount = MaxStamina / ClickStamina;
+            MaxStaminaCount = MaxStamina / ClickStamina;
         }
 
         public float TimeToVignette(float t)
