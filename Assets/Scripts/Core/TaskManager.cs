@@ -126,6 +126,7 @@ namespace Raccoon.Core
                     SetFlicker(true);
                     GetRewardButton.gameObject.SetActive(true);
                     TaskDescription.SetActive(false);
+                    _targetUI.SetActive(true);
                     _targetUI.SetUnlock(ItemUnlockStatus.Unlock);
                     break;
                 case TaskStatus.Open:
