@@ -13,6 +13,7 @@ namespace Raccoon.Core
         public StudioEventEmitter ClickUI;
         public StudioEventEmitter ClickUIBuilding;
         public StudioEventEmitter ClickUICrop;
+        public StudioEventEmitter ClickUIError;
         public StudioEventEmitter Work;
 
         private void Awake()
@@ -30,7 +31,8 @@ namespace Raccoon.Core
         {
             UI,
             Building,
-            Crop
+            Crop,
+            Error
         }
 
         public void PlayBg(BgType bgType)
@@ -64,6 +66,9 @@ namespace Raccoon.Core
                 case UIType.Crop:
                     ClickUICrop.Play();
                     break;
+                case UIType.Error:
+                    ClickUIError.Play();
+                    break;
             }
         }
 
@@ -78,7 +83,7 @@ namespace Raccoon.Core
         public void PlayWork()
         {
             Debug.Log($"PlayWork");
-            var c = Random.Range(1, 5);
+            var c = Random.Range(1, 4);
             Work.SetParameter("Place", c);
             Work.Play();
         }

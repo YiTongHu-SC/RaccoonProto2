@@ -327,12 +327,15 @@ namespace UI
                         ClosePlaceable();
                     }
 
+                    GameData.Instance.SoundManager.PlayPlace();
                     break;
                 case PlaceStatus.CoinsInsufficient:
                     GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+                    GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.Error);
                     break;
                 case PlaceStatus.AreaNotMatch:
                     GameEvent.Instance.ShowTipEvent.RaiseEvent("地形不符");
+                    GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.Error);
                     break;
             }
         }
