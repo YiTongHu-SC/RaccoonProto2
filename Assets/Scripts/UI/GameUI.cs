@@ -436,7 +436,7 @@ namespace UI
                                     }
 
                                     ClosePlaceable();
-                                    GameData.Instance.GameManager.TriggerSfxWork();
+                                    GameData.Instance.SoundManager.PlayWork();
                                 }
                                 else
                                 {
@@ -493,6 +493,11 @@ namespace UI
             }
 
             ActiveCells.Clear();
+        }
+
+        public void PlayButtonSfx()
+        {
+            GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.UI);
         }
     }
 }

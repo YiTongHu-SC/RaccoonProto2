@@ -62,6 +62,7 @@ namespace Raccoon.Singletons
         private int RealStamina { get; set; }
         private int RealMaxStamina { get; set; }
         public int CurrentStaminaCount => RealStamina / (GameConfig.Instance.ClickStamina * RaccoonMath.IntRate);
+        public SoundManager SoundManager { get; set; }
 
         public Shop Shop { get; set; }
         public bool IsOnDetail { get; set; }

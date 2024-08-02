@@ -212,7 +212,7 @@ namespace Raccoon.Core
         public override void OnPlacePawn()
         {
             TriggerBounce();
-            GameData.Instance.GameManager.TriggerSfxPlace();
+            GameData.Instance.SoundManager.PlayPlace();
             base.OnPlacePawn();
         }
 

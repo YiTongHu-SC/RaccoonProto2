@@ -27,7 +27,6 @@ namespace Raccoon.Core
     public class GameManager : MonoBehaviour
     {
         [SerializeField] private Transform WorldSocket;
-        [SerializeField] private StudioEventEmitter WorkEventEmitter;
         private SpawnSocket HeroSocket { get; set; }
         private InputManager InputManager { get; set; }
         public GameState CurrentState => StateMachine.CurrentStateID;
@@ -105,7 +104,7 @@ namespace Raccoon.Core
                     // }
 
                     // RecoverStamina(
-                        // (int)(GameConfig.Instance.StaminaRecovery * RaccoonMath.IntRate * Time.fixedDeltaTime));
+                    // (int)(GameConfig.Instance.StaminaRecovery * RaccoonMath.IntRate * Time.fixedDeltaTime));
                     break;
             }
         }
@@ -186,7 +185,6 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
-                Context.StateMachine.PerformTransition(GameTransition.Start);
             }
 
             public override void Act(float deltaTime = 0)
@@ -283,18 +281,9 @@ namespace Raccoon.Core
             doDelay.Invoke();
         }
 
-        public void TriggerSfxWork()
+        public void StartGame()
         {
-            var c = Random.Range(1, 5);
-            WorkEventEmitter.SetParameter("Click",c);
-            WorkEventEmitter.Play();
-        }
-
-        public void TriggerSfxPlace()
-        {
-            var c = 0;
-            WorkEventEmitter.SetParameter("Click",c);
-            WorkEventEmitter.Play();
+            StateMachine.PerformTransition(GameTransition.Start);
         }
     }
 }

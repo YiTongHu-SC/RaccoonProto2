@@ -91,9 +91,11 @@ namespace UI
                 case ItemType.Land:
                 case ItemType.Building:
                     GameUI.SetPlaceItem(CardData, PlaceMode.Once, Cost);
+                    GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.Building);
                     break;
                 case ItemType.Crop:
                     GameUI.SetPlaceItem(CardData, PlaceMode.Multi, Cost);
+                    GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.Crop);
                     break;
             }
 
