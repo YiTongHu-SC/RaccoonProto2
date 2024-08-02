@@ -14,16 +14,18 @@ namespace UI
         {
             GameData.Instance.GameManager.SetPauseGame(true);
             GameData.Instance.SoundManager.PlayBg(SoundManager.BgType.Main);
+            Mask.SetActive(true);
+            Content.SetActive(true);
         }
 
         public void OnGameStart()
         {
             if (GameData.Instance.GameManager.CurrentState == GameState.Init)
             {
-                GameEvent.Instance.GameStartEvent.RaiseEvent();
+                Debug.Log("StartGame");
                 Mask.SetActive(false);
                 Content.SetActive(false);
-                Debug.Log("StartGame");
+                GameEvent.Instance.GameStartEvent.RaiseEvent();
                 GameData.Instance.SoundManager.PlayBg(SoundManager.BgType.Play);
             }
         }

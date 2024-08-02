@@ -93,11 +93,6 @@ namespace UI
         [SerializeField] private List<Transform> CardSockets;
         [SerializeField] private GameObject ShopPanel;
         [SerializeField] private GameObject ShopMask;
-        [SerializeField] private GameObject GiftGo;
-        [SerializeField] private Color ColorDeActive;
-
-        private Animator _giftAnimator;
-        private Image _giftImage;
         private ShopCardPool _cardPoolCommon;
         private static readonly int GiftActive = Animator.StringToHash("IsActive");
 
@@ -108,8 +103,6 @@ namespace UI
         private void Awake()
         {
             GameData.Instance.RegisterShop(this);
-            _giftAnimator = GiftGo.GetComponent<Animator>();
-            _giftImage = GiftGo.GetComponent<Image>();
         }
 
         private void Start()
@@ -145,7 +138,7 @@ namespace UI
             GameData.Instance.GameManager.SetPauseGame(enable);
         }
 
-        public void ClickButton()
+        public void OpenCardSelect()
         {
             if (HasChooseCard) return;
             if (!IsActive)
@@ -161,13 +154,14 @@ namespace UI
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised += ChooseCard;
             GameEvent.Instance.PlaceDoneEvent.EventRaised += OnPlaceDone;
-            GameEvent.Instance.DayStartEvent.EventRaised += OnDayStart;
+            GameEvent.Instance.DayStartEvent.EventRaised += RefreshShop;
         }
 
         private void OnPlaceDone()
         {
             if (!HasChooseCard) return;
             HasChooseCard = false;
+            GameData.Instance.TaskManager.ConfirmReward();
             CloseShop();
         }
 
@@ -183,7 +177,7 @@ namespace UI
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised -= ChooseCard;
             GameEvent.Instance.PlaceDoneEvent.EventRaised -= OnPlaceDone;
-            GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
+            // GameEvent.Instance.DayStartEvent.EventRaised -= OnRefreshShop;
         }
 
         private void ChooseCard()
@@ -196,24 +190,17 @@ namespace UI
         /// <summary>
         /// 刷新商店道具
         /// </summary>
-        private void RefreshShop()
+        public void RefreshShop()
         {
             if (IsActive) return;
             Debug.Log("RefreshShop");
             _cardPoolCommon.RefreshCards();
-        }
-
-        private void OnDayStart()
-        {
-            RefreshShop();
             SetActive(true);
         }
 
         private void SetActive(bool active)
         {
             IsActive = active;
-            _giftImage.color = IsActive ? Color.white : ColorDeActive;
-            _giftAnimator.SetBool(GiftActive, active);
         }
     }
 }

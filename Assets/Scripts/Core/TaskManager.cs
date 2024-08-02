@@ -7,23 +7,32 @@ using UnityEngine.UI;
 
 namespace Raccoon.Core
 {
+    public enum TaskType
+    {
+        Crop,
+        Card
+    }
+
     public class TaskManager : MonoBehaviour
     {
         [SerializeField] private GameObject TaskDescription;
-        // [SerializeField] private GameObject GiftIcon;
-        // [SerializeField] private GameObject TaskIcon;
         [SerializeField] private GameObject Reward;
         [SerializeField] private GameObject RewardMask;
         [SerializeField] private TaskData TaskData;
-        [SerializeField] private Button GetCardButton;
+        [SerializeField] private Button GetRewardButton;
+
         [SerializeField] private Image TaskImage;
-        [SerializeField] private Image UnlockImage;
+
+        // [SerializeField] private Image UnlockImage;
         [SerializeField] private Image RewardImage;
         [SerializeField] private Color UnlockColor;
+
+        private TaskTargetUI _targetUI;
+
         private Material _taskMaterial;
-        private Material _unlockMaterial;
+
+        // private Material _unlockMaterial;
         private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
-        private static readonly int GhostBlend = Shader.PropertyToID("_GhostBlend");
         private static readonly int Color1 = Shader.PropertyToID("_Color");
         private int CurrentTaskID { get; set; }
         private CompTaskDataStruct CurrentTaskData => TaskData.AllTask[CurrentTaskID];
@@ -40,9 +49,10 @@ namespace Raccoon.Core
         private void Awake()
         {
             _taskMaterial = Instantiate(TaskImage.material);
-            _unlockMaterial = Instantiate(UnlockImage.material);
+            // _unlockMaterial = Instantiate(UnlockImage.material);
             TaskImage.material = _taskMaterial;
-            UnlockImage.material = _unlockMaterial;
+            // UnlockImage.material = _unlockMaterial;
+            _targetUI = GetComponentInChildren<TaskTargetUI>();
             GameData.Instance.RegisterTaskManager(this);
             TaskProgressList = GetComponentsInChildren<TaskProgressUI>().ToList();
         }
@@ -50,7 +60,6 @@ namespace Raccoon.Core
         private void Start()
         {
             CurrentTaskID = 0;
-            SetStatus(TaskStatus.Idle);
             RefreshTask();
         }
 
@@ -59,22 +68,16 @@ namespace Raccoon.Core
             _taskMaterial.SetFloat(FlickerFreq, enable ? 0.8f : 0);
         }
 
-        private void SetUnlock(ItemUnlockStatus unlockStatus)
-        {
-            _unlockMaterial.SetColor(Color1,
-                unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
-        }
-
         private void OnEnable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised += GetFood;
-            GetCardButton.onClick.AddListener(CompleteTask);
+            GetRewardButton.onClick.AddListener(CompleteTask);
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised -= GetFood;
-            GetCardButton.onClick.RemoveListener(CompleteTask);
+            GetRewardButton.onClick.RemoveListener(CompleteTask);
         }
 
         private void GetFood(int foodID)
@@ -110,25 +113,20 @@ namespace Raccoon.Core
             switch (CurrentStatus)
             {
                 case TaskStatus.Idle:
-                    // TaskIcon.SetActive(false);
-                    // GiftIcon.SetActive(true);
-                    // RefreshProgress();
                     SetFlicker(false);
                     EnableTrigger(true);
-                    GetCardButton.gameObject.SetActive(false);
+                    GetRewardButton.gameObject.SetActive(false);
                     TaskDescription.SetActive(true);
                     Reward.SetActive(false);
                     RewardMask.SetActive(false);
                     GameData.Instance.GameManager.SetPauseGame(false);
-                    SetUnlock(ItemUnlockStatus.Locked);
+                    _targetUI.SetActive(false);
                     break;
                 case TaskStatus.Complete:
-                    // TaskIcon.SetActive(false);
-                    // GiftIcon.SetActive(true);
                     SetFlicker(true);
-                    GetCardButton.gameObject.SetActive(true);
+                    GetRewardButton.gameObject.SetActive(true);
                     TaskDescription.SetActive(false);
-                    SetUnlock(ItemUnlockStatus.Unlock);
+                    _targetUI.SetUnlock(ItemUnlockStatus.Unlock);
                     break;
                 case TaskStatus.Open:
                     Reward.SetActive(true);
@@ -140,6 +138,7 @@ namespace Raccoon.Core
 
         private void RefreshTask()
         {
+            SetStatus(TaskStatus.Idle);
             for (int i = 0; i < TaskProgressList.Count; i++)
             {
                 if (i < CurrentTaskData.TaskDataStructs.Count)
@@ -153,33 +152,40 @@ namespace Raccoon.Core
                 }
             }
 
-            UnlockImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.UnLockCrop);
+            _targetUI.SetTarget(CurrentTaskData);
+            _targetUI.SetUnlock(ItemUnlockStatus.Locked);
             RewardImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.UnLockCrop);
             RefreshProgress();
         }
 
         private void CompleteTask()
         {
-            if (CurrentStatus == TaskStatus.Complete)
+            switch (CurrentTaskData.TaskType)
             {
-                SetStatus(TaskStatus.Open);
-                GameData.Instance.GameProcessManager.UnlockItem(CurrentTaskData.UnLockCrop);
+                case TaskType.Crop:
+                    if (CurrentStatus == TaskStatus.Complete)
+                    {
+                        SetStatus(TaskStatus.Open);
+                        GameData.Instance.GameProcessManager.UnlockItem(CurrentTaskData.UnLockCrop);
+                    }
+
+                    break;
+                case TaskType.Card:
+                    GameData.Instance.Shop.RefreshShop();
+                    GameData.Instance.Shop.OpenCardSelect();
+                    break;
             }
         }
 
         public void ConfirmReward()
         {
-            if (CurrentStatus == TaskStatus.Open)
-            {
-                CurrentTaskID += 1;
-                SetStatus(TaskStatus.Idle);
-                RefreshTask();
-            }
+            CurrentTaskID += 1;
+            RefreshTask();
         }
 
         public void EnableTrigger(bool enable)
         {
-            GetCardButton.interactable = enable;
+            GetRewardButton.interactable = enable;
         }
     }
 }

@@ -13,17 +13,20 @@ MonoBehaviour:
   m_Name: TaskData
   m_EditorClassIdentifier: 
   AllTask:
-  - UnLockCrop: 100001
+  - TaskType: 0
+    UnLockCrop: 100001
     TaskDataStructs:
     - CropID: 100000
       MaxCount: 6
-  - UnLockCrop: 100002
+  - TaskType: 1
+    UnLockCrop: 100002
     TaskDataStructs:
     - CropID: 100000
       MaxCount: 6
     - CropID: 100001
       MaxCount: 6
-  - UnLockCrop: 100003
+  - TaskType: 0
+    UnLockCrop: 100003
     TaskDataStructs:
     - CropID: 100000
       MaxCount: 10
@@ -31,7 +34,8 @@ MonoBehaviour:
       MaxCount: 10
     - CropID: 100002
       MaxCount: 10
-  - UnLockCrop: 100004
+  - TaskType: 0
+    UnLockCrop: 100004
     TaskDataStructs:
     - CropID: 100001
       MaxCount: 15
@@ -39,7 +43,8 @@ MonoBehaviour:
       MaxCount: 15
     - CropID: 100003
       MaxCount: 15
-  - UnLockCrop: 100005
+  - TaskType: 0
+    UnLockCrop: 100005
     TaskDataStructs:
     - CropID: 100004
       MaxCount: 20
@@ -47,7 +52,8 @@ MonoBehaviour:
       MaxCount: 20
     - CropID: 100001
       MaxCount: 30
-  - UnLockCrop: 100006
+  - TaskType: 0
+    UnLockCrop: 100006
     TaskDataStructs:
     - CropID: 100005
       MaxCount: 30
@@ -55,7 +61,8 @@ MonoBehaviour:
       MaxCount: 30
     - CropID: 100002
       MaxCount: 40
-  - UnLockCrop: 100007
+  - TaskType: 0
+    UnLockCrop: 100007
     TaskDataStructs:
     - CropID: 100006
       MaxCount: 50
@@ -63,7 +70,8 @@ MonoBehaviour:
       MaxCount: 30
     - CropID: 100003
       MaxCount: 40
-  - UnLockCrop: 100008
+  - TaskType: 0
+    UnLockCrop: 100008
     TaskDataStructs:
     - CropID: 100007
       MaxCount: 100
