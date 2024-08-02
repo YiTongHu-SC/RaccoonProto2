@@ -36,6 +36,7 @@ namespace Raccoon.Singletons
         public Color WhiteColor;
         public float TouchDuration = 0.8f;
         public Vector2 DetailPosLimit;
+        public float StartDayDelay = 1.0f;
         public int MaxStaminaCount { get; private set; }
 
         public override void Init()

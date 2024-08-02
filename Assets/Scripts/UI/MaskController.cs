@@ -17,7 +17,7 @@ namespace UI
 
         private void Start()
         {
-            _duration = 0.5f * GameData.Instance.GameManager.StartDayDelay;
+            _duration = 0.5f * GameConfig.Instance.StartDayDelay;
             MaskT.localScale = MaxSize * Vector3.one;
         }
 
@@ -48,12 +48,12 @@ namespace UI
 
         private void OnEnable()
         {
-            GameEvent.Instance.DayEndEvent.EventRaised += OpenMask;
+            GameEvent.Instance.GameStartEvent.EventRaised += OpenMask;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.DayEndEvent.EventRaised -= OpenMask;
+            GameEvent.Instance.GameStartEvent.EventRaised -= OpenMask;
         }
     }
 }

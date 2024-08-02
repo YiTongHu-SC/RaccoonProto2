@@ -2,6 +2,7 @@
 using Matrix.Tools;
 using Raccoon.Grid;
 using Raccoon.Singletons;
+using UI;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -35,7 +36,6 @@ namespace Raccoon.Core
         private float MaxDayTime { get; set; }
         public float TimeProgress => Mathf.Clamp01(DayTimer / MaxDayTime);
         public int Date = 0;
-        public float StartDayDelay = 1f;
 
         public delegate void DoDelay();
 
@@ -97,13 +97,22 @@ namespace Raccoon.Core
                     DayTimer += Time.fixedDeltaTime;
                     if (DayTimer > MaxDayTime)
                     {
-                        StateMachine.PerformTransition(GameTransition.Settle);
+                        UpdateDateTime();
                     }
 
+                    // 持续恢复体力
                     RecoverStamina(
                         (int)(GameConfig.Instance.StaminaRecovery * RaccoonMath.IntRate * Time.fixedDeltaTime));
                     break;
             }
+        }
+
+        private void UpdateDateTime()
+        {
+            DayTimer = 0;
+            Date++;
+            GameData.Instance.AddStamina(GameConfig.Instance.MaxStamina * RaccoonMath.IntRate);
+            GameEvent.Instance.DayStartEvent.RaiseEvent();
         }
 
         private void RecoverStamina(int val)
@@ -118,21 +127,23 @@ namespace Raccoon.Core
 
         private void OnEnable()
         {
-            GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
-        }
-
-        private void Continue()
-        {
-            GameEvent.Instance.DayEndEvent.RaiseEvent();
-            StartCoroutine(DoDelayCoroutine(
-                () => StateMachine.PerformTransition(GameTransition.Next), StartDayDelay));
-            StartCoroutine(DoDelayCoroutine(
-                () => GameData.Instance.CameraController.SetVignette(0), 0.5f * StartDayDelay));
+            // GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
+            GameEvent.Instance.GameStartEvent.EventRaised += StartGame;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.GameContinueEvent.EventRaised -= Continue;
+            // GameEvent.Instance.GameContinueEvent.EventRaised -= Continue;
+            GameEvent.Instance.GameStartEvent.EventRaised -= StartGame;
+        }
+
+        private void Continue()
+        {
+            // GameEvent.Instance.DayEndEvent.RaiseEvent();
+            // StartCoroutine(DoDelayCoroutine(
+            //     () => StateMachine.PerformTransition(GameTransition.Next), GameConfig.Instance.StartDayDelay));
+            StartCoroutine(DoDelayCoroutine(
+                () => GameData.Instance.CameraController.SetVignette(0), 0.5f * GameConfig.Instance.StartDayDelay));
         }
 
         private class IdleState : FsmState<GameManager, GameState, GameTransition>
@@ -174,6 +185,7 @@ namespace Raccoon.Core
             {
                 // 初始化游戏
                 Context.InitGrid();
+                Context.Date = 1;
             }
 
             public override void Exit()
@@ -215,12 +227,7 @@ namespace Raccoon.Core
             public override void Enter()
             {
                 Context.DayTimer = 0;
-                Context.Date++;
-                GameData.Instance.AddStamina(GameConfig.Instance.MaxStamina * RaccoonMath.IntRate);
-                if (Context.Date > 1)
-                {
-                    GameEvent.Instance.DayStartEvent.RaiseEvent();
-                }
+                Context.Date = 1;
             }
 
             public override void Exit()
@@ -281,6 +288,7 @@ namespace Raccoon.Core
         public void StartGame()
         {
             StateMachine.PerformTransition(GameTransition.Start);
+            SetPauseGame(false);
         }
     }
 }

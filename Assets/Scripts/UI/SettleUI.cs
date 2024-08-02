@@ -30,7 +30,7 @@ namespace UI
 
         public void Continue()
         {
-            GameEvent.Instance.GameContinueEvent.RaiseEvent();
+            // GameEvent.Instance.GameContinueEvent.RaiseEvent();
             Close();
         }
 

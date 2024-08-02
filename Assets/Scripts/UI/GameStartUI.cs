@@ -20,8 +20,7 @@ namespace UI
         {
             if (GameData.Instance.GameManager.CurrentState == GameState.Init)
             {
-                GameData.Instance.GameManager.SetPauseGame(false);
-                GameData.Instance.GameManager.StartGame();
+                GameEvent.Instance.GameStartEvent.RaiseEvent();
                 Mask.SetActive(false);
                 Content.SetActive(false);
                 Debug.Log("StartGame");
