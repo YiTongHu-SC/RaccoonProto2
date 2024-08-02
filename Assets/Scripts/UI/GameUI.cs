@@ -187,6 +187,11 @@ namespace UI
             _current.Scope = cardData.ItemData.Scope;
             GameData.Instance.SetCurrentWork(cardData.ItemType);
 
+            if (_buildingShow && _buildingShow.IsAlive)
+            {
+                _buildingShow.KillSelf();
+            }
+
             if (cardData.ItemType == ItemType.Building)
             {
                 _buildingShow = GameData.Instance.SpawnBuildingShow(cardData.ItemID);
