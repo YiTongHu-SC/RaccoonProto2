@@ -11,9 +11,6 @@ namespace UI
 {
     public class CoinsTask : MonoBehaviour
     {
-        [SerializeField] private TextMeshProUGUI CoinsCost;
-        [SerializeField] private Color ColorActive;
-        [SerializeField] private Color ColorDeActive;
         [SerializeField] private CoinsTaskData CoinsTaskData;
         [SerializeField] private GameObject TaskPanel;
         [SerializeField] private Transform CardPackSocket;
@@ -21,10 +18,10 @@ namespace UI
         [SerializeField] private Button TaskButton;
         [SerializeField] private Button ConfirmButton;
         [SerializeField] private GameObject GameCompleteTest;
+        [SerializeField] private CoinsCostUI CostUI;
         private PlaceVFX _placeVfx;
         private List<CardUI> _unlockCards;
         private int TaskID { get; set; }
-        private bool IsCoinsEnough { get; set; }
         private bool IsPanelOpen { get; set; }
         private CardPackDataStruct CurrentCardPack => CoinsTaskData.CardPackDataStructs[TaskID];
         private int _currentCost;
@@ -40,28 +37,16 @@ namespace UI
             TaskID = 0;
             _maxTaskID = CoinsTaskData.CardPackDataStructs.Count - 1;
             RefreshTask();
-            UpdateCoinsStatus(false);
             ConfirmButton.gameObject.SetActive(false);
             GameCompleteTest.gameObject.SetActive(false);
             CloseCardPackPanel();
             GameData.Instance.RegisterTaskCoins(this);
         }
 
-        private void Update()
-        {
-            UpdateCoinsStatus(GameData.Instance.Coins >= _currentCost);
-        }
-
-        private void UpdateCoinsStatus(bool active)
-        {
-            IsCoinsEnough = active;
-            CoinsCost.color = IsCoinsEnough ? ColorActive : ColorDeActive;
-        }
-
         private void RefreshTask()
         {
             _currentCost = GameData.Instance.GameCardRecord.GetPrice(CurrentCardPack.CardPackID);
-            CoinsCost.text = _currentCost.ToString();
+            CostUI.SetCoins(_currentCost);
             GameData.Instance.SpawnCardPack(CurrentCardPack.CardPackID, CardPackSocket);
         }
 

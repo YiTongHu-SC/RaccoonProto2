@@ -21,10 +21,6 @@ namespace UI
         private void Awake()
         {
             _animator = GetComponent<Animator>();
-        }
-
-        private void Start()
-        {
             _cropMat = Instantiate(Crop.material);
             _cardMat = Instantiate(Card.material);
             Crop.material = _cropMat;

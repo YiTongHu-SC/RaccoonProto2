@@ -11,8 +11,7 @@ namespace UI
     {
         [SerializeField] protected Image IconImage;
         [SerializeField] private Color UnlockColor;
-        [SerializeField] private TextMeshProUGUI PriceText;
-        [SerializeField] private GameObject CoinIcon;
+        private CoinsCostUI _costUI;
         private Animator _animator;
         private Material _unlockMaterial;
         private static readonly int Color1 = Shader.PropertyToID("_Color");
@@ -33,6 +32,7 @@ namespace UI
             _unlockMaterial = Instantiate(IconImage.material);
             IconImage.material = _unlockMaterial;
             _animator = GetComponentInChildren<Animator>();
+            _costUI = GetComponentInChildren<CoinsCostUI>();
         }
 
         private void OnEnable()
@@ -115,8 +115,7 @@ namespace UI
             _unlockStatus = unlockStatus;
             _unlockMaterial.SetColor(Color1,
                 _unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
-            PriceText.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
-            CoinIcon.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
+            _costUI.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
         }
 
         private void OnUnlockItem(int itemID)
@@ -129,7 +128,7 @@ namespace UI
 
         public void RefreshPrice()
         {
-            PriceText.text = Cost.ToString();
+            _costUI.SetCoins(ItemData.Value);
         }
 
         public void ShowDetail()

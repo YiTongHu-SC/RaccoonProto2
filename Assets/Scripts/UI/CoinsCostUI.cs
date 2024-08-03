@@ -1,4 +1,5 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
 
@@ -8,9 +9,19 @@ namespace UI
     {
         [SerializeField] private TextMeshProUGUI CoinsText;
 
-        public void SetCoins(int num)
+        private int Cost { get; set; }
+
+        public void SetCoins(int cost)
         {
-            CoinsText.text = num.ToString();
+            Cost = cost;
+            CoinsText.text = Cost.ToString();
+        }
+
+        private void Update()
+        {
+            CoinsText.color = Cost > GameData.Instance.Coins
+                ? GameConfig.Instance.RedColor
+                : GameConfig.Instance.GreenColor;
         }
     }
 }
