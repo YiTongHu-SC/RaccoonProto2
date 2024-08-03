@@ -21,8 +21,10 @@ namespace Raccoon.Core
         public int SeedVal { get; private set; }
         public int GrowVal { get; private set; }
         public int HarvestVal { get; private set; }
+
         private PlantStatus PlantState { get; set; }
-        private float Progress { get; set; }
+
+        // private float Progress { get; set; }
         public CropData CropData { get; private set; }
         private int Loop { get; set; }
         private int _addCoins;
@@ -35,7 +37,7 @@ namespace Raccoon.Core
             _addCoins = 0;
             SeedGo.SetActive(true);
             SetVisibility(false);
-            SetWorkState(WorkState.Done);
+            // SetWorkState(WorkState.Done);
             // SetCropState(PlantStatus.Init);
         }
 
@@ -44,9 +46,9 @@ namespace Raccoon.Core
             base.SetItemData(itemId);
             CropData = GameData.Instance.ItemDataManager.CropDataDict[itemId];
             SeedVal = CropData.Grow1 * RaccoonMath.IntRate;
-            GrowVal = CropData.Grow2 * RaccoonMath.IntRate;
-            HarvestVal = CropData.Grow3 * RaccoonMath.IntRate;
-            SetWorkLoad(CropData.Grow4);
+            GrowVal = SeedVal + CropData.Grow2 * RaccoonMath.IntRate;
+            HarvestVal = GrowVal + CropData.Grow3 * RaccoonMath.IntRate;
+            SetWorkLoad(CropData.Grow1 + CropData.Grow2 + CropData.Grow3 + CropData.Grow4);
             SetCropState(PlantStatus.Init);
         }
 
@@ -58,24 +60,24 @@ namespace Raccoon.Core
             switch (PlantState)
             {
                 case PlantStatus.Init:
-                    Progress += deltaTime * GrowSpeed * mul;
-                    if (Progress > SeedVal)
+                    CurrentProgress += (int)(deltaTime * GrowSpeed * mul);
+                    if (CurrentProgress > SeedVal)
                     {
                         SetCropState(PlantStatus.Grow);
                     }
 
                     break;
                 case PlantStatus.Grow:
-                    Progress += deltaTime * GrowSpeed * mul;
-                    if (Progress > GrowVal)
+                    CurrentProgress += (int)(deltaTime * GrowSpeed * mul);
+                    if (CurrentProgress > GrowVal)
                     {
                         SetCropState(PlantStatus.Ripe);
                     }
 
                     break;
                 case PlantStatus.Ripe:
-                    Progress += deltaTime * GrowSpeed * mul;
-                    if (Progress > HarvestVal)
+                    CurrentProgress += (int)(deltaTime * GrowSpeed * mul);
+                    if (CurrentProgress > HarvestVal)
                     {
                         SetCropState(PlantStatus.Harvest);
                     }
@@ -91,26 +93,25 @@ namespace Raccoon.Core
             switch (status)
             {
                 case PlantStatus.Init:
-                    Progress = 0;
                     ResolverCrop.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
                     ResolverSeed.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
                     break;
                 case PlantStatus.Grow:
-                    Progress = 0;
                     SetVisibility(true);
                     SeedGo.SetActive(false);
                     ResolverCrop.SetCategoryAndLabel("Grow", ItemData.ItemID.ToString());
                     TriggerBounce();
                     break;
                 case PlantStatus.Ripe:
-                    Progress = 0;
+                    CurrentProgress = GrowVal;
                     ResolverCrop.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
                     TriggerBounce();
+                    SetWorkState(WorkState.Idle);
                     break;
                 case PlantStatus.Harvest:
                     ResolverCrop.SetCategoryAndLabel("Harvest", ItemData.ItemID.ToString());
                     TriggerBounce();
-                    ResetWork();
+                    // ResetWork();
                     break;
             }
         }
@@ -161,11 +162,16 @@ namespace Raccoon.Core
             base.OverrideWork(val);
         }
 
+        /// <summary>
+        /// 生长
+        /// </summary>
+        /// <param name="instanceClickWorkForce"></param>
         public void Grow(int instanceClickWorkForce)
         {
             if (IsDead) return;
             TriggerBounce();
-            Progress += instanceClickWorkForce;
+            CurrentProgress += instanceClickWorkForce;
+            CurrentProgress = Mathf.Clamp(CurrentProgress, 0, RealWorkLoad);
         }
     }
 }

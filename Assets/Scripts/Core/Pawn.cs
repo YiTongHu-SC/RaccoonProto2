@@ -164,12 +164,12 @@ namespace Raccoon.Core
 
         protected void KillSelfDelay(float delay)
         {
+            IsDead = true;
             StartCoroutine(DelayKillSelfCoro(delay));
         }
 
         IEnumerator DelayKillSelfCoro(float delay)
         {
-            IsDead = true;
             yield return new WaitForSeconds(delay);
             DespawnSelf();
         }

@@ -102,7 +102,7 @@ namespace Raccoon.Core
         public int RealWorkLoad { get; private set; }
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
-        public int CurrentProgress { get; private set; }
+        public int CurrentProgress { get; protected set; }
         public HexCell CurrentCell => CellHold.Cell;
         public CellHold CellHold { get; private set; }
         public ItemData ItemData { get; private set; }

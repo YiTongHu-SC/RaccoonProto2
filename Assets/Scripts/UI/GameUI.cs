@@ -437,10 +437,10 @@ namespace UI
                                     if (crop.WorkState == WorkState.Idle)
                                     {
                                         crop.DoWork(workForce);
-                                    }
-                                    else
-                                    {
-                                        crop.Grow(workForce);
+                                        // }
+                                        // else
+                                        // {
+                                        //     crop.Grow(workForce);
                                     }
 
                                     ClosePlaceable();
