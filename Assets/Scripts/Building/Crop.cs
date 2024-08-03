@@ -22,7 +22,7 @@ namespace Raccoon.Core
         public int GrowVal { get; private set; }
         public int HarvestVal { get; private set; }
 
-        private PlantStatus PlantState { get; set; }
+        public PlantStatus PlantState { get; set; }
 
         // private float Progress { get; set; }
         public CropData CropData { get; private set; }
@@ -172,6 +172,11 @@ namespace Raccoon.Core
             TriggerBounce();
             CurrentProgress += instanceClickWorkForce;
             CurrentProgress = Mathf.Clamp(CurrentProgress, 0, RealWorkLoad);
+        }
+
+        public void SetWorkDone()
+        {
+            WorkDone();
         }
     }
 }

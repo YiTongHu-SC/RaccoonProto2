@@ -425,31 +425,37 @@ namespace UI
                         switch (cellHold.CurrentPlaceable.ItemType)
                         {
                             case ItemType.Crop:
-                                if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                                     RaccoonMath.IntRate))
+                                var crop = (Crop)cellHold.CurrentPlaceable;
+                                int workForce = GameConfig.Instance.ClickWorkForce > 0
+                                    ? GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate
+                                    : int.MaxValue;
+                                if (crop.WorkState == WorkState.Idle)
                                 {
-                                    Debug.Log("ClickWork");
-                                    GameData.Instance.GameManager.WorkPermitted = false;
-                                    var crop = (Crop)cellHold.CurrentPlaceable;
-                                    int workForce = GameConfig.Instance.ClickWorkForce > 0
-                                        ? GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate
-                                        : int.MaxValue;
-                                    if (crop.WorkState == WorkState.Idle)
+                                    switch (crop.PlantState)
                                     {
-                                        crop.DoWork(workForce);
-                                        // }
-                                        // else
-                                        // {
-                                        //     crop.Grow(workForce);
-                                    }
+                                        case PlantStatus.Harvest:
+                                            crop.SetWorkDone();
+                                            ClosePlaceable();
+                                            GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                            break;
+                                        default:
+                                            if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                    RaccoonMath.IntRate))
+                                            {
+                                                GameData.Instance.GameManager.WorkPermitted = false;
+                                                crop.DoWork(workForce);
+                                                ClosePlaceable();
+                                                GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                            }
+                                            else
+                                            {
+                                                GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
+                                            }
 
-                                    ClosePlaceable();
-                                    GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                            break;
+                                    }
                                 }
-                                else
-                                {
-                                    GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
-                                }
+
 
                                 break;
                             case ItemType.Building:
