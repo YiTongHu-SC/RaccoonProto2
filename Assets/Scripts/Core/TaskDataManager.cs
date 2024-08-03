@@ -24,6 +24,7 @@ namespace Raccoon.Core
     public struct RawTaskData
     {
         public int TaskID;
+        public TaskType TaskType;
         public int UnLockID;
         public int Task0;
         public int TaskCount0;
@@ -46,13 +47,13 @@ namespace Raccoon.Core
             // 组装任务数据
             foreach (var rawTaskData in _rawTaskDataList)
             {
-                // TODO: 组装数据
                 AllTask.Add(new CompTaskDataStruct()
                 {
-                    TaskType = TaskType.Crop,
+                    TaskType = rawTaskData.TaskType,
                     UnLockCrop = rawTaskData.UnLockID,
                     TaskDataStructs = new List<TaskDataStruct>()
                 });
+
                 if (rawTaskData.Task0 != 0)
                 {
                     AllTask[rawTaskData.TaskID].TaskDataStructs.Add(new TaskDataStruct()
