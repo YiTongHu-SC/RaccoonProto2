@@ -94,7 +94,16 @@ namespace UI
             GameEvent.Instance.TouchCellEvent.EventRaised += OnTouchCell;
             GameEvent.Instance.ClickCellEvent0.EventRaised += PlayerClick;
             GameEvent.Instance.ClickCellEvent0.EventRaised += PlaceCurrent;
-            GameEvent.Instance.ClickCellEvent1.EventRaised += OnClosePlaceable;
+            GameEvent.Instance.ClickCellEvent1.EventRaised += OnPlayerClosePlaceable;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
+            GameEvent.Instance.TouchCellEvent.EventRaised -= UpdateCellStatus;
+            GameEvent.Instance.TouchCellEvent.EventRaised -= OnTouchCell;
+            GameEvent.Instance.ClickCellEvent0.EventRaised -= PlaceCurrent;
+            GameEvent.Instance.ClickCellEvent1.EventRaised -= OnPlayerClosePlaceable;
         }
 
         /// <summary>
@@ -167,14 +176,6 @@ namespace UI
             }
         }
 
-        private void OnDisable()
-        {
-            GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
-            GameEvent.Instance.TouchCellEvent.EventRaised -= UpdateCellStatus;
-            GameEvent.Instance.TouchCellEvent.EventRaised -= OnTouchCell;
-            GameEvent.Instance.ClickCellEvent0.EventRaised -= PlaceCurrent;
-            GameEvent.Instance.ClickCellEvent1.EventRaised -= OnClosePlaceable;
-        }
 
         public void SetPlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)
         {
@@ -217,11 +218,10 @@ namespace UI
             ActiveCells.Clear();
         }
 
-        private void OnClosePlaceable(CellHold cellHold)
+        private void OnPlayerClosePlaceable(CellHold cellHold)
         {
+            if (GameData.Instance.Shop.HasChooseCard) return;
             CloseDetail();
-            // if (!IsPlaceActive) return;
-            // if (GameData.Instance.Shop.HasChooseCard) return;
             ClosePlaceable(cellHold);
         }
 

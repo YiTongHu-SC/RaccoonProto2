@@ -109,7 +109,6 @@ namespace UI
         {
             Init();
             SetPanelOpen(true);
-            // RefreshShop();
             SetActive(false);
             SetPanelOpen(false);
         }
@@ -154,7 +153,6 @@ namespace UI
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised += ChooseCard;
             GameEvent.Instance.PlaceDoneEvent.EventRaised += OnPlaceDone;
-            GameEvent.Instance.DayStartEvent.EventRaised += RefreshShop;
         }
 
         private void OnPlaceDone()
@@ -178,7 +176,6 @@ namespace UI
         {
             GameEvent.Instance.ChooseCardEvent.EventRaised -= ChooseCard;
             GameEvent.Instance.PlaceDoneEvent.EventRaised -= OnPlaceDone;
-            // GameEvent.Instance.DayStartEvent.EventRaised -= OnRefreshShop;
         }
 
         private void ChooseCard()
