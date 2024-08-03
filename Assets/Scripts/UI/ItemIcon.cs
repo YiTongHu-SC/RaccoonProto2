@@ -26,6 +26,7 @@ namespace UI
         private ItemUnlockStatus _unlockStatus;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
         private DetailUI _detailUI;
+        private bool IsAlive { get; set; }
 
         public virtual void Awake()
         {
@@ -69,11 +70,13 @@ namespace UI
 
         public void OnSpawn()
         {
+            IsAlive = true;
             _unlockStatus = ItemUnlockStatus.Locked;
         }
 
         public void OnDespawn()
         {
+            IsAlive = false;
             transform.SetParent(null);
         }
 
@@ -103,8 +106,9 @@ namespace UI
             _animator.SetTrigger(Bounce);
         }
 
-        public void DespawnSelf()
+        public void KillSelf()
         {
+            if (!IsAlive) return;
             LeanPool.Despawn(this);
         }
 

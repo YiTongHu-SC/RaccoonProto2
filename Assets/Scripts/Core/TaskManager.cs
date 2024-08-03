@@ -155,7 +155,11 @@ namespace Raccoon.Core
 
             _targetUI.SetTarget(CurrentTaskData);
             _targetUI.SetUnlock(ItemUnlockStatus.Locked);
-            RewardImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.UnLockCrop);
+            if (CurrentTaskData.TaskType == TaskType.Crop)
+            {
+                RewardImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.UnLockCrop);
+            }
+
             RefreshProgress();
         }
 

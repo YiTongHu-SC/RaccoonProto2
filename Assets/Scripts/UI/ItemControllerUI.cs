@@ -12,53 +12,72 @@ namespace UI
         [SerializeField] public ItemType ItemType;
         private List<ItemSlot> ItemSlots { get; set; }
         private List<ItemIcon> ItemIcons { get; set; }
+        private List<int> _itemIds;
         private GameUI GameUI { get; set; }
-        private int CurrentSelectItem { get; set; }
+        private int _indexLeft;
+        private int _indexRight;
+        private int _indexDelta;
+        private int _maxIndex;
 
         private void Awake()
         {
-            ItemIcons = new List<ItemIcon>();
             GameUI = GetComponentInParent<GameUI>();
+            ItemIcons = new List<ItemIcon>();
             ItemSlots = GetComponentsInChildren<ItemSlot>().ToList();
+            _itemIds = new List<int>();
         }
 
         private void Start()
         {
             GameUI.RegisterController(this);
-            AddItemIcons();
+            InitSlots();
+            RefreshItemIcons();
         }
 
-        private void AddItemIcons()
+        private void InitSlots()
         {
-            List<int> itemids = new List<int>();
+            _indexDelta = ItemSlots.Count;
+            _indexLeft = 0;
+            _indexRight = _indexLeft + _indexDelta;
             switch (ItemType)
             {
                 case ItemType.Land:
-                    itemids = GameData.Instance.ItemDataManager.LandIDs;
+                    _itemIds = GameData.Instance.ItemDataManager.LandIDs;
                     break;
                 case ItemType.Crop:
-                    itemids = GameData.Instance.ItemDataManager.CropIDs;
+                    _itemIds = GameData.Instance.ItemDataManager.CropIDs;
                     break;
                 case ItemType.Building:
-                    itemids = GameData.Instance.ItemDataManager.LandIDs;
-                    itemids.AddRange(GameData.Instance.ItemDataManager.BuildingIDs);
+                    _itemIds = GameData.Instance.ItemDataManager.LandIDs;
+                    _itemIds.AddRange(GameData.Instance.ItemDataManager.BuildingIDs);
                     break;
             }
 
-            int num = Mathf.Min(ItemSlots.Count, itemids.Count);
-            for (int i = 0; i < num; i++)
+            _maxIndex = _itemIds.Count / _indexDelta * _indexDelta + _indexDelta;
+        }
+
+        private void RefreshItemIcons()
+        {
+            foreach (var itemSlot in ItemSlots)
             {
-                int itemId = itemids[i];
-                var itemIcon = GameData.Instance.SpawnItemIcon(ItemType);
+                itemSlot.ClearItem();
+            }
+
+            ItemIcons.Clear();
+            int num = Mathf.Min(_indexRight, _itemIds.Count);
+            int current = 0;
+            for (int i = _indexLeft; i < num; i++)
+            {
+                int itemId = _itemIds[i];
+                var itemIcon = GameData.Instance.SpawnItemIcon();
                 itemIcon.SetItem(itemId);
                 itemIcon.SetGameUI(GameUI);
                 itemIcon.SetOwner(this);
                 itemIcon.SetUnlock(GameData.Instance.GameProcessManager.GetItemStatus(itemId));
-                ItemSlots[i].SetItem(itemIcon);
+                ItemSlots[current].SetItem(itemIcon);
                 ItemIcons.Add(itemIcon);
+                current++;
             }
-
-            CurrentSelectItem = ItemIcons[0].ItemID;
         }
 
         public void CloseSlotHighlight()
@@ -75,6 +94,30 @@ namespace UI
             {
                 itemIcon.RefreshPrice();
             }
+        }
+
+        public void TurnLeft()
+        {
+            _indexLeft += _maxIndex;
+            _indexLeft -= _indexDelta;
+            _indexLeft -= (_indexLeft / _maxIndex) * _maxIndex;
+            _indexRight = _indexLeft + _indexDelta;
+            RefreshItemIcons();
+        }
+
+        public void TurnRight()
+        {
+            _indexLeft += _indexDelta;
+            _indexLeft -= (_indexLeft / _maxIndex) * _maxIndex;
+            _indexRight = _indexLeft + _indexDelta;
+            RefreshItemIcons();
+        }
+
+        public void ResetIndex()
+        {
+            _indexLeft = 0;
+            _indexRight = _indexLeft + _indexDelta;
+            RefreshItemIcons();
         }
     }
 }

@@ -185,19 +185,9 @@ namespace Raccoon.Singletons
             return work;
         }
 
-        public ItemIcon SpawnItemIcon(ItemType itemType)
+        public ItemIcon SpawnItemIcon()
         {
-            switch (itemType)
-            {
-                case ItemType.Land:
-                case ItemType.Crop:
-                case ItemType.Building:
-                    return LeanPool.Spawn(ItemIconPrefab);
-                case ItemType.Food:
-                    break;
-            }
-
-            return null;
+            return LeanPool.Spawn(ItemIconPrefab);
         }
 
         public void AddItem(int itemId, int num)

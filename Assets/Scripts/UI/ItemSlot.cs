@@ -22,7 +22,7 @@ namespace UI
 
         public void ClearItem()
         {
-            ItemIcon.DespawnSelf();
+            ItemIcon?.KillSelf();
         }
 
         public void SetHighlight(bool enable)
