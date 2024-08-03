@@ -60,12 +60,13 @@ namespace Raccoon.Singletons
         public CoinsTask CoinsTask { get; private set; }
         public Camera OverlayCamera { get; set; }
         private int RealStamina { get; set; }
-        private int RealMaxStamina { get; set; }
+        public int RealMaxStamina { get; private set; }
         public int CurrentStaminaCount => RealStamina / (GameConfig.Instance.ClickStamina * RaccoonMath.IntRate);
         public SoundManager SoundManager { get; set; }
         public TaskDataManager TaskDataManager { get; set; }
         public Shop Shop { get; set; }
         public bool IsOnDetail { get; set; }
+        public bool IsStaminaFull => RealStamina == RealMaxStamina;
 
         public GameData(int width)
         {
@@ -214,10 +215,18 @@ namespace Raccoon.Singletons
             Coins = Mathf.Max(Coins, 0);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="num"> real num </param>
         public void AddStamina(int num)
         {
             RealStamina += num;
             RealStamina = Mathf.Clamp(RealStamina, 0, RealMaxStamina);
+            if (CurrentStaminaCount == 0)
+            {
+                GameEvent.Instance.OnStaminaRunOut.RaiseEvent();
+            }
         }
 
         public HexCell GetCell(Vector2 pos)
