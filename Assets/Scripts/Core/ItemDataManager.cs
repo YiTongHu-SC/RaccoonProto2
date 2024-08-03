@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using Raccoon.Singletons;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -271,6 +273,30 @@ namespace Raccoon.Core
         public CardData GetCardData(int itemId)
         {
             return CardDataDict[itemId];
+        }
+
+        public void ReSortBuildings()
+        {
+            var buildings = BuildingIDs.ToList();
+            BuildingIDs.Clear();
+            foreach (var itemID in GameConfig.Instance.InitUnlock)
+            {
+                if (buildings.Contains(itemID))
+                {
+                    BuildingIDs.Add(itemID);
+                }
+            }
+
+            foreach (var cardPack in GameData.Instance.TaskDataManager.AllCardPackTask)
+            {
+                foreach (var itemId in cardPack.UnLockCards)
+                {
+                    if (buildings.Contains(itemId))
+                    {
+                        BuildingIDs.Add(itemId);
+                    }
+                }
+            }
         }
     }
 }
