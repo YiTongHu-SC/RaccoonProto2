@@ -29,6 +29,7 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo OnPlayPlaceEvent;
         public SoundEffectEventChannelSo SoundEffectEvent;
         public VoidEventChannelSo OnStaminaRunOut;
+        public VoidEventChannelSo OnStaminaFull;
 
         public override void Init()
         {
@@ -54,6 +55,7 @@ namespace Raccoon.Singletons
             SoundEffectEvent = Resources.Load<SoundEffectEventChannelSo>("EventChannels/SoundEffectEvent");
             OnPlayPlaceEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnPlayPlaceEvent");
             OnStaminaRunOut = Resources.Load<VoidEventChannelSo>("EventChannels/OnStaminaRunOut");
+            OnStaminaFull = Resources.Load<VoidEventChannelSo>("EventChannels/OnStaminaFull");
         }
     }
 }

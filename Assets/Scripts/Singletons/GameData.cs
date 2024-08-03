@@ -229,6 +229,12 @@ namespace Raccoon.Singletons
             }
         }
 
+        public void SetStaminaFull()
+        {
+            AddStamina(RealMaxStamina);
+            GameEvent.Instance.OnStaminaFull.RaiseEvent();
+        }
+
         public HexCell GetCell(Vector2 pos)
         {
             var coord = HexCoordinates.FromPosition(pos);

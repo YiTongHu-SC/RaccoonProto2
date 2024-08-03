@@ -111,7 +111,7 @@ namespace Raccoon.Core
         {
             DayTimer = 0;
             Date++;
-            GameData.Instance.AddStamina(GameConfig.Instance.MaxStamina * RaccoonMath.IntRate);
+            GameData.Instance.SetStaminaFull();
             GameEvent.Instance.DayStartEvent.RaiseEvent();
         }
 

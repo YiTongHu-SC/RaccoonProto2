@@ -37,7 +37,7 @@ namespace Raccoon.Core
             if (_current == State.Idle) return;
             // 考虑多个水井同时起作用的情况,体力满的情况下不会消耗
             if (GameData.Instance.IsStaminaFull) return;
-            GameData.Instance.AddStamina(GameData.Instance.RealMaxStamina);
+            GameData.Instance.SetStaminaFull();
             TriggerBounce();
             SetState(State.Idle);
         }
