@@ -173,13 +173,17 @@ namespace Raccoon.Core
                                 }
                                 else
                                 {
-                                    if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
+                                    if (cellHold.CurrentPlaceable is Crop crop)
                                     {
-                                        GameCursor.SetStatus(PointerStatus.Harvest);
-                                    }
-                                    else
-                                    {
-                                        GameCursor.SetStatus(PointerStatus.Grow);
+                                        switch (crop.PlantState)
+                                        {
+                                            case PlantStatus.Harvest:
+                                                GameCursor.SetStatus(PointerStatus.Harvest);
+                                                break;
+                                            default:
+                                                GameCursor.SetStatus(PointerStatus.Grow);
+                                                break;
+                                        }
                                     }
                                 }
 

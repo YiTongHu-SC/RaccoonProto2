@@ -375,17 +375,21 @@ namespace UI
             {
                 case ItemType.Crop:
                     ActiveCells.Add(cellHold.Cell);
-                    _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked &&
-                                           !cellHold.IsHolding;
+                    _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
                     cellHold.Cell.HexCellArea.SetPermitShow(_current.IsPermitted
                         ? PermitStatus.Permitted
                         : PermitStatus.NotPermitted);
+                    if (cellHold.IsHolding)
+                    {
+                        cellHold.Cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
+                    }
+
                     break;
                 case ItemType.Building:
                 case ItemType.Land:
                     ActiveCells = cellHold.Cell.GetNeighbours(_current.Scope);
-                    _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble &&
-                                           !cellHold.IsHolding;
+                    _current.IsPermitted = !cellHold.IsHolding &&
+                                           cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble;
                     foreach (var cell in ActiveCells)
                     {
                         cell.HexCellArea.SetPermitShow(_current.IsPermitted
