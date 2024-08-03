@@ -6,6 +6,13 @@ using UnityEngine;
 namespace Raccoon.Core
 {
     [Serializable]
+    public struct CardPackDataStruct
+    {
+        public int CardPackID;
+        public List<int> UnLockCards;
+    }
+
+    [Serializable]
     public struct CompTaskDataStruct
     {
         public TaskType TaskType;
@@ -34,10 +41,21 @@ namespace Raccoon.Core
         public int TaskCount2;
     }
 
+    [Serializable]
+    public struct RawCardPackData
+    {
+        public int CardPackID;
+        public int UnLockCard0;
+        public int UnLockCard1;
+        public int UnLockCard2;
+    }
+
     public class TaskDataManager
     {
         public List<CompTaskDataStruct> AllTask { get; private set; } = new();
+        public List<CardPackDataStruct> AllCardPackTask { get; private set; } = new();
         private List<RawTaskData> _rawTaskDataList = new();
+        private List<RawCardPackData> _rawCardPackDataList = new();
 
         public void Init()
         {
@@ -80,6 +98,37 @@ namespace Raccoon.Core
                         MaxCount = rawTaskData.TaskCount2,
                     });
                 }
+            }
+
+            // 加载卡包数据
+            var cardPackTable = Resources.Load<TextAsset>("Data/CardPackTaskData");
+            _rawCardPackDataList = CSVSerializer.Deserialize<RawCardPackData>(cardPackTable.text).ToList();
+            // 组装任务数据
+            int count = 0;
+            foreach (var rawCardPackData in _rawCardPackDataList)
+            {
+                AllCardPackTask.Add(new CardPackDataStruct()
+                {
+                    CardPackID = rawCardPackData.CardPackID,
+                    UnLockCards = new List<int>()
+                });
+
+                if (rawCardPackData.UnLockCard0 != 0)
+                {
+                    AllCardPackTask[count].UnLockCards.Add(rawCardPackData.UnLockCard0);
+                }
+
+                if (rawCardPackData.UnLockCard1 != 0)
+                {
+                    AllCardPackTask[count].UnLockCards.Add(rawCardPackData.UnLockCard1);
+                }
+
+                if (rawCardPackData.UnLockCard2 != 0)
+                {
+                    AllCardPackTask[count].UnLockCards.Add(rawCardPackData.UnLockCard2);
+                }
+
+                count++;
             }
         }
     }

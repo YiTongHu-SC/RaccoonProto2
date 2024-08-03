@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using Raccoon;
+﻿using System.Collections.Generic;
 using Raccoon.Core;
 using Raccoon.Singletons;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,7 +8,6 @@ namespace UI
 {
     public class CoinsTask : MonoBehaviour
     {
-        [SerializeField] private CoinsTaskData CoinsTaskData;
         [SerializeField] private GameObject TaskPanel;
         [SerializeField] private Transform CardPackSocket;
         [SerializeField] private Transform CardSocket;
@@ -23,7 +19,7 @@ namespace UI
         private List<CardUI> _unlockCards;
         private int TaskID { get; set; }
         private bool IsPanelOpen { get; set; }
-        private CardPackDataStruct CurrentCardPack => CoinsTaskData.CardPackDataStructs[TaskID];
+        private CardPackDataStruct CurrentCardPack => GameData.Instance.TaskDataManager.AllCardPackTask[TaskID];
         private int _currentCost;
         private int _maxTaskID;
 
@@ -35,7 +31,7 @@ namespace UI
         private void Start()
         {
             TaskID = 0;
-            _maxTaskID = CoinsTaskData.CardPackDataStructs.Count - 1;
+            _maxTaskID = GameData.Instance.TaskDataManager.AllCardPackTask.Count - 1;
             RefreshTask();
             ConfirmButton.gameObject.SetActive(false);
             GameCompleteTest.gameObject.SetActive(false);
