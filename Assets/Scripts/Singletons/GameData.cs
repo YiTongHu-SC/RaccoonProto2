@@ -63,7 +63,7 @@ namespace Raccoon.Singletons
         private int RealMaxStamina { get; set; }
         public int CurrentStaminaCount => RealStamina / (GameConfig.Instance.ClickStamina * RaccoonMath.IntRate);
         public SoundManager SoundManager { get; set; }
-
+        public TaskDataManager TaskDataManager { get; set; }
         public Shop Shop { get; set; }
         public bool IsOnDetail { get; set; }
 
@@ -103,6 +103,8 @@ namespace Raccoon.Singletons
             RandomCardPoolRare.Init();
             GameCardRecord = new GameCardRecord(GameConfig.Instance.CardPriceData);
             GameCardRecord.Init();
+            TaskDataManager = new TaskDataManager();
+            TaskDataManager.Init();
         }
 
         private void InitItemNums()

@@ -18,24 +18,17 @@ namespace Raccoon.Core
         [SerializeField] private GameObject TaskDescription;
         [SerializeField] private GameObject Reward;
         [SerializeField] private GameObject RewardMask;
-        [SerializeField] private TaskData TaskData;
         [SerializeField] private Button GetRewardButton;
-
         [SerializeField] private Image TaskImage;
-
-        // [SerializeField] private Image UnlockImage;
         [SerializeField] private Image RewardImage;
         [SerializeField] private Color UnlockColor;
 
         private TaskTargetUI _targetUI;
-
         private Material _taskMaterial;
-
-        // private Material _unlockMaterial;
         private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
         private static readonly int Color1 = Shader.PropertyToID("_Color");
         private int CurrentTaskID { get; set; }
-        private CompTaskDataStruct CurrentTaskData => TaskData.AllTask[CurrentTaskID];
+        private CompTaskDataStruct CurrentTaskData => GameData.Instance.TaskDataManager.AllTask[CurrentTaskID];
         public TaskStatus CurrentStatus { get; private set; }
         private List<TaskProgressUI> TaskProgressList { get; set; }
 
@@ -49,9 +42,7 @@ namespace Raccoon.Core
         private void Awake()
         {
             _taskMaterial = Instantiate(TaskImage.material);
-            // _unlockMaterial = Instantiate(UnlockImage.material);
             TaskImage.material = _taskMaterial;
-            // UnlockImage.material = _unlockMaterial;
             _targetUI = GetComponentInChildren<TaskTargetUI>();
             GameData.Instance.RegisterTaskManager(this);
             TaskProgressList = GetComponentsInChildren<TaskProgressUI>().ToList();
