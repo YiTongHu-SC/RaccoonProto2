@@ -40,7 +40,6 @@ namespace UI
             GameEvent.Instance.ItemUnlockEvent.EventRaised += OnUnlockItem;
         }
 
-
         private void OnDisable()
         {
             GameEvent.Instance.ItemUnlockEvent.EventRaised -= OnUnlockItem;
@@ -91,11 +90,11 @@ namespace UI
                 case ItemType.Land:
                 case ItemType.Building:
                     GameUI.SetPlaceItem(CardData, PlaceMode.Once, Cost);
-                    GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.Building);
+                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Building);
                     break;
                 case ItemType.Crop:
                     GameUI.SetPlaceItem(CardData, PlaceMode.Multi, Cost);
-                    GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.Crop);
+                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Crop);
                     break;
             }
 

@@ -331,11 +331,11 @@ namespace UI
                     break;
                 case PlaceStatus.CoinsInsufficient:
                     GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
-                    GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.Error);
+                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                     break;
                 case PlaceStatus.AreaNotMatch:
                     GameEvent.Instance.ShowTipEvent.RaiseEvent("地形不符");
-                    GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.Error);
+                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                     break;
             }
         }
@@ -444,7 +444,7 @@ namespace UI
                                     }
 
                                     ClosePlaceable();
-                                    GameData.Instance.SoundManager.PlayWork();
+                                    GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
                                 }
                                 else
                                 {
@@ -501,11 +501,6 @@ namespace UI
             }
 
             ActiveCells.Clear();
-        }
-
-        public void PlayButtonSfx()
-        {
-            GameData.Instance.SoundManager.PlayClickUI(SoundManager.UIType.UI);
         }
     }
 }

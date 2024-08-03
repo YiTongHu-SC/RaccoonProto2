@@ -1114,6 +1114,7 @@ GameObject:
   - component: {fileID: 117595658}
   - component: {fileID: 117595660}
   - component: {fileID: 117595659}
+  - component: {fileID: 117595661}
   m_Layer: 5
   m_Name: DetailButton
   m_TagString: Untagged
@@ -1196,18 +1197,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 633580903}
-        m_TargetAssemblyTypeName: UI.GameUI, Assembly-CSharp
-        m_MethodName: PlayButtonSfx
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &117595659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1246,6 +1235,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 117595655}
   m_CullTransparentMesh: 1
+--- !u!114 &117595661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 117595655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb3417e207c42e5adb733bcaf19cd32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &142349476
 GameObject:
   m_ObjectHideFlags: 0
@@ -5512,6 +5513,7 @@ GameObject:
   - component: {fileID: 551573797}
   - component: {fileID: 551573794}
   - component: {fileID: 551573796}
+  - component: {fileID: 551573798}
   m_Layer: 5
   m_Name: GetReward
   m_TagString: Untagged
@@ -5582,19 +5584,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 70169398}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 633580903}
-        m_TargetAssemblyTypeName: UI.GameUI, Assembly-CSharp
-        m_MethodName: PlayButtonSfx
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!222 &551573796
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5633,6 +5623,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &551573798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551573792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb3417e207c42e5adb733bcaf19cd32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &553607971
 GameObject:
   m_ObjectHideFlags: 0
@@ -6438,6 +6440,7 @@ GameObject:
   - component: {fileID: 619507234}
   - component: {fileID: 619507233}
   - component: {fileID: 619507232}
+  - component: {fileID: 619507235}
   m_Layer: 5
   m_Name: OpenHelp
   m_TagString: Untagged
@@ -6521,18 +6524,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 633580903}
-        m_TargetAssemblyTypeName: UI.GameUI, Assembly-CSharp
-        m_MethodName: PlayButtonSfx
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &619507233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6571,6 +6562,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 619507230}
   m_CullTransparentMesh: 1
+--- !u!114 &619507235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619507230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb3417e207c42e5adb733bcaf19cd32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &620246551
 GameObject:
   m_ObjectHideFlags: 0
@@ -17630,7 +17633,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -253.98999, y: -100}
+  m_AnchoredPosition: {x: -253.99023, y: -100}
   m_SizeDelta: {x: 632.4, y: 100}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1313581838
@@ -19010,6 +19013,7 @@ GameObject:
   - component: {fileID: 1476279731}
   - component: {fileID: 1476279730}
   - component: {fileID: 1476279729}
+  - component: {fileID: 1476279732}
   m_Layer: 5
   m_Name: GameStart
   m_TagString: Untagged
@@ -19093,18 +19097,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 633580903}
-        m_TargetAssemblyTypeName: UI.GameUI, Assembly-CSharp
-        m_MethodName: PlayButtonSfx
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1476279730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19143,6 +19135,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1476279727}
   m_CullTransparentMesh: 1
+--- !u!114 &1476279732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476279727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb3417e207c42e5adb733bcaf19cd32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1478107542
 GameObject:
   m_ObjectHideFlags: 0
@@ -20778,6 +20782,7 @@ GameObject:
   - component: {fileID: 1646675927}
   - component: {fileID: 1646675926}
   - component: {fileID: 1646675925}
+  - component: {fileID: 1646675928}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -20860,18 +20865,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 633580903}
-        m_TargetAssemblyTypeName: UI.GameUI, Assembly-CSharp
-        m_MethodName: PlayButtonSfx
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1646675926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20910,6 +20903,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1646675923}
   m_CullTransparentMesh: 1
+--- !u!114 &1646675928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1646675923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb3417e207c42e5adb733bcaf19cd32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1661865797
 GameObject:
   m_ObjectHideFlags: 0
@@ -21124,6 +21129,7 @@ GameObject:
   - component: {fileID: 1698065553}
   - component: {fileID: 1698065552}
   - component: {fileID: 1698065551}
+  - component: {fileID: 1698065554}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -21207,18 +21213,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 633580903}
-        m_TargetAssemblyTypeName: UI.GameUI, Assembly-CSharp
-        m_MethodName: PlayButtonSfx
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1698065552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21257,6 +21251,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1698065549}
   m_CullTransparentMesh: 1
+--- !u!114 &1698065554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698065549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb3417e207c42e5adb733bcaf19cd32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1703932109
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,6 +6,14 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
+    public enum SoundType
+    {
+        UI,
+        Building,
+        Crop,
+        Error
+    }
+
     public class SoundManager : MonoBehaviour
     {
         public StudioEventEmitter Main;
@@ -21,69 +29,61 @@ namespace Raccoon.Core
             GameData.Instance.SoundManager = this;
         }
 
+        private void Start()
+        {
+            Main.Play();
+            Play.Stop();
+        }
+
         public enum BgType
         {
             Main,
             Play
         }
 
-        public enum UIType
+        private void OnEnable()
         {
-            UI,
-            Building,
-            Crop,
-            Error
+            GameEvent.Instance.SoundEffectEvent.EventRaised += PlayUI;
+            GameEvent.Instance.OnPlayPlaceEvent.EventRaised += PlayPlace;
+            GameEvent.Instance.GameStartEvent.EventRaised += PlayBg;
         }
 
-        public void PlayBg(BgType bgType)
+        private void OnDisable()
         {
-            switch (bgType)
-            {
-                case BgType.Main:
-                    Debug.Log($"PlayBg {bgType}");
-                    Main.Play();
-                    Play.Stop();
-                    break;
-                case BgType.Play:
-                    Debug.Log($"PlayBg {bgType}");
-                    Main.Stop();
-                    Play.Play();
-                    break;
-            }
+            GameEvent.Instance.SoundEffectEvent.EventRaised -= PlayUI;
+            GameEvent.Instance.OnPlayPlaceEvent.EventRaised -= PlayPlace;
+            GameEvent.Instance.GameStartEvent.EventRaised -= PlayBg;
         }
 
-        public void PlayClickUI(UIType uiType)
+        private void PlayUI(SoundType soundType)
         {
-            Debug.Log($"PlayClickUI {uiType}");
-            switch (uiType)
+            switch (soundType)
             {
-                case UIType.UI:
+                case SoundType.UI:
                     ClickUI.Play();
                     break;
-                case UIType.Building:
+                case SoundType.Building:
                     ClickUIBuilding.Play();
                     break;
-                case UIType.Crop:
+                case SoundType.Crop:
                     ClickUICrop.Play();
                     break;
-                case UIType.Error:
+                case SoundType.Error:
                     ClickUIError.Play();
                     break;
             }
         }
 
+        public void PlayBg()
+        {
+            Main.Stop();
+            Play.Play();
+        }
+
         public void PlayPlace()
         {
             Debug.Log($"PlayPlace");
-            var c = 0;
-            Work.SetParameter("Place", c);
-            Work.Play();
-        }
-
-        public void PlayWork()
-        {
-            Debug.Log($"PlayWork");
-            var c = Random.Range(1, 4);
+            var c = Random.Range(0, 4);
             Work.SetParameter("Place", c);
             Work.Play();
         }

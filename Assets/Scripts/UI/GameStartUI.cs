@@ -13,7 +13,6 @@ namespace UI
         private void Start()
         {
             GameData.Instance.GameManager.SetPauseGame(true);
-            GameData.Instance.SoundManager.PlayBg(SoundManager.BgType.Main);
             Mask.SetActive(true);
             Content.SetActive(true);
         }
@@ -26,7 +25,6 @@ namespace UI
                 Mask.SetActive(false);
                 Content.SetActive(false);
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
-                GameData.Instance.SoundManager.PlayBg(SoundManager.BgType.Play);
             }
         }
     }
