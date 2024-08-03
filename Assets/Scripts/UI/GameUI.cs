@@ -375,7 +375,8 @@ namespace UI
             {
                 case ItemType.Crop:
                     ActiveCells.Add(cellHold.Cell);
-                    _current.IsPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
+                    _current.IsPermitted = !cellHold.IsHolding &&
+                                           cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
                     cellHold.Cell.HexCellArea.SetPermitShow(_current.IsPermitted
                         ? PermitStatus.Permitted
                         : PermitStatus.NotPermitted);
