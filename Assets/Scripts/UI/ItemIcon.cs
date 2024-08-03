@@ -128,7 +128,7 @@ namespace UI
 
         public void RefreshPrice()
         {
-            _costUI.SetCoins(ItemData.Value);
+            _costUI.SetCoins(Cost);
         }
 
         public void ShowDetail()
