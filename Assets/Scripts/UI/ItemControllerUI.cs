@@ -42,13 +42,13 @@ namespace UI
             switch (ItemType)
             {
                 case ItemType.Land:
-                    _itemIds = GameData.Instance.ItemDataManager.LandIDs;
+                    _itemIds.AddRange(GameData.Instance.ItemDataManager.LandIDs);
                     break;
                 case ItemType.Crop:
-                    _itemIds = GameData.Instance.ItemDataManager.CropIDs;
+                    _itemIds.AddRange(GameData.Instance.ItemDataManager.CropIDs);
                     break;
                 case ItemType.Building:
-                    _itemIds = GameData.Instance.ItemDataManager.LandIDs;
+                    _itemIds.AddRange(GameData.Instance.ItemDataManager.LandIDs);
                     _itemIds.AddRange(GameData.Instance.ItemDataManager.BuildingIDs);
                     break;
             }
