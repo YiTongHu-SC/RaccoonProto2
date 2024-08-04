@@ -85,5 +85,19 @@ namespace Raccoon.Core
                 UnlockItem(land);
             }
         }
+
+        public int GetUnlockBuildingNum()
+        {
+            int count = 0;
+            foreach (var building in GameData.Instance.ItemDataManager.BuildingIDs)
+            {
+                if (ItemStatusData[building].UnlockStatus == ItemUnlockStatus.Unlock)
+                {
+                    count += 1;
+                }
+            }
+
+            return count;
+        }
     }
 }

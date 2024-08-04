@@ -141,7 +141,6 @@ namespace Raccoon.Core
         {
             SetStatus(TaskStatus.Idle);
             // 随机礼物
-            var rnd = Random.value;
             if (_unLockIndex >= GameData.Instance.ItemDataManager.CropIDs.Count)
             {
                 _currentTask = TaskType.Card;
@@ -150,16 +149,14 @@ namespace Raccoon.Core
             {
                 _currentTask = TaskType.Crop;
             }
+            else if (GameData.Instance.GameProcessManager.GetUnlockBuildingNum() < 3)
+            {
+                _currentTask = TaskType.Crop;
+            }
             else
             {
-                if (rnd > _giftWeight)
-                {
-                    _currentTask = TaskType.Crop;
-                }
-                else
-                {
-                    _currentTask = TaskType.Card;
-                }
+                var rnd = Random.value;
+                _currentTask = rnd > _giftWeight ? TaskType.Crop : TaskType.Card;
             }
 
             switch (_currentTask)
@@ -217,7 +214,7 @@ namespace Raccoon.Core
                 res.Add(new TaskDataStruct()
                 {
                     CropID = unlockCrops[i],
-                    MaxCount = Random.Range(_unLockIndex * 6, _unLockIndex * 9) // TODO: random num, 根据游戏进度
+                    MaxCount = Random.Range(_unLockIndex * 1, _unLockIndex * 2) // TODO: random num, 根据游戏进度
                 });
             }
 
