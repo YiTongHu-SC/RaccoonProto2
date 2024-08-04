@@ -214,7 +214,7 @@ namespace Raccoon.Core
                 res.Add(new TaskDataStruct()
                 {
                     CropID = unlockCrops[i],
-                    MaxCount = Random.Range(_unLockIndex * 1, _unLockIndex * 2) // TODO: random num, 根据游戏进度
+                    MaxCount = Random.Range(_unLockIndex * 6, _unLockIndex * 9) // TODO: random num, 根据游戏进度
                 });
             }
 

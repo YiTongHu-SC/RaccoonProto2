@@ -75,7 +75,7 @@ namespace UI
                 var isFindCard = false;
                 while (!isFindCard)
                 {
-                    int cardID = _randomCardPool.GetRandomCard(out var itemType);
+                    int cardID = _randomCardPool.GetRandomCard();
                     if (!_currentCardIDs.Contains(cardID))
                     {
                         var card = GameData.Instance.SpawnCard(cardID, shopCard.Socket, false, true);

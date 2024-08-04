@@ -14,7 +14,7 @@ namespace Raccoon.Singletons
     public class GameData : SingletonScriptableObject<GameData>
     {
         [SerializeField] private CardPoolData CardPoolDataCommon;
-        [SerializeField] private CardPoolData CardPoolDataRare;
+        // [SerializeField] private CardPoolData CardPoolDataRare;
 
         private Character HeroPrefab { get; set; }
         private Crop CropPrefab { get; set; }
@@ -50,8 +50,10 @@ namespace Raccoon.Singletons
         public Shop GameShop { get; private set; }
         public TaskManager TaskManager { get; private set; }
         public GameProcessManager GameProcessManager { get; private set; }
+
         public RandomCardPool RandomCardPoolCommon { get; private set; }
-        public RandomCardPool RandomCardPoolRare { get; private set; }
+
+        // public RandomCardPool RandomCardPoolRare { get; private set; }
         public GameCardRecord GameCardRecord { get; private set; }
         public PlaceVFX FogVfxPrefab { get; private set; }
         public PlaceVFX CelebrateFireworkVfxPrefab { get; private set; }
@@ -91,17 +93,17 @@ namespace Raccoon.Singletons
             BuildingDataManager = new BuildingDataManager();
             ItemDataManager = new ItemDataManager();
             GameProcessManager = new GameProcessManager();
+            RandomCardPoolCommon = new RandomCardPool(CardPoolDataCommon);
+            // 初始化
             ItemDataManager.Init();
             GameProcessManager.Init();
+            RandomCardPoolCommon.Init();
+            GameProcessManager.UnlockInitItems();
             InitItemNums();
             Coins = GameConfig.Instance.InitCoins;
             RealStamina = GameConfig.Instance.InitStamina * RaccoonMath.IntRate;
             RealMaxStamina = GameConfig.Instance.MaxStamina * RaccoonMath.IntRate;
             CurrentPlace = ItemType.None;
-            RandomCardPoolCommon = new RandomCardPool(CardPoolDataCommon);
-            RandomCardPoolRare = new RandomCardPool(CardPoolDataRare);
-            RandomCardPoolCommon.Init();
-            RandomCardPoolRare.Init();
             GameCardRecord = new GameCardRecord(GameConfig.Instance.CardPriceData);
             GameCardRecord.Init();
             TaskDataManager = new TaskDataManager();

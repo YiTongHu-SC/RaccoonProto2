@@ -19,7 +19,7 @@ namespace Raccoon.Core
 
     public class GameProcessManager
     {
-        private Dictionary<int, ItemStatusData> ItemStatusData { get; set; }
+        public Dictionary<int, ItemStatusData> ItemStatusData { get; private set; }
 
         public void Init()
         {
@@ -50,12 +50,14 @@ namespace Raccoon.Core
                     UnlockStatus = ItemUnlockStatus.Locked
                 });
             }
+        }
 
+        public void UnlockInitItems()
+        {
             foreach (var itemID in GameConfig.Instance.InitUnlock)
             {
                 UnlockItem(itemID);
             }
-
             // DebugUnlockAllBuildings();
         }
 
@@ -65,6 +67,10 @@ namespace Raccoon.Core
             {
                 value.UnlockStatus = ItemUnlockStatus.Unlock;
                 GameEvent.Instance.ItemUnlockEvent.RaiseEvent(itemID);
+                if (GameData.Instance.ItemDataManager.GetItemData(itemID).ItemType == ItemType.Building)
+                {
+                    GameData.Instance.RandomCardPoolCommon.RefreshBuildings();
+                }
             }
         }
 
