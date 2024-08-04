@@ -17,6 +17,7 @@ namespace UI
         private Material _cardMat;
         private static readonly int IsActive = Animator.StringToHash("IsActive");
         private static readonly int Color1 = Shader.PropertyToID("_Color");
+        private TaskType _taskType;
 
         private void Awake()
         {
@@ -32,8 +33,9 @@ namespace UI
             _animator.SetBool(IsActive, active);
         }
 
-        private void SetTaskType(TaskType taskType)
+        public void SetTaskType(TaskType taskType)
         {
+            _taskType = taskType;
             switch (taskType)
             {
                 case TaskType.Crop:
@@ -53,16 +55,11 @@ namespace UI
             _cardMat.SetColor(Color1, unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
         }
 
-        public void SetTarget(CompTaskDataStruct currentTaskData)
+        public void SetCropImage(int cropID)
         {
-            SetTaskType(currentTaskData.TaskType);
-            switch (currentTaskData.TaskType)
+            if (_taskType == TaskType.Crop)
             {
-                case TaskType.Crop:
-                    Crop.sprite = GameData.Instance.ItemDataManager.GetSprite(currentTaskData.UnLockCrop);
-                    break;
-                case TaskType.Card:
-                    break;
+                Crop.sprite = GameData.Instance.ItemDataManager.GetSprite(cropID);
             }
         }
     }

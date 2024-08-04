@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Matrix.Tools;
 using Raccoon.Singletons;
 using UI;
 using UnityEngine;
@@ -28,9 +29,14 @@ namespace Raccoon.Core
         private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
         private static readonly int Color1 = Shader.PropertyToID("_Color");
         private int CurrentTaskID { get; set; }
-        private CompTaskDataStruct CurrentTaskData => GameData.Instance.TaskDataManager.AllTask[CurrentTaskID];
         public TaskStatus CurrentStatus { get; private set; }
         private List<TaskProgressUI> TaskProgressList { get; set; }
+        private float _giftWeight;
+        private int _currentCropID;
+        private int _unLockIndex;
+        private TaskType _currentTask;
+
+        private CompTaskDataStruct _taskData => GameData.Instance.TaskDataManager.AllTask[_currentCropID];
 
         public enum TaskStatus
         {
@@ -51,6 +57,9 @@ namespace Raccoon.Core
         private void Start()
         {
             CurrentTaskID = 0;
+            _currentCropID = 0;
+            _unLockIndex = 0;
+            _giftWeight = GameConfig.Instance.GiftWeight;
             RefreshTask();
         }
 
@@ -131,38 +140,99 @@ namespace Raccoon.Core
         private void RefreshTask()
         {
             SetStatus(TaskStatus.Idle);
-            for (int i = 0; i < TaskProgressList.Count; i++)
+            // 随机礼物
+            var rnd = Random.value;
+            if (_unLockIndex >= GameData.Instance.ItemDataManager.CropIDs.Count)
             {
-                if (i < CurrentTaskData.TaskDataStructs.Count)
+                _currentTask = TaskType.Card;
+            }
+            else if (_unLockIndex < 3)
+            {
+                _currentTask = TaskType.Crop;
+            }
+            else
+            {
+                if (rnd > _giftWeight)
                 {
-                    TaskProgressList[i].gameObject.SetActive(true);
-                    TaskProgressList[i].SetTask(CurrentTaskData.TaskDataStructs[i]);
+                    _currentTask = TaskType.Crop;
                 }
                 else
                 {
-                    TaskProgressList[i].gameObject.SetActive(false);
+                    _currentTask = TaskType.Card;
                 }
             }
 
-            _targetUI.SetTarget(CurrentTaskData);
-            _targetUI.SetUnlock(ItemUnlockStatus.Locked);
-            if (CurrentTaskData.TaskType == TaskType.Crop)
+            switch (_currentTask)
             {
-                RewardImage.sprite = GameData.Instance.ItemDataManager.GetSprite(CurrentTaskData.UnLockCrop);
+                case TaskType.Card:
+                    _giftWeight = GameConfig.Instance.GiftWeight;
+                    _targetUI.SetTaskType(TaskType.Card);
+                    var randomTasks = GetRandomTask();
+                    for (int i = 0; i < TaskProgressList.Count; i++)
+                    {
+                        TaskProgressList[i].gameObject.SetActive(true);
+                        TaskProgressList[i].SetTask(randomTasks[i]);
+                    }
+
+                    break;
+                case TaskType.Crop:
+                    // PRD-Alg
+                    _giftWeight += GameConfig.Instance.GiftWeight;
+                    // 解锁作物
+                    _targetUI.SetTaskType(TaskType.Crop);
+                    _unLockIndex++;
+                    _currentCropID = GameData.Instance.ItemDataManager.CropIDs[_unLockIndex];
+                    _targetUI.SetCropImage(_currentCropID);
+                    RewardImage.sprite = GameData.Instance.ItemDataManager.GetSprite(_currentCropID);
+
+                    for (int i = 0; i < TaskProgressList.Count; i++)
+                    {
+                        if (i < _taskData.TaskDataStructs.Count)
+                        {
+                            TaskProgressList[i].gameObject.SetActive(true);
+                            TaskProgressList[i].SetTask(_taskData.TaskDataStructs[i]);
+                        }
+                        else
+                        {
+                            TaskProgressList[i].gameObject.SetActive(false);
+                        }
+                    }
+
+                    break;
             }
+
+            _targetUI.SetUnlock(ItemUnlockStatus.Locked);
+
 
             RefreshProgress();
         }
 
+        private List<TaskDataStruct> GetRandomTask()
+        {
+            var res = new List<TaskDataStruct>();
+            List<int> unlockCrops = GameData.Instance.ItemDataManager.CropIDs.GetRange(0, _unLockIndex).ToList();
+            unlockCrops.Shuffle();
+            for (int i = 0; i < 3; i++)
+            {
+                res.Add(new TaskDataStruct()
+                {
+                    CropID = unlockCrops[i],
+                    MaxCount = Random.Range(_unLockIndex * 6, _unLockIndex * 9) // TODO: random num, 根据游戏进度
+                });
+            }
+
+            return res;
+        }
+
         private void CompleteTask()
         {
-            switch (CurrentTaskData.TaskType)
+            switch (_currentTask)
             {
                 case TaskType.Crop:
                     if (CurrentStatus == TaskStatus.Complete)
                     {
                         SetStatus(TaskStatus.Open);
-                        GameData.Instance.GameProcessManager.UnlockItem(CurrentTaskData.UnLockCrop);
+                        GameData.Instance.GameProcessManager.UnlockItem(_currentCropID);
                     }
 
                     break;

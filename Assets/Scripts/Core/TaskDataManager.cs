@@ -16,7 +16,6 @@ namespace Raccoon.Core
     [Serializable]
     public struct CompTaskDataStruct
     {
-        public TaskType TaskType;
         public int UnLockCrop;
         public List<TaskDataStruct> TaskDataStructs;
     }
@@ -32,7 +31,6 @@ namespace Raccoon.Core
     public struct RawTaskData
     {
         public int TaskID;
-        public TaskType TaskType;
         public int UnLockID;
         public int Task0;
         public int TaskCount0;
@@ -53,7 +51,7 @@ namespace Raccoon.Core
 
     public class TaskDataManager
     {
-        public List<CompTaskDataStruct> AllTask { get; private set; } = new();
+        public Dictionary<int, CompTaskDataStruct> AllTask { get; private set; } = new();
         public List<CardPackDataStruct> AllCardPackTask { get; private set; } = new();
         private List<RawTaskData> _rawTaskDataList = new();
         private List<RawCardPackData> _rawCardPackDataList = new();
@@ -66,16 +64,15 @@ namespace Raccoon.Core
             // 组装任务数据
             foreach (var rawTaskData in _rawTaskDataList)
             {
-                AllTask.Add(new CompTaskDataStruct()
+                AllTask.Add(rawTaskData.UnLockID, new CompTaskDataStruct()
                 {
-                    TaskType = rawTaskData.TaskType,
                     UnLockCrop = rawTaskData.UnLockID,
                     TaskDataStructs = new List<TaskDataStruct>()
                 });
 
                 if (rawTaskData.Task0 != 0)
                 {
-                    AllTask[rawTaskData.TaskID].TaskDataStructs.Add(new TaskDataStruct()
+                    AllTask[rawTaskData.UnLockID].TaskDataStructs.Add(new TaskDataStruct()
                     {
                         CropID = rawTaskData.Task0,
                         MaxCount = rawTaskData.TaskCount0,
@@ -84,7 +81,7 @@ namespace Raccoon.Core
 
                 if (rawTaskData.Task1 != 0)
                 {
-                    AllTask[rawTaskData.TaskID].TaskDataStructs.Add(new TaskDataStruct()
+                    AllTask[rawTaskData.UnLockID].TaskDataStructs.Add(new TaskDataStruct()
                     {
                         CropID = rawTaskData.Task1,
                         MaxCount = rawTaskData.TaskCount1,
@@ -93,7 +90,7 @@ namespace Raccoon.Core
 
                 if (rawTaskData.Task2 != 0)
                 {
-                    AllTask[rawTaskData.TaskID].TaskDataStructs.Add(new TaskDataStruct()
+                    AllTask[rawTaskData.UnLockID].TaskDataStructs.Add(new TaskDataStruct()
                     {
                         CropID = rawTaskData.Task2,
                         MaxCount = rawTaskData.TaskCount2,

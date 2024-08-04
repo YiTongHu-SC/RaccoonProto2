@@ -48,6 +48,7 @@ namespace UI
                     _itemIds.AddRange(GameData.Instance.ItemDataManager.CropIDs);
                     break;
                 case ItemType.Building:
+                    // TODO: 解锁顺序逻辑
                     _itemIds.AddRange(GameData.Instance.ItemDataManager.LandIDs);
                     _itemIds.AddRange(GameData.Instance.ItemDataManager.BuildingIDs);
                     break;
