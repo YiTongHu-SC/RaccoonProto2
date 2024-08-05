@@ -90,6 +90,7 @@ namespace UI
         private void SetState(GameUIPlaceState state)
         {
             CurrentState = state;
+            CloseDetail();
             ClosePlaceBuildingShow();
             switch (CurrentState)
             {
@@ -490,14 +491,28 @@ namespace UI
             switch (CurrentState)
             {
                 case GameUIPlaceState.Idle:
-                    // TODO: 显示详情
-                    break;
                 case GameUIPlaceState.Crop:
-                    ClosePlaceable();
+                    if (cellHold.IsHolding)
+                    {
+                        OpenDetail();
+                    }
+                    else
+                    {
+                        ClosePlaceable();
+                    }
+
                     break;
                 case GameUIPlaceState.Build:
                     if (GameData.Instance.Shop.HasChooseCard) return;
-                    ClosePlaceable();
+                    if (cellHold.IsHolding)
+                    {
+                        OpenDetail();
+                    }
+                    else
+                    {
+                        ClosePlaceable();
+                    }
+
                     break;
             }
         }
