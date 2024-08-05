@@ -92,11 +92,11 @@ namespace UI
             {
                 case ItemType.Land:
                 case ItemType.Building:
-                    GameUI.SetPlaceItem(CardData, PlaceMode.Once, Cost);
+                    GameUI.PlaceItem(CardData, PlaceMode.Once, Cost);
                     GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Building);
                     break;
                 case ItemType.Crop:
-                    GameUI.SetPlaceItem(CardData, PlaceMode.Multi, Cost);
+                    GameUI.PlaceItem(CardData, PlaceMode.Multi, Cost);
                     GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Crop);
                     break;
             }

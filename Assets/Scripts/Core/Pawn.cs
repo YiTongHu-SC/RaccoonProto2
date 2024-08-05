@@ -157,7 +157,7 @@ namespace Raccoon.Core
             ModelMaterial.SetFloat(Alpha, IsVisible ? 1 : 0);
         }
 
-        protected virtual void SetOutline(bool enable)
+        public virtual void SetOutline(bool enable)
         {
             ModelMaterial.SetFloat(OutlineWidth, enable ? 0.006f : 0);
         }

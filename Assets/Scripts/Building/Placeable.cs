@@ -150,20 +150,12 @@ namespace Raccoon.Core
             WorkEnabled = true;
             CurrentProgress = 0;
             SetWorkState(InitWorkDone ? WorkState.Done : WorkState.Idle);
-            GameEvent.Instance.TouchGroundEvent.EventRaised += UpdateTouchStatus;
         }
 
         public override void OnDespawn()
         {
             base.OnDespawn();
             WorkEnabled = false;
-            GameEvent.Instance.TouchGroundEvent.EventRaised -= UpdateTouchStatus;
-        }
-
-        protected virtual void UpdateTouchStatus(Vector3 position)
-        {
-            HexCoordinates coord = HexCoordinates.FromPosition(position);
-            SetOutline(Equals(this.CellHold.Cell.Coord, coord));
         }
 
         public void DoWork(int val)

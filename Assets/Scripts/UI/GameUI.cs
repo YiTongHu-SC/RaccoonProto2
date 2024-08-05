@@ -37,27 +37,34 @@ namespace UI
         Multi
     }
 
+    public enum GameUIPlaceState
+    {
+        Idle,
+        Crop,
+        Build
+    }
+
     public class GameUI : MonoBehaviour
     {
         [SerializeField] public Transform DetailSocket;
-        private Animator ItemSlotAnimator { get; set; }
-        public bool IsPlaceActive { get; set; }
+        public GameUIPlaceState CurrentState { get; private set; }
+        private List<HexCell> _activeCells;
         private List<ItemControllerUI> _itemControllerUis;
         private BuildingShow _buildingShow;
         private PlaceData _current;
+        private DetailUI _detailUI;
         private static readonly int IsOpen = Animator.StringToHash("IsOpen");
-        public List<HexCell> ActiveCells;
         private float TouchCellTimer { get; set; }
         private HexCell _touchCell;
         private bool IsOnTouchCell { get; set; }
         private bool IsOnTriggerEnterCell { get; set; }
-        private DetailUI _detailUI;
+        private Animator ItemSlotAnimator { get; set; }
 
         private void Awake()
         {
             ItemSlotAnimator = GetComponent<Animator>();
             _itemControllerUis = new List<ItemControllerUI>();
-            ActiveCells = new List<HexCell>();
+            _activeCells = new List<HexCell>();
         }
 
         private void Start()
@@ -67,11 +74,32 @@ namespace UI
                 CardData = new CardData(),
                 IsPermitted = false,
             };
-            IsPlaceActive = false;
             GameData.Instance.RegisterGameUI(this);
             IsOnTouchCell = false;
             TouchCellTimer = 0;
             IsOnTriggerEnterCell = false;
+
+            Init();
+        }
+
+        private void Init()
+        {
+            CurrentState = GameUIPlaceState.Idle;
+        }
+
+        private void SetState(GameUIPlaceState state)
+        {
+            CurrentState = state;
+            switch (CurrentState)
+            {
+                case GameUIPlaceState.Build:
+                    if (_current.ItemType == ItemType.Building)
+                    {
+                        _buildingShow = GameData.Instance.SpawnBuildingShow(_current.ItemData.ItemID);
+                    }
+
+                    break;
+            }
         }
 
         private void Update()
@@ -89,32 +117,128 @@ namespace UI
 
         private void OnEnable()
         {
-            GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
-            GameEvent.Instance.TouchCellEvent.EventRaised += UpdateCellStatus;
+            // GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised += OnTouchCell;
-            GameEvent.Instance.ClickCellEvent0.EventRaised += PlayerClick;
-            GameEvent.Instance.ClickCellEvent0.EventRaised += PlaceCurrent;
-            GameEvent.Instance.ClickCellEvent1.EventRaised += OnPlayerClosePlaceable;
+            GameEvent.Instance.ClickCellEvent0.EventRaised += CheckClickMainTransition;
+            GameEvent.Instance.ClickCellEvent0.EventRaised += OnPlayerClickMain;
+            GameEvent.Instance.ClickCellEvent1.EventRaised += OnPlayerClickDeputy;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
-            GameEvent.Instance.TouchCellEvent.EventRaised -= UpdateCellStatus;
             GameEvent.Instance.TouchCellEvent.EventRaised -= OnTouchCell;
-            GameEvent.Instance.ClickCellEvent0.EventRaised -= PlaceCurrent;
-            GameEvent.Instance.ClickCellEvent1.EventRaised -= OnPlayerClosePlaceable;
+            GameEvent.Instance.ClickCellEvent0.EventRaised -= CheckClickMainTransition;
+            GameEvent.Instance.ClickCellEvent0.EventRaised -= OnPlayerClickMain;
+            GameEvent.Instance.ClickCellEvent1.EventRaised -= OnPlayerClickDeputy;
+        }
+
+        private void ResetActiveCells()
+        {
+            foreach (var cell in _activeCells)
+            {
+                cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
+            }
+
+            _activeCells.Clear();
+        }
+
+        private void CheckClickMainTransition(CellHold cellHold)
+        {
+            switch (CurrentState)
+            {
+                case GameUIPlaceState.Idle:
+                    break;
+                case GameUIPlaceState.Crop:
+                    if (cellHold.IsHolding)
+                    {
+                        SetState(GameUIPlaceState.Idle);
+                    }
+
+                    break;
+                case GameUIPlaceState.Build:
+                    break;
+            }
         }
 
         /// <summary>
-        /// 显示建筑效果范围
+        /// 鼠标悬浮功能
         /// </summary>
         /// <param name="cellHold"></param>
         private void OnTouchCell(CellHold cellHold)
         {
+            // reset
+            if (!_touchCell)
+            {
+                _touchCell = cellHold.Cell;
+            }
+            else
+            {
+                if (_touchCell.CellHold.IsHolding)
+                {
+                    _touchCell.CellHold.CurrentPlaceable.SetOutline(false);
+                }
+
+                _touchCell = cellHold.Cell;
+            }
+
+
+            // update current
+            switch (CurrentState)
+            {
+                case GameUIPlaceState.Idle:
+                    // 闲置状态下 鼠标悬浮
+                    // TODO: 高亮空地块
+                    if (_touchCell.CellHold.IsHolding)
+                    {
+                        _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
+                    }
+
+                    break;
+                case GameUIPlaceState.Crop:
+                    ResetActiveCells();
+                    // 放置作物状态下 鼠标悬浮
+                    if (_touchCell.CellHold.IsHolding)
+                    {
+                        _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
+                    }
+
+                    // TODO: 高亮空地块
+                    _activeCells.Add(_touchCell);
+                    _current.IsPermitted = !cellHold.IsHolding &&
+                                           _touchCell.HexCellArea.HexCellState == HexCellState.UnLocked;
+                    if (!cellHold.IsHolding)
+                    {
+                        cellHold.Cell.HexCellArea.SetPermitShow(_current.IsPermitted
+                            ? PermitStatus.Permitted
+                            : PermitStatus.NotPermitted);
+                    }
+
+                    break;
+                case GameUIPlaceState.Build:
+                    ResetActiveCells();
+                    if (_touchCell.CellHold.IsHolding)
+                    {
+                        _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
+                    }
+
+                    _activeCells = _touchCell.GetNeighbours(_current.Scope);
+                    _current.IsPermitted = !cellHold.IsHolding &&
+                                           _touchCell.HexCellArea.HexCellState == HexCellState.UnLockAble;
+
+                    foreach (var cell in _activeCells)
+                    {
+                        cell.HexCellArea.SetPermitShow(_current.IsPermitted
+                            ? PermitStatus.Permitted
+                            : PermitStatus.NotPermitted);
+                    }
+
+                    break;
+            }
+
+            // TODO: 显示详情信息
             IsOnTouchCell = false;
             if (!GameData.Instance.IsOnDetail) return;
-            if (GameData.Instance.GameUI.IsPlaceActive) return;
+            // if (GameData.Instance.GameUI.IsPlaceActive) return;
             if (EventSystem.current.IsPointerOverGameObject())
             {
                 if (_detailUI)
@@ -125,12 +249,12 @@ namespace UI
                 return;
             }
 
-            foreach (var cell in ActiveCells)
+            foreach (var cell in _activeCells)
             {
                 cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
             }
 
-            ActiveCells.Clear();
+            _activeCells.Clear();
 
             if (_touchCell != cellHold.Cell)
             {
@@ -176,257 +300,35 @@ namespace UI
             }
         }
 
-
-        public void SetPlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)
-        {
-            IsPlaceActive = true;
-            _current.CardData = cardData;
-            _current.IsPermitted = false;
-            _current.PlaceMode = placeMode;
-            _current.PlaceStatus = PlaceStatus.Ongoing;
-            _current.Cost = cost;
-            _current.Scope = cardData.ItemData.Scope;
-            GameData.Instance.SetCurrentWork(cardData.ItemType);
-
-            if (_buildingShow && _buildingShow.IsAlive)
-            {
-                _buildingShow.KillSelf();
-            }
-
-            if (cardData.ItemType == ItemType.Building)
-            {
-                _buildingShow = GameData.Instance.SpawnBuildingShow(cardData.ItemID);
-            }
-        }
-
-        private void ClosePlaceShow()
-        {
-            if (IsPlaceActive)
-            {
-                IsPlaceActive = false;
-                if (_buildingShow && _buildingShow.IsAlive)
-                {
-                    _buildingShow.KillSelf();
-                }
-            }
-
-            foreach (var cell in ActiveCells)
-            {
-                cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
-            }
-
-            ActiveCells.Clear();
-        }
-
-        private void OnPlayerClosePlaceable(CellHold cellHold)
-        {
-            if (GameData.Instance.Shop.HasChooseCard) return;
-            CloseDetail();
-            ClosePlaceable(cellHold);
-        }
-
-        public void ClosePlaceable()
-        {
-            CloseDetail();
-            ClosePlaceable(GameData.Instance.BuildingDataManager.OriginCellHold);
-        }
-
-        private void ClosePlaceable(CellHold cellHold)
-        {
-            // if (!IsPlaceActive) return;
-            _current.PlaceStatus = PlaceStatus.None;
-            GameData.Instance.SetCurrentWork(ItemType.None);
-            // GameData.Instance.BuildingDataManager.ResetAllCellState();
-            ClosePlaceShow();
-            RefreshItemSlot();
-        }
-
-        private void RefreshItemSlot()
-        {
-            foreach (var itemController in _itemControllerUis)
-            {
-                itemController.CloseSlotHighlight();
-                itemController.RefreshSlotPrice();
-            }
-        }
-
         /// <summary>
-        /// 放置当前道具，可能是作物、建筑或者空地块
+        /// 鼠标左键功能
         /// </summary>
-        /// <param name="cellHold"> 当前单元 </param>
-        private void PlaceCurrent(CellHold cellHold)
+        /// <param name="cellHold"></param>
+        private void OnPlayerClickMain(CellHold cellHold)
         {
-            if (!IsPlaceActive) return;
-            UpdateCellStatus(cellHold);
-            if (_current.IsPermitted)
+            // reset
+            if (!_touchCell)
             {
-                switch (_current.ItemType)
-                {
-                    case ItemType.Land:
-                        if (GameData.Instance.TryCostCoins(_current.Cost))
-                        {
-                            cellHold.Cell.UnLockArea();
-                            GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
-                            _current.PlaceStatus = PlaceStatus.Done;
-                            GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
-                        }
-                        else
-                        {
-                            _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
-                        }
-
-                        break;
-                    case ItemType.Building:
-                        if (GameData.Instance.TryCostCoins(_current.Cost))
-                        {
-                            Debug.Log($"Place Building {_current.ItemData.Name}");
-                            cellHold.Cell.UnLockArea();
-                            var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab);
-                            building.SetItemData(_current.ItemData.ItemID);
-                            cellHold.SetPlaceable(building);
-                            GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
-                            _current.PlaceStatus = PlaceStatus.Done;
-                            GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
-                        }
-                        else
-                        {
-                            _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
-                        }
-
-                        break;
-                    case ItemType.Crop:
-                        if (GameData.Instance.TryCostCoins(_current.Cost))
-                        {
-                            var crop = GameData.Instance.SpawnCrop();
-                            crop.SetItemData(_current.ItemData.ItemID);
-                            cellHold.SetPlaceable(crop);
-                            _current.PlaceStatus = PlaceStatus.Done;
-                        }
-                        else
-                        {
-                            _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
-                        }
-
-                        break;
-                }
+                _touchCell = cellHold.Cell;
             }
             else
             {
-                _current.PlaceStatus = PlaceStatus.AreaNotMatch;
+                if (_touchCell.CellHold.IsHolding)
+                {
+                    _touchCell.CellHold.CurrentPlaceable.SetOutline(false);
+                }
+
+                _touchCell = cellHold.Cell;
             }
 
-            switch (_current.PlaceStatus)
+            ResetActiveCells();
+            // 限制鼠标单击频率
+            if (!GameData.Instance.GameManager.WorkPermitted) return;
+            switch (CurrentState)
             {
-                case PlaceStatus.Done:
-                    Debug.Log("PlaceStatus.Done");
-                    GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
-                    GameData.Instance.BuildingDataManager.RefreshCellState();
-                    GameEvent.Instance.CellUpdateEvent.RaiseEvent();
-                    if (_current.PlaceMode == PlaceMode.Once)
-                    {
-                        ClosePlaceable();
-                    }
-
-                    GameData.Instance.SoundManager.PlayPlace();
-                    break;
-                case PlaceStatus.CoinsInsufficient:
-                    GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
-                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
-                    break;
-                case PlaceStatus.AreaNotMatch:
-                    GameEvent.Instance.ShowTipEvent.RaiseEvent("地形不符");
-                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
-                    break;
-            }
-        }
-
-        public void RegisterController(ItemControllerUI itemControllerUI)
-        {
-            _itemControllerUis.Add(itemControllerUI);
-        }
-
-        private void ShowTips(string content)
-        {
-            var tip = LeanPool.Spawn(GameData.Instance.TipUIPrefab, this.transform, false);
-            var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition + 20 * Vector3.up);
-            tip.SetPos(mousePos);
-            tip.SetContent(content);
-        }
-
-        public void ShowAddCoins(int coins, Vector3 pos)
-        {
-            var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
-            addCoins.SetCoins(coins);
-            var screenPos = GameData.Instance.MainCamera.WorldToScreenPoint(pos);
-            var uiPos = GameData.Instance.UICamera.ScreenToWorldPoint(screenPos);
-            addCoins.SetPos(uiPos);
-        }
-
-        private void UpdateCellStatus(CellHold cellHold)
-        {
-            if (!IsPlaceActive) return;
-            foreach (var cell in ActiveCells)
-            {
-                cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
-            }
-
-            ActiveCells.Clear();
-            switch (GameData.Instance.CurrentPlace)
-            {
-                case ItemType.Crop:
-                    ActiveCells.Add(cellHold.Cell);
-                    _current.IsPermitted = !cellHold.IsHolding &&
-                                           cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
-                    cellHold.Cell.HexCellArea.SetPermitShow(_current.IsPermitted
-                        ? PermitStatus.Permitted
-                        : PermitStatus.NotPermitted);
+                case GameUIPlaceState.Idle:
                     if (cellHold.IsHolding)
                     {
-                        cellHold.Cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
-                    }
-
-                    break;
-                case ItemType.Building:
-                case ItemType.Land:
-                    ActiveCells = cellHold.Cell.GetNeighbours(_current.Scope);
-                    _current.IsPermitted = !cellHold.IsHolding &&
-                                           cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLockAble;
-                    foreach (var cell in ActiveCells)
-                    {
-                        cell.HexCellArea.SetPermitShow(_current.IsPermitted
-                            ? PermitStatus.Permitted
-                            : PermitStatus.NotPermitted);
-                    }
-
-                    break;
-            }
-        }
-
-        public void SetItemSlot(bool enable)
-        {
-            ItemSlotAnimator.SetBool(IsOpen, enable);
-        }
-
-        private void PlayerClick(CellHold cellHold)
-        {
-            ClearActiveCell();
-            if (!GameData.Instance.GameManager.WorkPermitted) return;
-            // 显示当前Hex
-            if (cellHold.IsHolding)
-            {
-                switch (GameData.Instance.CurrentPlace)
-                {
-                    case ItemType.Building:
-                        // 显示建筑作用范围
-                        ActiveCells = cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
-                        foreach (var cell in ActiveCells)
-                        {
-                            cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
-                        }
-
-                        break;
-                    case ItemType.None:
-                    case ItemType.Crop:
                         switch (cellHold.CurrentPlaceable.ItemType)
                         {
                             case ItemType.Crop:
@@ -461,17 +363,16 @@ namespace UI
                                     }
                                 }
 
-
                                 break;
                             case ItemType.Building:
                                 // 显示建筑范围
                                 GameData.Instance.ClosePlaceable();
-                                GameData.Instance.GameUI.ActiveCells =
-                                    cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
-                                foreach (var cell in GameData.Instance.GameUI.ActiveCells)
+                                _activeCells = cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
+                                foreach (var cell in GameData.Instance.GameUI._activeCells)
                                 {
                                     cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
                                 }
+
                                 // 禁止点击建筑工作
                                 // WorkPermitted = false;
                                 // if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
@@ -479,16 +380,200 @@ namespace UI
                                 //     cellHold.CurrentPlaceable.DoWork(GameConfig.Instance.ClickWorkForce *
                                 //                                      RaccoonMath.IntRate);
                                 // }
+                                break;
+                        }
+                    }
+
+                    break;
+                case GameUIPlaceState.Crop:
+                    // 放置作物
+                    if (_current.IsPermitted)
+                    {
+                        if (GameData.Instance.TryCostCoins(_current.Cost))
+                        {
+                            var crop = GameData.Instance.SpawnCrop();
+                            crop.SetItemData(_current.ItemData.ItemID);
+                            cellHold.SetPlaceable(crop);
+                            _current.PlaceStatus = PlaceStatus.Done;
+                        }
+                        else
+                        {
+                            _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                        }
+                    }
+                    else
+                    {
+                        _current.PlaceStatus = PlaceStatus.AreaNotMatch;
+                    }
+
+                    break;
+                case GameUIPlaceState.Build:
+                    // 放置建筑
+                    if (_current.IsPermitted)
+                    {
+                        switch (_current.ItemType)
+                        {
+                            case ItemType.Land:
+                                if (GameData.Instance.TryCostCoins(_current.Cost))
+                                {
+                                    cellHold.Cell.UnLockArea();
+                                    GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
+                                    _current.PlaceStatus = PlaceStatus.Done;
+                                    GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
+                                }
+                                else
+                                {
+                                    _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                                }
+
+                                break;
+                            case ItemType.Building:
+                                if (GameData.Instance.TryCostCoins(_current.Cost))
+                                {
+                                    Debug.Log($"Place Building {_current.ItemData.Name}");
+                                    cellHold.Cell.UnLockArea();
+                                    var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab);
+                                    building.SetItemData(_current.ItemData.ItemID);
+                                    cellHold.SetPlaceable(building);
+                                    GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
+                                    _current.PlaceStatus = PlaceStatus.Done;
+                                    GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
+                                }
+                                else
+                                {
+                                    _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                                }
 
                                 break;
                         }
+                    }
+                    else
+                    {
+                        _current.PlaceStatus = PlaceStatus.AreaNotMatch;
+                    }
 
-                        break;
-                    default:
-                        break;
-                }
+                    break;
+            }
+
+            switch (_current.PlaceStatus)
+            {
+                case PlaceStatus.Done:
+                    Debug.Log("PlaceStatus.Done");
+                    GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
+                    GameData.Instance.BuildingDataManager.RefreshCellState();
+                    GameEvent.Instance.CellUpdateEvent.RaiseEvent();
+                    if (_current.PlaceMode == PlaceMode.Once)
+                    {
+                        ClosePlaceable();
+                    }
+
+                    GameData.Instance.SoundManager.PlayPlace();
+                    break;
+                case PlaceStatus.CoinsInsufficient:
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
+                    break;
+                case PlaceStatus.AreaNotMatch:
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("地形不符");
+                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
+                    break;
             }
         }
+
+        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)
+        {
+            _current.CardData = cardData;
+            _current.IsPermitted = false;
+            _current.PlaceMode = placeMode;
+            _current.PlaceStatus = PlaceStatus.Ongoing;
+            _current.Cost = cost;
+            _current.Scope = cardData.ItemData.Scope;
+            GameData.Instance.SetCurrentWork(cardData.ItemType);
+
+            switch (_current.ItemType)
+            {
+                case ItemType.Crop:
+                    SetState(GameUIPlaceState.Crop);
+                    break;
+                case ItemType.Land:
+                case ItemType.Building:
+                    SetState(GameUIPlaceState.Build);
+                    break;
+            }
+        }
+
+        private void ClosePlaceBuildingShow()
+        {
+            if (_buildingShow && _buildingShow.IsAlive)
+            {
+                _buildingShow.KillSelf();
+            }
+        }
+
+        private void OnPlayerClickDeputy(CellHold cellHold)
+        {
+            switch (CurrentState)
+            {
+                case GameUIPlaceState.Idle:
+                    // TODO: 显示详情
+                    break;
+                case GameUIPlaceState.Crop:
+                    ClosePlaceable();
+                    break;
+                case GameUIPlaceState.Build:
+                    if (GameData.Instance.Shop.HasChooseCard) return;
+                    ClosePlaceable();
+                    break;
+            }
+        }
+
+        public void ClosePlaceable()
+        {
+            CloseDetail();
+            SetState(GameUIPlaceState.Idle);
+            _current.PlaceStatus = PlaceStatus.None;
+            GameData.Instance.SetCurrentWork(ItemType.None);
+            ClosePlaceBuildingShow();
+            ResetActiveCells();
+            RefreshItemSlot();
+        }
+
+        private void RefreshItemSlot()
+        {
+            foreach (var itemController in _itemControllerUis)
+            {
+                itemController.CloseSlotHighlight();
+                itemController.RefreshSlotPrice();
+            }
+        }
+
+        public void RegisterController(ItemControllerUI itemControllerUI)
+        {
+            _itemControllerUis.Add(itemControllerUI);
+        }
+
+        private void ShowTips(string content)
+        {
+            var tip = LeanPool.Spawn(GameData.Instance.TipUIPrefab, this.transform, false);
+            var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition + 20 * Vector3.up);
+            tip.SetPos(mousePos);
+            tip.SetContent(content);
+        }
+
+        public void ShowAddCoins(int coins, Vector3 pos)
+        {
+            var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
+            addCoins.SetCoins(coins);
+            var screenPos = GameData.Instance.MainCamera.WorldToScreenPoint(pos);
+            var uiPos = GameData.Instance.UICamera.ScreenToWorldPoint(screenPos);
+            addCoins.SetPos(uiPos);
+        }
+
+        public void SetItemSlot(bool enable)
+        {
+            ItemSlotAnimator.SetBool(IsOpen, enable);
+        }
+
 
         public void OpenDetail()
         {
@@ -502,16 +587,6 @@ namespace UI
             {
                 _detailUI.KillSelf();
             }
-        }
-
-        private void ClearActiveCell()
-        {
-            foreach (var cell in ActiveCells)
-            {
-                cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
-            }
-
-            ActiveCells.Clear();
         }
     }
 }

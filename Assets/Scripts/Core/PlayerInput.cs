@@ -122,7 +122,7 @@ namespace Raccoon.Core
                 if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
                 {
                     // 显示当前Hex
-                    GameEvent.Instance.TouchGroundEvent.RaiseEvent(hit.point);
+                    // GameEvent.Instance.TouchGroundEvent.RaiseEvent(hit.point);
                     CurrentCoord = HexCoordinates.FromPosition(hit.point);
                     var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                     if (getCell)
@@ -134,12 +134,12 @@ namespace Raccoon.Core
 
                             if (Input.GetMouseButtonDown(0))
                             {
-                                GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
+                                // GameEvent.Instance.ClickGroundEvent0.RaiseEvent(hit.point);
                                 GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
                             }
                             else if (Input.GetMouseButtonDown(1))
                             {
-                                GameEvent.Instance.ClickGroundEvent1.RaiseEvent(hit.point);
+                                // GameEvent.Instance.ClickGroundEvent1.RaiseEvent(hit.point);
                                 GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
                             }
                         }

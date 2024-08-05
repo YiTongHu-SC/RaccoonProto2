@@ -8,7 +8,7 @@ namespace Raccoon.Core
     {
         public override void OnPurchase()
         {
-            GameData.Instance.GameUI.SetPlaceItem(Owner.CardData, PlaceMode.Once, 0);
+            GameData.Instance.GameUI.PlaceItem(Owner.CardData, PlaceMode.Once, 0);
             GameEvent.Instance.ChooseCardEvent.RaiseEvent();
             Owner.KillSelf();
         }
