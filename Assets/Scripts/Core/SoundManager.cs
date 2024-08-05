@@ -82,7 +82,6 @@ namespace Raccoon.Core
 
         public void PlayPlace()
         {
-            Debug.Log($"PlayPlace");
             var c = Random.Range(0, 4);
             Work.SetParameter("Place", c);
             Work.Play();

@@ -57,7 +57,7 @@ namespace UI
         private float TouchCellTimer { get; set; }
         private HexCell _touchCell;
         private bool IsOnTouchCell { get; set; }
-        private bool IsOnTriggerEnterCell { get; set; }
+        private bool IsEnterNewCell { get; set; }
         private Animator ItemSlotAnimator { get; set; }
 
         private void Awake()
@@ -77,7 +77,7 @@ namespace UI
             GameData.Instance.RegisterGameUI(this);
             IsOnTouchCell = false;
             TouchCellTimer = 0;
-            IsOnTriggerEnterCell = false;
+            IsEnterNewCell = false;
 
             Init();
         }
@@ -100,19 +100,6 @@ namespace UI
                     }
 
                     break;
-            }
-        }
-
-        private void Update()
-        {
-            if (IsOnTouchCell)
-            {
-                TouchCellTimer += Time.deltaTime;
-                if (TouchCellTimer > GameConfig.Instance.TouchDuration)
-                {
-                    TouchCellTimer = 0;
-                    IsOnTriggerEnterCell = true;
-                }
             }
         }
 
@@ -169,9 +156,11 @@ namespace UI
         private void OnTouchCell(CellHold cellHold)
         {
             // reset
+            IsEnterNewCell = false;
             if (!_touchCell)
             {
                 _touchCell = cellHold.Cell;
+                IsEnterNewCell = true;
             }
             else
             {
@@ -181,6 +170,7 @@ namespace UI
                 }
 
                 _touchCell = cellHold.Cell;
+                IsEnterNewCell = true;
             }
 
 
@@ -194,6 +184,53 @@ namespace UI
                     {
                         _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
                     }
+
+                    if (!GameData.Instance.IsOnDetail) return;
+                    ResetActiveCells();
+                    // 显示详情信息
+                    if (EventSystem.current.IsPointerOverGameObject())
+                    {
+                        if (_detailUI)
+                        {
+                            _detailUI.KillSelf();
+                        }
+
+                        return;
+                    }
+                    else if (IsEnterNewCell)
+                    {
+                        if (_detailUI)
+                        {
+                            _detailUI.KillSelf();
+                        }
+
+                        if (cellHold.IsHolding)
+                        {
+                            switch (cellHold.CurrentPlaceable.ItemType)
+                            {
+                                case ItemType.Building:
+                                    // 显示建筑详情信息
+                                    if (!_detailUI || !_detailUI.IsAlive)
+                                    {
+                                        _detailUI = GameData.Instance.SpawnBuildingDetail();
+                                    }
+
+                                    _detailUI.SetItem(cellHold.CurrentPlaceable.ItemData);
+                                    break;
+                                case ItemType.Crop:
+                                    // 显示作物信息
+                                    if (!_detailUI || !_detailUI.IsAlive)
+                                    {
+                                        _detailUI = GameData.Instance.SpawnCropDetail();
+                                    }
+
+                                    _detailUI.SetItem(cellHold.CurrentPlaceable.ItemData);
+
+                                    break;
+                            }
+                        }
+                    }
+
 
                     break;
                 case GameUIPlaceState.Crop:
@@ -235,70 +272,6 @@ namespace UI
                     }
 
                     break;
-            }
-
-            // TODO: 显示详情信息
-            IsOnTouchCell = false;
-            if (!GameData.Instance.IsOnDetail) return;
-            // if (GameData.Instance.GameUI.IsPlaceActive) return;
-            if (EventSystem.current.IsPointerOverGameObject())
-            {
-                if (_detailUI)
-                {
-                    _detailUI.KillSelf();
-                }
-
-                return;
-            }
-
-            foreach (var cell in _activeCells)
-            {
-                cell.HexCellArea.SetPermitShow(PermitStatus.DeActive);
-            }
-
-            _activeCells.Clear();
-
-            if (_touchCell != cellHold.Cell)
-            {
-                _touchCell = cellHold.Cell;
-                IsOnTouchCell = true;
-                TouchCellTimer = 0;
-                IsOnTriggerEnterCell = false;
-                // 关闭显示
-                if (_detailUI)
-                {
-                    _detailUI.KillSelf();
-                }
-            }
-            else
-            {
-                IsOnTouchCell = true;
-            }
-
-            if (IsOnTriggerEnterCell && cellHold.IsHolding)
-            {
-                switch (cellHold.CurrentPlaceable.ItemType)
-                {
-                    case ItemType.Building:
-                        // 显示建筑详情信息
-                        if (!_detailUI || !_detailUI.IsAlive)
-                        {
-                            _detailUI = GameData.Instance.SpawnBuildingDetail();
-                        }
-
-                        _detailUI.SetItem(cellHold.CurrentPlaceable.ItemData);
-                        break;
-                    case ItemType.Crop:
-                        // 显示作物信息
-                        if (!_detailUI || !_detailUI.IsAlive)
-                        {
-                            _detailUI = GameData.Instance.SpawnCropDetail();
-                        }
-
-                        _detailUI.SetItem(cellHold.CurrentPlaceable.ItemData);
-
-                        break;
-                }
             }
         }
 
@@ -579,6 +552,7 @@ namespace UI
 
         public void OpenDetail()
         {
+            ClosePlaceable();
             GameData.Instance.IsOnDetail = true;
         }
 
