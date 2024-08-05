@@ -180,11 +180,16 @@ namespace UI
             {
                 case GameUIPlaceState.Idle:
                     // 闲置状态下 鼠标悬浮
-                    // TODO: 高亮空地块
                     if (_touchCell.CellHold.IsHolding)
                     {
                         _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
                     }
+                    // else
+                    // {
+                    //     ResetActiveCells();
+                    //     _activeCells.Add(_touchCell);
+                    //     _touchCell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
+                    // }
 
                     if (!GameData.Instance.IsOnDetail) return;
                     ResetActiveCells();
@@ -242,7 +247,6 @@ namespace UI
                         _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
                     }
 
-                    // TODO: 高亮空地块
                     _activeCells.Add(_touchCell);
                     _current.IsPermitted = !cellHold.IsHolding &&
                                            _touchCell.HexCellArea.HexCellState == HexCellState.UnLocked;
@@ -349,6 +353,7 @@ namespace UI
                                     cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
                                 }
 
+                                // TODO: 建筑交互
                                 // 禁止点击建筑工作
                                 // WorkPermitted = false;
                                 // if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
