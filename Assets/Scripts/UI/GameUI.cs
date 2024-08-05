@@ -16,7 +16,8 @@ namespace UI
         Ongoing,
         Done,
         CoinsInsufficient,
-        AreaNotMatch
+        AreaNotMatch,
+        StaminaInsufficient
     }
 
     public class PlaceData
@@ -368,24 +369,35 @@ namespace UI
                     break;
                 case GameUIPlaceState.Crop:
                     // 放置作物
-                    if (_current.IsPermitted)
+                    if (GameConfig.Instance.ClickStamina * RaccoonMath.IntRate <= GameData.Instance.RealStamina)
                     {
-                        if (GameData.Instance.TryCostCoins(_current.Cost))
+                        if (_current.IsPermitted)
                         {
-                            var crop = GameData.Instance.SpawnCrop();
-                            crop.SetItemData(_current.ItemData.ItemID);
-                            cellHold.SetPlaceable(crop);
-                            _current.PlaceStatus = PlaceStatus.Done;
+                            if (GameData.Instance.TryCostCoins(_current.Cost))
+                            {
+                                GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                                 RaccoonMath.IntRate);
+                                var crop = GameData.Instance.SpawnCrop();
+                                crop.SetItemData(_current.ItemData.ItemID);
+                                cellHold.SetPlaceable(crop);
+                                _current.PlaceStatus = PlaceStatus.Done;
+                            }
+                            else
+                            {
+                                _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                            }
                         }
                         else
                         {
-                            _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                            _current.PlaceStatus = PlaceStatus.AreaNotMatch;
                         }
                     }
                     else
                     {
-                        _current.PlaceStatus = PlaceStatus.AreaNotMatch;
+                        // 体力不足
+                        _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
                     }
+
 
                     break;
                 case GameUIPlaceState.Build:
@@ -456,6 +468,10 @@ namespace UI
                     break;
                 case PlaceStatus.AreaNotMatch:
                     GameEvent.Instance.ShowTipEvent.RaiseEvent("地形不符");
+                    GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
+                    break;
+                case PlaceStatus.StaminaInsufficient:
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
                     GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                     break;
             }

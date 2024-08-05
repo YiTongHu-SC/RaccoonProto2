@@ -61,7 +61,7 @@ namespace Raccoon.Singletons
         public Camera MainCamera => CameraController.MainCamera;
         public CoinsTask CoinsTask { get; private set; }
         public Camera OverlayCamera { get; set; }
-        private int RealStamina { get; set; }
+        public int RealStamina { get; private set; }
         public int RealMaxStamina { get; private set; }
         public int CurrentStaminaCount => RealStamina / (GameConfig.Instance.ClickStamina * RaccoonMath.IntRate);
         public SoundManager SoundManager { get; set; }
