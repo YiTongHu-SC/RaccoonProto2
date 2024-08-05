@@ -101,7 +101,7 @@ namespace UI
                     break;
             }
 
-            Owner.CloseSlotHighlight();
+            GameUI.RefreshItemSlot();
             Slot.SetHighlight(true);
             _animator.SetTrigger(Bounce);
         }

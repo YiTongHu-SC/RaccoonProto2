@@ -90,6 +90,7 @@ namespace UI
         private void SetState(GameUIPlaceState state)
         {
             CurrentState = state;
+            ClosePlaceBuildingShow();
             switch (CurrentState)
             {
                 case GameUIPlaceState.Build:
@@ -117,7 +118,7 @@ namespace UI
 
         private void OnEnable()
         {
-            // GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
+            GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised += OnTouchCell;
             GameEvent.Instance.ClickCellEvent0.EventRaised += CheckClickMainTransition;
             GameEvent.Instance.ClickCellEvent0.EventRaised += OnPlayerClickMain;
@@ -126,6 +127,7 @@ namespace UI
 
         private void OnDisable()
         {
+            GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised -= OnTouchCell;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= CheckClickMainTransition;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= OnPlayerClickMain;
@@ -538,7 +540,7 @@ namespace UI
             RefreshItemSlot();
         }
 
-        private void RefreshItemSlot()
+        public void RefreshItemSlot()
         {
             foreach (var itemController in _itemControllerUis)
             {
