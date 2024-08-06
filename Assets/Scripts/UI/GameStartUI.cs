@@ -9,12 +9,18 @@ namespace UI
     {
         [SerializeField] private GameObject Mask;
         [SerializeField] private GameObject Content;
+        [SerializeField] private GameObject GameStart;
+        [SerializeField] private GameObject GameContinue;
+
+        private bool IsOpenSetting { get; set; }
 
         private void Start()
         {
             GameData.Instance.GameManager.SetPauseGame(true);
-            Mask.SetActive(true);
-            Content.SetActive(true);
+            GameStart.SetActive(true);
+            GameContinue.SetActive(false);
+            EnableSettingContent(true);
+            IsOpenSetting = true;
         }
 
         public void OnGameStart()
@@ -22,9 +28,40 @@ namespace UI
             if (GameData.Instance.GameManager.CurrentState == GameState.Init)
             {
                 Debug.Log("StartGame");
-                Mask.SetActive(false);
-                Content.SetActive(false);
+                IsOpenSetting = false;
+                GameStart.SetActive(false);
+                GameContinue.SetActive(true);
+                EnableSettingContent(false);
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
+            }
+        }
+
+        public void OpenSettings()
+        {
+            if (IsOpenSetting) return;
+            IsOpenSetting = true;
+            GameData.Instance.GameManager.SetPauseGame(true);
+            EnableSettingContent(true);
+        }
+
+        public void Continue()
+        {
+            IsOpenSetting = false;
+            GameData.Instance.GameManager.SetPauseGame(false);
+            EnableSettingContent(false);
+        }
+
+        public void EnableSettingContent(bool enable)
+        {
+            Mask.SetActive(enable);
+            Content.SetActive(enable);
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                OpenSettings();
             }
         }
     }
