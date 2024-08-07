@@ -33,9 +33,14 @@ namespace Raccoon.Core
         private float ClickTimer { get; set; }
         private bool GamePaused { get; set; }
         private float DayTimer { get; set; }
+        private float NightTimer { get; set; }
         private float MaxDayTime { get; set; }
-        public float TimeProgress => Mathf.Clamp01(DayTimer / MaxDayTime);
+        private float MaxNightTime { get; set; }
+        public float TimeProgress => DayTimeProgress + NightTimeProgress;
+        public float DayTimeProgress => Mathf.Clamp01(DayTimer / MaxDayTime);
+        public float NightTimeProgress => Mathf.Clamp01(NightTimer / MaxNightTime);
         public int Date = 0;
+        public bool IsOnDayTime { get; set; }
 
         public delegate void DoDelay();
 
@@ -70,8 +75,11 @@ namespace Raccoon.Core
             ClickTimer = 0;
             WorkPermitted = true;
             DayTimer = 0;
+            NightTimer = 0;
             MaxDayTime = GameConfig.Instance.DayDuration * 60;
+            MaxNightTime = GameConfig.Instance.NightDuration * 60;
             Date = 0;
+            IsOnDayTime = true;
         }
 
         private void Update()
@@ -94,10 +102,21 @@ namespace Raccoon.Core
                         ClickTimer = 0;
                     }
 
-                    DayTimer += Time.fixedDeltaTime;
-                    if (DayTimer > MaxDayTime)
+                    if (IsOnDayTime)
                     {
-                        UpdateDateTime();
+                        DayTimer += Time.fixedDeltaTime;
+                        if (DayTimer > MaxDayTime)
+                        {
+                            UpdateDateTime();
+                        }
+                    }
+                    else
+                    {
+                        NightTimer += Time.fixedDeltaTime;
+                        if (NightTimer > MaxNightTime)
+                        {
+                            UpdateDateTime();
+                        }
                     }
 
                     // 持续恢复体力
@@ -109,10 +128,20 @@ namespace Raccoon.Core
 
         private void UpdateDateTime()
         {
-            DayTimer = 0;
-            Date++;
-            GameData.Instance.SetStaminaFull();
-            GameEvent.Instance.DayStartEvent.RaiseEvent();
+            if (IsOnDayTime)
+            {
+                IsOnDayTime = false;
+                GameEvent.Instance.NightStartEvent.RaiseEvent();
+            }
+            else
+            {
+                IsOnDayTime = true;
+                DayTimer = 0;
+                NightTimer = 0;
+                Date++;
+                GameData.Instance.SetStaminaFull();
+                GameEvent.Instance.DayStartEvent.RaiseEvent();
+            }
         }
 
         private void RecoverStamina(int val)
@@ -228,6 +257,7 @@ namespace Raccoon.Core
             {
                 Context.DayTimer = 0;
                 Context.Date = 1;
+                GameEvent.Instance.DayStartEvent.RaiseEvent();
             }
 
             public override void Exit()
@@ -242,8 +272,8 @@ namespace Raccoon.Core
             {
                 if (Context.GamePaused) return;
                 GameData.Instance.Tick(deltaTime);
-                var intensity = GameConfig.Instance.TimeToVignette(Context.TimeProgress);
-                GameData.Instance.CameraController.SetVignette(intensity);
+                // var intensity = GameConfig.Instance.TimeToVignette(Context.TimeProgress);
+                // GameData.Instance.CameraController.SetVignette(intensity);
             }
         }
 

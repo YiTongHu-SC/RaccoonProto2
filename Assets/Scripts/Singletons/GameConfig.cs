@@ -9,15 +9,27 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameConfig", menuName = "Singleton/GameConfig", order = 0)]
     public class GameConfig : SingletonScriptableObject<GameConfig>
     {
-        [Header("一天时长（分钟）")] public float DayDuration = 8.0f;
+        [Header("时间参数")] // Header
+        [Tooltip("白天时长（分钟）")]
+        //
+        public float DayDuration = 2f; // 白天时间
+
+        [Tooltip("夜晚时长（分钟）")] // 
+        public float NightDuration = 1f;
+
+        [Header("相机参数")] // 相机移动、缩放
         public int CoordW = 10;
+
         public int CoordH = 10;
-        public int InitCellRange = 3;
         public float CameraScaleSpeed = 1;
         public float CameraInitScale = 4;
         public float CameraMaxScale = 10;
         public float CameraMinScale = 3;
         public float CameraMoveSpeed = 10;
+
+        [Header("初始化参数")] // 游戏初始参数
+        public int InitCellRange = 3;
+
         public int InitCoins = 10;
         public int InitStamina = 10;
         public int MaxStamina = 10;

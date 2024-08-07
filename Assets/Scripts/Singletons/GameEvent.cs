@@ -24,7 +24,7 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo ChooseCardEvent;
         public VoidEventChannelSo PlaceDoneEvent;
         public VoidEventChannelSo DayStartEvent;
-        public VoidEventChannelSo DayEndEvent;
+        public VoidEventChannelSo NightStartEvent;
         public VoidEventChannelSo OnPurchaseCardPack;
         public VoidEventChannelSo OnPlayPlaceEvent;
         public SoundEffectEventChannelSo SoundEffectEvent;
@@ -50,7 +50,7 @@ namespace Raccoon.Singletons
             ChooseCardEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ChooseCardEvent");
             PlaceDoneEvent = Resources.Load<VoidEventChannelSo>("EventChannels/PlaceDoneEvent");
             DayStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/DayStartEvent");
-            DayEndEvent = Resources.Load<VoidEventChannelSo>("EventChannels/DayEndEvent");
+            NightStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/NightStartEvent");
             OnPurchaseCardPack = Resources.Load<VoidEventChannelSo>("EventChannels/OnPurchaseCardPack");
             SoundEffectEvent = Resources.Load<SoundEffectEventChannelSo>("EventChannels/SoundEffectEvent");
             OnPlayPlaceEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnPlayPlaceEvent");

@@ -9,29 +9,55 @@ namespace UI
     public class DateUI : MonoBehaviour
     {
         [SerializeField] private Image DayImage;
+        [SerializeField] private Image NightImage;
+        [SerializeField] private GameObject DayGo;
+        [SerializeField] private GameObject NightGo;
         [SerializeField] private TextMeshProUGUI DateText;
-        [SerializeField] private Animator Animator;
+        [SerializeField] private Animator DayAnimator;
+        [SerializeField] private Animator NightAnimator;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
+        private bool IsOnDay { get; set; }
 
         private void Update()
         {
-            DayImage.fillAmount = 1 - GameData.Instance.GameManager.TimeProgress;
-            DateText.text = $"第{GameData.Instance.GameManager.Date}天";
-        }
+            if (IsOnDay)
+            {
+                DayImage.fillAmount = 1 - GameData.Instance.GameManager.DayTimeProgress;
+            }
+            else
+            {
+                NightImage.fillAmount = 1 - GameData.Instance.GameManager.NightTimeProgress;
+            }
 
-        private void TriggerStart()
-        {
-            Animator.SetTrigger(Bounce);
+            DateText.text = $"第{GameData.Instance.GameManager.Date}天";
         }
 
         private void OnEnable()
         {
-            GameEvent.Instance.DayStartEvent.EventRaised += TriggerStart;
+            GameEvent.Instance.DayStartEvent.EventRaised += OnDayStart;
+            GameEvent.Instance.NightStartEvent.EventRaised += OnNightStart;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.DayStartEvent.EventRaised -= TriggerStart;
+            GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
+            GameEvent.Instance.NightStartEvent.EventRaised -= OnNightStart;
+        }
+
+        private void OnDayStart()
+        {
+            IsOnDay = true;
+            DayGo.SetActive(true);
+            NightGo.SetActive(false);
+            DayAnimator.SetTrigger(Bounce);
+        }
+
+        private void OnNightStart()
+        {
+            IsOnDay = false;
+            DayGo.SetActive(false);
+            NightGo.SetActive(true);
+            NightAnimator.SetTrigger(Bounce);
         }
     }
 }
