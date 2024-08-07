@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: 5263534747770235860}
   - component: {fileID: 3286608987364783697}
   m_Layer: 6
-  m_Name: Hero
+  m_Name: HeroCat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -273,7 +273,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
   Startup: 0.5
-  Cooldown: 0.2
+  Cooldown: 0.5
   WorkForce: 0.5
 --- !u!114 &3286608987364783697
 MonoBehaviour:
@@ -364,7 +364,7 @@ SpriteRenderer:
   m_SortingLayerID: 2078880245
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -128122371080600701, guid: ebd2d78bd883c40479fc26aa01357681, type: 3}
+  m_Sprite: {fileID: 1907908419083717650, guid: ebd2d78bd883c40479fc26aa01357681, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -385,7 +385,7 @@ Animator:
   m_GameObject: {fileID: 5502090176224740024}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: fe4ad7e43b26d4149b1b4b95db7a990f, type: 2}
+  m_Controller: {fileID: 22100000, guid: b17c88f0fc64e264dbefc0e7548776e6, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

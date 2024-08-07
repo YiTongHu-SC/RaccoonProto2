@@ -13,10 +13,6 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameData", menuName = "Singleton/GameData", order = 0)]
     public class GameData : SingletonScriptableObject<GameData>
     {
-        [SerializeField] private CardPoolData CardPoolDataCommon;
-        // [SerializeField] private CardPoolData CardPoolDataRare;
-
-        private Character HeroPrefab { get; set; }
         private Crop CropPrefab { get; set; }
         public Placeable PlaceablePrefab { get; private set; }
         public HexCellArea HexCellAreaPrefab { get; private set; }
@@ -93,7 +89,7 @@ namespace Raccoon.Singletons
             BuildingDataManager = new BuildingDataManager();
             ItemDataManager = new ItemDataManager();
             GameProcessManager = new GameProcessManager();
-            RandomCardPoolCommon = new RandomCardPool(CardPoolDataCommon);
+            RandomCardPoolCommon = new RandomCardPool(GameConfig.Instance.CardPoolDataCommon);
             // 初始化
             ItemDataManager.Init();
             GameProcessManager.Init();
@@ -131,7 +127,6 @@ namespace Raccoon.Singletons
 
         private void LoadData()
         {
-            HeroPrefab = Resources.Load<Character>("Prefab/Hero");
             CropPrefab = Resources.Load<Crop>("Prefab/Crop");
             PlaceablePrefab = Resources.Load<Placeable>("Prefab/Work");
             ItemIconPrefab = Resources.Load<ItemIcon>("Prefab/ItemIcon");
@@ -148,9 +143,9 @@ namespace Raccoon.Singletons
             BuildingDetailPrefab = Resources.Load<DetailUI>("Prefab/BuildingDetailPrefab");
         }
 
-        public Character SpawnHeroAt(Transform socket)
+        public Character SpawnHero(Character character, Transform socket)
         {
-            var hero = LeanPool.Spawn(HeroPrefab, socket.position, socket.rotation);
+            var hero = LeanPool.Spawn(character, socket.position, socket.rotation);
             TryAddPawn(hero);
             return hero;
         }

@@ -5,12 +5,13 @@ namespace Raccoon.Core
 {
     public class Tent : Placeable
     {
+        [SerializeField] private Character HeroPrefab;
         [Tooltip("每秒回复体力")] public int StaminaRecoverSpeed = 30;
         private Character _character;
 
         public override void OnPlacePawn()
         {
-            _character = GameData.Instance.SpawnHeroAt(this.transform);
+            _character = GameData.Instance.SpawnHero(HeroPrefab, this.transform);
             _character.SetVisibility(false);
             _character.SetHome(this);
             base.OnPlacePawn();

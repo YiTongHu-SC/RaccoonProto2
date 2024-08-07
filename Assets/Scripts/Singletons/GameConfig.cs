@@ -54,6 +54,7 @@ namespace Raccoon.Singletons
         public float StartDayDelay = 1.0f;
         public float GiftWeight = 0.05f;
         public int MaxStaminaCount { get; private set; }
+        public CardPoolData CardPoolDataCommon;
 
         public override void Init()
         {
