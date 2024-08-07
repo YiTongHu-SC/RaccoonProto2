@@ -26,7 +26,6 @@ namespace Raccoon.Core
         public Vector2 GameViewMaxPos;
         public Volume GamePostProcessingVolume;
         private VolumeProfile _volumeProfile;
-        private float TimeProcess => GameData.Instance.GameManager.TimeProgress;
 
         private void Awake()
         {

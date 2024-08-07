@@ -16,12 +16,12 @@ MonoBehaviour:
   NightDuration: 1
   CoordW: 20
   CoordH: 20
-  InitCellRange: 1
   CameraScaleSpeed: 1
   CameraInitScale: 4
   CameraMaxScale: 5
   CameraMinScale: 3
   CameraMoveSpeed: 10
+  InitCellRange: 1
   InitCoins: 0
   InitStamina: 72
   MaxStamina: 72
@@ -38,9 +38,11 @@ MonoBehaviour:
   - "\u5361\u724C\u53EF\u4EE5\u9501\u5B9A\uFF0C\u4E0D\u4F1A\u88AB\u5237\u65B0"
   - "\u5546\u5E97\u5728\u6BCF\u5929\u5F00\u59CB\u65F6\u90FD\u4F1A\u5237\u65B0\u65B0\u7684\u5361\u724C"
   DayVignetteParameters:
-  - {x: 0.1, y: 0.3}
-  - {x: 0.8, y: 0.4}
-  - {x: 1, y: 0.5}
+  - {x: 0, y: 0.1}
+  - {x: 0.1, y: 0.2}
+  - {x: 1, y: 0.3}
+  - {x: 1.1, y: 0.4}
+  - {x: 2, y: 0.5}
   GreenColor: {r: 0.5028941, g: 0.95699996, b: 0.42783526, a: 1}
   RedColor: {r: 0.8509804, g: 0.26666668, b: 0.13333334, a: 1}
   BlackColor: {r: 0.14899999, g: 0.14899999, b: 0.14899999, a: 1}

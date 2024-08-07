@@ -41,7 +41,10 @@ namespace Raccoon.Singletons
         public List<int> InitUnlock;
         public CardPriceData CardPriceData;
         public List<string> Tips;
+
+        [Header("白天夜晚效果参数")] // 线性插值
         public List<Vector2> DayVignetteParameters;
+
         public Color GreenColor;
         public Color RedColor;
         public Color BlackColor;
