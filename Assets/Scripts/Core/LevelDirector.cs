@@ -1,0 +1,89 @@
+﻿using Raccoon.Singletons;
+using UnityEngine;
+
+namespace Raccoon.Core
+{
+    /// <summary>
+    /// 关卡管理
+    /// 时间系统、天气系统、敌人刷新
+    /// </summary>
+    public class LevelDirector : MonoBehaviour
+    {
+        private float DayTimer { get; set; }
+        private float NightTimer { get; set; }
+        private float MaxDayTime { get; set; }
+        private float MaxNightTime { get; set; }
+        public float TimeProgress => DayTimeProgress + NightTimeProgress;
+        public float DayTimeProgress => Mathf.Clamp01(DayTimer / MaxDayTime);
+        public float NightTimeProgress => Mathf.Clamp01(NightTimer / MaxNightTime);
+        public int Date = 0;
+        public bool IsOnDayTime { get; set; }
+
+        private void Start()
+        {
+            GameData.Instance.LevelDirector = this;
+            Init();
+        }
+
+        private void Init()
+        {
+            DayTimer = 0;
+            NightTimer = 0;
+            MaxDayTime = GameConfig.Instance.DayDuration * 60;
+            MaxNightTime = GameConfig.Instance.NightDuration * 60;
+            Date = 0;
+            IsOnDayTime = true;
+        }
+
+        public void InitStart()
+        {
+            DayTimer = 0;
+            Date = 1;
+            GameEvent.Instance.DayStartEvent.RaiseEvent();
+        }
+
+        public void FixedTick(float deltaTime)
+        {
+            if (IsOnDayTime)
+            {
+                DayTimer += deltaTime;
+                if (DayTimer > MaxDayTime)
+                {
+                    UpdateDateTime();
+                }
+            }
+            else
+            {
+                NightTimer += deltaTime;
+                if (NightTimer > MaxNightTime)
+                {
+                    UpdateDateTime();
+                }
+            }
+        }
+
+        public void Tick(float deltaTime)
+        {
+            var intensity = GameConfig.Instance.TimeToVignette(TimeProgress);
+            GameData.Instance.CameraController.SetVignette(intensity);
+        }
+
+        private void UpdateDateTime()
+        {
+            if (IsOnDayTime)
+            {
+                IsOnDayTime = false;
+                GameEvent.Instance.NightStartEvent.RaiseEvent();
+            }
+            else
+            {
+                IsOnDayTime = true;
+                DayTimer = 0;
+                NightTimer = 0;
+                Date++;
+                GameData.Instance.SetStaminaFull();
+                GameEvent.Instance.DayStartEvent.RaiseEvent();
+            }
+        }
+    }
+}

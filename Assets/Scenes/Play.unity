@@ -5148,6 +5148,7 @@ GameObject:
   - component: {fileID: 480769137}
   - component: {fileID: 480769136}
   - component: {fileID: 480769143}
+  - component: {fileID: 480769144}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -5186,7 +5187,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   WorldSocket: {fileID: 2094043533}
-  Date: 0
 --- !u!4 &480769138
 Transform:
   m_ObjectHideFlags: 0
@@ -5228,6 +5228,19 @@ MonoBehaviour:
   ClickUICrop: {fileID: 1844783826}
   ClickUIError: {fileID: 658547730}
   Work: {fileID: 620246553}
+--- !u!114 &480769144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 480769135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb32a0f50ea4bb2aec4eddea8f04dfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Date: 0
 --- !u!1 &488328738
 GameObject:
   m_ObjectHideFlags: 0

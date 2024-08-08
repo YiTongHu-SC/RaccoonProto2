@@ -22,14 +22,14 @@ namespace UI
         {
             if (IsOnDay)
             {
-                DayImage.fillAmount = 1 - GameData.Instance.GameManager.DayTimeProgress;
+                DayImage.fillAmount = 1 - GameData.Instance.LevelDirector.DayTimeProgress;
             }
             else
             {
-                NightImage.fillAmount = 1 - GameData.Instance.GameManager.NightTimeProgress;
+                NightImage.fillAmount = 1 - GameData.Instance.LevelDirector.NightTimeProgress;
             }
 
-            DateText.text = $"第{GameData.Instance.GameManager.Date}天";
+            DateText.text = $"第{GameData.Instance.LevelDirector.Date}天";
         }
 
         private void OnEnable()

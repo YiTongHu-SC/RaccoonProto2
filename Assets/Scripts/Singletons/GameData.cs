@@ -65,6 +65,7 @@ namespace Raccoon.Singletons
         public Shop Shop { get; set; }
         public bool IsOnDetail { get; set; }
         public bool IsStaminaFull => RealStamina == RealMaxStamina;
+        public LevelDirector LevelDirector { get; set; }
 
         public GameData(int width)
         {
@@ -156,6 +157,8 @@ namespace Raccoon.Singletons
             {
                 Pawns[i].Tick(deltaTime);
             }
+
+            LevelDirector.Tick(deltaTime);
         }
 
         public void FixedTick(float deltaTime)
@@ -167,6 +170,8 @@ namespace Raccoon.Singletons
                     Pawns[i].FixedTick(deltaTime);
                 }
             }
+
+            LevelDirector.FixedTick(deltaTime);
         }
 
         public void SetGameGrid(HexGrid hexGrid)
