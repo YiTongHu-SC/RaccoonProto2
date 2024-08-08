@@ -12,6 +12,8 @@ namespace Raccoon.Core
         [SerializeField] private Vector2 EnemySpawnOffset;
         public float EnemyProbability = 0.8f;
 
+        private float _randomHorizontal = 0;
+
         [Tooltip("最晚刷新时间")] // 最晚刷新时间
         public float LateRefreshTimeScale = 0.5f;
 
@@ -33,6 +35,7 @@ namespace Raccoon.Core
         {
             if (IsRefreshEnemy && GameData.Instance.LevelDirector.NightTimeProgress > RefreshTime)
             {
+                RefreshRandPos();
                 SpawnEnemies();
                 IsRefreshEnemy = false;
             }
@@ -64,11 +67,16 @@ namespace Raccoon.Core
             }
         }
 
+        private void RefreshRandPos()
+        {
+            _randomHorizontal = 20 * (Random.value - 0.5f);
+        }
+
         public Vector2 GetOutSidePos()
         {
             var topPos = new Vector2(0.5f * Screen.width, Screen.height);
             var position = (Vector2)GameData.Instance.MainCamera.ScreenToWorldPoint(topPos) + EnemySpawnOffset;
-            return position;
+            return position + _randomHorizontal * Vector2.right;
         }
     }
 }

@@ -52,8 +52,11 @@ namespace Raccoon.Core
             var cell = GameData.Instance.GetCell(coord);
             if (CellHolds.ContainsKey(cell) && CellHolds[cell].IsHolding)
             {
-                current = CellHolds[cell].CurrentPlaceable;
-                return true;
+                if (!CellHolds[cell].CurrentPlaceable.IsDead)
+                {
+                    current = CellHolds[cell].CurrentPlaceable;
+                    return true;
+                }
             }
 
             current = null;

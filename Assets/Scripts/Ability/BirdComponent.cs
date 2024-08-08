@@ -15,6 +15,7 @@ namespace Raccoon.Ability
         private bool IsCooldown { get; set; }
 
         private static readonly int Work = Animator.StringToHash("Work");
+        private static readonly int Idle = Animator.StringToHash("Idle");
         private bool IsWorkTriggered { get; set; }
 
         protected override void Awake()
@@ -30,6 +31,7 @@ namespace Raccoon.Ability
             _characterInput.IsWorkDone = false;
             _characterInput.IsArriveTarget = false;
             IsWorkTriggered = false;
+            ResetComponent();
         }
 
         public void SetOutPosTarget()
@@ -102,6 +104,7 @@ namespace Raccoon.Ability
             _timer = 0;
             IsCooldown = false;
             OnWork = false;
+            // Animator.SetTrigger(Idle);
         }
 
         public override void Tick(float deltaTime)
