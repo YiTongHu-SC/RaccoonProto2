@@ -53,6 +53,7 @@ namespace Raccoon.Core
         protected virtual void Init()
         {
             _faceRight = true;
+            SetModelFace(Right);
             switch (InputMode)
             {
                 case InputMode.None:
