@@ -32,7 +32,7 @@ namespace Raccoon.Core
         private static readonly Vector3 Left = new Vector3(-1, 1, 1);
         private static readonly Vector3 Right = new Vector3(1, 1, 1);
         private static readonly int Alpha = Shader.PropertyToID("_Alpha");
-        private static readonly int OutlineWidth = Shader.PropertyToID("_OutlineWidth");
+        private static readonly int OutlineAlpha = Shader.PropertyToID("_OutlineAlpha");
         public bool IsDead { get; set; }
 
         protected virtual void Awake()
@@ -161,7 +161,7 @@ namespace Raccoon.Core
 
         public virtual void SetOutline(bool enable)
         {
-            ModelMaterial.SetFloat(OutlineWidth, enable ? 0.006f : 0);
+            ModelMaterial.SetFloat(OutlineAlpha, enable ? 1 : 0);
         }
 
         public void KillSelfDelay(float delay)
