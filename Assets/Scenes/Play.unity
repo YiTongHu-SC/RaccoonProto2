@@ -5206,8 +5206,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1778641e4e5e46c689bb48c68bdca270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsWorkDone: 0
   Move: {x: 0, y: 0}
   Work: 0
+  IsArriveTarget: 0
   GameCursor: {fileID: 1485489965}
   BackLayerMask:
     serializedVersion: 2
@@ -28504,7 +28506,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   EnemyPrefab: {fileID: 3901475583253890163, guid: 72338e43f54d98b468fdf37919cbaf0e, type: 3}
   EnemySocket: {fileID: 1796654578}
-  EnemySpawnOffset: {x: 0, y: 0}
+  EnemySpawnOffset: {x: 0, y: 2}
   EnemyProbability: 1
   LateRefreshTimeScale: 0.2
 --- !u!224 &2101180641 stripped

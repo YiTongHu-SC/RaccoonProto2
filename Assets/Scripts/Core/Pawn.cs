@@ -17,6 +17,7 @@ namespace Raccoon.Core
         [SerializeField] private Transform Model;
         [SerializeField] private bool FlipWhenMove;
         [SerializeField] public InputMode InputMode;
+        [SerializeField] private float Offset;
         private Material ModelMaterial { get; set; }
         private Vector3 _modelScale;
         private bool _faceRight;
@@ -25,6 +26,7 @@ namespace Raccoon.Core
         private BehaviourTreeOwner _behaviourTreeOwner;
         private List<PawnComponent> PawnComponents { get; set; }
         public Vector2 Position => Controller.Position;
+        public Vector2 OffsetPos => Position + Offset * Vector2.up;
         private bool IsVisible { get; set; }
 
         private static readonly Vector3 Left = new Vector3(-1, 1, 1);
@@ -69,8 +71,8 @@ namespace Raccoon.Core
             PawnComponents = GetComponents<PawnComponent>().ToList();
             foreach (var component in PawnComponents)
             {
-                component.Init();
                 component.SetOwner(this);
+                component.Init();
             }
         }
 
@@ -162,7 +164,7 @@ namespace Raccoon.Core
             ModelMaterial.SetFloat(OutlineWidth, enable ? 0.006f : 0);
         }
 
-        protected void KillSelfDelay(float delay)
+        public void KillSelfDelay(float delay)
         {
             IsDead = true;
             StartCoroutine(DelayKillSelfCoro(delay));

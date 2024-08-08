@@ -178,5 +178,11 @@ namespace Raccoon.Core
         {
             WorkDone();
         }
+
+        public void KillByEnemy()
+        {
+            // TDOO: despawn
+            KillSelfDelay(0f);
+        }
     }
 }

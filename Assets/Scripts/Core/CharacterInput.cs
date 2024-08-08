@@ -11,12 +11,7 @@ namespace Raccoon.Core
     {
         private Character _characterOwner;
         private FindPathComponent _findPathComponent;
-        private Vector2 _target;
-        public Vector2 WorkPos => CurrentPlaceable.CurrentCell.Coord.Position;
-        public float TargetDistance => (_target - Owner.Position).magnitude;
         public bool IsFindTarget;
-        public bool IsArriveTarget;
-        public bool IsWorkDone;
         public bool IsAllWorkDone;
         private int PathIndex;
         private HexCell _currentCell;
@@ -35,19 +30,14 @@ namespace Raccoon.Core
             ResetBehaviours();
         }
 
-        public void SetTarget(Vector2 targetPos)
+        private void UpdateMoveVec()
         {
-            _target = targetPos;
+            Move = TargetPos - Owner.Position;
         }
 
-        public void UpdateMoveVec()
+        private void SetCharacterStand()
         {
-            Move = _target - Owner.Position;
-        }
-
-        // 行为树调用
-        public void SetCharacterStand()
-        {
+            Debug.Log("SetCharacterStand");
             Move = Vector2.zero;
         }
 
@@ -57,7 +47,7 @@ namespace Raccoon.Core
             if (IsFindTarget)
             {
                 PathIndex = _findPathComponent.Path.Count - 1;
-                SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
+                SetTargetPos(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
                 IsArriveTarget = false;
                 IsWorkDone = false;
             }
@@ -74,7 +64,7 @@ namespace Raccoon.Core
                 if (PathIndex > 0)
                 {
                     PathIndex -= 1;
-                    SetTarget(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
+                    SetTargetPos(_findPathComponent.Path[PathIndex].CurrentCell.Coord.Position);
                 }
                 else
                 {
@@ -108,9 +98,42 @@ namespace Raccoon.Core
             Work = false;
             IsFindTarget = false;
             IsArriveTarget = false;
-            IsWorkDone = true;
+            IsWorkDone = false;
             IsAllWorkDone = false;
         }
-        
+
+        public bool TryFindCropGlobal()
+        {
+            foreach (var pawn in GameData.Instance.Pawns)
+            {
+                if (pawn is Crop crop)
+                {
+                    if (!crop.IsDead)
+                    {
+                        SetTargetPos(crop.OffsetPos);
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        public void LinearMove()
+        {
+            Debug.Log("LinearMove");
+            // if (IsArriveTarget) return;
+            if (TargetDistance < RaccoonMath.MoveEpsilon)
+            {
+                Debug.Log("IsArriveTarget");
+                IsArriveTarget = true;
+                SetCharacterStand();
+            }
+            else
+            {
+                IsArriveTarget = false;
+                UpdateMoveVec();
+            }
+        }
     }
 }

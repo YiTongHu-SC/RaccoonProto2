@@ -25,9 +25,7 @@ namespace Raccoon.Core
 
         private void SpawnEnemies()
         {
-            var topPos = new Vector2(Screen.width / 2, Screen.height);
-            var position = (Vector2)GameData.Instance.MainCamera.ScreenToWorldPoint(topPos) + EnemySpawnOffset;
-            EnemySocket.position = position;
+            EnemySocket.position = GetOutSidePos();
             GameData.Instance.SpawnCharacter(EnemyPrefab, EnemySocket);
         }
 
@@ -64,6 +62,13 @@ namespace Raccoon.Core
                 RefreshTime = rnd * LateRefreshTimeScale;
                 IsRefreshEnemy = true;
             }
+        }
+
+        public Vector2 GetOutSidePos()
+        {
+            var topPos = new Vector2(0.5f * Screen.width, Screen.height);
+            var position = (Vector2)GameData.Instance.MainCamera.ScreenToWorldPoint(topPos) + EnemySpawnOffset;
+            return position;
         }
     }
 }

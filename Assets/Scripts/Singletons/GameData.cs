@@ -26,7 +26,7 @@ namespace Raccoon.Singletons
         public BuildingDataManager BuildingDataManager { get; private set; }
         public ItemDataManager ItemDataManager { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
-        private List<Pawn> Pawns { get; set; }
+        public List<Pawn> Pawns { get; private set; }
         public int Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
         public Transform WorldSocket { get; set; }
@@ -155,7 +155,10 @@ namespace Raccoon.Singletons
         {
             for (int i = 0; i < Pawns.Count; i++)
             {
-                Pawns[i].Tick(deltaTime);
+                if (Pawns[i] && !Pawns[i].IsDead)
+                {
+                    Pawns[i].Tick(deltaTime);
+                }
             }
 
             LevelDirector.Tick(deltaTime);

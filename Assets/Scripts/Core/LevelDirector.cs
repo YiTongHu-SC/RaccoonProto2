@@ -10,7 +10,7 @@ namespace Raccoon.Core
     /// </summary>
     public class LevelDirector : MonoBehaviour
     {
-        private EnemyManager _enemyManager;
+        public EnemyManager EnemyManager { get; private set; }
         private float DayTimer { get; set; }
         private float NightTimer { get; set; }
         private float MaxDayTime { get; set; }
@@ -23,7 +23,7 @@ namespace Raccoon.Core
 
         private void Awake()
         {
-            _enemyManager = GetComponentInChildren<EnemyManager>();
+            EnemyManager = GetComponentInChildren<EnemyManager>();
         }
 
         private void Start()
@@ -68,7 +68,7 @@ namespace Raccoon.Core
                 }
             }
 
-            _enemyManager.FixedTick(deltaTime);
+            EnemyManager.FixedTick(deltaTime);
         }
 
         public void Tick(float deltaTime)
@@ -77,7 +77,7 @@ namespace Raccoon.Core
             var intensity = GameConfig.Instance.TimeToVignette(TimeProgress);
             GameData.Instance.CameraController.SetVignette(intensity);
             // EnemyManger
-            _enemyManager.Tick(deltaTime);
+            EnemyManager.Tick(deltaTime);
         }
 
         private void UpdateDateTime()

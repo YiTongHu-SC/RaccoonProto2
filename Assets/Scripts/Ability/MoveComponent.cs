@@ -10,8 +10,7 @@ namespace Raccoon.Ability
         Move
     }
 
-    public class
-        MoveComponent : PawnComponent
+    public class MoveComponent : PawnComponent
     {
         [SerializeField] private float RootMotion = 1;
         [SerializeField] private float MoveSpeed = 3;
@@ -29,7 +28,12 @@ namespace Raccoon.Ability
         {
             // MoveBuff
             var currentCell = GameData.Instance.GetCell(Owner.Position);
-            var moveSpeed = MoveSpeed * currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
+            var moveSpeed = MoveSpeed;
+            if (currentCell)
+            {
+                moveSpeed = MoveSpeed * currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
+            }
+
             _moveVector = moveSpeed * Owner.InputManager.Move.normalized;
             if (_currentMoveState == MoveState.Idle && _moveVector.magnitude > RaccoonMath.Epsilon)
             {

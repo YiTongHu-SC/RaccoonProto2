@@ -10,6 +10,10 @@ namespace Raccoon.Ability
         public bool IsEnabled { get; protected set; }
         public Animator Animator;
 
+        protected virtual void Awake()
+        {
+        }
+
         public void SetOwner(Pawn pawn)
         {
             Owner = pawn;
