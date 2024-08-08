@@ -37,7 +37,7 @@ namespace Raccoon.Core
 
         private void SetCharacterStand()
         {
-            Debug.Log("SetCharacterStand");
+            // Debug.Log("SetCharacterStand");
             Move = Vector2.zero;
         }
 
@@ -121,11 +121,11 @@ namespace Raccoon.Core
 
         public void LinearMove()
         {
-            Debug.Log("LinearMove");
+            // Debug.Log("LinearMove");
             // if (IsArriveTarget) return;
             if (TargetDistance < RaccoonMath.MoveEpsilon)
             {
-                Debug.Log("IsArriveTarget");
+                // Debug.Log("IsArriveTarget");
                 IsArriveTarget = true;
                 SetCharacterStand();
             }

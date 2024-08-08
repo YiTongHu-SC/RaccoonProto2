@@ -37,5 +37,9 @@ namespace Raccoon.Ability
         public virtual void OnPlace()
         {
         }
+
+        public virtual void OnTriggerPawn()
+        {
+        }
     }
 }

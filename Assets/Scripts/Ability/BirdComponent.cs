@@ -118,5 +118,19 @@ namespace Raccoon.Ability
                 Debug.Log("Bird IsWorkDone");
             }
         }
+
+        public override void OnTriggerPawn()
+        {
+            base.OnTriggerPawn();
+            if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                 RaccoonMath.IntRate))
+            {
+                _characterInput.IsWorkDone = true;
+            }
+            else
+            {
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
+            }
+        }
     }
 }

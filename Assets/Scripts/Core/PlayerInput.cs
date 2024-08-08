@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UI;
@@ -11,10 +12,17 @@ namespace Raccoon.Core
     {
         [SerializeField] private GameCursor GameCursor;
         [SerializeField] private LayerMask BackLayerMask; // UI
+        [SerializeField] private LayerMask CharacterLayerMask; // Charater
         public HexCoordinates CurrentCoord { get; private set; }
         public Vector2 InputPos { get; set; }
         public bool IsSelected { get; set; }
         public bool IsCanceled { get; set; }
+        private List<Pawn> _touchedPawns;
+
+        private void Awake()
+        {
+            _touchedPawns = new List<Pawn>();
+        }
 
         private void Start()
         {
@@ -115,6 +123,36 @@ namespace Raccoon.Core
                 if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
                 {
                     GameCursor.SetPress(false);
+                }
+
+                // 检查 World Obj
+                foreach (var pawn in _touchedPawns)
+                {
+                    pawn.SetOutline(false);
+                }
+
+                _touchedPawns.Clear();
+
+                var worldPos = GameData.Instance.MainCamera.ScreenToWorldPoint(InputPos);
+                worldPos.z = 0;
+                var findCol = Physics2D.OverlapCircle(worldPos, 1, CharacterLayerMask);
+                if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
+                {
+                    if (!EventSystem.current.IsPointerOverGameObject())
+                    {
+                        if (Input.GetMouseButtonDown(0))
+                        {
+                            hitBox.OnTriggerHitBox();
+                            Debug.Log($"touch {findCol.gameObject.name}");
+                            return;
+                        }
+                        else
+                        {
+                            hitBox.Owner.SetOutline(true);
+                            _touchedPawns.Add(hitBox.Owner);
+                            return;
+                        }
+                    }
                 }
 
                 // 鼠标地块交互
