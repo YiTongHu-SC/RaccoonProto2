@@ -11,7 +11,7 @@ namespace Raccoon.Core
 
         public override void OnPlacePawn()
         {
-            _character = GameData.Instance.SpawnHero(HeroPrefab, this.transform);
+            _character = GameData.Instance.SpawnCharacter(HeroPrefab, this.transform);
             _character.SetVisibility(false);
             _character.SetHome(this);
             base.OnPlacePawn();

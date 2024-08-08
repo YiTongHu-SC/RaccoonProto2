@@ -1,4 +1,5 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -9,6 +10,7 @@ namespace Raccoon.Core
     /// </summary>
     public class LevelDirector : MonoBehaviour
     {
+        private EnemyManager _enemyManager;
         private float DayTimer { get; set; }
         private float NightTimer { get; set; }
         private float MaxDayTime { get; set; }
@@ -18,6 +20,11 @@ namespace Raccoon.Core
         public float NightTimeProgress => Mathf.Clamp01(NightTimer / MaxNightTime);
         public int Date = 0;
         public bool IsOnDayTime { get; set; }
+
+        private void Awake()
+        {
+            _enemyManager = GetComponentInChildren<EnemyManager>();
+        }
 
         private void Start()
         {
@@ -60,12 +67,17 @@ namespace Raccoon.Core
                     UpdateDateTime();
                 }
             }
+
+            _enemyManager.FixedTick(deltaTime);
         }
 
         public void Tick(float deltaTime)
         {
+            // 白天黑夜遮罩
             var intensity = GameConfig.Instance.TimeToVignette(TimeProgress);
             GameData.Instance.CameraController.SetVignette(intensity);
+            // EnemyManger
+            _enemyManager.Tick(deltaTime);
         }
 
         private void UpdateDateTime()

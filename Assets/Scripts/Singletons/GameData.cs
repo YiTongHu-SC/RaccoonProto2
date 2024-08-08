@@ -144,7 +144,7 @@ namespace Raccoon.Singletons
             BuildingDetailPrefab = Resources.Load<DetailUI>("Prefab/BuildingDetailPrefab");
         }
 
-        public Character SpawnHero(Character character, Transform socket)
+        public Character SpawnCharacter(Character character, Transform socket)
         {
             var hero = LeanPool.Spawn(character, socket.position, socket.rotation);
             TryAddPawn(hero);
