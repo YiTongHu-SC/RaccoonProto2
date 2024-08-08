@@ -1,6 +1,7 @@
 ﻿using System;
 using Raccoon.Core;
 using Raccoon.Singletons;
+using TMPro;
 using UnityEngine;
 
 namespace UI
@@ -11,7 +12,7 @@ namespace UI
         [SerializeField] private GameObject Content;
         [SerializeField] private GameObject GameStart;
         [SerializeField] private GameObject GameContinue;
-
+        [SerializeField] private TextMeshProUGUI VersionText;
         private bool IsOpenSetting { get; set; }
 
         private void Start()
@@ -21,6 +22,7 @@ namespace UI
             GameContinue.SetActive(false);
             EnableSettingContent(true);
             IsOpenSetting = true;
+            VersionText.text = $"game_version_{Application.version}";
         }
 
         public void OnGameStart()
