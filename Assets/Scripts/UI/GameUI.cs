@@ -322,9 +322,18 @@ namespace UI
                                     switch (crop.PlantState)
                                     {
                                         case PlantStatus.Harvest:
-                                            crop.SetWorkDone();
-                                            ClosePlaceable();
-                                            GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                            if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                    RaccoonMath.IntRate))
+                                            {
+                                                crop.SetWorkDone();
+                                                ClosePlaceable();
+                                                GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                            }
+                                            else
+                                            {
+                                                GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
+                                            }
+
                                             break;
                                         default:
                                             if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
