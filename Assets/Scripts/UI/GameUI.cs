@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
+using ParadoxNotion;
 using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
@@ -47,6 +48,7 @@ namespace UI
 
     public class GameUI : MonoBehaviour
     {
+        [SerializeField] public GameCursor GameCursor;
         [SerializeField] public Transform DetailSocket;
         public GameUIPlaceState CurrentState { get; private set; }
         private List<HexCell> _activeCells;
@@ -70,6 +72,9 @@ namespace UI
 
         private void Start()
         {
+            Cursor.visible = false;
+            GameCursor.gameObject.SetActive(true);
+            GameCursor.SetStatus(PointerStatus.Pointer);
             _current = new PlaceData()
             {
                 CardData = new CardData(),
@@ -181,18 +186,47 @@ namespace UI
             {
                 case GameUIPlaceState.Idle:
                     // 闲置状态下 鼠标悬浮
-                    if (_touchCell.CellHold.IsHolding)
+                    if (cellHold.IsHolding)
                     {
-                        _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
-                    }
-                    // else
-                    // {
-                    //     ResetActiveCells();
-                    //     _activeCells.Add(_touchCell);
-                    //     _touchCell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
-                    // }
+                        cellHold.CurrentPlaceable.SetOutline(true);
+                        // 更新光标状态
+                        switch (cellHold.CurrentPlaceable.ItemType)
+                        {
+                            case ItemType.Crop:
+                                if (cellHold.CurrentPlaceable.IsDead)
+                                {
+                                    GameCursor.SetStatus(PointerStatus.Pointer);
+                                }
+                                else
+                                {
+                                    if (cellHold.CurrentPlaceable is Crop crop)
+                                    {
+                                        switch (crop.PlantState)
+                                        {
+                                            case PlantStatus.Harvest:
+                                                GameCursor.SetStatus(PointerStatus.Harvest);
+                                                break;
+                                            default:
+                                                GameCursor.SetStatus(PointerStatus.Grow);
+                                                break;
+                                        }
+                                    }
+                                }
 
+                                break;
+                            default:
+                                GameCursor.SetStatus(PointerStatus.Pointer);
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        GameCursor.SetStatus(PointerStatus.Pointer);
+                    }
+
+                    // 详情
                     if (!GameData.Instance.IsOnDetail) return;
+                    GameCursor.SetStatus(PointerStatus.Check);
                     ResetActiveCells();
                     // 显示详情信息
                     if (EventSystem.current.IsPointerOverGameObject())
@@ -238,16 +272,49 @@ namespace UI
                         }
                     }
 
-
                     break;
                 case GameUIPlaceState.Crop:
                     ResetActiveCells();
                     // 放置作物状态下 鼠标悬浮
-                    if (_touchCell.CellHold.IsHolding)
+                    if (cellHold.IsHolding)
                     {
-                        _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
+                        cellHold.CurrentPlaceable.SetOutline(true);
+                        // 更新光标状态
+                        switch (cellHold.CurrentPlaceable.ItemType)
+                        {
+                            case ItemType.Crop:
+                                if (cellHold.CurrentPlaceable.IsDead)
+                                {
+                                    GameCursor.SetStatus(PointerStatus.Pointer);
+                                }
+                                else
+                                {
+                                    if (cellHold.CurrentPlaceable is Crop crop)
+                                    {
+                                        switch (crop.PlantState)
+                                        {
+                                            case PlantStatus.Harvest:
+                                                GameCursor.SetStatus(PointerStatus.Harvest);
+                                                break;
+                                            default:
+                                                GameCursor.SetStatus(PointerStatus.Grow);
+                                                break;
+                                        }
+                                    }
+                                }
+
+                                break;
+                            default:
+                                GameCursor.SetStatus(PointerStatus.Pointer);
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        GameCursor.SetStatus(PointerStatus.Plant);
                     }
 
+                    // touch
                     _activeCells.Add(_touchCell);
                     _current.IsPermitted = !cellHold.IsHolding &&
                                            _touchCell.HexCellArea.HexCellState == HexCellState.UnLocked;
@@ -261,11 +328,17 @@ namespace UI
                     break;
                 case GameUIPlaceState.Build:
                     ResetActiveCells();
-                    if (_touchCell.CellHold.IsHolding)
+                    // 放置作物状态下 鼠标悬浮
+                    if (cellHold.IsHolding)
                     {
-                        _touchCell.CellHold.CurrentPlaceable.SetOutline(true);
+                        cellHold.CurrentPlaceable.SetOutline(true);
                     }
 
+                    // 更新光标状态
+                    GameCursor.SetStatus(PointerStatus.Build);
+
+
+                    // 更新地块状态
                     _activeCells = _touchCell.GetNeighbours(_current.Scope);
                     _current.IsPermitted = !cellHold.IsHolding &&
                                            _touchCell.HexCellArea.HexCellState == HexCellState.UnLockAble;

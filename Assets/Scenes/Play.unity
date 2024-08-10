@@ -5383,7 +5383,6 @@ MonoBehaviour:
   Move: {x: 0, y: 0}
   Work: 0
   IsArriveTarget: 0
-  GameCursor: {fileID: 1485489965}
   BackLayerMask:
     serializedVersion: 2
     m_Bits: 32
@@ -7361,6 +7360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ffda9045ed54d48942f91462d53deb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  GameCursor: {fileID: 1485489965}
   DetailSocket: {fileID: 357222534}
 --- !u!114 &633580904
 MonoBehaviour:
@@ -20097,7 +20097,7 @@ GameObject:
   - component: {fileID: 1485489965}
   - component: {fileID: 1485489964}
   m_Layer: 5
-  m_Name: Cursor
+  m_Name: GameCursor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

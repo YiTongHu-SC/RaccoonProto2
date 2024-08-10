@@ -38,7 +38,7 @@ namespace UI
             _cursorAnimator.SetInteger(PointerNum, (int)PointerStatus);
         }
 
-        public void SetPosition(Vector2 pos)
+        public void UpdatePosition(Vector2 pos)
         {
             transform.position = pos;
         }
