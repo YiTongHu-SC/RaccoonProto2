@@ -12,7 +12,7 @@ namespace Raccoon.Core
     {
         [SerializeField] private GameCursor GameCursor;
         [SerializeField] private LayerMask BackLayerMask; // UI
-        [SerializeField] private LayerMask CharacterLayerMask; // Charater
+        [SerializeField] private LayerMask HitTriggerMask; // HitBox
         public HexCoordinates CurrentCoord { get; private set; }
         public Vector2 InputPos { get; set; }
         public bool IsSelected { get; set; }
@@ -135,21 +135,17 @@ namespace Raccoon.Core
 
                 var worldPos = GameData.Instance.MainCamera.ScreenToWorldPoint(InputPos);
                 worldPos.z = 0;
-                var findCol = Physics2D.OverlapCircle(worldPos, 1, CharacterLayerMask);
+                var findCol = Physics2D.OverlapCircle(worldPos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
                 if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
                 {
                     if (!EventSystem.current.IsPointerOverGameObject())
                     {
+                        hitBox.Owner.SetOutline(true);
+                        _touchedPawns.Add(hitBox.Owner);
                         if (Input.GetMouseButtonDown(0))
                         {
                             hitBox.OnTriggerHitBox();
-                            Debug.Log($"touch {findCol.gameObject.name}");
-                            return;
-                        }
-                        else
-                        {
-                            hitBox.Owner.SetOutline(true);
-                            _touchedPawns.Add(hitBox.Owner);
+                            GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // TODO: 点击音效，点鸭子
                             return;
                         }
                     }
