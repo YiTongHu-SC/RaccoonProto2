@@ -33,6 +33,7 @@ namespace UI
 
         private void Update()
         {
+#if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.G))
             {
                 OpenGm();
@@ -44,6 +45,7 @@ namespace UI
                 DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
                 DebugLandUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
             }
+#endif
         }
 
         private void OpenGm()
