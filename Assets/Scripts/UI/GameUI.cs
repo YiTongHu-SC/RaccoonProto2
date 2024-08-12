@@ -98,7 +98,8 @@ namespace UI
             {
                 case GameUIPlaceState.Build:
 
-                    if (_current.ItemType == ItemType.Building)
+                    if (_current.ItemType == ItemType.Building &&
+                        _current.ItemData.ItemID != GameConfig.Instance.LandID)
                     {
                         _buildingShow = GameData.Instance.SpawnBuildingShow(_current.ItemData.ItemID);
                     }

@@ -94,7 +94,6 @@ namespace UI
 
             switch (ItemType)
             {
-                // case ItemType.Land:
                 case ItemType.Building:
                     GameUI.PlaceItem(CardData, PlaceMode.Once, Cost);
                     GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Building);
