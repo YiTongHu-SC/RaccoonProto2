@@ -18,7 +18,7 @@ namespace Raccoon.Core
         [SerializeField] private bool FlipWhenMove;
         [SerializeField] public InputMode InputMode;
         [SerializeField] private float Offset;
-        private Material ModelMaterial { get; set; }
+        private List<Material> ModelMaterials { get; set; }
         private Vector3 _modelScale;
         private bool _faceRight;
         public PawnController Controller { get; private set; }
@@ -41,7 +41,11 @@ namespace Raccoon.Core
             _modelScale = Model.localScale;
             Controller = GetComponent<PawnController>();
             TryGetComponent(out _behaviourTreeOwner);
-            ModelMaterial = Model.GetComponent<SpriteRenderer>().material;
+            ModelMaterials = new List<Material>();
+            foreach (var sprite in Model.GetComponentsInChildren<SpriteRenderer>())
+            {
+                ModelMaterials.Add(sprite.material);
+            }
         }
 
         protected virtual void Start()
@@ -157,12 +161,18 @@ namespace Raccoon.Core
         public void SetVisibility(bool visible)
         {
             IsVisible = visible;
-            ModelMaterial.SetFloat(Alpha, IsVisible ? 1 : 0);
+            foreach (var material in ModelMaterials)
+            {
+                material.SetFloat(Alpha, IsVisible ? 1 : 0);
+            }
         }
 
         public virtual void SetOutline(bool enable)
         {
-            ModelMaterial.SetFloat(OutlineAlpha, enable ? 1 : 0);
+            foreach (var material in ModelMaterials)
+            {
+                material.SetFloat(OutlineAlpha, enable ? 1 : 0);
+            }
         }
 
         public void KillSelfDelay(float delay)
