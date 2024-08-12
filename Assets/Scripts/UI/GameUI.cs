@@ -95,12 +95,12 @@ namespace UI
 
         private void SetState(GameUIPlaceState state)
         {
+            ClosePlaceable();
             CurrentState = state;
-            CloseDetail();
-            ClosePlaceBuildingShow();
             switch (CurrentState)
             {
                 case GameUIPlaceState.Build:
+
                     if (_current.ItemType == ItemType.Building)
                     {
                         _buildingShow = GameData.Instance.SpawnBuildingShow(_current.ItemData.ItemID);
@@ -207,10 +207,25 @@ namespace UI
                                                 GameCursor.SetStatus(PointerStatus.Harvest);
                                                 break;
                                             default:
-                                                GameCursor.SetStatus(PointerStatus.Grow);
+                                                if (GameData.Instance.IsActiveCropGrowAbility)
+                                                {
+                                                    GameCursor.SetStatus(PointerStatus.Grow);
+                                                }
+
                                                 break;
                                         }
                                     }
+                                }
+
+                                break;
+                            case ItemType.Building:
+                                if (!cellHold.CurrentPlaceable.IsDead && cellHold.CurrentPlaceable.CanTriggerClick)
+                                {
+                                    GameCursor.SetStatus(PointerStatus.Grow);
+                                }
+                                else
+                                {
+                                    GameCursor.SetStatus(PointerStatus.Pointer);
                                 }
 
                                 break;
@@ -297,7 +312,15 @@ namespace UI
                                                 GameCursor.SetStatus(PointerStatus.Harvest);
                                                 break;
                                             default:
-                                                GameCursor.SetStatus(PointerStatus.Grow);
+                                                if (GameData.Instance.IsActiveCropGrowAbility)
+                                                {
+                                                    GameCursor.SetStatus(PointerStatus.Grow);
+                                                }
+                                                else
+                                                {
+                                                    GameCursor.SetStatus(PointerStatus.Pointer);
+                                                }
+
                                                 break;
                                         }
                                     }
@@ -336,7 +359,6 @@ namespace UI
 
                     // 更新光标状态
                     GameCursor.SetStatus(PointerStatus.Build);
-
 
                     // 更新地块状态
                     _activeCells = _touchCell.GetNeighbours(_current.Scope);
@@ -404,22 +426,25 @@ namespace UI
                                             }
                                             else
                                             {
-                                                GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
+                                                _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
                                             }
 
                                             break;
                                         default:
-                                            if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                    RaccoonMath.IntRate))
+                                            if (GameData.Instance.IsActiveCropGrowAbility)
                                             {
-                                                GameData.Instance.GameManager.WorkPermitted = false;
-                                                crop.DoWork(workForce);
-                                                ClosePlaceable();
-                                                GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
-                                            }
-                                            else
-                                            {
-                                                GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
+                                                if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                        RaccoonMath.IntRate))
+                                                {
+                                                    GameData.Instance.GameManager.WorkPermitted = false;
+                                                    crop.DoWork(workForce);
+                                                    ClosePlaceable();
+                                                    GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                                }
+                                                else
+                                                {
+                                                    _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                                                }
                                             }
 
                                             break;
@@ -449,8 +474,7 @@ namespace UI
                                     }
                                     else
                                     {
-                                        GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
-                                        GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
+                                        _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
                                     }
                                 }
 
@@ -549,7 +573,7 @@ namespace UI
                     GameEvent.Instance.CellUpdateEvent.RaiseEvent();
                     if (_current.PlaceMode == PlaceMode.Once)
                     {
-                        ClosePlaceable();
+                        SetState(GameUIPlaceState.Idle);
                     }
 
                     GameData.Instance.SoundManager.PlayPlace();
@@ -611,7 +635,7 @@ namespace UI
                     }
                     else
                     {
-                        ClosePlaceable();
+                        SetState(GameUIPlaceState.Idle);
                     }
 
                     break;
@@ -623,7 +647,7 @@ namespace UI
                     }
                     else
                     {
-                        ClosePlaceable();
+                        SetState(GameUIPlaceState.Idle);
                     }
 
                     break;
@@ -632,8 +656,8 @@ namespace UI
 
         public void ClosePlaceable()
         {
+            // SetState(GameUIPlaceState.Idle);
             CloseDetail();
-            SetState(GameUIPlaceState.Idle);
             _current.PlaceStatus = PlaceStatus.None;
             GameData.Instance.SetCurrentWork(ItemType.None);
             ClosePlaceBuildingShow();
@@ -680,7 +704,7 @@ namespace UI
 
         public void OpenDetail()
         {
-            ClosePlaceable();
+            SetState(GameUIPlaceState.Idle);
             GameData.Instance.IsOnDetail = true;
         }
 

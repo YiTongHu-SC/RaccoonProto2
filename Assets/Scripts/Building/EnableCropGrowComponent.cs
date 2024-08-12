@@ -1,20 +1,14 @@
 ﻿using Raccoon.Ability;
-using UnityEngine;
+using Raccoon.Singletons;
 
 namespace Raccoon.Core
 {
     public class EnableCropGrowComponent : PawnComponent
     {
-        public override void HandleInput()
+        public override void OnPlace()
         {
-        }
-
-        public override void Tick(float deltaTime)
-        {
-        }
-
-        public override void FixedTick(float deltaTime)
-        {
+            base.OnPlace();
+            GameData.Instance.IsActiveCropGrowAbility = true;
         }
     }
 }
