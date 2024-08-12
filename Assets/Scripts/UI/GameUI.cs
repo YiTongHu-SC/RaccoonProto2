@@ -436,14 +436,24 @@ namespace UI
                                     cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
                                 }
 
-                                // TODO: 建筑交互
+                                // 建筑交互
                                 // 禁止点击建筑工作
-                                // WorkPermitted = false;
-                                // if (cellHold.CurrentPlaceable.WorkState == WorkState.Idle)
-                                // {
-                                //     cellHold.CurrentPlaceable.DoWork(GameConfig.Instance.ClickWorkForce *
-                                //                                      RaccoonMath.IntRate);
-                                // }
+                                GameData.Instance.GameManager.WorkPermitted = false;
+                                if (cellHold.CurrentPlaceable.CanTriggerClick)
+                                {
+                                    if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                                         RaccoonMath.IntRate))
+                                    {
+                                        cellHold.CurrentPlaceable.OnTriggerClick();
+                                        GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                    }
+                                    else
+                                    {
+                                        GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
+                                        GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
+                                    }
+                                }
+
                                 break;
                         }
                     }

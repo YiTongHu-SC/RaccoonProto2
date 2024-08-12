@@ -8,10 +8,15 @@ namespace Raccoon.Core
         public float Multiplier = 1f;
         private Placeable PlaceOwner { get; set; }
 
+        public override void SetOwner(Pawn pawn)
+        {
+            base.SetOwner(pawn);
+            PlaceOwner = (Placeable)Owner;
+        }
+
         public override void OnPlace()
         {
             base.OnPlace();
-            PlaceOwner = (Placeable)Owner;
             AddMultipliers();
         }
 

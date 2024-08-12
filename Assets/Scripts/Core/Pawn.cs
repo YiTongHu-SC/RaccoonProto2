@@ -18,6 +18,8 @@ namespace Raccoon.Core
         [SerializeField] private bool FlipWhenMove;
         [SerializeField] public InputMode InputMode;
         [SerializeField] private float Offset;
+        public float ShowTipOffset;
+        public bool CanTriggerClick = false;
         private List<Material> ModelMaterials { get; set; }
         private Vector3 _modelScale;
         private bool _faceRight;
@@ -197,6 +199,14 @@ namespace Raccoon.Core
             foreach (var component in PawnComponents)
             {
                 component.OnTriggerPawn();
+            }
+        }
+
+        public virtual void OnTriggerClick()
+        {
+            foreach (var component in PawnComponents)
+            {
+                component.OnTriggerClick();
             }
         }
     }

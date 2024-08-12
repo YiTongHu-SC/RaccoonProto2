@@ -14,7 +14,7 @@ namespace Raccoon.Ability
         {
         }
 
-        public void SetOwner(Pawn pawn)
+        public virtual void SetOwner(Pawn pawn)
         {
             Owner = pawn;
         }
@@ -39,6 +39,10 @@ namespace Raccoon.Ability
         }
 
         public virtual void OnTriggerPawn()
+        {
+        }
+
+        public virtual void OnTriggerClick()
         {
         }
     }
