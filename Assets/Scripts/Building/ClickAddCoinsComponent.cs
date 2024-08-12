@@ -4,29 +4,10 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public class ClickAddCoinsComponent : PawnComponent
+    public class ClickAddCoinsComponent : PlaceAbleComponent
     {
         public int AddCoins = 1;
         private int _addCoins;
-        private Placeable PlaceOwner { get; set; }
-
-        public override void SetOwner(Pawn pawn)
-        {
-            base.SetOwner(pawn);
-            PlaceOwner = (Placeable)Owner;
-        }
-
-        public override void HandleInput()
-        {
-        }
-
-        public override void Tick(float deltaTime)
-        {
-        }
-
-        public override void FixedTick(float deltaTime)
-        {
-        }
 
         public override void OnTriggerClick()
         {

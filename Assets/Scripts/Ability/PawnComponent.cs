@@ -6,8 +6,8 @@ namespace Raccoon.Ability
 {
     public abstract class PawnComponent : MonoBehaviour
     {
-        public Pawn Owner { get; private set; }
-        public bool IsEnabled { get; protected set; }
+        protected Pawn Owner { get; private set; }
+        protected bool IsEnabled { get; set; }
         public Animator Animator;
 
         protected virtual void Awake()
@@ -24,12 +24,19 @@ namespace Raccoon.Ability
             IsEnabled = true;
         }
 
-        public abstract void HandleInput();
-        public abstract void Tick(float deltaTime);
+        public virtual void HandleInput()
+        {
+        }
 
-        public abstract void FixedTick(float deltaTime);
+        public virtual void Tick(float deltaTime)
+        {
+        }
 
-        public virtual void ResetComponent()
+        public virtual void FixedTick(float deltaTime)
+        {
+        }
+
+        protected virtual void ResetComponent()
         {
             IsEnabled = true;
         }

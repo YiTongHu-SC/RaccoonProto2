@@ -4,15 +4,13 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public class AddCropValComponent : PawnComponent
+    public class AddCropValComponent : PlaceAbleComponent
     {
         public int Addon = 1;
-        private Placeable PlaceOwner { get; set; }
 
         public override void OnPlace()
         {
             base.OnPlace();
-            PlaceOwner = (Placeable)Owner;
             AddAddons();
         }
 
@@ -23,18 +21,6 @@ namespace Raccoon.Core
             {
                 cell.PlaceableData.AddPriceAddon(Addon);
             }
-        }
-
-        public override void HandleInput()
-        {
-        }
-
-        public override void Tick(float deltaTime)
-        {
-        }
-
-        public override void FixedTick(float deltaTime)
-        {
         }
     }
 }

@@ -3,16 +3,9 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public class BuildingBuffComponent : PawnComponent
+    public class BuildingBuffComponent : PlaceAbleComponent
     {
         public float Multiplier = 1f;
-        private Placeable PlaceOwner { get; set; }
-
-        public override void SetOwner(Pawn pawn)
-        {
-            base.SetOwner(pawn);
-            PlaceOwner = (Placeable)Owner;
-        }
 
         public override void OnPlace()
         {
@@ -27,18 +20,6 @@ namespace Raccoon.Core
             {
                 cell.PlaceableData.AddBuildingBuffMultiplier(Multiplier);
             }
-        }
-
-        public override void HandleInput()
-        {
-        }
-
-        public override void Tick(float deltaTime)
-        {
-        }
-
-        public override void FixedTick(float deltaTime)
-        {
         }
     }
 }

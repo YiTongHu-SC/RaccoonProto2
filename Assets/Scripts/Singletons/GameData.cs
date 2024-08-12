@@ -66,6 +66,7 @@ namespace Raccoon.Singletons
         public bool IsOnDetail { get; set; }
         public bool IsStaminaFull => RealStamina == RealMaxStamina;
         public LevelDirector LevelDirector { get; set; }
+        public bool IsActiveCropGrowAbility { get; set; }
 
         public GameData(int width)
         {
@@ -105,6 +106,7 @@ namespace Raccoon.Singletons
             GameCardRecord.Init();
             TaskDataManager = new TaskDataManager();
             TaskDataManager.Init();
+            IsActiveCropGrowAbility = false;
         }
 
         private void InitItemNums()

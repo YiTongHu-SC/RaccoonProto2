@@ -98,7 +98,7 @@ namespace Raccoon.Ability
             }
         }
 
-        public override void ResetComponent()
+        protected override void ResetComponent()
         {
             base.ResetComponent();
             _timer = 0;

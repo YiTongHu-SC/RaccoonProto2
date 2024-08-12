@@ -3,10 +3,9 @@ using Raccoon.Singletons;
 
 namespace Raccoon.Core
 {
-    public class MultiplierMoveSpeedUpComponent : PawnComponent
+    public class MultiplierMoveSpeedUpComponent : PlaceAbleComponent
     {
         public float Multiplier = 0.5f;
-        private Placeable PlaceOwner { get; set; }
 
         private void AddMultipliers()
         {
@@ -20,20 +19,8 @@ namespace Raccoon.Core
         public override void OnPlace()
         {
             base.OnPlace();
-            PlaceOwner = (Placeable)Owner;
             AddMultipliers();
         }
-
-        public override void HandleInput()
-        {
-        }
-
-        public override void Tick(float deltaTime)
-        {
-        }
-
-        public override void FixedTick(float deltaTime)
-        {
-        }
+        
     }
 }
