@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Raccoon.Singletons;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
@@ -17,7 +16,6 @@ namespace Raccoon.Core
     public enum ItemType
     {
         None,
-        Land,
         Building,
         Crop,
         Food,
@@ -69,7 +67,6 @@ namespace Raccoon.Core
         public Dictionary<int, GameObject> ItemPrefabs { get; private set; } = new();
         public Dictionary<int, GameObject> BuildingShowPrefabs { get; private set; } = new();
         public List<int> CardPackIDs { get; private set; } = new();
-        public List<int> LandIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
         public List<int> CommonBuildingIDs { get; private set; } = new();
         public List<int> UnCommonBuildingIDs { get; private set; } = new();
@@ -104,33 +101,6 @@ namespace Raccoon.Core
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefabs.Add(itemData.ItemID, itemGo);
             }
-
-            // 加载地块表
-            var landTable = Resources.Load<TextAsset>("Data/ItemData_Land");
-            var landDataList = CSVSerializer.Deserialize<ItemData>(landTable.text);
-            foreach (var readItemData in landDataList)
-            {
-                var itemData = new ItemData()
-                {
-                    ItemID = readItemData.ItemID,
-                    ItemType = ItemType.Land,
-                    Name = readItemData.Name,
-                    SpritePath = readItemData.SpritePath,
-                    GameObjectPath = readItemData.GameObjectPath,
-                    Description = readItemData.Description,
-                    Value = readItemData.Value,
-                    Scope = 0,
-                    IsUnique = false
-                };
-                ItemDataDict.Add(itemData.ItemID, itemData);
-                LandIDs.Add(itemData.ItemID);
-                var sp = Resources.Load<Sprite>(itemData.SpritePath);
-                ItemSpriteDict.Add(itemData.ItemID, sp);
-                var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
-                ItemPrefabs.Add(itemData.ItemID, itemGo);
-            }
-
-            LandIDs.Sort();
 
             // 加载建筑表
             // 加载建筑表,道具对应sprite

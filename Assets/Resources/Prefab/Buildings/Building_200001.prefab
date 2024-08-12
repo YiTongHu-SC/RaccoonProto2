@@ -11,8 +11,7 @@ GameObject:
   - component: {fileID: 1795871661129284242}
   - component: {fileID: 5548643259439274677}
   - component: {fileID: 1388995320109412079}
-  - component: {fileID: 8003797033001859627}
-  - component: {fileID: 6082738852292525099}
+  - component: {fileID: 5824738566053167458}
   m_Layer: 7
   m_Name: Building_200001
   m_TagString: Untagged
@@ -75,7 +74,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8081f6cd5fa4bb3af5a3115c5221750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &8003797033001859627
+--- !u!114 &5824738566053167458
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -84,7 +83,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7646505826448333097}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5a83ce0bd2b4e5eaf5546d6e0039bf1, type: 3}
+  m_Script: {fileID: 11500000, guid: 1516b42627e742c7bc0c6c257516578b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Model: {fileID: 2647414072263918064}
@@ -93,20 +92,8 @@ MonoBehaviour:
   InitWorkDone: 1
   WorkLoad: 100
   CurrentWorker: {fileID: 0}
---- !u!114 &6082738852292525099
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7646505826448333097}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 462d56c2242e48539194ab49b3b038a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Animator: {fileID: 0}
-  Multiplier: 0.3
+  HeroPrefab: {fileID: 3901475583253890163, guid: 2b9af91deef4b6c4982db59097ce0917, type: 3}
+  StaminaRecoverSpeed: 1
 --- !u!1 &8739646500560543306
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,6 +105,7 @@ GameObject:
   - component: {fileID: 2647414072263918064}
   - component: {fileID: 6433876654606097850}
   - component: {fileID: 8132797221117193508}
+  - component: {fileID: 4828877581847716560}
   m_Layer: 7
   m_Name: Model
   m_TagString: Untagged
@@ -183,7 +171,7 @@ SpriteRenderer:
   m_SortingLayerID: 2078880245
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -6816045004555397214, guid: 36fe897a7a2696e4bb9247e32f98ed9b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c7d1f9b98859b824e98c37c42a5cb86c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -204,7 +192,7 @@ Animator:
   m_GameObject: {fileID: 8739646500560543306}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: afbfc66bdb54ec54fa7212bf236255a0, type: 2}
+  m_Controller: {fileID: 9100000, guid: 78972b43f60d53848b309f18c2490cb2, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -216,3 +204,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4828877581847716560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8739646500560543306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee158225ee1e59f4791627785501d950, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shaderTypes: 0
+  normalStrength: 5
+  normalSmoothing: 1
+  computingNormal: 0

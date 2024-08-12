@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using Lean.Pool;
-using ParadoxNotion;
 using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
@@ -521,32 +518,23 @@ namespace UI
                     {
                         switch (_current.ItemType)
                         {
-                            case ItemType.Land:
-                                if (GameData.Instance.TryCostCoins(_current.Cost))
-                                {
-                                    cellHold.Cell.UnLockArea();
-                                    GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
-                                    _current.PlaceStatus = PlaceStatus.Done;
-                                    GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
-                                }
-                                else
-                                {
-                                    _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
-                                }
-
-                                break;
                             case ItemType.Building:
                                 if (GameData.Instance.TryCostCoins(_current.Cost))
                                 {
                                     Debug.Log($"Place Building {_current.ItemData.Name}");
                                     cellHold.Cell.UnLockArea();
-                                    var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab,
-                                        _current.ItemData.ItemID);
-                                    // building.SetItemData(_current.ItemData.ItemID);
-                                    cellHold.SetPlaceable(building);
+                                    if (_current.ItemData.ItemID != GameConfig.Instance.LandID)
+                                    {
+                                        var building = GameData.Instance.SpawnBuilding(
+                                            _current.CardData.PlaceablePrefab,
+                                            _current.ItemData.ItemID);
+                                        // building.SetItemData(_current.ItemData.ItemID);
+                                        cellHold.SetPlaceable(building);
+                                    }
+
                                     GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
-                                    _current.PlaceStatus = PlaceStatus.Done;
                                     GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
+                                    _current.PlaceStatus = PlaceStatus.Done;
                                 }
                                 else
                                 {
@@ -608,7 +596,6 @@ namespace UI
                 case ItemType.Crop:
                     SetState(GameUIPlaceState.Crop);
                     break;
-                case ItemType.Land:
                 case ItemType.Building:
                     SetState(GameUIPlaceState.Build);
                     break;

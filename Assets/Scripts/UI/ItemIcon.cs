@@ -1,7 +1,6 @@
 ﻿using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -95,7 +94,7 @@ namespace UI
 
             switch (ItemType)
             {
-                case ItemType.Land:
+                // case ItemType.Land:
                 case ItemType.Building:
                     GameUI.PlaceItem(CardData, PlaceMode.Once, Cost);
                     GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Building);
@@ -161,7 +160,6 @@ namespace UI
                     _detailUI.SetItem(ItemData);
                     break;
                 case ItemType.Building:
-                case ItemType.Land:
                     if (!_detailUI || !_detailUI.IsAlive)
                     {
                         _detailUI = GameData.Instance.SpawnBuildingDetail();

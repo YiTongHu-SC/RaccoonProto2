@@ -11,7 +11,6 @@ namespace UI
     {
         [SerializeField] private GameObject DebugPanel;
         [SerializeField] private Animator DebugBuildingUIAnimator;
-        [SerializeField] private Animator DebugLandUIAnimator;
 
         private List<GameDebugInputData> _debugInputData;
         private bool _isOnGm;
@@ -43,7 +42,6 @@ namespace UI
             {
                 IsOpenDebugItem = !IsOpenDebugItem;
                 DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
-                DebugLandUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
             }
 #endif
         }
@@ -60,13 +58,6 @@ namespace UI
             _isOnGm = false;
             DebugPanel.SetActive(_isOnGm);
             Cursor.visible = false;
-        }
-
-        public void AddItem()
-        {
-            var itemID = Convert.ToInt32(_debugInputData[0].GetParameter(1));
-            var itemNum = Convert.ToInt32(_debugInputData[0].GetParameter(0));
-            GameData.Instance.AddItem(itemID, itemNum);
         }
 
         public void AddCoins()

@@ -9,10 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1795871661129284242}
-  - component: {fileID: 4172011226717902263}
-  - component: {fileID: 2960254490684833687}
-  - component: {fileID: 5645824680670850390}
-  - component: {fileID: -5474517588973261914}
+  - component: {fileID: 5548643259439274677}
+  - component: {fileID: 1388995320109412079}
+  - component: {fileID: 4145963538825241507}
+  - component: {fileID: 6657260892514743004}
   m_Layer: 7
   m_Name: Building_200006
   m_TagString: Untagged
@@ -36,7 +36,7 @@ Transform:
   - {fileID: 2647414072263918064}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!50 &4172011226717902263
+--- !u!50 &5548643259439274677
 Rigidbody2D:
   serializedVersion: 4
   m_ObjectHideFlags: 0
@@ -63,7 +63,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &2960254490684833687
+--- !u!114 &1388995320109412079
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -75,7 +75,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8081f6cd5fa4bb3af5a3115c5221750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5645824680670850390
+--- !u!114 &4145963538825241507
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -93,7 +93,7 @@ MonoBehaviour:
   InitWorkDone: 1
   WorkLoad: 100
   CurrentWorker: {fileID: 0}
---- !u!114 &-5474517588973261914
+--- !u!114 &6657260892514743004
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -102,11 +102,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 7646505826448333097}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac4021a2297340ffb67b6713369bb692, type: 3}
+  m_Script: {fileID: 11500000, guid: 4cf6fb923cd44f2892ccdedb4bfab3d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 8132797221117193508}
-  Multiplier: 0.3
+  Addon: 1
 --- !u!1 &8739646500560543306
 GameObject:
   m_ObjectHideFlags: 0
@@ -183,7 +183,7 @@ SpriteRenderer:
   m_SortingLayerID: 2078880245
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -559537854, guid: acc961139152d484d8cca80aba85d282, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f3f2ea1e5b1d6b944918d500a07d8eeb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -204,7 +204,7 @@ Animator:
   m_GameObject: {fileID: 8739646500560543306}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 967290526c93dda4293bb68234f790b6, type: 2}
+  m_Controller: {fileID: 9100000, guid: 78972b43f60d53848b309f18c2490cb2, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

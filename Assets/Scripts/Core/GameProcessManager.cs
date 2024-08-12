@@ -41,15 +41,6 @@ namespace Raccoon.Core
                     UnlockStatus = ItemUnlockStatus.Locked
                 });
             }
-
-            foreach (var landID in GameData.Instance.ItemDataManager.LandIDs)
-            {
-                ItemStatusData.Add(landID, new ItemStatusData()
-                {
-                    ItemID = landID,
-                    UnlockStatus = ItemUnlockStatus.Locked
-                });
-            }
         }
 
         public void UnlockInitItems()
@@ -84,11 +75,6 @@ namespace Raccoon.Core
             foreach (var building in GameData.Instance.ItemDataManager.BuildingIDs)
             {
                 UnlockItem(building);
-            }
-
-            foreach (var land in GameData.Instance.ItemDataManager.LandIDs)
-            {
-                UnlockItem(land);
             }
         }
 

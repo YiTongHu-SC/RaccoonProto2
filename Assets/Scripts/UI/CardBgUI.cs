@@ -21,13 +21,13 @@ namespace UI
         {
             switch (itemData.ItemType)
             {
-                case ItemType.Land:
-                    ModelLand.SetActive(true);
-                    ModelCommon.SetActive(false);
-                    ModelUnCommon.SetActive(false);
-                    ModelRare.SetActive(false);
-                    ContentLand.SetText(itemData.Description);
-                    break;
+                // case ItemType.Land:
+                //     ModelLand.SetActive(true);
+                //     ModelCommon.SetActive(false);
+                //     ModelUnCommon.SetActive(false);
+                //     ModelRare.SetActive(false);
+                //     ContentLand.SetText(itemData.Description);
+                //     break;
                 case ItemType.Building:
                     switch (itemData.Quality)
                     {

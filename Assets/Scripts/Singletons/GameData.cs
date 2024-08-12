@@ -123,11 +123,6 @@ namespace Raccoon.Singletons
             {
                 AllItemNum.Add(itemID, 0);
             }
-
-            foreach (var itemID in ItemDataManager.LandIDs)
-            {
-                AllItemNum.Add(itemID, 0);
-            }
         }
 
         private void LoadData()

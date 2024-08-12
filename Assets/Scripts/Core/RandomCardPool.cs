@@ -89,7 +89,7 @@ namespace Raccoon.Core
             {
                 LandWeight = CardPoolData.CValLand; // PRD-Algorithm
                 // cardType = ItemType.Land;
-                return GameData.Instance.ItemDataManager.LandIDs[0];
+                return GameConfig.Instance.LandID;
             }
             else
             {

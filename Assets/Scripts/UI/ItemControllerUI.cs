@@ -41,15 +41,10 @@ namespace UI
             _indexRight = _indexLeft + _indexDelta;
             switch (ItemType)
             {
-                case ItemType.Land:
-                    _itemIds.AddRange(GameData.Instance.ItemDataManager.LandIDs);
-                    break;
                 case ItemType.Crop:
                     _itemIds.AddRange(GameData.Instance.ItemDataManager.CropIDs);
                     break;
                 case ItemType.Building:
-                    // TODO: 解锁顺序逻辑
-                    _itemIds.AddRange(GameData.Instance.ItemDataManager.LandIDs);
                     _itemIds.AddRange(GameData.Instance.ItemDataManager.BuildingIDs);
                     break;
             }
