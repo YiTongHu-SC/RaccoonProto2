@@ -107,6 +107,7 @@ namespace Raccoon.Core
         public CellHold CellHold { get; private set; }
         public ItemData ItemData { get; private set; }
         public ItemType ItemType => ItemData.ItemType;
+        public int ItemID => ItemData.ItemID;
         public Pawn CurrentWorker;
 
         protected Animator PawnAnimator { get; private set; }

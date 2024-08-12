@@ -87,6 +87,11 @@ namespace UI
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("未解锁");
                 return;
             }
+            else if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
+            {
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("已建造");
+                return;
+            }
 
             switch (ItemType)
             {
@@ -131,7 +136,15 @@ namespace UI
 
         public void RefreshPrice()
         {
-            _costUI.SetCoins(Cost);
+            if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
+            {
+                _costUI.gameObject.SetActive(false);
+            }
+            else
+            {
+                _costUI.gameObject.SetActive(true);
+                _costUI.SetCoins(Cost);
+            }
         }
 
         public void ShowDetail()

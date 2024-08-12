@@ -67,6 +67,7 @@ namespace Raccoon.Singletons
         public bool IsStaminaFull => RealStamina == RealMaxStamina;
         public LevelDirector LevelDirector { get; set; }
         public bool IsActiveCropGrowAbility { get; set; }
+        public Dictionary<int, int> ItemCount { get; private set; }
 
         public GameData(int width)
         {
@@ -107,6 +108,7 @@ namespace Raccoon.Singletons
             TaskDataManager = new TaskDataManager();
             TaskDataManager.Init();
             IsActiveCropGrowAbility = false;
+            ItemCount = new Dictionary<int, int>();
         }
 
         private void InitItemNums()
@@ -189,12 +191,6 @@ namespace Raccoon.Singletons
             InitHexMapSuccess = true;
         }
 
-        public Placeable SpawnWork(Placeable placeableGo)
-        {
-            var work = LeanPool.Spawn(placeableGo, WorldSocket);
-            return work;
-        }
-
         public ItemIcon SpawnItemIcon()
         {
             return LeanPool.Spawn(ItemIconPrefab);
@@ -203,17 +199,6 @@ namespace Raccoon.Singletons
         public void AddItem(int itemId, int num)
         {
             AllItemNum[itemId] += 1;
-        }
-
-        public void SellItem(int selectItemId)
-        {
-            var currentNum = AllItemNum[selectItemId];
-            AllItemNum[selectItemId] -= 1;
-            AllItemNum[selectItemId] = Mathf.Max(AllItemNum[selectItemId], 0);
-            var resNum = AllItemNum[selectItemId];
-            var sellNum = currentNum - resNum;
-            var price = ItemDataManager.GetItemPrice(selectItemId);
-            AddCoins(sellNum * price);
         }
 
         public void AddCoins(int num)
@@ -272,16 +257,18 @@ namespace Raccoon.Singletons
             return index < Cells.Count ? Cells[index] : null;
         }
 
-        public Placeable SpawnBuilding(GameObject prefab)
+        public Placeable SpawnBuilding(GameObject prefab, int itemID)
         {
             var pawn = LeanPool.Spawn(prefab).GetComponent<Placeable>();
+            pawn.SetItemData(itemID);
             TryAddPawn(pawn);
             return pawn;
         }
 
-        public Placeable SpawnCrop()
+        public Placeable SpawnCrop(int itemID)
         {
             var pawn = LeanPool.Spawn(CropPrefab).GetComponent<Placeable>();
+            pawn.SetItemData(itemID);
             TryAddPawn(pawn);
             return pawn;
         }
@@ -402,10 +389,22 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(BuildingDetailPrefab, GameUI.DetailSocket, false);
         }
 
-        public bool TryAddPawn(Pawn pawn)
+        private bool TryAddPawn(Pawn pawn)
         {
             if (Pawns.Contains(pawn)) return false;
             Pawns.Add(pawn);
+            if (pawn is Placeable placeable)
+            {
+                if (ItemCount.ContainsKey(placeable.ItemID))
+                {
+                    ItemCount[placeable.ItemID] += 1;
+                }
+                else
+                {
+                    ItemCount.Add(placeable.ItemID, 1);
+                }
+            }
+
             return true;
         }
     }

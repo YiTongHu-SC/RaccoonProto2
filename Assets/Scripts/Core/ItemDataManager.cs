@@ -36,6 +36,7 @@ namespace Raccoon.Core
         public ItemQuality Quality;
         public int Value;
         public int Scope;
+        public bool IsUnique;
     }
 
     [Serializable]
@@ -93,7 +94,8 @@ namespace Raccoon.Core
                     Description = readItemData.Description,
                     Quality = readItemData.Quality,
                     Value = readItemData.Value,
-                    Scope = 0
+                    Scope = 0,
+                    IsUnique = false
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CardPackIDs.Add(itemData.ItemID);
@@ -117,7 +119,8 @@ namespace Raccoon.Core
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Value = readItemData.Value,
-                    Scope = 0
+                    Scope = 0,
+                    IsUnique = false
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 LandIDs.Add(itemData.ItemID);
@@ -145,7 +148,8 @@ namespace Raccoon.Core
                     Description = readItemData.Description,
                     Quality = readItemData.Quality,
                     Value = readItemData.Value,
-                    Scope = readItemData.Scope
+                    Scope = readItemData.Scope,
+                    IsUnique = readItemData.IsUnique
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 BuildingIDs.Add(itemData.ItemID);
@@ -189,7 +193,8 @@ namespace Raccoon.Core
                     GameObjectPath = readItemData.GameObjectPath,
                     Description = readItemData.Description,
                     Value = readItemData.Value,
-                    Scope = 0
+                    Scope = 0,
+                    IsUnique = false
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CropIDs.Add(itemData.ItemID);

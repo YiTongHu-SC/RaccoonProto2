@@ -493,8 +493,8 @@ namespace UI
                             {
                                 GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
                                                                  RaccoonMath.IntRate);
-                                var crop = GameData.Instance.SpawnCrop();
-                                crop.SetItemData(_current.ItemData.ItemID);
+                                var crop = GameData.Instance.SpawnCrop(_current.ItemData.ItemID);
+                                // crop.SetItemData(_current.ItemData.ItemID);
                                 cellHold.SetPlaceable(crop);
                                 _current.PlaceStatus = PlaceStatus.Done;
                             }
@@ -513,7 +513,6 @@ namespace UI
                         // 体力不足
                         _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
                     }
-
 
                     break;
                 case GameUIPlaceState.Build:
@@ -541,8 +540,9 @@ namespace UI
                                 {
                                     Debug.Log($"Place Building {_current.ItemData.Name}");
                                     cellHold.Cell.UnLockArea();
-                                    var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab);
-                                    building.SetItemData(_current.ItemData.ItemID);
+                                    var building = GameData.Instance.SpawnBuilding(_current.CardData.PlaceablePrefab,
+                                        _current.ItemData.ItemID);
+                                    // building.SetItemData(_current.ItemData.ItemID);
                                     cellHold.SetPlaceable(building);
                                     GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
                                     _current.PlaceStatus = PlaceStatus.Done;
