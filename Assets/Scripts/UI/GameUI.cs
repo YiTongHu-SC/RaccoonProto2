@@ -663,6 +663,7 @@ namespace UI
                     break;
                 case GameUIPlaceState.Delete:
                     SetState(GameUIPlaceState.Idle);
+                    SetItemSlot(true);
                     break;
             }
         }
