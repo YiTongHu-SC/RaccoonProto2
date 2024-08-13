@@ -121,6 +121,10 @@ namespace Raccoon.Core
 
         public virtual void OnDespawn()
         {
+            foreach (var pawnComponent in PawnComponents)
+            {
+                pawnComponent.OnDespawn();
+            }
         }
 
         public virtual void Tick(float deltaTime)

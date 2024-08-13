@@ -56,7 +56,7 @@ namespace UI
 
         public void AddCoins()
         {
-            var itemNum = Convert.ToInt32(_debugInputData[1].GetParameter(0));
+            var itemNum = Convert.ToInt32(_debugInputData[0].GetParameter(0));
             GameData.Instance.AddCoins(itemNum);
         }
     }

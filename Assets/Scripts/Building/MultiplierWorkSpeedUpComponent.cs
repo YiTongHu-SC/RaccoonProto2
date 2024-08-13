@@ -1,17 +1,20 @@
-﻿using Raccoon.Ability;
+﻿using System.Collections.Generic;
+using Raccoon.Ability;
+using Raccoon.Grid;
 
 namespace Raccoon.Core
 {
     public class MultiplierWorkSpeedUpComponent : PlaceAbleComponent
     {
         public float Multiplier = 0.5f;
+        private List<HexCell> Neighbours { get; set; }
 
         private void AddMultipliers()
         {
-            var neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope);
-            foreach (var cell in neighbours)
+            Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope);
+            foreach (var cell in Neighbours)
             {
-                cell.PlaceableData.AddWorkSpeedUpMultipliers(Multiplier);
+                cell.PlaceableData.AddWorkSpeedUpMultipliers(Owner, Multiplier);
             }
         }
 
@@ -19,6 +22,15 @@ namespace Raccoon.Core
         {
             base.OnPlace();
             AddMultipliers();
+        }
+
+        public override void OnDespawn()
+        {
+            base.OnDespawn();
+            foreach (var cell in Neighbours)
+            {
+                cell.PlaceableData.RemoveWorkSpeedUpMultipliers(Owner);
+            }
         }
     }
 }

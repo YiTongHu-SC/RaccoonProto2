@@ -52,5 +52,9 @@ namespace Raccoon.Ability
         public virtual void OnTriggerClick()
         {
         }
+
+        public virtual void OnDespawn()
+        {
+        }
     }
 }

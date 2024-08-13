@@ -1,94 +1,9 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using Lean.Pool;
-using Raccoon.Grid;
+﻿using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public class PlaceableData
-    {
-        public List<float> PriceMultipliers { get; private set; } = new();
-        public List<int> PriceAddons { get; private set; } = new();
-        public List<int> FoodNumAddons { get; private set; } = new();
-        public List<float> GrowSpeedMultipliers { get; private set; } = new();
-
-        public List<float> MoveSpeedUpMultipliers { get; private set; } = new();
-        public List<float> WorkSpeedUpMultipliers { get; private set; } = new();
-        public List<float> BuildingBuffMultipliers { get; private set; } = new();
-
-        public float TotalPriceMultiplier
-        {
-            get { return 1f + PriceMultipliers.Sum() * TotalBuildingBuffMultiplier; }
-        }
-
-        public int TotalPriceAddon
-        {
-            get { return Mathf.RoundToInt(PriceAddons.Sum() * TotalBuildingBuffMultiplier); }
-        }
-
-        public int TotalFoodNumAddon
-        {
-            get { return Mathf.RoundToInt(FoodNumAddons.Sum() * TotalBuildingBuffMultiplier); }
-        }
-
-        public float TotalGrowSpeedMultiplier
-        {
-            get { return 1f + GrowSpeedMultipliers.Sum() * TotalBuildingBuffMultiplier; }
-        }
-
-        public float TotalMoveSpeedUpMultiplier
-        {
-            get { return 1f + MoveSpeedUpMultipliers.Sum() * TotalBuildingBuffMultiplier; }
-        }
-
-        public float TotalWorkSpeedUpMultiplier
-        {
-            get { return 1f + WorkSpeedUpMultipliers.Sum() * TotalBuildingBuffMultiplier; }
-        }
-
-        private float TotalBuildingBuffMultiplier
-        {
-            get { return 1f + BuildingBuffMultipliers.Sum(); }
-        }
-
-        public void AddMoveSpeedUpMultipliers(float val)
-        {
-            MoveSpeedUpMultipliers.Add(val);
-        }
-
-        public void AddWorkSpeedUpMultipliers(float val)
-        {
-            WorkSpeedUpMultipliers.Add(val);
-        }
-
-        public void AddGrowSpeedMultipliers(float val)
-        {
-            GrowSpeedMultipliers.Add(val);
-        }
-
-        public void AddPriceMultiplier(float val)
-        {
-            PriceMultipliers.Add(val);
-        }
-
-        public void AddPriceAddon(int addon)
-        {
-            PriceAddons.Add(addon);
-        }
-
-        public void AddFoodNumAddon(int addon)
-        {
-            FoodNumAddons.Add(addon);
-        }
-
-        public void AddBuildingBuffMultiplier(float multiplier)
-        {
-            BuildingBuffMultipliers.Add(multiplier);
-        }
-    }
-
     public enum WorkState
     {
         Idle,

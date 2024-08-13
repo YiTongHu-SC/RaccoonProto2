@@ -1,0 +1,147 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace Raccoon.Core
+{
+    public class PlaceableData
+    {
+        // 金币提升百分比，求和叠加
+        public Dictionary<Pawn, float> PriceMultipliers { get; private set; } = new();
+        public Dictionary<Pawn, int> PriceAddons { get; private set; } = new();
+        public Dictionary<Pawn, int> FoodNumAddons { get; private set; } = new();
+        public Dictionary<Pawn, float> GrowSpeedMultipliers { get; private set; } = new();
+
+        public Dictionary<Pawn, float> MoveSpeedUpMultipliers { get; private set; } = new();
+        public Dictionary<Pawn, float> WorkSpeedUpMultipliers { get; private set; } = new();
+
+        // 建筑Buff效果系数
+        public Dictionary<Pawn, float> BuildingBuffMultipliers { get; private set; } = new();
+
+        public float TotalPriceMultiplier
+        {
+            get { return 1f + PriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
+        }
+
+        public int TotalPriceAddon
+        {
+            get { return Mathf.RoundToInt(PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+        }
+
+        public int TotalFoodNumAddon
+        {
+            get { return Mathf.RoundToInt(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+        }
+
+        public float TotalGrowSpeedMultiplier
+        {
+            get { return 1f + GrowSpeedMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
+        }
+
+        public float TotalMoveSpeedUpMultiplier
+        {
+            get { return 1f + MoveSpeedUpMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
+        }
+
+        public float TotalWorkSpeedUpMultiplier
+        {
+            get { return 1f + WorkSpeedUpMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
+        }
+
+        private float TotalBuildingBuffMultiplier
+        {
+            get { return 1f + BuildingBuffMultipliers.Values.Sum(); }
+        }
+
+        public void AddMoveSpeedUpMultipliers(Pawn owner, float val)
+        {
+            if (!MoveSpeedUpMultipliers.TryAdd(owner, val))
+            {
+                MoveSpeedUpMultipliers[owner] += val;
+            }
+        }
+
+        public void RemoveMoveSpeedUpMultipliers(Pawn owner)
+        {
+            MoveSpeedUpMultipliers.Remove(owner);
+        }
+
+        public void AddWorkSpeedUpMultipliers(Pawn owner, float val)
+        {
+            if (!WorkSpeedUpMultipliers.TryAdd(owner, val))
+            {
+                WorkSpeedUpMultipliers[owner] += val;
+            }
+        }
+
+        public void RemoveWorkSpeedUpMultipliers(Pawn owner)
+        {
+            WorkSpeedUpMultipliers.Remove(owner);
+        }
+
+        public void AddGrowSpeedMultipliers(Pawn owner, float val)
+        {
+            if (!GrowSpeedMultipliers.TryAdd(owner, val))
+            {
+                GrowSpeedMultipliers[owner] += val;
+            }
+        }
+
+        public void RemoveGrowSpeedMultipliers(Pawn owner)
+        {
+            GrowSpeedMultipliers.Remove(owner);
+        }
+
+        public void AddPriceMultiplier(Pawn owner, float val)
+        {
+            if (!PriceMultipliers.TryAdd(owner, val))
+            {
+                PriceMultipliers[owner] += val;
+            }
+        }
+
+        public void RemovePriceMultiplier(Pawn owner)
+        {
+            PriceMultipliers.Remove(owner);
+        }
+
+        public void AddPriceAddon(Pawn owner, int addon)
+        {
+            if (!PriceAddons.TryAdd(owner, addon))
+            {
+                PriceAddons[owner] += addon;
+            }
+        }
+
+        public void RemovePriceAddon(Pawn owner)
+        {
+            PriceAddons.Remove(owner);
+        }
+
+        public void AddFoodNumAddon(Pawn owner, int addon)
+        {
+            if (!FoodNumAddons.TryAdd(owner, addon))
+            {
+                FoodNumAddons[owner] += addon;
+            }
+        }
+
+        public void RemoveFoodNumAddon(Pawn owner)
+        {
+            FoodNumAddons.Remove(owner);
+        }
+
+        public void AddBuildingBuffMultiplier(Pawn owner, float multiplier)
+        {
+            if (!BuildingBuffMultipliers.TryAdd(owner, multiplier))
+            {
+                BuildingBuffMultipliers[owner] += multiplier;
+            }
+        }
+
+        public void RemoveBuildingBuffMultiplier(Pawn owner)
+        {
+            BuildingBuffMultipliers.Remove(owner);
+        }
+    }
+}
