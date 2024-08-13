@@ -20,16 +20,17 @@ namespace Raccoon.Grid
         [SerializeField] private RandomLandShow ShowUnlockAble;
         [SerializeField] private RandomLandShow ShowLocked;
         [SerializeField] private RandomLandShow ShowUnlocked;
-        private CellPermitShow _cellPermitShow;
+        private CellPermitShow CellPermitShow { get; set; }
+        public PermitStatus CellPermitStatus => CellPermitShow.PermitStatus;
 
         private void Awake()
         {
-            _cellPermitShow = GetComponentInChildren<CellPermitShow>();
+            CellPermitShow = GetComponentInChildren<CellPermitShow>();
         }
 
         private void Start()
         {
-            _cellPermitShow.SetStatus(PermitStatus.DeActive);
+            CellPermitShow.SetStatus(PermitStatus.DeActive);
         }
 
         public HexCellState HexCellState { get; private set; }
@@ -68,7 +69,7 @@ namespace Raccoon.Grid
             ShowLocked.InitRandomPic();
             ShowUnlocked.InitRandomPic();
             SetHexState(HexCellState.Locked);
-            _cellPermitShow.SetStatus(PermitStatus.DeActive);
+            CellPermitShow.SetStatus(PermitStatus.DeActive);
         }
 
         public void OnDespawn()
@@ -82,7 +83,7 @@ namespace Raccoon.Grid
 
         public void SetPermitShow(PermitStatus status)
         {
-            _cellPermitShow.SetStatus(status);
+            CellPermitShow.SetStatus(status);
         }
     }
 }

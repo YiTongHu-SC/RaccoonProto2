@@ -14,9 +14,11 @@ namespace UI
         [SerializeField] private SpriteRenderer MainSprite;
         [SerializeField] private Color PermitColor;
         [SerializeField] private Color NotPermitColor;
+        public PermitStatus PermitStatus { get; private set; }
 
         public void SetStatus(PermitStatus status)
         {
+            PermitStatus = status;
             switch (status)
             {
                 case PermitStatus.Permitted:

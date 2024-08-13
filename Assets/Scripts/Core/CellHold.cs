@@ -1,0 +1,41 @@
+﻿using Raccoon.Grid;
+using Raccoon.Singletons;
+using UnityEngine;
+
+namespace Raccoon.Core
+{
+    public class CellHold
+    {
+        public HexCell Cell;
+        public Placeable CurrentPlaceable;
+        public bool IsHolding { get; private set; }
+
+        public void SetPlaceable(Placeable placeable)
+        {
+            CurrentPlaceable = placeable;
+            CurrentPlaceable.SetCurrent(this);
+            CurrentPlaceable.OnPlacePawn();
+            IsHolding = true;
+        }
+
+        public void DetachBuilding()
+        {
+            IsHolding = false;
+            CurrentPlaceable = null;
+        }
+
+        public void DeleteCell()
+        {
+            if (Cell.HexCellArea.HexCellState != HexCellState.UnLocked) return;
+            Cell.HexCellArea.SetHexState(HexCellState.Locked);
+            if (IsHolding)
+            {
+                CurrentPlaceable.KillSelfDelay(0.1f);
+            }
+
+            GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
+            GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+            GameData.Instance.BuildingDataManager.RefreshCellState();
+        }
+    }
+}

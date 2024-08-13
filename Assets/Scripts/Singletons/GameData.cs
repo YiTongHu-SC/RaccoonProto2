@@ -362,7 +362,7 @@ namespace Raccoon.Singletons
             CoinsTask = coinsTask;
         }
 
-        public PlaceVFX SpawnVfx(Vector2 pos)
+        public PlaceVFX SpawnFogVfx(Vector2 pos)
         {
             return LeanPool.Spawn(FogVfxPrefab, pos, Quaternion.identity);
         }

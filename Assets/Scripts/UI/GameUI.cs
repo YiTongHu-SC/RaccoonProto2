@@ -40,7 +40,8 @@ namespace UI
     {
         Idle,
         Crop,
-        Build
+        Build,
+        Delete
     }
 
     public class GameUI : MonoBehaviour
@@ -371,6 +372,20 @@ namespace UI
                     }
 
                     break;
+                case GameUIPlaceState.Delete:
+                    ResetActiveCells();
+                    _activeCells.Add(_touchCell);
+                    var isPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
+                    _activeCells[0].HexCellArea.SetPermitShow(isPermitted
+                        ? PermitStatus.Permitted
+                        : PermitStatus.NotPermitted);
+
+                    if (cellHold.IsHolding)
+                    {
+                        cellHold.CurrentPlaceable.SetOutline(true);
+                    }
+
+                    break;
             }
         }
 
@@ -524,6 +539,7 @@ namespace UI
                                 {
                                     Debug.Log($"Place Building {_current.ItemData.Name}");
                                     cellHold.Cell.UnLockArea();
+                                    GameData.Instance.BuildingDataManager.RefreshCellState();
                                     if (_current.ItemData.ItemID != GameConfig.Instance.LandID)
                                     {
                                         var building = GameData.Instance.SpawnBuilding(
@@ -533,7 +549,7 @@ namespace UI
                                         cellHold.SetPlaceable(building);
                                     }
 
-                                    GameData.Instance.SpawnVfx(cellHold.Cell.Coord.Position);
+                                    GameData.Instance.SpawnFogVfx(cellHold.Cell.Coord.Position);
                                     GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
                                     _current.PlaceStatus = PlaceStatus.Done;
                                 }
@@ -551,6 +567,13 @@ namespace UI
                     }
 
                     break;
+                case GameUIPlaceState.Delete:
+                    // TODO: 移除地块
+                    cellHold.DeleteCell();
+                    SetState(GameUIPlaceState.Idle);
+                    GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
+                    SetItemSlot(true);
+                    break;
             }
 
             switch (_current.PlaceStatus)
@@ -558,7 +581,7 @@ namespace UI
                 case PlaceStatus.Done:
                     Debug.Log("PlaceStatus.Done");
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
-                    GameData.Instance.BuildingDataManager.RefreshCellState();
+                    // GameData.Instance.BuildingDataManager.RefreshCellState();
                     GameEvent.Instance.CellUpdateEvent.RaiseEvent();
                     if (_current.PlaceMode == PlaceMode.Once)
                     {
@@ -639,6 +662,9 @@ namespace UI
                     }
 
                     break;
+                case GameUIPlaceState.Delete:
+                    SetState(GameUIPlaceState.Idle);
+                    break;
             }
         }
 
@@ -703,6 +729,13 @@ namespace UI
             {
                 _detailUI.KillSelf();
             }
+        }
+
+        public void OpenDeleteCell()
+        {
+            SetState(GameUIPlaceState.Delete);
+            _current.PlaceStatus = PlaceStatus.None;
+            SetItemSlot(false);
         }
     }
 }

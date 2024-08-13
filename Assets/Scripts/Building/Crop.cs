@@ -130,7 +130,7 @@ namespace Raccoon.Core
             Loop += 1;
             if (Loop == CropData.LoopNum)
             {
-                KillSelfDelay(0.3f);
+                KillSelfDelay(RaccoonMath.DespawnDelay);
             }
         }
 
@@ -182,7 +182,7 @@ namespace Raccoon.Core
         public void KillByEnemy()
         {
             // TDOO: despawn
-            KillSelfDelay(0f);
+            KillSelfDelay(RaccoonMath.DespawnDelay);
         }
     }
 }

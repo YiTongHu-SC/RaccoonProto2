@@ -5,27 +5,6 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public class CellHold
-    {
-        public HexCell Cell;
-        public Placeable CurrentPlaceable;
-        public bool IsHolding { get; private set; }
-
-        public void SetPlaceable(Placeable placeable)
-        {
-            CurrentPlaceable = placeable;
-            CurrentPlaceable.SetCurrent(this);
-            CurrentPlaceable.OnPlacePawn();
-            IsHolding = true;
-        }
-
-        public void DetachBuilding()
-        {
-            IsHolding = false;
-            CurrentPlaceable = null;
-        }
-    }
-
     public class BuildingDataManager
     {
         public Dictionary<HexCell, CellHold> CellHolds { get; private set; } = new();
@@ -94,16 +73,16 @@ namespace Raccoon.Core
             return false;
         }
 
-        public void ResetAllCellState()
+        public void RefreshCellState()
         {
             foreach (var cell in CellHolds.Keys)
             {
-                CellHolds[cell].Cell.HexCellArea.ResetHexState();
+                if (cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
+                {
+                    cell.HexCellArea.SetHexState(HexCellState.Locked);
+                }
             }
-        }
 
-        public void RefreshCellState()
-        {
             foreach (var cell in CellHolds.Keys)
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
