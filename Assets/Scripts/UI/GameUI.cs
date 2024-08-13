@@ -373,6 +373,8 @@ namespace UI
                     break;
                 case GameUIPlaceState.Delete:
                     ResetActiveCells();
+                    // 更新光标状态
+                    GameCursor.SetStatus(PointerStatus.Delete);
                     _activeCells.Add(_touchCell);
                     var isPermitted = cellHold.Cell.HexCellArea.HexCellState == HexCellState.UnLocked;
                     _activeCells[0].HexCellArea.SetPermitShow(isPermitted

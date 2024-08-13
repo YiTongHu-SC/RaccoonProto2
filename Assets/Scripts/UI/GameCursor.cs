@@ -11,12 +11,12 @@ namespace UI
         Grow = 2,
         Harvest = 3,
         Build = 4,
-        Check = 5
+        Check = 5,
+        Delete = 6
     }
 
     public class GameCursor : MonoBehaviour
     {
-        public List<GameObject> Pointers;
         private Animator _cursorAnimator;
         private PointerStatus PointerStatus { get; set; }
         private static readonly int PointerNum = Animator.StringToHash("PointerNum");
