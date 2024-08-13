@@ -73,6 +73,7 @@ namespace Raccoon.Core
         public List<int> RareBuildingIDs { get; private set; } = new();
         public List<int> CropIDs { get; private set; } = new();
         public List<int> FoodIDs { get; private set; } = new();
+        public Dictionary<int, int> BuildingIndex { get; set; } = new();
 
         public void Init()
         {
@@ -271,6 +272,13 @@ namespace Raccoon.Core
                         BuildingIDs.Add(itemId);
                     }
                 }
+            }
+
+            int index = 0;
+            foreach (var itemId in BuildingIDs)
+            {
+                BuildingIndex.Add(itemId, index);
+                index += 1;
             }
         }
     }

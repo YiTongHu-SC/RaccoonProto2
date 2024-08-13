@@ -552,7 +552,11 @@ namespace UI
                                     }
 
                                     GameData.Instance.SpawnFogVfx(cellHold.Cell.Coord.Position);
-                                    GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
+                                    if (_current.Cost > 0)
+                                    {
+                                        GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
+                                    }
+
                                     _current.PlaceStatus = PlaceStatus.Done;
                                 }
                                 else
