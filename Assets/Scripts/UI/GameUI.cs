@@ -70,7 +70,6 @@ namespace UI
 
         private void Start()
         {
-            Cursor.visible = false;
             GameCursor.gameObject.SetActive(true);
             GameCursor.SetStatus(PointerStatus.Pointer);
             _current = new PlaceData()

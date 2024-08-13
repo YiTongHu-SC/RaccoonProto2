@@ -17,10 +17,6 @@ namespace UI
         private static readonly int IsOpen = Animator.StringToHash("IsOpen");
         private bool IsOpenDebugItem { get; set; }
 
-        private void Awake()
-        {
-        }
-
         private void Start()
         {
             _isOnGm = false;
@@ -50,14 +46,12 @@ namespace UI
         {
             _isOnGm = !_isOnGm;
             DebugPanel.SetActive(_isOnGm);
-            Cursor.visible = true;
         }
 
         public void CloseGm()
         {
             _isOnGm = false;
             DebugPanel.SetActive(_isOnGm);
-            Cursor.visible = false;
         }
 
         public void AddCoins()

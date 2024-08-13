@@ -16,6 +16,7 @@ namespace Raccoon.Core
         public HexCoordinates CurrentCoord { get; private set; }
         public Vector2 InputPos { get; set; }
         private List<Pawn> _touchedPawns;
+        private Vector2 PointerOffset { get; set; }
 
         private void Awake()
         {
@@ -26,6 +27,11 @@ namespace Raccoon.Core
         {
             GameData.Instance.RegisterInput(this);
             InputPos = Vector2.zero;
+            var offsetUnit = new Vector2(1, -1);
+            PointerOffset = GameConfig.Instance.PointerOffsetScale
+                            * (Screen.width * Screen.height) * 1e-6f
+                            * offsetUnit;
+            Cursor.visible = false;
         }
 
         private void OnEnable()
@@ -39,6 +45,7 @@ namespace Raccoon.Core
 
         public void Update()
         {
+            Cursor.visible = false;
 #if UNITY_EDITOR
             Move = Vector2.zero;
             if (Input.GetKey(KeyCode.U))
@@ -104,12 +111,12 @@ namespace Raccoon.Core
             if (GameData.Instance.UICamera != null)
             {
                 // 更新鼠标状态
-                var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(InputPos);
+
+                var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(InputPos + PointerOffset);
                 GameData.Instance.GameUI.GameCursor.UpdatePosition(mousePos);
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
                 {
                     GameData.Instance.GameUI.GameCursor.SetPress(true);
-                    Cursor.visible = false;
                 }
 
                 if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
