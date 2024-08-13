@@ -25,5 +25,11 @@ namespace Raccoon.Core
                 _character.AddStamina((int)(RaccoonMath.IntRate * StaminaRecoverSpeed * deltaTime));
             }
         }
+
+        public override void OnDespawn()
+        {
+            base.OnDespawn();
+            _character.KillSelfDelay(0);
+        }
     }
 }
