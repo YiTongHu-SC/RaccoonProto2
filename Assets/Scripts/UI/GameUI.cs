@@ -373,6 +373,7 @@ namespace UI
                     break;
                 case GameUIPlaceState.Delete:
                     ResetActiveCells();
+                    GameData.Instance.GameManager.SetPauseGame(true);
                     // 更新光标状态
                     GameCursor.SetStatus(PointerStatus.Delete);
                     _activeCells.Add(_touchCell);
@@ -569,11 +570,11 @@ namespace UI
 
                     break;
                 case GameUIPlaceState.Delete:
-                    // TODO: 移除地块
                     cellHold.DeleteCell();
                     SetState(GameUIPlaceState.Idle);
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     SetItemSlot(true);
+                    GameData.Instance.GameManager.SetPauseGame(false);
                     break;
             }
 
@@ -666,6 +667,7 @@ namespace UI
                 case GameUIPlaceState.Delete:
                     SetState(GameUIPlaceState.Idle);
                     SetItemSlot(true);
+                    GameData.Instance.GameManager.SetPauseGame(false);
                     break;
             }
         }
