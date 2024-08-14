@@ -487,8 +487,10 @@ namespace UI
                                 GameData.Instance.GameManager.WorkPermitted = false;
                                 if (cellHold.CurrentPlaceable.CanTriggerClick)
                                 {
-                                    if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                                         RaccoonMath.IntRate))
+                                    var sta = cellHold.CurrentPlaceable.ClickCostStamina
+                                        ? GameConfig.Instance.ClickStamina * RaccoonMath.IntRate
+                                        : 0;
+                                    if (GameData.Instance.TryCostStamina(sta))
                                     {
                                         cellHold.CurrentPlaceable.OnTriggerClick();
                                         GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();

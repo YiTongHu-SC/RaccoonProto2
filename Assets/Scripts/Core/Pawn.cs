@@ -20,6 +20,7 @@ namespace Raccoon.Core
         [SerializeField] private float Offset;
         public float ShowTipOffset;
         public bool CanTriggerClick = false;
+        public bool ClickCostStamina = true;
         private List<Material> ModelMaterials { get; set; }
         private Vector3 _modelScale;
         private bool _faceRight;

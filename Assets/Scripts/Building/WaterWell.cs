@@ -13,7 +13,7 @@ namespace Raccoon.Core
         private float _timer;
         private float _coolDownTime;
 
-        public enum State
+        private enum State
         {
             Idle,
             Full
@@ -29,23 +29,23 @@ namespace Raccoon.Core
         {
             base.OnSpawn();
             SetState(State.Full);
-            GameEvent.Instance.OnStaminaRunOut.EventRaised += OnStaminaRunOut;
+            // GameEvent.Instance.OnStaminaRunOut.EventRaised += OnStaminaRunOut;
         }
 
-        private void OnStaminaRunOut()
-        {
-            if (_current == State.Idle) return;
-            // 考虑多个水井同时起作用的情况,体力满的情况下不会消耗
-            if (GameData.Instance.IsStaminaFull) return;
-            GameData.Instance.SetStaminaFull();
-            TriggerBounce();
-            SetState(State.Idle);
-        }
+        // private void OnStaminaRunOut()
+        // {
+        //     if (_current == State.Idle) return;
+        //     // 考虑多个水井同时起作用的情况,体力满的情况下不会消耗
+        //     if (GameData.Instance.IsStaminaFull) return;
+        //     GameData.Instance.SetStaminaFull();
+        //     TriggerBounce();
+        //     SetState(State.Idle);
+        // }
 
         public override void OnDespawn()
         {
             base.OnDespawn();
-            GameEvent.Instance.OnStaminaRunOut.EventRaised -= OnStaminaRunOut;
+            // GameEvent.Instance.OnStaminaRunOut.EventRaised -= OnStaminaRunOut;
         }
 
         public override void FixedTick(float deltaTime)
@@ -60,6 +60,29 @@ namespace Raccoon.Core
                         SetState(State.Full);
                     }
 
+                    break;
+            }
+        }
+
+        public override void OnTriggerClick()
+        {
+            base.OnTriggerClick();
+            switch (_current)
+            {
+                case State.Idle:
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("正在恢复..");
+                    break;
+                case State.Full:
+                    // 满体力保护
+                    if (GameData.Instance.IsStaminaFull)
+                    {
+                        GameEvent.Instance.ShowTipEvent.RaiseEvent("体力已满");
+                        return;
+                    }
+
+                    GameData.Instance.SetStaminaFull();
+                    TriggerBounce();
+                    SetState(State.Idle);
                     break;
             }
         }
