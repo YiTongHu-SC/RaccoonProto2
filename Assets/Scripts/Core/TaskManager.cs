@@ -17,12 +17,10 @@ namespace Raccoon.Core
     public class TaskManager : MonoBehaviour
     {
         [SerializeField] private GameObject TaskDescription;
-        [SerializeField] private GameObject Reward;
-        [SerializeField] private GameObject RewardMask;
         [SerializeField] private Button GetRewardButton;
         [SerializeField] private Image TaskImage;
-        [SerializeField] private Image RewardImage;
         [SerializeField] private Color UnlockColor;
+        [SerializeField] private TaskUnlockCropUI TaskUnlockCropUI;
 
         private TaskTargetUI _targetUI;
         private Material _taskMaterial;
@@ -117,8 +115,7 @@ namespace Raccoon.Core
                     EnableTrigger(true);
                     GetRewardButton.gameObject.SetActive(false);
                     TaskDescription.SetActive(true);
-                    Reward.SetActive(false);
-                    RewardMask.SetActive(false);
+                    TaskUnlockCropUI.gameObject.SetActive(false);
                     GameData.Instance.GameManager.SetPauseGame(false);
                     _targetUI.SetActive(false);
                     break;
@@ -130,8 +127,7 @@ namespace Raccoon.Core
                     _targetUI.SetUnlock(ItemUnlockStatus.Unlock);
                     break;
                 case TaskStatus.Open:
-                    Reward.SetActive(true);
-                    RewardMask.SetActive(true);
+                    TaskUnlockCropUI.gameObject.SetActive(true);
                     GameData.Instance.GameManager.SetPauseGame(true);
                     break;
             }
@@ -180,8 +176,7 @@ namespace Raccoon.Core
                     _unLockIndex++;
                     _currentCropID = GameData.Instance.ItemDataManager.CropIDs[_unLockIndex];
                     _targetUI.SetCropImage(_currentCropID);
-                    RewardImage.sprite = GameData.Instance.ItemDataManager.GetSprite(_currentCropID);
-
+                    TaskUnlockCropUI.SetCrop(_currentCropID);
                     for (int i = 0; i < TaskProgressList.Count; i++)
                     {
                         if (i < _taskData.TaskDataStructs.Count)
