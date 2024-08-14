@@ -30,7 +30,7 @@ namespace Raccoon.Core
         {
             base.Tick(deltaTime);
             if (WorkState == WorkState.Idle) return;
-            var neighbours = CurrentCell.GetNeighbours(ItemData.Scope);
+            var neighbours = CurrentCell.GetNeighbours(ItemData.Scope + CurrentCell.PlaceableData.TotalScope);
             foreach (var cell in neighbours)
             {
                 if (cell.CellHold.IsHolding && cell.CellHold.CurrentPlaceable is Crop crop)

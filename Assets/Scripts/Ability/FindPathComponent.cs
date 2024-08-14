@@ -34,7 +34,6 @@ namespace Raccoon.Ability
 
     public class FindPathComponent : MonoBehaviour
     {
-        private int Distance { get; set; }
         private Character _owner;
         public List<PathNode> Path;
         public List<PathNode> OpenPathNodes;
@@ -43,17 +42,15 @@ namespace Raccoon.Ability
 
         public FindType FindType { get; set; }
 
+        // 计算搜索范围
+        private int Distance => _owner.Home.ItemData.Scope + _owner.Home.CurrentCell.PlaceableData.TotalScope + 1;
+
         private void Awake()
         {
             Path = new List<PathNode>();
             OpenPathNodes = new List<PathNode>();
             CloseCells = new List<HexCell>();
             _owner = GetComponent<Character>();
-        }
-
-        private void Start()
-        {
-            Distance = _owner.Home.ItemData.Scope + 1;
         }
 
         private void SetStartCell()
@@ -78,7 +75,7 @@ namespace Raccoon.Ability
             OpenPathNodes.Add(initNode);
             int iter = 0;
             bool canFindNewCells = true;
-            while (iter < Distance && canFindNewCells)
+            while (iter < 3 * Distance && canFindNewCells)
             {
                 iter += 1;
                 // 检查是否有可工作地点

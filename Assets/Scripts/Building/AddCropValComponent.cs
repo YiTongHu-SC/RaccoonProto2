@@ -19,7 +19,8 @@ namespace Raccoon.Core
 
         private void AddAddons()
         {
-            Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope);
+            Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope +
+                                                              PlaceOwner.CurrentCell.PlaceableData.TotalScope);
             foreach (var cell in Neighbours)
             {
                 cell.PlaceableData.AddPriceAddon(Owner, Addon);

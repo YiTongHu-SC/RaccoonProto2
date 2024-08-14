@@ -34,6 +34,7 @@ namespace Raccoon.Core
         public ItemQuality Quality;
         public int Value;
         public int Scope;
+        public bool CanAddScope;
         public bool IsUnique;
     }
 
@@ -120,6 +121,7 @@ namespace Raccoon.Core
                     Quality = readItemData.Quality,
                     Value = readItemData.Value,
                     Scope = readItemData.Scope,
+                    CanAddScope = readItemData.CanAddScope,
                     IsUnique = readItemData.IsUnique
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);

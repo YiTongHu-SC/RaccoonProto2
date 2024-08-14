@@ -13,7 +13,9 @@ namespace Raccoon.Core
 
         private void AddMultipliers()
         {
-            Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope);
+            Neighbours =
+                PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope +
+                                                     PlaceOwner.CurrentCell.PlaceableData.TotalScope);
             foreach (var cell in Neighbours)
             {
                 cell.PlaceableData.AddPriceMultiplier(Owner, Multiplier);

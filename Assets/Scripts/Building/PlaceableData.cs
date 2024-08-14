@@ -7,16 +7,18 @@ namespace Raccoon.Core
     public class PlaceableData
     {
         // 金币提升百分比，求和叠加
-        public Dictionary<Pawn, float> PriceMultipliers { get; private set; } = new();
-        public Dictionary<Pawn, int> PriceAddons { get; private set; } = new();
-        public Dictionary<Pawn, int> FoodNumAddons { get; private set; } = new();
-        public Dictionary<Pawn, float> GrowSpeedMultipliers { get; private set; } = new();
+        private Dictionary<Pawn, float> PriceMultipliers { get; set; } = new();
+        private Dictionary<Pawn, int> PriceAddons { get; set; } = new();
+        private Dictionary<Pawn, int> FoodNumAddons { get; set; } = new();
+        private Dictionary<Pawn, float> GrowSpeedMultipliers { get; set; } = new();
 
-        public Dictionary<Pawn, float> MoveSpeedUpMultipliers { get; private set; } = new();
-        public Dictionary<Pawn, float> WorkSpeedUpMultipliers { get; private set; } = new();
+        private Dictionary<Pawn, float> MoveSpeedUpMultipliers { get; set; } = new();
+        private Dictionary<Pawn, float> WorkSpeedUpMultipliers { get; set; } = new();
+
+        private Dictionary<Pawn, int> ScopeAddons { get; set; } = new();
 
         // 建筑Buff效果系数
-        public Dictionary<Pawn, float> BuildingBuffMultipliers { get; private set; } = new();
+        private Dictionary<Pawn, float> BuildingBuffMultipliers { get; set; } = new();
 
         public float TotalPriceMultiplier
         {
@@ -51,6 +53,11 @@ namespace Raccoon.Core
         private float TotalBuildingBuffMultiplier
         {
             get { return 1f + BuildingBuffMultipliers.Values.Sum(); }
+        }
+
+        public int TotalScope
+        {
+            get { return ScopeAddons.Values.Sum(); }
         }
 
         public void AddMoveSpeedUpMultipliers(Pawn owner, float val)
@@ -142,6 +149,19 @@ namespace Raccoon.Core
         public void RemoveBuildingBuffMultiplier(Pawn owner)
         {
             BuildingBuffMultipliers.Remove(owner);
+        }
+
+        public void AddScope(Pawn owner, int addon)
+        {
+            if (!ScopeAddons.TryAdd(owner, addon))
+            {
+                ScopeAddons[owner] += addon;
+            }
+        }
+
+        public void RemoveScopeAddon(Pawn owner)
+        {
+            ScopeAddons.Remove(owner);
         }
     }
 }

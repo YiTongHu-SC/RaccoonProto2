@@ -359,7 +359,10 @@ namespace UI
                     GameCursor.SetStatus(PointerStatus.Build);
 
                     // 更新地块状态
-                    _activeCells = _touchCell.GetNeighbours(_current.Scope);
+                    int addScope = _current.ItemData.CanAddScope
+                        ? cellHold.Cell.PlaceableData.TotalScope
+                        : 0;
+                    _activeCells = _touchCell.GetNeighbours(_current.Scope + addScope);
                     _current.IsPermitted = !cellHold.IsHolding &&
                                            _touchCell.HexCellArea.HexCellState == HexCellState.UnLockAble;
 
@@ -470,7 +473,11 @@ namespace UI
                             case ItemType.Building:
                                 // 显示建筑范围
                                 GameData.Instance.ClosePlaceable();
-                                _activeCells = cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope);
+                                int addScope = cellHold.CurrentPlaceable.ItemData.CanAddScope
+                                    ? cellHold.Cell.PlaceableData.TotalScope
+                                    : 0;
+                                _activeCells =
+                                    cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope + addScope);
                                 foreach (var cell in GameData.Instance.GameUI._activeCells)
                                 {
                                     cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
