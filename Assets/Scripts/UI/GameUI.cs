@@ -484,7 +484,6 @@ namespace UI
                                 }
 
                                 // 建筑交互
-                                // 禁止点击建筑工作
                                 GameData.Instance.GameManager.WorkPermitted = false;
                                 if (cellHold.CurrentPlaceable.CanTriggerClick)
                                 {
