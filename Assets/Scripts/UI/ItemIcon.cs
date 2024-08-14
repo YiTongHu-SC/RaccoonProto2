@@ -122,6 +122,7 @@ namespace UI
             _unlockMaterial.SetColor(Color1,
                 _unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
             _costUI.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
+            RefreshPrice();
         }
 
         private void OnUnlockItem(int itemID)
@@ -138,7 +139,11 @@ namespace UI
             {
                 _costUI.gameObject.SetActive(false);
             }
-            else
+            else if (_unlockStatus == ItemUnlockStatus.Locked)
+            {
+                _costUI.gameObject.SetActive(false);
+            }
+            else if (_unlockStatus == ItemUnlockStatus.Unlock)
             {
                 _costUI.gameObject.SetActive(true);
                 _costUI.SetCoins(Cost);

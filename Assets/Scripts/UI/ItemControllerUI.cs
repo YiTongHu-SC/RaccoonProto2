@@ -32,6 +32,8 @@ namespace UI
             GameUI.RegisterController(this);
             InitSlots();
             RefreshItemIcons();
+            CloseSlotHighlight();
+            RefreshSlotPrice();
         }
 
         private void InitSlots()
