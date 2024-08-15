@@ -31,6 +31,8 @@ namespace Raccoon.Core
                 c.a = 0.5f;
                 sprite.color = c;
             }
+
+            SetPos(GameData.Instance.GamePlayerInput.CurrentCoord.Position);
         }
 
         public void OnDespawn()
