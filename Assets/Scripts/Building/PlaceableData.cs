@@ -52,7 +52,7 @@ namespace Raccoon.Core
 
         public float TotalBuildingBuffMultiplier
         {
-            get { return BuildingBuffMultipliers.Values.Sum(); }
+            get { return 1 + BuildingBuffMultipliers.Values.Sum(); }
         }
 
         public int TotalScope
