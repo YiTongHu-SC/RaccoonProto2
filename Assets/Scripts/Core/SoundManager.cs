@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.Tracing;
 using FMODUnity;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -23,6 +24,7 @@ namespace Raccoon.Core
         public StudioEventEmitter ClickUICrop;
         public StudioEventEmitter ClickUIError;
         public StudioEventEmitter Work;
+        private EventChannel EventChannel;
 
         private void Awake()
         {
@@ -33,12 +35,36 @@ namespace Raccoon.Core
         {
             Main.Play();
             Play.Stop();
+            Main.EventInstance.setVolume(0.5f);
+            Play.EventInstance.setVolume(0.5f);
         }
 
         public enum BgType
         {
             Main,
             Play
+        }
+
+        private void Update()
+        {
+#if UNITY_EDITOR
+            if (Input.GetKeyDown(KeyCode.O))
+            {
+                Main.EventInstance.getVolume(out var volume);
+                volume -= 0.1f;
+                volume = Mathf.Clamp01(volume);
+                Main.EventInstance.setVolume(volume);
+                Play.EventInstance.setVolume(volume);
+            }
+            else if (Input.GetKeyDown(KeyCode.P))
+            {
+                Main.EventInstance.getVolume(out var volume);
+                volume += 0.1f;
+                volume = Mathf.Clamp01(volume);
+                Main.EventInstance.setVolume(volume);
+                Play.EventInstance.setVolume(volume);
+            }
+#endif
         }
 
         private void OnEnable()
