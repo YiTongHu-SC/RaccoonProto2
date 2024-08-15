@@ -11,5 +11,6 @@ namespace Raccoon
         public int BuildingPriceGrowUnCommon;
         public int BuildingPriceGrowRare;
         public float LandPriceGrow;
+        public int BaseGrowNum = 3;
     }
 }

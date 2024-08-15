@@ -53,7 +53,8 @@ namespace Raccoon.Core
                     {
                         var grow = 1;
                         num = ItemCounts[itemData.ItemID] +
-                              GameData.Instance.ItemDataManager.BuildingIndex[itemData.ItemID];
+                              GameData.Instance.ItemDataManager.BuildingIndex[itemData.ItemID] /
+                              _cardPriceData.BaseGrowNum;
                         switch (itemData.Quality)
                         {
                             case ItemQuality.Common:
