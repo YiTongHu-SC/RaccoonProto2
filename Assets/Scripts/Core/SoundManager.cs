@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics.Tracing;
 using FMODUnity;
 using Raccoon.Singletons;
@@ -24,7 +25,12 @@ namespace Raccoon.Core
         public StudioEventEmitter ClickUICrop;
         public StudioEventEmitter ClickUIError;
         public StudioEventEmitter Work;
-        private EventChannel EventChannel;
+        private float _currentBgVolume;
+        public int BgVolumeInt { get; private set; }
+        private float BgVolume => Mathf.Clamp01((float)BgVolumeInt / 5);
+        public int SfxVolumeInt { get; private set; }
+        public int SfxVolumeIntBuffer { get; private set; }
+        private float SfxVolume => Mathf.Clamp01((float)SfxVolumeInt / 5);
 
         private void Awake()
         {
@@ -35,8 +41,11 @@ namespace Raccoon.Core
         {
             Main.Play();
             Play.Stop();
-            Main.EventInstance.setVolume(0.5f);
-            Play.EventInstance.setVolume(0.5f);
+            BgVolumeInt = 3;
+            SfxVolumeInt = 3;
+            SfxVolumeIntBuffer = SfxVolumeInt;
+            Main.EventInstance.setVolume(BgVolume);
+            Play.EventInstance.setVolume(BgVolume);
         }
 
         public enum BgType
@@ -50,19 +59,19 @@ namespace Raccoon.Core
 #if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.O))
             {
-                Main.EventInstance.getVolume(out var volume);
-                volume -= 0.1f;
-                volume = Mathf.Clamp01(volume);
-                Main.EventInstance.setVolume(volume);
-                Play.EventInstance.setVolume(volume);
+                Main.EventInstance.getVolume(out _currentBgVolume);
+                _currentBgVolume -= 0.1f;
+                _currentBgVolume = Mathf.Clamp01(_currentBgVolume);
+                Main.EventInstance.setVolume(_currentBgVolume);
+                Play.EventInstance.setVolume(_currentBgVolume);
             }
             else if (Input.GetKeyDown(KeyCode.P))
             {
-                Main.EventInstance.getVolume(out var volume);
-                volume += 0.1f;
-                volume = Mathf.Clamp01(volume);
-                Main.EventInstance.setVolume(volume);
-                Play.EventInstance.setVolume(volume);
+                Main.EventInstance.getVolume(out _currentBgVolume);
+                _currentBgVolume += 0.1f;
+                _currentBgVolume = Mathf.Clamp01(_currentBgVolume);
+                Main.EventInstance.setVolume(_currentBgVolume);
+                Play.EventInstance.setVolume(_currentBgVolume);
             }
 #endif
         }
@@ -87,15 +96,19 @@ namespace Raccoon.Core
             {
                 case SoundType.UI:
                     ClickUI.Play();
+                    ClickUI.EventInstance.setVolume(SfxVolume);
                     break;
                 case SoundType.Building:
                     ClickUIBuilding.Play();
+                    ClickUIBuilding.EventInstance.setVolume(SfxVolume);
                     break;
                 case SoundType.Crop:
                     ClickUICrop.Play();
+                    ClickUICrop.EventInstance.setVolume(SfxVolume);
                     break;
                 case SoundType.Error:
                     ClickUIError.Play();
+                    ClickUIError.EventInstance.setVolume(SfxVolume);
                     break;
             }
         }
@@ -111,6 +124,49 @@ namespace Raccoon.Core
             var c = Random.Range(0, 4);
             Work.SetParameter("Place", c);
             Work.Play();
+            Work.EventInstance.setVolume(SfxVolume);
+        }
+
+        public void SetBgSound(bool isSoundOn)
+        {
+            var s = isSoundOn ? BgVolume : 0;
+            Main.EventInstance.setVolume(s);
+            Play.EventInstance.setVolume(s);
+        }
+
+        public void SetSfxSound(bool isSoundOn)
+        {
+            SfxVolumeInt = isSoundOn ? SfxVolumeIntBuffer : 0;
+        }
+
+        public void BgVolumePlus()
+        {
+            BgVolumeInt += 1;
+            BgVolumeInt = Mathf.Clamp(BgVolumeInt, 0, 5);
+            Main.EventInstance.setVolume(BgVolume);
+            Play.EventInstance.setVolume(BgVolume);
+        }
+
+        public void BgVolumeMinus()
+        {
+            BgVolumeInt -= 1;
+            BgVolumeInt = Mathf.Clamp(BgVolumeInt, 0, 5);
+            Main.EventInstance.setVolume(BgVolume);
+            Play.EventInstance.setVolume(BgVolume);
+        }
+
+        public void SfxVolumeMinus()
+        {
+            SfxVolumeInt -= 1;
+            SfxVolumeInt = Mathf.Clamp(SfxVolumeInt, 0, 5);
+            SfxVolumeIntBuffer = SfxVolumeInt;
+        }
+
+        public void SfxVolumePlus()
+        {
+            SfxVolumeInt += 1;
+            SfxVolumeInt = Mathf.Clamp(SfxVolumeInt, 0, 5);
+            SfxVolumeIntBuffer = SfxVolumeInt;
         }
     }
 }
