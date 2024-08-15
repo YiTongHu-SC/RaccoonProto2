@@ -59,7 +59,7 @@ namespace Raccoon.Core
         public void Init()
         {
             // 加载任务数据
-            var dataTable = Resources.Load<TextAsset>("Data/TaskData");
+            var dataTable = Resources.Load<TextAsset>("Data/GameSheets/TaskData");
             _rawTaskDataList = CSVSerializer.Deserialize<RawTaskData>(dataTable.text).ToList();
             // 组装任务数据
             foreach (var rawTaskData in _rawTaskDataList)
@@ -99,7 +99,7 @@ namespace Raccoon.Core
             }
 
             // 加载卡包数据
-            var cardPackTable = Resources.Load<TextAsset>("Data/CardPackTaskData");
+            var cardPackTable = Resources.Load<TextAsset>("Data/GameSheets/CardPackTaskData");
             _rawCardPackDataList = CSVSerializer.Deserialize<RawCardPackData>(cardPackTable.text).ToList();
             // 组装任务数据
             int count = 0;

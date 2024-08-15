@@ -79,7 +79,7 @@ namespace Raccoon.Core
         public void Init()
         {
             // 加载卡包数据
-            var cardPackTable = Resources.Load<TextAsset>("Data/ItemData_CardPack");
+            var cardPackTable = Resources.Load<TextAsset>("Data/GameSheets/ItemData_CardPack");
             var cardPackDataList = CSVSerializer.Deserialize<ItemData>(cardPackTable.text);
             foreach (var readItemData in cardPackDataList)
             {
@@ -106,7 +106,7 @@ namespace Raccoon.Core
 
             // 加载建筑表
             // 加载建筑表,道具对应sprite
-            var itemTableData = Resources.Load<TextAsset>("Data/ItemData_Building");
+            var itemTableData = Resources.Load<TextAsset>("Data/GameSheets/ItemData_Building");
             var itemDataList = CSVSerializer.Deserialize<ItemData>(itemTableData.text);
             foreach (var readItemData in itemDataList)
             {
@@ -153,7 +153,7 @@ namespace Raccoon.Core
             RareBuildingIDs.Sort();
 
             // 加载作物表
-            var resTableData = Resources.Load<TextAsset>("Data/ItemData_Crop");
+            var resTableData = Resources.Load<TextAsset>("Data/GameSheets/ItemData_Crop");
             var resDataList = CSVSerializer.Deserialize<ItemData>(resTableData.text);
             foreach (var readItemData in resDataList)
             {
@@ -180,7 +180,7 @@ namespace Raccoon.Core
             CropIDs.Sort();
 
             // 加载食物表
-            var foodTableData = Resources.Load<TextAsset>("Data/ItemData_Food");
+            var foodTableData = Resources.Load<TextAsset>("Data/GameSheets/ItemData_Food");
             var foodDataList = CSVSerializer.Deserialize<ItemData>(foodTableData.text);
             foreach (var readItemData in foodDataList)
             {
@@ -205,7 +205,7 @@ namespace Raccoon.Core
             FoodIDs.Sort();
 
             // 加载作物配置
-            var cropTable = Resources.Load<TextAsset>("Data/CropFoodData");
+            var cropTable = Resources.Load<TextAsset>("Data/GameSheets/CropFoodData");
             var cropDataList = CSVSerializer.Deserialize<CropData>(cropTable.text);
             foreach (var cropData in cropDataList)
             {

@@ -12,9 +12,6 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo GameSettleEvent;
         public VoidEventChannelSo GameContinueEvent;
         public VoidEventChannelSo GameStartEvent;
-        // public Vec3EventChannelSo TouchGroundEvent;
-        // public Vec3EventChannelSo ClickGroundEvent0;
-        // public Vec3EventChannelSo ClickGroundEvent1;
         public CellHoldEventChannelSo TouchCellEvent;
         public CellHoldEventChannelSo ClickCellEvent0;
         public CellHoldEventChannelSo ClickCellEvent1;
@@ -38,9 +35,6 @@ namespace Raccoon.Singletons
             GameSettleEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameSettleEvent");
             GameContinueEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameContinueEvent");
             GameStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameStartEvent");
-            // TouchGroundEvent = Resources.Load<Vec3EventChannelSo>("EventChannels/TouchGroundEvent");
-            // ClickGroundEvent0 = Resources.Load<Vec3EventChannelSo>("EventChannels/ClickGroundEvent0");
-            // ClickGroundEvent1 = Resources.Load<Vec3EventChannelSo>("EventChannels/ClickGroundEvent1");
             TouchCellEvent = Resources.Load<CellHoldEventChannelSo>("EventChannels/TouchCellEvent");
             ClickCellEvent0 = Resources.Load<CellHoldEventChannelSo>("EventChannels/ClickCellEvent0");
             ClickCellEvent1 = Resources.Load<CellHoldEventChannelSo>("EventChannels/ClickCellEvent1");

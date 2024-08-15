@@ -2,215 +2,289 @@
 using UnityEditor;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 
 public class ExcelTools : EditorWindow
 {
-	/// <summary>
-	/// 当前编辑器窗口实例
-	/// </summary>
-	private static ExcelTools instance;
+    private static ExcelToolPathConfig _excelToolPathConfig;
 
-	/// <summary>
-	/// Excel文件列表
-	/// </summary>
-	private static List<string> excelList;
+    /// <summary>
+    /// 当前编辑器窗口实例
+    /// </summary>
+    private static ExcelTools instance;
 
-	/// <summary>
-	/// 项目根路径	
-	/// </summary>
-	private static string pathRoot;
+    /// <summary>
+    /// Excel文件列表
+    /// </summary>
+    private static List<string> excelList;
 
-	/// <summary>
-	/// 滚动窗口初始位置
-	/// </summary>
-	private static Vector2 scrollPos;
+    /// <summary>
+    /// 项目根路径	
+    /// </summary>
+    private static string pathRoot;
 
-	/// <summary>
-	/// 输出格式索引
-	/// </summary>
-	private static int indexOfFormat=0;
+    /// <summary>
+    /// 滚动窗口初始位置
+    /// </summary>
+    private static Vector2 scrollPos;
 
-	/// <summary>
-	/// 输出格式
-	/// </summary>
-	private static string[] formatOption=new string[]{"JSON","CSV","XML"};
+    /// <summary>
+    /// 输出格式索引
+    /// </summary>
+    private static int indexOfFormat = 0;
 
-	/// <summary>
-	/// 编码索引
-	/// </summary>
-	private static int indexOfEncoding=0;
+    /// <summary>
+    /// 输出格式
+    /// </summary>
+    private static string[] formatOption = new string[] { "JSON", "CSV", "XML" };
 
-	/// <summary>
-	/// 编码选项
-	/// </summary>
-	private static string[] encodingOption=new string[]{"UTF-8","GB2312"};
+    /// <summary>
+    /// 编码索引
+    /// </summary>
+    private static int indexOfEncoding = 0;
 
-	/// <summary>
-	/// 是否保留原始文件
-	/// </summary>
-	private static bool keepSource=true;
+    /// <summary>
+    /// 编码选项
+    /// </summary>
+    private static string[] encodingOption = new string[] { "UTF-8", "GB2312" };
 
-	/// <summary>
-	/// 显示当前窗口	
-	/// </summary>
-	[MenuItem("Plugins/ExcelTools")]
-	static void ShowExcelTools()
-	{
-		Init();
-		//加载Excel文件
-		LoadExcel();
-		instance.Show();
-	}
+    /// <summary>
+    /// 是否保留原始文件
+    /// </summary>
+    private static bool keepSource = true;
 
-	void OnGUI()
-	{
-		DrawOptions();
-		DrawExport();
-	}
+    /// <summary>
+    /// 显示当前窗口	
+    /// </summary>
+    [MenuItem("Plugins/ExcelTools")]
+    static void ShowExcelTools()
+    {
+        Init();
+        //加载Excel文件
+        LoadExcel();
+        instance.Show();
+    }
 
-	/// <summary>
-	/// 绘制插件界面配置项
-	/// </summary>
-	private void DrawOptions()
-	{
-		GUILayout.BeginHorizontal();
-		EditorGUILayout.LabelField("请选择格式类型:",GUILayout.Width(85));
-		indexOfFormat=EditorGUILayout.Popup(indexOfFormat,formatOption,GUILayout.Width(125));
-		GUILayout.EndHorizontal();
+    [MenuItem("Plugins/GameExport")]
+    static void RaccoonExport()
+    {
+        Debug.Log("Game export");
+        InitRaccoonExport();
+        LoadGameExcel();
+        GameConvert();
+    }
 
-		GUILayout.BeginHorizontal();
-		EditorGUILayout.LabelField("请选择编码类型:",GUILayout.Width(85));
-		indexOfEncoding=EditorGUILayout.Popup(indexOfEncoding,encodingOption,GUILayout.Width(125));
-		GUILayout.EndHorizontal();
+    private static void InitRaccoonExport()
+    {
+        pathRoot = Application.dataPath;
+        excelList = new List<string>();
+        _excelToolPathConfig = Resources.Load<ExcelToolPathConfig>("ExcelToolPath");
+    }
 
-		keepSource=GUILayout.Toggle(keepSource,"保留Excel源文件");
-	}
+    private static void LoadGameExcel()
+    {
+        if (excelList == null) excelList = new List<string>();
+        excelList.Clear();
+        //获取选中的对象
+        var selection = Directory.GetFiles(pathRoot + '/' + _excelToolPathConfig.ExcelFilePath);
+        //判断是否有对象被选中
+        if (selection.Length == 0)
+            return;
+        //遍历每一个对象判断不是Excel文件
+        foreach (var objPath in selection)
+        {
+            var replace = objPath.Replace("\\", "/");
+            int startIndex = replace.LastIndexOf("/") + 1;
+            replace = replace.Substring(startIndex, replace.Length - startIndex);
+            if (replace.EndsWith(".xlsx"))
+            {
+                excelList.Add(replace);
+            }
+        }
+    }
 
-	/// <summary>
-	/// 绘制插件界面输出项
-	/// </summary>
-	private void DrawExport()
-	{
-		if(excelList==null) return;
-		if(excelList.Count<1)
-		{
-			EditorGUILayout.LabelField("目前没有Excel文件被选中哦!");
-		}
-		else
-		{
-			EditorGUILayout.LabelField("下列项目将被转换为" + formatOption[indexOfFormat] + ":");
-			GUILayout.BeginVertical();
-			scrollPos=GUILayout.BeginScrollView(scrollPos,false,true,GUILayout.Height(150));
-			foreach(string s in excelList)
-			{
-				GUILayout.BeginHorizontal();
-				GUILayout.Toggle(true,s);
-				GUILayout.EndHorizontal();
-			}
-			GUILayout.EndScrollView();
-			GUILayout.EndVertical();
+    private static void GameConvert()
+    {
+        foreach (string fileName in excelList)
+        {
+            var excelPath = pathRoot + "/" + _excelToolPathConfig.ExcelFilePath + "/" + fileName;
+            var outfilePath = pathRoot + "/" + _excelToolPathConfig.OutFilePath + "/"
+                              + fileName.Replace(".xlsx", ".csv");
+            //构造Excel工具类
+            ExcelUtility excel = new ExcelUtility(excelPath);
+            //编码类型
+            Encoding encoding = Encoding.GetEncoding("utf-8");
+            excel.ConvertToCSV(outfilePath, encoding);
+            //刷新本地资源
+            AssetDatabase.Refresh();
+        }
 
-			//输出
-			if(GUILayout.Button("转换"))
-			{
-				Convert();
-			}
-		}
-	}
+        //转换完后关闭插件
+        //这样做是为了解决窗口
+        //再次点击时路径错误的Bug
+        if (instance)
+        {
+            instance.Close();
+        }
+    }
 
-	/// <summary>
-	/// 转换Excel文件
-	/// </summary>
-	private static void Convert()
-	{
-		foreach(string assetsPath in excelList)
-		{
-			//获取Excel文件的绝对路径
-			string excelPath=pathRoot + "/" + assetsPath;
-			//构造Excel工具类
-			ExcelUtility excel=new ExcelUtility(excelPath);
+    void OnGUI()
+    {
+        DrawOptions();
+        DrawExport();
+    }
 
-			//判断编码类型
-			Encoding encoding=null;
-			if(indexOfEncoding==0){
-				encoding=Encoding.GetEncoding("utf-8");
-			}else if(indexOfEncoding==1){
-				encoding=Encoding.GetEncoding("gb2312");
-			}
+    /// <summary>
+    /// 绘制插件界面配置项
+    /// </summary>
+    private void DrawOptions()
+    {
+        GUILayout.BeginHorizontal();
+        EditorGUILayout.LabelField("请选择格式类型:", GUILayout.Width(85));
+        indexOfFormat = EditorGUILayout.Popup(indexOfFormat, formatOption, GUILayout.Width(125));
+        GUILayout.EndHorizontal();
 
-			//判断输出类型
-			string output="";
-			if(indexOfFormat==0){
-				output=excelPath.Replace(".xlsx",".json");
-				excel.ConvertToJson(output,encoding);
-			}else if(indexOfFormat==1){
-				output=excelPath.Replace(".xlsx",".csv");
-				excel.ConvertToCSV(output,encoding);
-			}else if(indexOfFormat==2){
-				output=excelPath.Replace(".xlsx",".xml");
-				excel.ConvertToXml(output);
-			}
+        GUILayout.BeginHorizontal();
+        EditorGUILayout.LabelField("请选择编码类型:", GUILayout.Width(85));
+        indexOfEncoding = EditorGUILayout.Popup(indexOfEncoding, encodingOption, GUILayout.Width(125));
+        GUILayout.EndHorizontal();
 
-			//判断是否保留源文件
-			if(!keepSource)
-			{
-				FileUtil.DeleteFileOrDirectory(excelPath);
-			}
+        keepSource = GUILayout.Toggle(keepSource, "保留Excel源文件");
+    }
 
-			//刷新本地资源
-			AssetDatabase.Refresh();
-		}
+    /// <summary>
+    /// 绘制插件界面输出项
+    /// </summary>
+    private void DrawExport()
+    {
+        if (excelList == null) return;
+        if (excelList.Count < 1)
+        {
+            EditorGUILayout.LabelField("目前没有Excel文件被选中哦!");
+        }
+        else
+        {
+            EditorGUILayout.LabelField("下列项目将被转换为" + formatOption[indexOfFormat] + ":");
+            GUILayout.BeginVertical();
+            scrollPos = GUILayout.BeginScrollView(scrollPos, false, true, GUILayout.Height(150));
+            foreach (string s in excelList)
+            {
+                GUILayout.BeginHorizontal();
+                GUILayout.Toggle(true, s);
+                GUILayout.EndHorizontal();
+            }
 
-		//转换完后关闭插件
-		//这样做是为了解决窗口
-		//再次点击时路径错误的Bug
-		instance.Close();
+            GUILayout.EndScrollView();
+            GUILayout.EndVertical();
 
-	}
+            //输出
+            if (GUILayout.Button("转换"))
+            {
+                Convert();
+            }
+        }
+    }
 
-	/// <summary>
-	/// 加载Excel
-	/// </summary>
-	private static void LoadExcel()
-	{
-		if(excelList==null) excelList=new List<string>();
-		excelList.Clear();
-		//获取选中的对象
-		object[] selection=(object[])Selection.objects;
-		//判断是否有对象被选中
-		if(selection.Length==0)
-			return;
-		//遍历每一个对象判断不是Excel文件
-		foreach(Object obj in selection)
-		{
-			string objPath=AssetDatabase.GetAssetPath(obj);
-			if(objPath.EndsWith(".xlsx"))
-			{
-				excelList.Add(objPath);
-			}
-		}
-	}
+    /// <summary>
+    /// 转换Excel文件
+    /// </summary>
+    private static void Convert()
+    {
+        foreach (string assetsPath in excelList)
+        {
+            //获取Excel文件的绝对路径
+            string excelPath = pathRoot + "/" + assetsPath;
+            //构造Excel工具类
+            ExcelUtility excel = new ExcelUtility(excelPath);
 
-	private static void Init()
-	{
-		//获取当前实例
-		instance=EditorWindow.GetWindow<ExcelTools>();
-		//初始化
-		pathRoot=Application.dataPath;
-		//注意这里需要对路径进行处理
-		//目的是去除Assets这部分字符以获取项目目录
-		//我表示Windows的/符号一直没有搞懂
-		pathRoot=pathRoot.Substring(0,pathRoot.LastIndexOf("/"));
-		excelList=new List<string>();
-		scrollPos=new Vector2(instance.position.x,instance.position.y+75);
-	}
+            //判断编码类型
+            Encoding encoding = null;
+            if (indexOfEncoding == 0)
+            {
+                encoding = Encoding.GetEncoding("utf-8");
+            }
+            else if (indexOfEncoding == 1)
+            {
+                encoding = Encoding.GetEncoding("gb2312");
+            }
 
-	void OnSelectionChange() 
-	{
-		//当选择发生变化时重绘窗体
-		Show();
-		LoadExcel();
-		Repaint();
-	}
+            //判断输出类型
+            string output = "";
+            if (indexOfFormat == 0)
+            {
+                output = excelPath.Replace(".xlsx", ".json");
+                excel.ConvertToJson(output, encoding);
+            }
+            else if (indexOfFormat == 1)
+            {
+                output = excelPath.Replace(".xlsx", ".csv");
+                excel.ConvertToCSV(output, encoding);
+            }
+            else if (indexOfFormat == 2)
+            {
+                output = excelPath.Replace(".xlsx", ".xml");
+                excel.ConvertToXml(output);
+            }
+
+            //判断是否保留源文件
+            if (!keepSource)
+            {
+                FileUtil.DeleteFileOrDirectory(excelPath);
+            }
+
+            //刷新本地资源
+            AssetDatabase.Refresh();
+        }
+
+        //转换完后关闭插件
+        //这样做是为了解决窗口
+        //再次点击时路径错误的Bug
+        instance.Close();
+    }
+
+    /// <summary>
+    /// 加载Excel
+    /// </summary>
+    private static void LoadExcel()
+    {
+        if (excelList == null) excelList = new List<string>();
+        excelList.Clear();
+        //获取选中的对象
+        object[] selection = (object[])Selection.objects;
+        //判断是否有对象被选中
+        if (selection.Length == 0)
+            return;
+        //遍历每一个对象判断不是Excel文件
+        foreach (Object obj in selection)
+        {
+            string objPath = AssetDatabase.GetAssetPath(obj);
+            if (objPath.EndsWith(".xlsx"))
+            {
+                excelList.Add(objPath);
+            }
+        }
+    }
+
+    private static void Init()
+    {
+        //获取当前实例
+        instance = EditorWindow.GetWindow<ExcelTools>();
+        //初始化
+        pathRoot = Application.dataPath;
+        //注意这里需要对路径进行处理
+        //目的是去除Assets这部分字符以获取项目目录
+        //我表示Windows的/符号一直没有搞懂
+        pathRoot = pathRoot.Substring(0, pathRoot.LastIndexOf("/"));
+        excelList = new List<string>();
+        scrollPos = new Vector2(instance.position.x, instance.position.y + 75);
+    }
+
+    void OnSelectionChange()
+    {
+        //当选择发生变化时重绘窗体
+        Show();
+        LoadExcel();
+        Repaint();
+    }
 }
