@@ -50,9 +50,9 @@ namespace Raccoon.Core
             get { return 1f + WorkSpeedUpMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
-        private float TotalBuildingBuffMultiplier
+        public float TotalBuildingBuffMultiplier
         {
-            get { return 1f + BuildingBuffMultipliers.Values.Sum(); }
+            get { return BuildingBuffMultipliers.Values.Sum(); }
         }
 
         public int TotalScope

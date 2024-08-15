@@ -49,7 +49,6 @@ namespace Raccoon.Core
             {
                 UnlockItem(itemID);
             }
-            // DebugUnlockAllBuildings();
         }
 
         public void UnlockItem(int itemID)
@@ -70,7 +69,7 @@ namespace Raccoon.Core
             return ItemStatusData.TryGetValue(cropID, out var value) ? value.UnlockStatus : ItemUnlockStatus.Locked;
         }
 
-        private void DebugUnlockAllBuildings()
+        public void DebugUnlockAllBuildings()
         {
             foreach (var building in GameData.Instance.ItemDataManager.BuildingIDs)
             {

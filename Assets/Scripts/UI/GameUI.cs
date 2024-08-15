@@ -178,7 +178,6 @@ namespace UI
                 IsEnterNewCell = true;
             }
 
-
             // update current
             switch (CurrentState)
             {

@@ -20,6 +20,7 @@ namespace Raccoon.Core
         protected override void WorkDone()
         {
             base.WorkDone();
+            TriggerBounce();
             GameData.Instance.AddCoins(FoodValue);
             GameData.Instance.GameUI.ShowAddCoins(FoodValue, CurrentCell.Coord.Position);
             FoodValue = 0;
@@ -37,6 +38,7 @@ namespace Raccoon.Core
                 {
                     if (crop.WorkState == WorkState.Idle)
                     {
+                        // TODO: 加一个短CD，一段一段地收作物
                         crop.TakeFoodOnly();
                         FoodValue += crop.GetFoodValue();
                         CurrentFoodNum += crop.FoodNum;

@@ -59,5 +59,10 @@ namespace UI
             var itemNum = Convert.ToInt32(_debugInputData[0].GetParameter(0));
             GameData.Instance.AddCoins(itemNum);
         }
+
+        public void UnlockAllBuildings()
+        {
+            GameData.Instance.GameProcessManager.DebugUnlockAllBuildings();
+        }
     }
 }

@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    /// <summary>
+    /// 酿酒桶
+    /// </summary>
     public class Bucket : Placeable
     {
         public float WorkDuration;
@@ -27,6 +30,7 @@ namespace Raccoon.Core
                 {
                     Timer = 0;
                     IsWorking = false;
+                    TriggerBounce();
                     GameData.Instance.AddCoins(FoodValue);
                     GameData.Instance.GameUI.ShowAddCoins(FoodValue, CurrentCell.Coord.Position);
                 }
@@ -46,8 +50,10 @@ namespace Raccoon.Core
                 {
                     if (crop.WorkState == WorkState.Idle)
                     {
-                        FoodValue = 2 * crop.GetFoodValue();
+                        FoodValue = Mathf.RoundToInt(2 * crop.GetFoodValue() *
+                                                     CurrentCell.PlaceableData.TotalBuildingBuffMultiplier);
                         crop.TakeFoodOnly();
+                        TriggerBounce();
                         IsWorking = true;
                         return;
                     }

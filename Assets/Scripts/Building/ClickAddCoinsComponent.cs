@@ -12,7 +12,7 @@ namespace Raccoon.Core
         public override void OnTriggerClick()
         {
             base.OnTriggerClick();
-            float mul = PlaceOwner.CurrentCell.PlaceableData.TotalPriceMultiplier;
+            float mul = PlaceOwner.CurrentCell.PlaceableData.TotalBuildingBuffMultiplier;
             _addCoins = Mathf.RoundToInt(AddCoins * mul);
             GameData.Instance.AddCoins(_addCoins);
             GameData.Instance.GameUI.ShowAddCoins(_addCoins,
