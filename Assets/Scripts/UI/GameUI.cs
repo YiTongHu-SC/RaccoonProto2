@@ -209,6 +209,10 @@ namespace UI
                                                 {
                                                     GameCursor.SetStatus(PointerStatus.Grow);
                                                 }
+                                                else
+                                                {
+                                                    GameCursor.SetStatus(PointerStatus.Pointer);
+                                                }
 
                                                 break;
                                         }
