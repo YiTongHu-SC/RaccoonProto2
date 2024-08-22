@@ -39,6 +39,7 @@ namespace Raccoon.Singletons
         public CameraController CameraController { get; private set; }
         public TipUI TipUIPrefab { get; private set; }
         public AddCoinsUI AddCoinsPrefab { get; private set; }
+        public AddCropsUI AddCropsPrefab { get; private set; }
         public ItemType CurrentPlace { get; private set; }
         public GameUI GameUI { get; private set; }
         public PlayerInput GamePlayerInput { get; private set; }
@@ -135,7 +136,8 @@ namespace Raccoon.Singletons
             CardUIPrefab = Resources.Load<CardUI>("Prefab/CardUIPrefab");
             CardPackPrefab = Resources.Load<CardUI>("Prefab/CardPackPrefab");
             TipUIPrefab = Resources.Load<TipUI>("Prefab/TipUI");
-            AddCoinsPrefab = Resources.Load<AddCoinsUI>("Prefab/AddCoinsUI");
+            AddCoinsPrefab = Resources.Load<AddCoinsUI>("Prefab/AddCoinsTip");
+            AddCropsPrefab = Resources.Load<AddCropsUI>("Prefab/AddCropsTip");
             CellPermitShowPrefab = Resources.Load<CellPermitShow>("Prefab/CellPermitShowPrefab");
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");

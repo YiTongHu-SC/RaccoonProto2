@@ -9,6 +9,7 @@ namespace UI
     {
         [SerializeField] private float TipDuration = 1;
         [SerializeField] private float Offset = 0.2f;
+        [SerializeField] private float RectOffset = 100;
         [SerializeField] private float Jump = 20;
         private TextMeshProUGUI _coinsText;
         private RectTransform _rectTransform;
@@ -46,6 +47,7 @@ namespace UI
         public void SetPos(Vector3 pos)
         {
             transform.position = pos + Offset * Vector3.up;
+            _rectTransform.anchoredPosition += RectOffset * Vector2.up;
             _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + Jump, 0.2f);
         }
     }

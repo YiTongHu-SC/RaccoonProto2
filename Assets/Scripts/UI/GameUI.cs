@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Grid;
@@ -720,13 +722,34 @@ namespace UI
             tip.SetContent(content);
         }
 
-        public void ShowAddCoins(int coins, Vector3 pos)
+        public void ShowAddCoins(int coins, Vector3 pos, float delay = 0)
+        {
+            if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
+            StartCoroutine(ShowCoinsDelay(coins, pos, delay));
+        }
+
+        private void ShowAddCoins(int coins, Vector3 pos)
         {
             var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
             addCoins.SetCoins(coins);
             var screenPos = GameData.Instance.MainCamera.WorldToScreenPoint(pos);
             var uiPos = GameData.Instance.UICamera.ScreenToWorldPoint(screenPos);
             addCoins.SetPos(uiPos);
+        }
+
+        public void ShowAddCrops(int itemId, int num, Vector3 pos, float delay = 0)
+        {
+            if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
+            StartCoroutine(ShowCropsDelay(itemId, num, pos, delay));
+        }
+
+        private void ShowAddCrops(int itemId, int num, Vector3 pos)
+        {
+            var addCrops = LeanPool.Spawn(GameData.Instance.AddCropsPrefab, this.transform, false);
+            addCrops.SetCrop(itemId, num);
+            var screenPos = GameData.Instance.MainCamera.WorldToScreenPoint(pos);
+            var uiPos = GameData.Instance.UICamera.ScreenToWorldPoint(screenPos);
+            addCrops.SetPos(uiPos);
         }
 
         public void SetItemSlot(bool enable)
@@ -755,6 +778,18 @@ namespace UI
             SetState(GameUIPlaceState.Delete);
             _current.PlaceStatus = PlaceStatus.None;
             SetItemSlot(false);
+        }
+
+        IEnumerator ShowCropsDelay(int itemId, int num, Vector3 pos, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            ShowAddCrops(itemId, num, pos);
+        }
+
+        IEnumerator ShowCoinsDelay(int num, Vector3 pos, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            ShowAddCoins(num, pos);
         }
     }
 }

@@ -122,6 +122,7 @@ namespace Raccoon.Core
             if (IsDead) return;
             SetCropState(PlantStatus.Ripe);
             _addCoins = GetFoodValue();
+            GameData.Instance.GameUI.ShowAddCrops(ItemID, FoodNum, transform.position);
             for (int i = 0; i < FoodNum; i++)
             {
                 GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);
@@ -139,7 +140,7 @@ namespace Raccoon.Core
             if (IsDead) return;
             TakeFoodOnly();
             GameData.Instance.AddCoins(_addCoins);
-            GameData.Instance.GameUI.ShowAddCoins(_addCoins, this.transform.position);
+            GameData.Instance.GameUI.ShowAddCoins(_addCoins, this.transform.position, delay: 0.2f);
         }
 
         public int GetFoodValue()
