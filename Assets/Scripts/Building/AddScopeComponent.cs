@@ -23,6 +23,8 @@ namespace Raccoon.Core
             {
                 cell.PlaceableData.AddScope(Owner, Addon);
             }
+
+            RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope + addScope);
         }
 
         public override void OnDespawn()

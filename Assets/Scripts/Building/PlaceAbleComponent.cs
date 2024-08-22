@@ -24,5 +24,24 @@ namespace Raccoon.Core
         public override void FixedTick(float deltaTime)
         {
         }
+
+        protected void RefreshNeighbourBuildings(int range)
+        {
+            var neighbours = PlaceOwner.CurrentCell.GetNeighbours(range);
+            foreach (var cell in neighbours)
+            {
+                if (cell.CellHold.IsHolding && (cell.CellHold.CurrentPlaceable.ItemType == ItemType.Building))
+                {
+                    cell.CellHold.CurrentPlaceable.RefreshComponent();
+                }
+            }
+        }
+
+        public override void OnRefresh()
+        {
+            base.OnRefresh();
+            OnDespawn();
+            OnPlace();
+        }
     }
 }

@@ -214,5 +214,13 @@ namespace Raccoon.Core
                 component.OnTriggerClick();
             }
         }
+        
+        public virtual void RefreshComponent()
+        {
+            foreach (var component in PawnComponents)
+            {
+                component.OnRefresh();
+            }
+        }
     }
 }

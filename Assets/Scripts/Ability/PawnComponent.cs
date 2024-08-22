@@ -56,5 +56,10 @@ namespace Raccoon.Ability
         public virtual void OnDespawn()
         {
         }
+
+        public virtual void OnRefresh()
+        {
+            
+        }
     }
 }
