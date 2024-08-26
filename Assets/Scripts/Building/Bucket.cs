@@ -17,12 +17,21 @@ namespace Raccoon.Core
 
         [SerializeField] private float CoolDown = 0.3f;
         [SerializeField] private float BaseValueMultiplier = 2;
+        private Animator _animator;
+        private static readonly int IsOnWork = Animator.StringToHash("IsOnWork");
+
         private float WorkTimer { get; set; }
         private bool IsWorking { get; set; }
         private int FoodValue { get; set; }
         private bool IsCoolDown { get; set; }
         private int CurrentFoodNum { get; set; }
         private float CoolDownTimer { get; set; }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            _animator = GetComponentInChildren<Animator>();
+        }
 
         public override void OnPlacePawn()
         {
@@ -32,6 +41,7 @@ namespace Raccoon.Core
             FoodValue = 0;
             IsCoolDown = false;
             CoolDownTimer = 0;
+            _animator.SetBool(IsOnWork, false);
         }
 
         public override void FixedTick(float deltaTime)
@@ -44,9 +54,12 @@ namespace Raccoon.Core
                 {
                     WorkTimer = 0;
                     IsWorking = false;
+                    _animator.SetBool(IsOnWork, false);
                     TriggerBounce();
                     GameData.Instance.AddCoins(FoodValue);
                     GameData.Instance.GameUI.ShowAddCoins(FoodValue, CurrentCell.Coord.Position);
+                    FoodValue = 0;
+                    CurrentFoodNum = 0;
                 }
             }
             else
@@ -78,6 +91,7 @@ namespace Raccoon.Core
                 {
                     if (IsCoolDown) return;
                     IsCoolDown = true;
+                    TriggerBounce();
                     crop.TakeFoodOnly();
                     CurrentFoodNum += crop.FoodNum;
                     var value = BaseValueMultiplier * crop.GetFoodValue() *
@@ -86,6 +100,7 @@ namespace Raccoon.Core
                     if (CurrentFoodNum >= MaxFoodNum)
                     {
                         IsWorking = true;
+                        _animator.SetBool(IsOnWork, true);
                         return;
                     }
                 }

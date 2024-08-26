@@ -61,6 +61,7 @@ namespace Raccoon.Core
                 {
                     if (IsCoolDown) return;
                     IsCoolDown = true;
+                    TriggerBounce();
                     crop.TakeFoodOnly();
                     FoodValue += crop.GetFoodValue();
                     CurrentFoodNum += crop.FoodNum;
