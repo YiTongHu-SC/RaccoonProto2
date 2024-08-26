@@ -3,11 +3,17 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    /// <summary>
+    /// 粮仓
+    /// </summary>
     public class Granary : Placeable
     {
         [SerializeField] private int MaxFoodNum = 10;
+        [SerializeField] private float CoolDown = 0.3f;
         private int FoodValue { get; set; }
         private int CurrentFoodNum { get; set; }
+        private bool IsCoolDown { get; set; }
+        private float _timer;
 
         public override void OnPlacePawn()
         {
@@ -15,6 +21,8 @@ namespace Raccoon.Core
             SetWorkState(WorkState.Done);
             FoodValue = 0;
             CurrentFoodNum = 0;
+            IsCoolDown = false;
+            _timer = 0;
         }
 
         protected override void WorkDone()
@@ -27,18 +35,31 @@ namespace Raccoon.Core
             CurrentFoodNum = 0;
         }
 
-        public override void Tick(float deltaTime)
+        public override void FixedTick(float deltaTime)
         {
-            base.Tick(deltaTime);
+            base.FixedTick(deltaTime);
             if (WorkState == WorkState.Idle) return;
+
+            if (IsCoolDown)
+            {
+                _timer += deltaTime;
+                if (_timer > CoolDown)
+                {
+                    IsCoolDown = false;
+                    _timer = 0;
+                }
+            }
+
+            if (IsCoolDown) return;
             var neighbours = CurrentCell.GetNeighbours(ItemData.Scope + CurrentCell.PlaceableData.TotalScope);
             foreach (var cell in neighbours)
             {
                 if (cell.CellHold.IsHolding && cell.CellHold.CurrentPlaceable is Crop crop)
                 {
-                    if (crop.WorkState == WorkState.Idle)
+                    if (crop.PlantState == PlantStatus.Harvest)
                     {
-                        // TODO: 加一个短CD，一段一段地收作物
+                        if (IsCoolDown) return;
+                        IsCoolDown = true;
                         crop.TakeFoodOnly();
                         FoodValue += crop.GetFoodValue();
                         CurrentFoodNum += crop.FoodNum;
