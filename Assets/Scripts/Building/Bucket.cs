@@ -19,7 +19,7 @@ namespace Raccoon.Core
         [SerializeField] private float BaseValueMultiplier = 2;
         private Animator _animator;
         private static readonly int IsOnWork = Animator.StringToHash("IsOnWork");
-
+        private LoopVFX _loopVFX;
         private float WorkTimer { get; set; }
         private bool IsWorking { get; set; }
         private int FoodValue { get; set; }
@@ -31,6 +31,7 @@ namespace Raccoon.Core
         {
             base.Awake();
             _animator = GetComponentInChildren<Animator>();
+            _loopVFX = GetComponentInChildren<LoopVFX>();
         }
 
         public override void OnPlacePawn()
@@ -55,6 +56,7 @@ namespace Raccoon.Core
                     WorkTimer = 0;
                     IsWorking = false;
                     _animator.SetBool(IsOnWork, false);
+                    _loopVFX.Stop();
                     TriggerBounce();
                     GameData.Instance.AddCoins(FoodValue);
                     GameData.Instance.GameUI.ShowAddCoins(FoodValue, CurrentCell.Coord.Position);
@@ -101,6 +103,7 @@ namespace Raccoon.Core
                     {
                         IsWorking = true;
                         _animator.SetBool(IsOnWork, true);
+                        _loopVFX.Play();
                         return;
                     }
                 }
