@@ -17,14 +17,13 @@ namespace Raccoon.Core
 
         private void AddAddons()
         {
-            int addScope = PlaceOwner.ItemData.CanAddScope ? PlaceOwner.CurrentCell.PlaceableData.TotalScope : 0;
-            Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope + addScope);
+            Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope);
             foreach (var cell in Neighbours)
             {
                 cell.PlaceableData.AddScope(Owner, Addon);
             }
 
-            RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope + addScope);
+            RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope);
         }
 
         public override void OnDespawn()
@@ -34,6 +33,8 @@ namespace Raccoon.Core
             {
                 cell.PlaceableData.RemoveScopeAddon(Owner);
             }
+
+            RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope);
         }
     }
 }
