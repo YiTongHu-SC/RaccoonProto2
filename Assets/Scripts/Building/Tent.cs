@@ -7,7 +7,14 @@ namespace Raccoon.Core
     {
         [SerializeField] private Character HeroPrefab;
         [Tooltip("每秒回复体力")] public int StaminaRecoverSpeed = 30;
+        private LoopVFX _loopVFX;
         private Character _character;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            _loopVFX = GetComponentInChildren<LoopVFX>();
+        }
 
         public override void OnPlacePawn()
         {
@@ -30,6 +37,29 @@ namespace Raccoon.Core
         {
             base.OnDespawn();
             _character.KillSelfDelay(0);
+        }
+
+        public override void Tick(float deltaTime)
+        {
+            base.Tick(deltaTime);
+            if (_character.IsOnRest)
+            {
+                PlaySmoke();
+            }
+            else
+            {
+                StopSmoke();
+            }
+        }
+
+        private void PlaySmoke()
+        {
+            _loopVFX.Play();
+        }
+
+        private void StopSmoke()
+        {
+            _loopVFX.Stop();
         }
     }
 }
