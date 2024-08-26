@@ -54,20 +54,20 @@ namespace Raccoon.Core
             var neighbours = CurrentCell.GetNeighbours(ItemData.Scope + CurrentCell.PlaceableData.TotalScope);
             foreach (var cell in neighbours)
             {
-                if (cell.CellHold.IsHolding && cell.CellHold.CurrentPlaceable is Crop crop)
-                {
-                    if (crop.PlantState == PlantStatus.Harvest)
+                if (cell.CellHold.IsHolding && cell.CellHold.CurrentPlaceable is Crop
                     {
-                        if (IsCoolDown) return;
-                        IsCoolDown = true;
-                        crop.TakeFoodOnly();
-                        FoodValue += crop.GetFoodValue();
-                        CurrentFoodNum += crop.FoodNum;
-                        if (CurrentFoodNum >= MaxFoodNum)
-                        {
-                            ResetWork();
-                            return;
-                        }
+                        PlantState: PlantStatus.Harvest
+                    } crop)
+                {
+                    if (IsCoolDown) return;
+                    IsCoolDown = true;
+                    crop.TakeFoodOnly();
+                    FoodValue += crop.GetFoodValue();
+                    CurrentFoodNum += crop.FoodNum;
+                    if (CurrentFoodNum >= MaxFoodNum)
+                    {
+                        ResetWork();
+                        return;
                     }
                 }
             }

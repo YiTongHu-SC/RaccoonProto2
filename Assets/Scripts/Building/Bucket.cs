@@ -5,19 +5,33 @@ namespace Raccoon.Core
 {
     /// <summary>
     /// 酿酒桶
+    /// 自动收取附近作物，经过一段时间发酵后，价值提升
     /// </summary>
     public class Bucket : Placeable
     {
-        public float WorkDuration;
-        private float Timer { get; set; }
-        private int FoodValue { get; set; }
+        [SerializeField] private int MaxFoodNum = 10;
+
+        [Tooltip("发酵时长")] //
+        [SerializeField]
+        private float WorkDuration;
+
+        [SerializeField] private float CoolDown = 0.3f;
+        [SerializeField] private float BaseValueMultiplier = 2;
+        private float WorkTimer { get; set; }
         private bool IsWorking { get; set; }
+        private int FoodValue { get; set; }
+        private bool IsCoolDown { get; set; }
+        private int CurrentFoodNum { get; set; }
+        private float CoolDownTimer { get; set; }
 
         public override void OnPlacePawn()
         {
             base.OnPlacePawn();
             IsWorking = false;
-            Timer = 0;
+            WorkTimer = 0;
+            FoodValue = 0;
+            IsCoolDown = false;
+            CoolDownTimer = 0;
         }
 
         public override void FixedTick(float deltaTime)
@@ -25,10 +39,10 @@ namespace Raccoon.Core
             base.FixedTick(deltaTime);
             if (IsWorking)
             {
-                Timer += deltaTime;
-                if (Timer > WorkDuration)
+                WorkTimer += deltaTime;
+                if (WorkTimer > WorkDuration)
                 {
-                    Timer = 0;
+                    WorkTimer = 0;
                     IsWorking = false;
                     TriggerBounce();
                     GameData.Instance.AddCoins(FoodValue);
@@ -37,23 +51,40 @@ namespace Raccoon.Core
             }
             else
             {
-                CheckCrop();
+                if (IsCoolDown)
+                {
+                    CoolDownTimer += deltaTime;
+                    if (CoolDownTimer > CoolDown)
+                    {
+                        IsCoolDown = false;
+                        CoolDownTimer = 0;
+                    }
+                }
+
+                GetCrop();
             }
         }
 
-        private void CheckCrop()
+        private void GetCrop()
         {
-            var neighbours = CurrentCell.GetNeighbours(ItemData.Scope);
+            if (IsCoolDown) return;
+            var neighbours = CurrentCell.GetNeighbours(ItemData.Scope + CurrentCell.PlaceableData.TotalScope);
             foreach (var cell in neighbours)
             {
-                if (cell.CellHold.IsHolding && cell.CellHold.CurrentPlaceable is Crop crop)
-                {
-                    if (crop.WorkState == WorkState.Idle)
+                if (cell.CellHold.IsHolding && cell.CellHold.CurrentPlaceable is Crop
                     {
-                        FoodValue = Mathf.RoundToInt(2 * crop.GetFoodValue() *
-                                                     CurrentCell.PlaceableData.TotalBuildingBuffMultiplier);
-                        crop.TakeFoodOnly();
-                        TriggerBounce();
+                        PlantState: PlantStatus.Harvest
+                    } crop)
+                {
+                    if (IsCoolDown) return;
+                    IsCoolDown = true;
+                    crop.TakeFoodOnly();
+                    CurrentFoodNum += crop.FoodNum;
+                    var value = BaseValueMultiplier * crop.GetFoodValue() *
+                                CurrentCell.PlaceableData.TotalBuildingBuffMultiplier;
+                    FoodValue += Mathf.RoundToInt(value);
+                    if (CurrentFoodNum >= MaxFoodNum)
+                    {
                         IsWorking = true;
                         return;
                     }
