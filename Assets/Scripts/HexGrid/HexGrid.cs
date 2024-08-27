@@ -23,6 +23,7 @@ namespace Raccoon.Grid
         private List<Vector2Int> _landCellBound;
         private List<Vector2Int> _mapCellBound;
         private int _lastCellIndex;
+        private List<int> _boundCellIndex;
 
         private void Awake()
         {
@@ -31,6 +32,7 @@ namespace Raccoon.Grid
             _landCellBound = new List<Vector2Int>();
             _mapCellBound = new List<Vector2Int>();
             Cells = new List<HexCell>();
+            _boundCellIndex = new List<int>();
         }
 
         void Start()
@@ -63,6 +65,26 @@ namespace Raccoon.Grid
 
         private void InitHexCellNeighbours()
         {
+            var bound = new List<int>();
+            foreach (var bi in _boundCellIndex)
+            {
+                var current = Cells[bi];
+                current.ClearNeighbour();
+                foreach (var vec in GameData.Instance.NeighbourVec)
+                {
+                    var neighbour = GameData.Instance.BuildingDataManager.GetNeighbourCell(current, vec);
+                    if (neighbour)
+                    {
+                        current.AddNeighbour(neighbour);
+                    }
+                }
+
+                if (current.Neighbours.Count != 6)
+                {
+                    bound.Add(bi);
+                }
+            }
+
             for (int i = _lastCellIndex; i < Cells.Count; i++)
             {
                 var current = Cells[i];
@@ -75,9 +97,16 @@ namespace Raccoon.Grid
                         current.AddNeighbour(neighbour);
                     }
                 }
+
+                if (current.Neighbours.Count != 6)
+                {
+                    bound.Add(i);
+                }
             }
 
             _lastCellIndex = Cells.Count;
+            _boundCellIndex.Clear();
+            _boundCellIndex.AddRange(bound);
         }
 
         private void Update()
