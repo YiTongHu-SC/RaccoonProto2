@@ -136,19 +136,6 @@ namespace Raccoon.Grid
             Debug.Log("touched at " + coordinates.ToString());
         }
 
-        public HexCell GetCell(HexCoordinates coordinates)
-        {
-            foreach (var cell in Cells)
-            {
-                if (cell.Coord.Equals(coordinates))
-                {
-                    return cell;
-                }
-            }
-
-            return null;
-        }
-
         private void AddCell(int x, int y)
         {
             var cell = LeanPool.Spawn(GameData.Instance.CellPrefab, this.transform, false);

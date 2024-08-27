@@ -107,7 +107,8 @@ namespace Raccoon.Core
 
         public void RefreshCellState(HexCell center)
         {
-            var localCells = center.GetNeighbours(2);
+            // Refresh Local
+            var localCells = center.GetNeighbours(1);
             foreach (var cell in localCells)
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
@@ -116,7 +117,9 @@ namespace Raccoon.Core
                 }
             }
 
-            foreach (var cell in localCells)
+            // Refresh Local Bigger
+            var localCells2 = center.GetNeighbours(2);
+            foreach (var cell in localCells2)
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                 {

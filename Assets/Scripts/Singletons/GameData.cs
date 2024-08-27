@@ -7,6 +7,7 @@ using Raccoon.Grid;
 using UnityEngine;
 using UI;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 
 namespace Raccoon.Singletons
 {
@@ -87,6 +88,7 @@ namespace Raccoon.Singletons
                 new(1, 0)
             };
             LoadData();
+            PreloadSpawnCells();
             InitHexMapSuccess = false;
             Cells = new List<HexCell>();
             Pawns = new List<Pawn>();
@@ -387,6 +389,21 @@ namespace Raccoon.Singletons
             }
 
             return true;
+        }
+
+        private void PreloadSpawnCells()
+        {
+            int count = GameConfig.Instance.PreloadNum;
+            HexCell[] buffer = new HexCell[count];
+            for (int i = 0; i < count; i++)
+            {
+                buffer[i] = LeanPool.Spawn(CellPrefab);
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                LeanPool.Despawn(buffer[i]);
+            }
         }
     }
 }
