@@ -84,5 +84,15 @@ namespace Raccoon.Grid
 
             return new HexCoordinates(iX, iY);
         }
+
+        public override bool Equals(object obj)
+        {
+            if (obj is HexCoordinates coord)
+            {
+                return coord.X == this.X && coord.Y == this.Y && coord.Z == this.Z;
+            }
+
+            return false;
+        }
     }
 }

@@ -12,18 +12,22 @@ namespace Raccoon.Core
         public HexCell OriginCell { get; private set; }
         public CellHold OriginCellHold { get; private set; }
 
-        public void Init()
+        public void RefreshInitCell()
         {
-            foreach (var cell in GameData.Instance.GameGrid.Cells)
+            foreach (var cell in CellHolds.Keys)
             {
-                CellHolds.Add(cell, new CellHold() { Cell = cell });
-                cell.SetCellHold(CellHolds[cell]);
                 if (HexMath.Length(cell.Coord) == 0)
                 {
                     OriginCell = cell;
                     OriginCellHold = CellHolds[cell];
                 }
             }
+        }
+
+        public void AddCell(HexCell cell)
+        {
+            CellHolds.Add(cell, new CellHold() { Cell = cell });
+            cell.SetCellHold(CellHolds[cell]);
         }
 
         public bool TryGetWork(HexCoordinates coord, out Placeable current)
@@ -98,6 +102,8 @@ namespace Raccoon.Core
                     }
                 }
             }
+
+            GameData.Instance.GameGrid.RefreshMesh();
         }
 
         public HexCell GetNeighbourCell(HexCell cell, Vector2Int neighbourVec)

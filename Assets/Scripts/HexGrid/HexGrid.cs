@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Lean.Pool;
 using Raccoon.Singletons;
 using TMPro;
@@ -18,33 +19,40 @@ namespace Raccoon.Grid
         public int Width { get; set; }
         public int Height { get; set; }
         private Canvas _gridCanvas;
-        public HexCell[] Cells { get; set; }
+        public List<HexCell> Cells;
+        private List<Vector2Int> _landCellBound;
+        private List<Vector2Int> _mapCellBound;
 
         private void Awake()
         {
             _hexMesh = GetComponentInChildren<HexMesh>();
             _gridCanvas = GetComponentInChildren<Canvas>();
+            _landCellBound = new List<Vector2Int>();
+            _mapCellBound = new List<Vector2Int>();
+            Cells = new List<HexCell>();
         }
 
         void Start()
         {
-            Width = GameConfig.Instance.CoordW;
-            Height = GameConfig.Instance.CoordH;
+            _mapCellBound.Add(GameConfig.Instance.InitBoundMin);
+            _mapCellBound.Add(GameConfig.Instance.InitBoundMax);
+            _landCellBound.Add(new Vector2Int(0, 0));
+            _landCellBound.Add(new Vector2Int(0, 0));
             InitCells();
-            GameData.Instance.SetGameGrid(this);
             _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
             _gridCanvas.gameObject.SetActive(ShowCellLabel);
+            GameData.Instance.SetGameGrid(this);
             InitHexCellNeighbours();
         }
 
         private void InitCells()
         {
-            Cells = new HexCell[4 * Height * Width];
-            for (int y = -Height, i = 0; y < Height; y++)
+            Cells.Clear();
+            for (int y = _mapCellBound[0].y; y < _mapCellBound[1].y; y++)
             {
-                for (int x = -Width; x < Width; x++)
+                for (int x = _mapCellBound[0].x; x < _mapCellBound[1].x; x++)
                 {
-                    CreateCell(x, y, i++);
+                    AddCell(x, y);
                 }
             }
 
@@ -70,10 +78,12 @@ namespace Raccoon.Grid
 
         private void Update()
         {
+#if UNITY_EDITOR
             if (Input.GetMouseButtonDown(0) && ShowDebugColor)
             {
                 HandleInput();
             }
+#endif
         }
 
         private void HandleInput()
@@ -96,19 +106,33 @@ namespace Raccoon.Grid
                 cell.TestColor = DefaultColor;
             }
 
-            int index = GameData.Instance.GetCellIndex(coordinates);
-            Cells[index].TestColor = TouchedColor;
+            // int index = GameData.Instance.GetCellIndex(coordinates);
+            GetCell(coordinates).TestColor = TouchedColor;
             _hexMesh.Triangulate(Cells);
 
             Debug.Log("touched at " + coordinates.ToString());
         }
 
-        private void CreateCell(int x, int y, int i)
+        public HexCell GetCell(HexCoordinates coordinates)
+        {
+            foreach (var cell in Cells)
+            {
+                if (cell.Coord.Equals(coordinates))
+                {
+                    return cell;
+                }
+            }
+
+            return null;
+        }
+
+        private void AddCell(int x, int y)
         {
             var cell = LeanPool.Spawn(GameData.Instance.CellPrefab, this.transform, false);
             cell.Coord = HexCoordinates.FromOffsetCoordinates(x, y);
             cell.Init();
-            Cells[i] = cell;
+            Cells.Add(cell);
+            GameData.Instance.BuildingDataManager.AddCell(cell);
             if (ShowCellLabel)
             {
                 // show cell label
@@ -119,9 +143,63 @@ namespace Raccoon.Grid
             }
         }
 
-        public int GetCellIndex(HexCoordinates coordinates)
+        public void RefreshMesh()
         {
-            return Width + coordinates.X + 2 * (coordinates.Y + Height) * Width + coordinates.Y / 2;
+            // RefreshBound
+            var boundMin = Vector2Int.zero;
+            var boundMax = Vector2Int.zero;
+            foreach (var cell in Cells)
+            {
+                if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
+                {
+                    if (cell.Coord.X > boundMax.x)
+                    {
+                        boundMax.x = cell.Coord.X;
+                    }
+
+                    if (cell.Coord.Y > boundMax.y)
+                    {
+                        boundMax.y = cell.Coord.Y;
+                    }
+
+                    if (cell.Coord.X < boundMin.x)
+                    {
+                        boundMin.x = cell.Coord.X;
+                    }
+
+                    if (cell.Coord.Y < boundMin.y)
+                    {
+                        boundMin.y = cell.Coord.Y;
+                    }
+                }
+            }
+
+            _landCellBound[0] = boundMin;
+            _landCellBound[1] = boundMax;
+            var mapBoundMin = boundMin - GameConfig.Instance.BoundOffset * Vector2Int.one;
+            var mapBoundMax = boundMax + GameConfig.Instance.BoundOffset * Vector2Int.one;
+            mapBoundMin.x = Mathf.Min(mapBoundMin.x, _mapCellBound[0].x);
+            mapBoundMin.y = Mathf.Min(mapBoundMin.y, _mapCellBound[0].y);
+            mapBoundMax.x = Mathf.Max(mapBoundMax.x, _mapCellBound[1].x);
+            mapBoundMax.y = Mathf.Max(mapBoundMax.y, _mapCellBound[1].y);
+            // RefreshCells
+            for (int y = mapBoundMin.y; y < mapBoundMax.y; y++)
+            {
+                for (int x = mapBoundMin.x; x < mapBoundMax.x; x++)
+                {
+                    if (x < _mapCellBound[0].x
+                        || x > _mapCellBound[1].x
+                        || y < _mapCellBound[0].y
+                        || y > _mapCellBound[1].y)
+                    {
+                        AddCell(x, y);
+                    }
+                }
+            }
+
+            _hexMesh.Triangulate(Cells);
+            _mapCellBound[0] = mapBoundMin;
+            _mapCellBound[1] = mapBoundMax;
         }
     }
 }

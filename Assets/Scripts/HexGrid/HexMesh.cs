@@ -23,7 +23,7 @@ namespace Raccoon.Grid
             _colors = new List<Color>();
         }
 
-        public void Triangulate(HexCell[] cells)
+        public void Triangulate(List<HexCell> cells)
         {
             _hexMesh.Clear();
             _vertices.Clear();

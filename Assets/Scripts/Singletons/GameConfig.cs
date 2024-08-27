@@ -55,6 +55,11 @@ namespace Raccoon.Singletons
         public float StartDayDelay = 1.0f;
         public float GiftWeight = 0.05f;
         public int MaxStaminaCount { get; private set; }
+        public int BoundOffset = 3;
+
+        public Vector2Int InitBoundMin;
+        public Vector2Int InitBoundMax;
+
         public CardPoolData CardPoolDataCommon;
         public int LandID = 200000;
 

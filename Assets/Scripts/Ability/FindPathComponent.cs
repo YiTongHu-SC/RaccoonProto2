@@ -58,9 +58,7 @@ namespace Raccoon.Ability
             // 以角色的帐篷为搜索中心
             // StartCell = _owner.Home.CurrentCell;
             // 以角色本身为搜索中心
-            HexCoordinates coordinates = HexCoordinates.FromPosition(_owner.Controller.Position);
-            int index = GameData.Instance.GetCellIndex(coordinates);
-            StartCell = GameData.Instance.GameGrid.Cells[index];
+            StartCell = GameData.Instance.GetCell(_owner.Controller.Position);
         }
 
         public bool TryFindTargetPlace()

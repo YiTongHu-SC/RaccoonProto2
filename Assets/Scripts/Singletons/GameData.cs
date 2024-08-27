@@ -184,8 +184,8 @@ namespace Raccoon.Singletons
             Height = hexGrid.Height;
             Cells = hexGrid.Cells.ToList();
             GameGrid = hexGrid;
-            BuildingDataManager.Init();
             InitHexMapSuccess = true;
+            BuildingDataManager.RefreshInitCell();
         }
 
         public ItemIcon SpawnItemIcon()
@@ -227,31 +227,20 @@ namespace Raccoon.Singletons
         public HexCell GetCell(Vector2 pos)
         {
             var coord = HexCoordinates.FromPosition(pos);
-            var index = GetCellIndex(coord);
-            if (index >= 0 && index < Cells.Count)
-            {
-                return Cells[index];
-            }
-
-            return null;
+            return GetCell(coord);
         }
 
         public HexCell GetCell(HexCoordinates coordinates)
         {
-            var index = GetCellIndex(coordinates);
-            if (index >= 0 && index < Cells.Count)
+            foreach (var cell in Cells)
             {
-                return Cells[index];
+                if (cell.Coord.Equals(coordinates))
+                {
+                    return cell;
+                }
             }
 
             return null;
-        }
-
-        public HexCell GetCell(Vector3Int vector3Int)
-        {
-            var coord = new HexCoordinates(vector3Int.x, vector3Int.y);
-            int index = GetCellIndex(coord);
-            return index < Cells.Count ? Cells[index] : null;
         }
 
         public Placeable SpawnBuilding(GameObject prefab, int itemID)
@@ -282,11 +271,6 @@ namespace Raccoon.Singletons
             if (cost > RealStamina) return false;
             AddStamina(-cost);
             return true;
-        }
-
-        public int GetCellIndex(HexCoordinates coordinates)
-        {
-            return Width + coordinates.X + 2 * (coordinates.Y + Height) * Width + coordinates.Y / 2;
         }
 
         public bool CheckCoinCost(int cost)
