@@ -79,5 +79,10 @@ namespace Raccoon.Grid
 
             return cells;
         }
+
+        public void ClearNeighbour()
+        {
+            Neighbours.Clear();
+        }
     }
 }

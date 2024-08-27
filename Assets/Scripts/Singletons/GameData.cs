@@ -182,7 +182,7 @@ namespace Raccoon.Singletons
         {
             Width = hexGrid.Width;
             Height = hexGrid.Height;
-            Cells = hexGrid.Cells.ToList();
+            Cells = hexGrid.Cells;
             GameGrid = hexGrid;
             InitHexMapSuccess = true;
             BuildingDataManager.RefreshInitCell();

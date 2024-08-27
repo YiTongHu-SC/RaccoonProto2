@@ -91,13 +91,11 @@ namespace Raccoon.Core
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                 {
-                    foreach (var neighbour in GameData.Instance.NeighbourVec)
+                    foreach (var neighbour in cell.GetNeighbours(1))
                     {
-                        var cellNei = GetNeighbourCell(cell, neighbour);
-
-                        if (cellNei.HexCellArea.HexCellState != HexCellState.UnLocked)
+                        if (neighbour.HexCellArea.HexCellState != HexCellState.UnLocked)
                         {
-                            cellNei.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                            neighbour.HexCellArea.SetHexState(HexCellState.UnLockAble);
                         }
                     }
                 }

@@ -1362,7 +1362,7 @@ GameObject:
   - component: {fileID: 192053705}
   - component: {fileID: 192053704}
   - component: {fileID: 192053706}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: HexMesh
   m_TagString: Map
   m_Icon: {fileID: 0}
@@ -4893,7 +4893,7 @@ MonoBehaviour:
   IsArriveTarget: 0
   BackLayerMask:
     serializedVersion: 2
-    m_Bits: 32
+    m_Bits: 256
   HitTriggerMask:
     serializedVersion: 2
     m_Bits: 512
@@ -9537,7 +9537,7 @@ GameObject:
   - component: {fileID: 828035684}
   - component: {fileID: 828035685}
   - component: {fileID: 828035686}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HexGridCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11816,7 +11816,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1066750106}
   - component: {fileID: 1066750107}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HexGrid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11857,6 +11857,7 @@ MonoBehaviour:
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   TouchedColor: {r: 1, g: 0, b: 1, a: 1}
   CellLabelPrefab: {fileID: 8930916426121068277, guid: 980ec3ce2a1581841a350afe03019eee, type: 3}
+  Cells: []
 --- !u!1 &1081486269
 GameObject:
   m_ObjectHideFlags: 0

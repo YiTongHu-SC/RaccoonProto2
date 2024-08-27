@@ -46,7 +46,15 @@ namespace Raccoon.Singletons
         [Header("白天夜晚效果参数")] // 线性插值
         public List<Vector2> DayVignetteParameters;
 
+        [Header("地图参数")] // 动态地图扩展
+        public int BoundOffset = 3;
+
+        public Vector2Int InitBoundMin;
+        public Vector2Int InitBoundMax;
+
+        [Header("Settings")] // 其他设置
         public Color GreenColor;
+
         public Color RedColor;
         public Color BlackColor;
         public Color WhiteColor;
@@ -54,14 +62,12 @@ namespace Raccoon.Singletons
         public Vector2 DetailPosLimit;
         public float StartDayDelay = 1.0f;
         public float GiftWeight = 0.05f;
-        public int MaxStaminaCount { get; private set; }
-        public int BoundOffset = 3;
 
-        public Vector2Int InitBoundMin;
-        public Vector2Int InitBoundMax;
 
         public CardPoolData CardPoolDataCommon;
         public int LandID = 200000;
+
+        public int MaxStaminaCount { get; private set; }
 
         public override void Init()
         {

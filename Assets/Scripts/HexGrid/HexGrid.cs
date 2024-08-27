@@ -48,9 +48,9 @@ namespace Raccoon.Grid
         private void InitCells()
         {
             Cells.Clear();
-            for (int y = _mapCellBound[0].y; y < _mapCellBound[1].y; y++)
+            for (int y = _mapCellBound[0].y; y <= _mapCellBound[1].y; y++)
             {
-                for (int x = _mapCellBound[0].x; x < _mapCellBound[1].x; x++)
+                for (int x = _mapCellBound[0].x; x <= _mapCellBound[1].x; x++)
                 {
                     AddCell(x, y);
                 }
@@ -63,10 +63,10 @@ namespace Raccoon.Grid
         {
             foreach (var current in Cells)
             {
+                current.ClearNeighbour();
                 foreach (var vec in GameData.Instance.NeighbourVec)
                 {
-                    var neighbour =
-                        GameData.Instance.BuildingDataManager.GetNeighbourCell(current, vec);
+                    var neighbour = GameData.Instance.BuildingDataManager.GetNeighbourCell(current, vec);
                     if (neighbour)
                     {
                         current.AddNeighbour(neighbour);
@@ -74,7 +74,6 @@ namespace Raccoon.Grid
                 }
             }
         }
-
 
         private void Update()
         {
@@ -129,7 +128,8 @@ namespace Raccoon.Grid
         private void AddCell(int x, int y)
         {
             var cell = LeanPool.Spawn(GameData.Instance.CellPrefab, this.transform, false);
-            cell.Coord = HexCoordinates.FromOffsetCoordinates(x, y);
+            // cell.Coord = HexCoordinates.FromOffsetCoordinates(x, y);
+            cell.Coord = new HexCoordinates(x, y);
             cell.Init();
             Cells.Add(cell);
             GameData.Instance.BuildingDataManager.AddCell(cell);
@@ -183,9 +183,9 @@ namespace Raccoon.Grid
             mapBoundMax.x = Mathf.Max(mapBoundMax.x, _mapCellBound[1].x);
             mapBoundMax.y = Mathf.Max(mapBoundMax.y, _mapCellBound[1].y);
             // RefreshCells
-            for (int y = mapBoundMin.y; y < mapBoundMax.y; y++)
+            for (int y = mapBoundMin.y; y <= mapBoundMax.y; y++)
             {
-                for (int x = mapBoundMin.x; x < mapBoundMax.x; x++)
+                for (int x = mapBoundMin.x; x <= mapBoundMax.x; x++)
                 {
                     if (x < _mapCellBound[0].x
                         || x > _mapCellBound[1].x
@@ -198,6 +198,7 @@ namespace Raccoon.Grid
             }
 
             _hexMesh.Triangulate(Cells);
+            InitHexCellNeighbours();
             _mapCellBound[0] = mapBoundMin;
             _mapCellBound[1] = mapBoundMax;
         }
