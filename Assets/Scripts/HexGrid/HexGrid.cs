@@ -60,7 +60,7 @@ namespace Raccoon.Grid
                 }
             }
 
-            _hexMesh.Triangulate(Cells);
+            _hexMesh.Triangulate(_mapCellBound);
         }
 
         private void InitHexCellNeighbours()
@@ -133,16 +133,6 @@ namespace Raccoon.Grid
             // debug touch function
             position = transform.InverseTransformPoint(position);
             HexCoordinates coordinates = HexCoordinates.FromPosition(position);
-
-            foreach (var cell in Cells)
-            {
-                cell.TestColor = DefaultColor;
-            }
-
-            // int index = GameData.Instance.GetCellIndex(coordinates);
-            GetCell(coordinates).TestColor = TouchedColor;
-            _hexMesh.Triangulate(Cells);
-
             Debug.Log("touched at " + coordinates.ToString());
         }
 
@@ -235,11 +225,10 @@ namespace Raccoon.Grid
 
             if (refreshMesh)
             {
-                // TODO: 用平面Mesh代替三角划分
-                _hexMesh.Triangulate(Cells);
-                InitHexCellNeighbours();
                 _mapCellBound[0] = mapBoundMin;
                 _mapCellBound[1] = mapBoundMax;
+                _hexMesh.Triangulate(_mapCellBound);
+                InitHexCellNeighbours();
             }
         }
     }
