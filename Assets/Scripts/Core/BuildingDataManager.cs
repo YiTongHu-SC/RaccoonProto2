@@ -77,9 +77,10 @@ namespace Raccoon.Core
             return false;
         }
 
-        public void RefreshCellState()
+        public void InitRefreshCellState()
         {
-            foreach (var cell in CellHolds.Keys)
+            var localCells = OriginCell.GetNeighbours(GameConfig.Instance.InitCellRange + 1);
+            foreach (var cell in localCells)
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
                 {
@@ -87,7 +88,35 @@ namespace Raccoon.Core
                 }
             }
 
-            foreach (var cell in CellHolds.Keys)
+            foreach (var cell in localCells)
+            {
+                if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
+                {
+                    foreach (var neighbour in cell.GetNeighbours(1))
+                    {
+                        if (neighbour.HexCellArea.HexCellState != HexCellState.UnLocked)
+                        {
+                            neighbour.HexCellArea.SetHexState(HexCellState.UnLockAble);
+                        }
+                    }
+                }
+            }
+
+            GameData.Instance.GameGrid.RefreshMesh();
+        }
+
+        public void RefreshCellState(HexCell center)
+        {
+            var localCells = center.GetNeighbours(2);
+            foreach (var cell in localCells)
+            {
+                if (cell.HexCellArea.HexCellState == HexCellState.UnLockAble)
+                {
+                    cell.HexCellArea.SetHexState(HexCellState.Locked);
+                }
+            }
+
+            foreach (var cell in localCells)
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                 {

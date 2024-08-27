@@ -554,7 +554,7 @@ namespace UI
                                 {
                                     Debug.Log($"Place Building {_current.ItemData.Name}");
                                     cellHold.Cell.UnLockArea();
-                                    GameData.Instance.BuildingDataManager.RefreshCellState();
+                                    GameData.Instance.BuildingDataManager.RefreshCellState(cellHold.Cell);
                                     if (_current.ItemData.ItemID != GameConfig.Instance.LandID)
                                     {
                                         var building = GameData.Instance.SpawnBuilding(

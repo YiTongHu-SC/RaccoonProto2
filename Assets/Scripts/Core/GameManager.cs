@@ -192,7 +192,7 @@ namespace Raccoon.Core
                 }
             }
 
-            GameData.Instance.BuildingDataManager.RefreshCellState();
+            GameData.Instance.BuildingDataManager.InitRefreshCellState();
             GameEvent.Instance.CellUpdateEvent.RaiseEvent();
         }
 

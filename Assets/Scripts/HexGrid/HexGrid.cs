@@ -22,6 +22,7 @@ namespace Raccoon.Grid
         public List<HexCell> Cells;
         private List<Vector2Int> _landCellBound;
         private List<Vector2Int> _mapCellBound;
+        private int _lastCellIndex;
 
         private void Awake()
         {
@@ -38,6 +39,7 @@ namespace Raccoon.Grid
             _mapCellBound.Add(GameConfig.Instance.InitBoundMax);
             _landCellBound.Add(new Vector2Int(0, 0));
             _landCellBound.Add(new Vector2Int(0, 0));
+            _lastCellIndex = 0;
             InitCells();
             _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
             _gridCanvas.gameObject.SetActive(ShowCellLabel);
@@ -61,8 +63,9 @@ namespace Raccoon.Grid
 
         private void InitHexCellNeighbours()
         {
-            foreach (var current in Cells)
+            for (int i = _lastCellIndex; i < Cells.Count; i++)
             {
+                var current = Cells[i];
                 current.ClearNeighbour();
                 foreach (var vec in GameData.Instance.NeighbourVec)
                 {
@@ -73,6 +76,8 @@ namespace Raccoon.Grid
                     }
                 }
             }
+
+            _lastCellIndex = Cells.Count;
         }
 
         private void Update()
@@ -183,6 +188,7 @@ namespace Raccoon.Grid
             mapBoundMax.x = Mathf.Max(mapBoundMax.x, _mapCellBound[1].x);
             mapBoundMax.y = Mathf.Max(mapBoundMax.y, _mapCellBound[1].y);
             // RefreshCells
+            var refreshMesh = false;
             for (int y = mapBoundMin.y; y <= mapBoundMax.y; y++)
             {
                 for (int x = mapBoundMin.x; x <= mapBoundMax.x; x++)
@@ -193,14 +199,19 @@ namespace Raccoon.Grid
                         || y > _mapCellBound[1].y)
                     {
                         AddCell(x, y);
+                        refreshMesh = true;
                     }
                 }
             }
 
-            _hexMesh.Triangulate(Cells);
-            InitHexCellNeighbours();
-            _mapCellBound[0] = mapBoundMin;
-            _mapCellBound[1] = mapBoundMax;
+            if (refreshMesh)
+            {
+                // TODO: 用平面Mesh代替三角划分
+                _hexMesh.Triangulate(Cells);
+                InitHexCellNeighbours();
+                _mapCellBound[0] = mapBoundMin;
+                _mapCellBound[1] = mapBoundMax;
+            }
         }
     }
 }

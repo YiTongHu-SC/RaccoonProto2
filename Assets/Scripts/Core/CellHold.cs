@@ -35,7 +35,7 @@ namespace Raccoon.Core
 
             GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
             GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
-            GameData.Instance.BuildingDataManager.RefreshCellState();
+            GameData.Instance.BuildingDataManager.RefreshCellState(Cell);
         }
     }
 }
