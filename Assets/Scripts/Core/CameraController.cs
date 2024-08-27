@@ -18,19 +18,23 @@ namespace Raccoon.Core
         public float CameraMaxScale { get; set; }
         public float CameraMinScale { get; set; }
 
-        private bool IsMoveCamera { get; set; }
         private Vector3 MouseMoveOrigin { get; set; }
         public float MoveSpeed;
         private Vector3 CameraOrigin { get; set; }
-        public Vector2 GameViewMinPos;
-        public Vector2 GameViewMaxPos;
+
+        private Vector2 _gameViewMinPosSoft;
+        private Vector2 _gameViewMaxPosSoft;
+        public Vector2 GameViewMinPosHard;
+        public Vector2 GameViewMaxPosHard;
         public Volume GamePostProcessingVolume;
         private VolumeProfile _volumeProfile;
 
         private void Awake()
         {
-            GameViewMinPos = new Vector2();
-            GameViewMaxPos = new Vector2();
+            _gameViewMinPosSoft = new Vector2();
+            _gameViewMaxPosSoft = new Vector2();
+            GameViewMinPosHard = new Vector2(0, 0);
+            GameViewMaxPosHard = new Vector2(0, 0);
         }
 
         private void Start()
@@ -99,32 +103,37 @@ namespace Raccoon.Core
                 }
             }
 
-            // 限制相机位置
+            // 相机位置限制
+            // camera position restriction
+            // soft restriction
             Vector2 currentPos = transform.position;
-            if (currentPos.x < GameViewMinPos.x)
+            if (currentPos.x < _gameViewMinPosSoft.x)
             {
-                currentPos.x = Mathf.MoveTowards(currentPos.x, GameViewMinPos.x, ViewBackSpeed * Time.deltaTime);
+                currentPos.x = Mathf.MoveTowards(currentPos.x, _gameViewMinPosSoft.x, ViewBackSpeed * Time.deltaTime);
             }
 
-            if (currentPos.x > GameViewMaxPos.x)
+            if (currentPos.x > _gameViewMaxPosSoft.x)
             {
-                currentPos.x = Mathf.MoveTowards(currentPos.x, GameViewMaxPos.x, ViewBackSpeed * Time.deltaTime);
+                currentPos.x = Mathf.MoveTowards(currentPos.x, _gameViewMaxPosSoft.x, ViewBackSpeed * Time.deltaTime);
             }
 
-            if (currentPos.y < GameViewMinPos.y)
+            if (currentPos.y < _gameViewMinPosSoft.y)
             {
-                currentPos.y = Mathf.MoveTowards(currentPos.y, GameViewMinPos.y, ViewBackSpeed * Time.deltaTime);
+                currentPos.y = Mathf.MoveTowards(currentPos.y, _gameViewMinPosSoft.y, ViewBackSpeed * Time.deltaTime);
             }
 
-            if (currentPos.y > GameViewMaxPos.y)
+            if (currentPos.y > _gameViewMaxPosSoft.y)
             {
-                currentPos.y = Mathf.MoveTowards(currentPos.y, GameViewMaxPos.y, ViewBackSpeed * Time.deltaTime);
+                currentPos.y = Mathf.MoveTowards(currentPos.y, _gameViewMaxPosSoft.y, ViewBackSpeed * Time.deltaTime);
             }
+
+            // hard restriction
+            currentPos.x = Mathf.Max(currentPos.x, GameViewMinPosHard.x);
+            currentPos.y = Mathf.Max(currentPos.y, GameViewMinPosHard.y);
+            currentPos.x = Mathf.Min(currentPos.x, GameViewMaxPosHard.x);
+            currentPos.y = Mathf.Min(currentPos.y, GameViewMaxPosHard.y);
 
             transform.position = new Vector3(currentPos.x, currentPos.y, transform.position.z);
-
-            // PostProcessing 天气效果
-            // UpdateDayTimePostProcessing();
         }
 
         public void SetVignette(float val)
@@ -141,27 +150,30 @@ namespace Raccoon.Core
             {
                 if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
                 {
-                    if (GameViewMinPos.x > cell.Coord.Position.x)
+                    if (_gameViewMinPosSoft.x > cell.Coord.Position.x)
                     {
-                        GameViewMinPos.x = cell.Coord.Position.x;
+                        _gameViewMinPosSoft.x = cell.Coord.Position.x;
                     }
 
-                    if (GameViewMinPos.y > cell.Coord.Position.y)
+                    if (_gameViewMinPosSoft.y > cell.Coord.Position.y)
                     {
-                        GameViewMinPos.y = cell.Coord.Position.y;
+                        _gameViewMinPosSoft.y = cell.Coord.Position.y;
                     }
 
-                    if (GameViewMaxPos.x < cell.Coord.Position.x)
+                    if (_gameViewMaxPosSoft.x < cell.Coord.Position.x)
                     {
-                        GameViewMaxPos.x = cell.Coord.Position.x;
+                        _gameViewMaxPosSoft.x = cell.Coord.Position.x;
                     }
 
-                    if (GameViewMaxPos.y < cell.Coord.Position.y)
+                    if (_gameViewMaxPosSoft.y < cell.Coord.Position.y)
                     {
-                        GameViewMaxPos.y = cell.Coord.Position.y;
+                        _gameViewMaxPosSoft.y = cell.Coord.Position.y;
                     }
                 }
             }
+
+            GameViewMinPosHard = _gameViewMinPosSoft - GameConfig.Instance.CameraRestriction * Vector2.one;
+            GameViewMaxPosHard = _gameViewMaxPosSoft + GameConfig.Instance.CameraRestriction * Vector2.one;
         }
     }
 }

@@ -11755,8 +11755,8 @@ MonoBehaviour:
   MainCamera: {fileID: 1058030803}
   ViewBackSpeed: 15
   MoveSpeed: 5
-  GameViewMinPos: {x: 0, y: 0}
-  GameViewMaxPos: {x: 0, y: 0}
+  GameViewMinPosHard: {x: 0, y: 0}
+  GameViewMaxPosHard: {x: 0, y: 0}
   GamePostProcessingVolume: {fileID: 1058030807}
 --- !u!114 &1058030807
 MonoBehaviour:
@@ -12918,7 +12918,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CloudNum: 3
   PropSocket: {fileID: 1211504117}
-  HorizontalOffset: 20
+  HorizontalOffset: 10
   CloudSpeedLimit: {x: 0.05, y: 0.15}
   CloudZones:
   - InitPosMin: {x: -20, y: -10}

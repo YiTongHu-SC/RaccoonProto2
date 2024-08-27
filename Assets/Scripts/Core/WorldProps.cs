@@ -24,10 +24,10 @@ namespace Raccoon.Core
         private List<List<GameObject>> _clouds;
         private List<GameObject> CloudPrefabs { get; set; }
         private List<float> CloudSpeed { get; set; }
-        private float MaxCoordX => GameData.Instance.CameraController.GameViewMinPos.x + HorizontalOffset;
-        private float MinCoordX => GameData.Instance.CameraController.GameViewMinPos.x - HorizontalOffset;
-        private float MaxCoordY => GameData.Instance.CameraController.GameViewMinPos.y + HorizontalOffset;
-        private float MinCoordY => GameData.Instance.CameraController.GameViewMinPos.y - HorizontalOffset;
+        private float MaxCoordX => GameData.Instance.CameraController.GameViewMaxPosHard.x + HorizontalOffset;
+        private float MinCoordX => GameData.Instance.CameraController.GameViewMinPosHard.x - HorizontalOffset;
+        private float MaxCoordY => GameData.Instance.CameraController.GameViewMaxPosHard.y + HorizontalOffset;
+        private float MinCoordY => GameData.Instance.CameraController.GameViewMinPosHard.y - HorizontalOffset;
 
         private void Awake()
         {
