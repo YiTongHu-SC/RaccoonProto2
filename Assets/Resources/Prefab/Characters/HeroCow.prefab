@@ -222,11 +222,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fe9b4f4f5b7493bb7610858b00f0764, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsWorkDone: 0
   Move: {x: 0, y: 0}
   Work: 0
-  IsFindTarget: 0
   IsArriveTarget: 0
-  IsWorkDone: 0
+  IsFindTarget: 0
   IsAllWorkDone: 0
 --- !u!114 &3901475583253890163
 MonoBehaviour:
@@ -243,6 +243,10 @@ MonoBehaviour:
   Model: {fileID: 297096979877448507}
   FlipWhenMove: 1
   InputMode: 2
+  Offset: 0
+  ShowTipOffset: 0
+  CanTriggerClick: 0
+  ClickCostStamina: 1
   MaxStamina: 6
 --- !u!114 &8781898819487099004
 MonoBehaviour:
@@ -298,7 +302,6 @@ GameObject:
   - component: {fileID: 297096979877448507}
   - component: {fileID: 2201978876039817848}
   - component: {fileID: 2532037112915167519}
-  - component: {fileID: 7651452778043757067}
   m_Layer: 6
   m_Name: Model
   m_TagString: Untagged
@@ -343,7 +346,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3b36a6648417e7c42baf3cdbdff8d390, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -397,19 +400,3 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7651452778043757067
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5502090176224740024}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee158225ee1e59f4791627785501d950, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shaderTypes: 0
-  normalStrength: 5
-  normalSmoothing: 1
-  computingNormal: 0

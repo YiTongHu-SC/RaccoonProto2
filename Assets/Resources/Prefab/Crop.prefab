@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 90f22831b79b443499143aae28d32c56, type: 2}
+  - {fileID: 2100000, guid: 4eee2617b4e887440a0c88546fa0609c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -193,6 +193,9 @@ MonoBehaviour:
   FlipWhenMove: 0
   InputMode: 1
   Offset: -0.3
+  ShowTipOffset: 0
+  CanTriggerClick: 0
+  ClickCostStamina: 1
   InitWorkDone: 0
   WorkLoad: 100
   CurrentWorker: {fileID: 0}
