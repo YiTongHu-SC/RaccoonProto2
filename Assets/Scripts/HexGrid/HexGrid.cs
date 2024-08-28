@@ -20,7 +20,6 @@ namespace Raccoon.Grid
         public int Height { get; set; }
         private Canvas _gridCanvas;
         public List<HexCell> Cells;
-        private List<Vector2Int> _landCellBound;
         private List<Vector2Int> _mapCellBound;
         private int _lastCellIndex;
         private List<int> _boundCellIndex;
@@ -29,7 +28,6 @@ namespace Raccoon.Grid
         {
             _hexMesh = GetComponentInChildren<HexMesh>();
             _gridCanvas = GetComponentInChildren<Canvas>();
-            _landCellBound = new List<Vector2Int>();
             _mapCellBound = new List<Vector2Int>();
             Cells = new List<HexCell>();
             _boundCellIndex = new List<int>();
@@ -39,8 +37,6 @@ namespace Raccoon.Grid
         {
             _mapCellBound.Add(GameConfig.Instance.InitBoundMin);
             _mapCellBound.Add(GameConfig.Instance.InitBoundMax);
-            _landCellBound.Add(new Vector2Int(0, 0));
-            _landCellBound.Add(new Vector2Int(0, 0));
             _lastCellIndex = 0;
             InitCells();
             _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
@@ -139,8 +135,8 @@ namespace Raccoon.Grid
         private void AddCell(int x, int y)
         {
             var cell = LeanPool.Spawn(GameData.Instance.CellPrefab, this.transform, false);
-            // cell.Coord = HexCoordinates.FromOffsetCoordinates(x, y);
-            cell.Coord = new HexCoordinates(x, y);
+            cell.Coord = HexCoordinates.FromOffsetCoordinates(x, y);
+            // cell.Coord = new HexCoordinates(x, y);
             cell.Init();
             Cells.Add(cell);
             GameData.Instance.BuildingDataManager.AddCell(cell);
@@ -151,71 +147,6 @@ namespace Raccoon.Grid
                 label.rectTransform.anchoredPosition =
                     new Vector2(cell.Coord.Position.x, cell.Coord.Position.y);
                 label.text = cell.Coord.ToStringOnSeparateLines();
-            }
-        }
-
-        public void RefreshMesh()
-        {
-            // RefreshBound
-            var boundMin = Vector2Int.zero;
-            var boundMax = Vector2Int.zero;
-            foreach (var cell in Cells)
-            {
-                if (cell.HexCellArea.HexCellState == HexCellState.UnLocked)
-                {
-                    if (cell.Coord.X > boundMax.x)
-                    {
-                        boundMax.x = cell.Coord.X;
-                    }
-
-                    if (cell.Coord.Y > boundMax.y)
-                    {
-                        boundMax.y = cell.Coord.Y;
-                    }
-
-                    if (cell.Coord.X < boundMin.x)
-                    {
-                        boundMin.x = cell.Coord.X;
-                    }
-
-                    if (cell.Coord.Y < boundMin.y)
-                    {
-                        boundMin.y = cell.Coord.Y;
-                    }
-                }
-            }
-
-            _landCellBound[0] = boundMin;
-            _landCellBound[1] = boundMax;
-            var mapBoundMin = boundMin - GameConfig.Instance.BoundOffset * Vector2Int.one;
-            var mapBoundMax = boundMax + GameConfig.Instance.BoundOffset * Vector2Int.one;
-            mapBoundMin.x = Mathf.Min(mapBoundMin.x, _mapCellBound[0].x);
-            mapBoundMin.y = Mathf.Min(mapBoundMin.y, _mapCellBound[0].y);
-            mapBoundMax.x = Mathf.Max(mapBoundMax.x, _mapCellBound[1].x);
-            mapBoundMax.y = Mathf.Max(mapBoundMax.y, _mapCellBound[1].y);
-            // RefreshCells
-            var refreshMesh = false;
-            for (int y = mapBoundMin.y; y <= mapBoundMax.y; y++)
-            {
-                for (int x = mapBoundMin.x; x <= mapBoundMax.x; x++)
-                {
-                    if (x < _mapCellBound[0].x
-                        || x > _mapCellBound[1].x
-                        || y < _mapCellBound[0].y
-                        || y > _mapCellBound[1].y)
-                    {
-                        AddCell(x, y);
-                        refreshMesh = true;
-                    }
-                }
-            }
-
-            if (refreshMesh)
-            {
-                _mapCellBound[0] = mapBoundMin;
-                _mapCellBound[1] = mapBoundMax;
-                _hexMesh.Triangulate(_mapCellBound);
-                InitHexCellNeighbours();
             }
         }
     }

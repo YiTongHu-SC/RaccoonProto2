@@ -101,8 +101,6 @@ namespace Raccoon.Core
                     }
                 }
             }
-
-            GameData.Instance.GameGrid.RefreshMesh();
         }
 
         public void RefreshCellState(HexCell center)
@@ -133,7 +131,7 @@ namespace Raccoon.Core
                 }
             }
 
-            GameData.Instance.GameGrid.RefreshMesh();
+            // GameData.Instance.GameGrid.RefreshMesh();
         }
 
         public HexCell GetNeighbourCell(HexCell cell, Vector2Int neighbourVec)
