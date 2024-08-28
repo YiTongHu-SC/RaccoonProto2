@@ -11,15 +11,16 @@ namespace Raccoon.Grid
     {
         Locked,
         UnLockAble,
-        UnLocked
+        UnLocked,
+        Static
     }
-
 
     public class HexCellArea : MonoBehaviour, IPoolable
     {
         [SerializeField] private RandomLandShow ShowUnlockAble;
         [SerializeField] private RandomLandShow ShowLocked;
         [SerializeField] private RandomLandShow ShowUnlocked;
+        [SerializeField] private RandomLandShow ShowStatic;
         private CellPermitShow CellPermitShow { get; set; }
         public PermitStatus CellPermitStatus => CellPermitShow.PermitStatus;
 
@@ -44,16 +45,25 @@ namespace Raccoon.Grid
                     ShowUnlockAble.SetShow(false);
                     ShowLocked.SetShow(false);
                     ShowUnlocked.SetShow(true);
+                    ShowStatic.SetShow(false);
                     break;
                 case HexCellState.Locked:
                     ShowUnlockAble.SetShow(false);
                     ShowLocked.SetShow(true);
                     ShowUnlocked.SetShow(false);
+                    ShowStatic.SetShow(false);
                     break;
                 case HexCellState.UnLockAble:
                     ShowUnlockAble.SetShow(true);
                     ShowLocked.SetShow(false);
                     ShowUnlocked.SetShow(false);
+                    ShowStatic.SetShow(false);
+                    break;
+                case HexCellState.Static:
+                    ShowUnlockAble.SetShow(false);
+                    ShowLocked.SetShow(false);
+                    ShowUnlocked.SetShow(false);
+                    ShowStatic.SetShow(true);
                     break;
             }
         }
@@ -68,17 +78,13 @@ namespace Raccoon.Grid
             ShowUnlockAble.InitRandomPic();
             ShowLocked.InitRandomPic();
             ShowUnlocked.InitRandomPic();
+            ShowStatic.InitRandomPic();
             SetHexState(HexCellState.Locked);
             CellPermitShow.SetStatus(PermitStatus.DeActive);
         }
 
         public void OnDespawn()
         {
-        }
-
-        public void ResetHexState()
-        {
-            SetHexState(HexCellState);
         }
 
         public void SetPermitShow(PermitStatus status)

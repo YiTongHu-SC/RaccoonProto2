@@ -181,15 +181,10 @@ namespace Raccoon.Core
 
         private void InitGrid()
         {
-            foreach (var cell in GameData.Instance.BuildingDataManager.CellHolds.Keys)
+            foreach (var cell in GameData.Instance.BuildingDataManager.OriginCell.GetNeighbours(GameConfig.Instance
+                         .InitCellRange))
             {
-                var dist = HexMath.Distance(cell.Coord,
-                    GameData.Instance.BuildingDataManager.OriginCell.Coord);
-                if (dist <= GameConfig.Instance.InitCellRange)
-                {
-                    GameData.Instance.BuildingDataManager.CellHolds[cell].Cell.HexCellArea
-                        .SetHexState(HexCellState.UnLocked);
-                }
+                cell.HexCellArea.SetHexState(HexCellState.UnLocked);
             }
 
             GameData.Instance.BuildingDataManager.InitRefreshCellState();

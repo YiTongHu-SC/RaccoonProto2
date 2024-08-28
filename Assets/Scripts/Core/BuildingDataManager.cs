@@ -79,6 +79,15 @@ namespace Raccoon.Core
 
         public void InitRefreshCellState()
         {
+            foreach (var cell in GameData.Instance.Cells)
+            {
+                var dist = HexMath.Distance(cell.Coord, OriginCell.Coord);
+                if (dist > GameConfig.Instance.MapSize)
+                {
+                    cell.HexCellArea.SetHexState(HexCellState.Static);
+                }
+            }
+
             var localCells = OriginCell.GetNeighbours(GameConfig.Instance.InitCellRange + 1);
             foreach (var cell in localCells)
             {
@@ -123,15 +132,14 @@ namespace Raccoon.Core
                 {
                     foreach (var neighbour in cell.GetNeighbours(1))
                     {
-                        if (neighbour.HexCellArea.HexCellState != HexCellState.UnLocked)
+                        if (neighbour.HexCellArea.HexCellState != HexCellState.UnLocked &&
+                            neighbour.HexCellArea.HexCellState != HexCellState.Static)
                         {
                             neighbour.HexCellArea.SetHexState(HexCellState.UnLockAble);
                         }
                     }
                 }
             }
-
-            // GameData.Instance.GameGrid.RefreshMesh();
         }
 
         public HexCell GetNeighbourCell(HexCell cell, Vector2Int neighbourVec)

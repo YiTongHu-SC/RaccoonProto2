@@ -48,7 +48,7 @@ namespace Raccoon.Singletons
         public List<Vector2> DayVignetteParameters;
 
         [Header("地图参数")] // 动态地图扩展
-        public int BoundOffset = 3;
+        public int MapSize = 30;
 
         public Vector2Int InitBoundMin;
         public Vector2Int InitBoundMax;
