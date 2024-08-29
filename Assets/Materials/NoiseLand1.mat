@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: -6465566751694194690, guid: a8f0dae8409959c4a8f6afbc4954a6e6, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _SAMPLECORNERS_ON
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -54,12 +55,19 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
+    - _OutlineThickness: 0
+    - _SAMPLECORNERS: 1
     - _VerticalPivot: 0.5
     - _WindDensity: 1
     - _WindStrength: 0.5
     m_Colors:
+    - _AtlasScale: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RectMax: {r: 0, g: 0, b: 0, a: 0}
+    - _RectMin: {r: 0, g: 0, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Scale: {r: 0, g: 0, b: 0, a: 0}
     - _Vector2: {r: 0, g: 0, b: 0, a: 0}
     - _WindMovement: {r: 0.2, g: 0.2, b: 0, a: 0}
   m_BuildTextureStacks: []
