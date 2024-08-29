@@ -59,7 +59,7 @@ namespace UI
         {
             if (_taskType == TaskType.Crop)
             {
-                Crop.sprite = GameData.Instance.ItemDataManager.GetSprite(cropID);
+                Crop.sprite = GameData.Instance.ItemDataManager.GetIconSprite(cropID);
             }
         }
     }

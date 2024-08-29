@@ -53,7 +53,7 @@ namespace UI
         public void SetItem(int itemId)
         {
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
-            IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
+            IconImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(ItemID);
             RefreshPrice();
         }
 

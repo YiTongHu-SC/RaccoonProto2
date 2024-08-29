@@ -48,7 +48,7 @@ namespace UI
         public void SetItem(int itemId)
         {
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
-            Icon.sprite = GameData.Instance.ItemDataManager.GetSprite(ItemID);
+            Icon.sprite = GameData.Instance.ItemDataManager.GetIconSprite(ItemID);
             Title.text = ItemData.Name;
             CardBgUI.SetCard(ItemData);
         }

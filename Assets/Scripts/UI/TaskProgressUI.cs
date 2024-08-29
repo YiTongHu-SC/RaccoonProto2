@@ -40,7 +40,7 @@ namespace UI
             IsActive = true;
             CropID = taskData.CropID;
             MaxCount = taskData.MaxCount;
-            TaskNeedImage.sprite = GameData.Instance.ItemDataManager.GetSprite(taskData.CropID);
+            TaskNeedImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(taskData.CropID);
             ProgressText.text = $"{MaxCount - Current}";
             IsComplete = false;
         }

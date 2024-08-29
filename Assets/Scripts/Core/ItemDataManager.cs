@@ -64,9 +64,10 @@ namespace Raccoon.Core
         public Dictionary<int, ItemData> ItemDataDict { get; private set; } = new();
         public Dictionary<int, CardData> CardDataDict { get; private set; } = new();
         public Dictionary<int, CropData> CropDataDict { get; private set; } = new();
-        public Dictionary<int, Sprite> ItemSpriteDict { get; private set; } = new();
+        public Dictionary<int, Sprite> ItemIconSpriteDict { get; private set; } = new();
         public Dictionary<int, GameObject> ItemPrefabs { get; private set; } = new();
         public Dictionary<int, GameObject> BuildingShowPrefabs { get; private set; } = new();
+        public Dictionary<string, Sprite> CropSpriteDict { get; private set; } = new();
         public List<int> CardPackIDs { get; private set; } = new();
         public List<int> BuildingIDs { get; private set; } = new();
         public List<int> CommonBuildingIDs { get; private set; } = new();
@@ -99,7 +100,7 @@ namespace Raccoon.Core
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CardPackIDs.Add(itemData.ItemID);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
-                ItemSpriteDict.Add(itemData.ItemID, sp);
+                ItemIconSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefabs.Add(itemData.ItemID, itemGo);
             }
@@ -140,7 +141,7 @@ namespace Raccoon.Core
                 }
 
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
-                ItemSpriteDict.Add(itemData.ItemID, sp);
+                ItemIconSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefabs.Add(itemData.ItemID, itemGo);
                 var buildingShow = Resources.Load<GameObject>(itemData.GameObjectPath + '_');
@@ -171,10 +172,17 @@ namespace Raccoon.Core
                 };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CropIDs.Add(itemData.ItemID);
-                var sp = Resources.Load<Sprite>(itemData.SpritePath);
-                ItemSpriteDict.Add(itemData.ItemID, sp);
+                var spIcon = Resources.Load<Sprite>(itemData.SpritePath);
+                ItemIconSpriteDict.Add(itemData.ItemID, spIcon);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefabs.Add(itemData.ItemID, itemGo);
+                var spId = $"{readItemData.ItemID}";
+                for (int i = 0; i < 4; i++)
+                {
+                    var spPath = $"{GameConfig.Instance.CropImagePath}/Crop_{spId}_{i}";
+                    var sp = Resources.Load<Sprite>(spPath);
+                    CropSpriteDict.Add($"{spId}_{i}", sp);
+                }
             }
 
             CropIDs.Sort();
@@ -197,7 +205,7 @@ namespace Raccoon.Core
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 FoodIDs.Add(itemData.ItemID);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
-                ItemSpriteDict.Add(itemData.ItemID, sp);
+                ItemIconSpriteDict.Add(itemData.ItemID, sp);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefabs.Add(itemData.ItemID, itemGo);
             }
@@ -228,12 +236,12 @@ namespace Raccoon.Core
             return ItemDataDict[itemid];
         }
 
-        public Sprite GetSprite(int itemID)
+        public Sprite GetIconSprite(int itemID)
         {
-            return ItemSpriteDict[itemID];
+            return ItemIconSpriteDict[itemID];
         }
 
-        public GameObject GetItemPrefab(int itemID)
+        private GameObject GetItemPrefab(int itemID)
         {
             return ItemPrefabs[itemID];
         }

@@ -29,7 +29,7 @@ namespace UI
             LoopTimesText.text = $"收获次数：{loopTimes}";
             HarvestDurationText.text = $"成熟时间：{harvestDuration}秒";
 
-            IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(itemData.ItemID);
+            IconImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(itemData.ItemID);
         }
     }
 }

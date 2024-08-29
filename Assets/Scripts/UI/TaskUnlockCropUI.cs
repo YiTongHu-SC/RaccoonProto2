@@ -12,7 +12,7 @@ namespace UI
 
         public void SetCrop(int itemId)
         {
-            CropImage.sprite = GameData.Instance.ItemDataManager.GetSprite(itemId);
+            CropImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(itemId);
             CropName.text = GameData.Instance.ItemDataManager.GetItemData(itemId).Name;
         }
     }

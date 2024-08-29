@@ -23,6 +23,11 @@ namespace Raccoon.Core
             _material = _spriteRenderer.material;
         }
 
+        private void Start()
+        {
+            SetUpUVScale();
+        }
+
         private void Update()
         {
             if (IsUpdate)

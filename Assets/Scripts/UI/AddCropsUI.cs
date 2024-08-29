@@ -44,7 +44,7 @@ namespace UI
 
         public void SetCrop(int itemId, int num)
         {
-            IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(itemId);
+            IconImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(itemId);
             _content.text = $"+{num}";
         }
 

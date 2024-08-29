@@ -14,31 +14,23 @@ namespace Raccoon.Core
 
     public class Crop : Placeable
     {
-        [SerializeField] private GameObject SeedGo;
-        [SerializeField] private SpriteResolver ResolverSeed;
-        [SerializeField] private SpriteResolver ResolverCrop;
+        [SerializeField] private SpriteRenderer MainImage;
+        [SerializeField] private SpriteRenderer SeedImage;
         public int GrowSpeed;
-        public int SeedVal { get; private set; }
-        public int GrowVal { get; private set; }
-        public int HarvestVal { get; private set; }
-
-        public PlantStatus PlantState { get; set; }
-
-        // private float Progress { get; set; }
-        public CropData CropData { get; private set; }
+        private int SeedVal { get; set; }
+        private int GrowVal { get; set; }
+        private int HarvestVal { get; set; }
+        public PlantStatus PlantState { get; private set; }
+        private CropData CropData { get; set; }
         private int Loop { get; set; }
-        private int _addCoins;
         public int FoodNum { get; private set; }
+        private int _addCoins;
 
         public override void OnSpawn()
         {
             base.OnSpawn();
             Loop = 0;
             _addCoins = 0;
-            SeedGo.SetActive(true);
-            SetVisibility(false);
-            // SetWorkState(WorkState.Done);
-            // SetCropState(PlantStatus.Init);
         }
 
         public override void SetItemData(int itemId)
@@ -86,32 +78,32 @@ namespace Raccoon.Core
             }
         }
 
-
         private void SetCropState(PlantStatus status)
         {
             PlantState = status;
             switch (status)
             {
                 case PlantStatus.Init:
-                    ResolverCrop.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
-                    ResolverSeed.SetCategoryAndLabel("Init", ItemData.ItemID.ToString());
+                    SetVisibility(false);
+                    MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{0}"];
+                    SeedImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{0}"];
+                    SeedImage.gameObject.SetActive(true);
                     break;
                 case PlantStatus.Grow:
                     SetVisibility(true);
-                    SeedGo.SetActive(false);
-                    ResolverCrop.SetCategoryAndLabel("Grow", ItemData.ItemID.ToString());
+                    SeedImage.gameObject.SetActive(false);
+                    MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{1}"];
                     TriggerBounce();
                     break;
                 case PlantStatus.Ripe:
                     CurrentProgress = GrowVal;
-                    ResolverCrop.SetCategoryAndLabel("Ripe", ItemData.ItemID.ToString());
+                    MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{2}"];
                     TriggerBounce();
                     SetWorkState(WorkState.Idle);
                     break;
                 case PlantStatus.Harvest:
-                    ResolverCrop.SetCategoryAndLabel("Harvest", ItemData.ItemID.ToString());
+                    MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{3}"];
                     TriggerBounce();
-                    // ResetWork();
                     break;
             }
         }
@@ -182,7 +174,6 @@ namespace Raccoon.Core
 
         public void KillByEnemy()
         {
-            // TDOO: despawn
             KillSelfDelay(RaccoonMath.DespawnDelay);
         }
     }

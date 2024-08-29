@@ -14,13 +14,14 @@ namespace Raccoon.Core
     [RequireComponent(typeof(PawnController))]
     public abstract class Pawn : MonoBehaviour, IPoolable
     {
-        [SerializeField] private Transform Model;
-        [SerializeField] private bool FlipWhenMove;
+        [SerializeField] private bool FlipWhenMove = false;
+        [SerializeField] private bool InitRandomFlip = false;
         [SerializeField] public InputMode InputMode;
-        [SerializeField] private float Offset;
+        [SerializeField] private float PosOffset = 0;
         public float ShowTipOffset;
         public bool CanTriggerClick = false;
         public bool ClickCostStamina = true;
+        private Transform _model;
         private List<Material> ModelMaterials { get; set; }
         private Vector3 _modelScale;
         private bool _faceRight;
@@ -29,23 +30,23 @@ namespace Raccoon.Core
         private BehaviourTreeOwner _behaviourTreeOwner;
         private List<PawnComponent> PawnComponents { get; set; }
         public Vector2 Position => Controller.Position;
-        public Vector2 OffsetPos => Position + Offset * Vector2.up;
+        public Vector2 OffsetPos => Position + PosOffset * Vector2.up;
         private bool IsVisible { get; set; }
 
-        private static readonly Vector3 Left = new Vector3(-1, 1, 1);
-        private static readonly Vector3 Right = new Vector3(1, 1, 1);
+        private static readonly Vector3 Left = new(-1, 1, 1);
+        private static readonly Vector3 Right = new(1, 1, 1);
         private static readonly int Alpha = Shader.PropertyToID("_Alpha");
         private static readonly int OutlineThickness = Shader.PropertyToID("_OutlineThickness");
-        public bool IsDead { get; set; }
+        public bool IsDead { get; private set; }
 
         protected virtual void Awake()
         {
-            Debug.Log("Pawn Awake");
-            _modelScale = Model.localScale;
+            _model = transform.GetChild(0);
+            _modelScale = _model.localScale;
             Controller = GetComponent<PawnController>();
             TryGetComponent(out _behaviourTreeOwner);
             ModelMaterials = new List<Material>();
-            foreach (var sprite in Model.GetComponentsInChildren<SpriteRenderer>())
+            foreach (var sprite in _model.GetComponentsInChildren<SpriteRenderer>())
             {
                 ModelMaterials.Add(sprite.material);
             }
@@ -59,8 +60,25 @@ namespace Raccoon.Core
 
         protected virtual void Init()
         {
-            _faceRight = true;
-            SetModelFace(Right);
+            if (InitRandomFlip)
+            {
+                if (Random.value > 0.5f)
+                {
+                    _faceRight = true;
+                    SetModelFace(Right);
+                }
+                else
+                {
+                    _faceRight = false;
+                    SetModelFace(Left);
+                }
+            }
+            else
+            {
+                _faceRight = true;
+                SetModelFace(Right);
+            }
+
             switch (InputMode)
             {
                 case InputMode.None:
@@ -88,7 +106,7 @@ namespace Raccoon.Core
         {
             var scale = _modelScale;
             scale.Scale(face);
-            Model.localScale = scale;
+            _model.localScale = scale;
         }
 
         private void SetInput(InputManager inputManager)
@@ -214,7 +232,7 @@ namespace Raccoon.Core
                 component.OnTriggerClick();
             }
         }
-        
+
         public virtual void RefreshComponent()
         {
             foreach (var component in PawnComponents)

@@ -15,7 +15,7 @@ namespace UI
 
         public void SetItem(ItemData itemData)
         {
-            IconImage.sprite = GameData.Instance.ItemDataManager.GetSprite(itemData.ItemID);
+            IconImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(itemData.ItemID);
             TitleText.text = itemData.Name;
             ContentText.text = itemData.Description;
             ScopeText.text = $"作用范围：{itemData.Scope}";

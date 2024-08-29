@@ -66,6 +66,8 @@ namespace Raccoon.Singletons
         public CardPoolData CardPoolDataCommon;
         public int LandID = 200000;
         public int MaxStaminaCount { get; private set; }
+        public string CropImagePath;
+
         public int PreloadNum = 1000;
 
 
