@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    [ExecuteAlways]
     public class UV_AtlasAutoSetUp : MonoBehaviour
     {
         [SerializeField] private bool IsUpdate;
@@ -17,21 +18,34 @@ namespace Raccoon.Core
         private static readonly int RectMax = Shader.PropertyToID("_RectMax");
         private static readonly int TexSize = Shader.PropertyToID("_TexSize");
 
-        private void Awake()
-        {
-            _spriteRenderer = GetComponent<SpriteRenderer>();
-            _material = _spriteRenderer.material;
-        }
-
         private void Start()
         {
+            Init();
             SetUpUVScale();
+        }
+
+        private void Init()
+        {
+            _spriteRenderer = GetComponent<SpriteRenderer>();
+            if (Application.isEditor)
+            {
+                _material = _spriteRenderer.sharedMaterial;
+            }
+            else if (Application.isPlaying)
+            {
+                _material = _spriteRenderer.material;
+            }
         }
 
         private void Update()
         {
-            if (IsUpdate)
+            if (IsUpdate || Application.isEditor)
             {
+                if (!_spriteRenderer || !_material)
+                {
+                    Init();
+                }
+
                 SetUpUVScale();
             }
         }
@@ -45,14 +59,6 @@ namespace Raccoon.Core
             _material.SetVector(RectMin, _rectMin);
             _material.SetVector(RectMax, _rectMax);
             _material.SetVector(TexSize, _texSize);
-        }
-
-        [ContextMenu("UVScalePreview")]
-        void UVScalePreview()
-        {
-            _spriteRenderer = GetComponent<SpriteRenderer>();
-            _material = _spriteRenderer.sharedMaterial;
-            SetUpUVScale();
         }
     }
 }
