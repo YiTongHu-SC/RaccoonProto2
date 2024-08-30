@@ -60,5 +60,12 @@ namespace Raccoon.Core
             _material.SetVector(RectMax, _rectMax);
             _material.SetVector(TexSize, _texSize);
         }
+
+        private void Reset()
+        {
+            IsUpdate = false;
+            Init();
+            SetUpUVScale();
+        }
     }
 }
