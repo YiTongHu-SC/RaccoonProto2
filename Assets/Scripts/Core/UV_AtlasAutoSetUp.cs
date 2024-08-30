@@ -9,7 +9,6 @@ namespace Raccoon.Core
         [SerializeField] private bool IsUpdate;
         private SpriteRenderer _spriteRenderer;
         private Material _material;
-        private static readonly int AtlasScale = Shader.PropertyToID("_AtlasScale");
         private Vector2 _atlasScale;
         private Vector2 _rectMin;
         private Vector2 _rectMax;
@@ -17,8 +16,9 @@ namespace Raccoon.Core
         private static readonly int RectMin = Shader.PropertyToID("_RectMin");
         private static readonly int RectMax = Shader.PropertyToID("_RectMax");
         private static readonly int TexSize = Shader.PropertyToID("_TexSize");
+        private static readonly int TexScale = Shader.PropertyToID("_TexScale");
 
-        private void Start()
+        private void OnEnable()
         {
             Init();
             SetUpUVScale();
@@ -39,7 +39,7 @@ namespace Raccoon.Core
 
         private void Update()
         {
-            if (IsUpdate || Application.isEditor)
+            if ((IsUpdate && Application.isPlaying) || (IsUpdate && Application.isEditor))
             {
                 if (!_spriteRenderer || !_material)
                 {
@@ -59,6 +59,12 @@ namespace Raccoon.Core
             _material.SetVector(RectMin, _rectMin);
             _material.SetVector(RectMax, _rectMax);
             _material.SetVector(TexSize, _texSize);
+            _material.SetVector(TexScale, (_rectMax - _rectMin) / _texSize);
+            var pawn = GetComponentInParent<Pawn>();
+            if (pawn)
+            {
+                Debug.Log($"{pawn.gameObject.name} Scale:{(_rectMax.x - _rectMin.x) / _texSize.x}");
+            }
         }
 
         private void Reset()

@@ -60,10 +60,10 @@ Material:
     - _Outline: 0.1
     - _OutlineThickness: 1
     - _SAMPLECORNERS: 1
-    - _USEFIXEDPOS: 0
+    - _USEFIXEDPOS: 1
     - _VerticalPivot: 0.2
-    - _WindDensity: 50
-    - _WindStrength: 0.03
+    - _WindDensity: 10
+    - _WindStrength: 0.05
     m_Colors:
     - _AtlasScale: {r: 0.25, g: 1, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
@@ -72,8 +72,11 @@ Material:
     - _RectMin: {r: 0, g: 64, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _Scale: {r: 0, g: 0, b: 0, a: 0}
+    - _TestScale: {r: 0, g: 0, b: 0, a: 0}
+    - _TexScale: {r: 1, g: 1, b: 0, a: 0}
+    - _TexSize: {r: 0, g: 0, b: 0, a: 0}
     - _Vector2: {r: 0, g: 0, b: 0, a: 0}
-    - _WindMovement: {r: 0, g: 10, b: 0, a: 0}
+    - _WindMovement: {r: 0, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1104419916667418815
