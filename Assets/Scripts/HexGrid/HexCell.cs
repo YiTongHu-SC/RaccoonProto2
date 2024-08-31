@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
 using Raccoon.Core;
@@ -7,6 +6,7 @@ using UnityEngine;
 
 namespace Raccoon.Grid
 {
+    [SelectionBase]
     public class HexCell : MonoBehaviour, IPoolable
     {
         [SerializeField] private Transform Socket;

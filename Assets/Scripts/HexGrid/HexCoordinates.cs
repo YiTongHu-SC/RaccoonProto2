@@ -14,6 +14,9 @@ namespace Raccoon.Grid
             get { return new Vector3Int(X, Y, Z); }
         }
 
+        public int InverseX => X + Y / 2;
+        public int InverseY => Y;
+
         public int X
         {
             get { return x; }
