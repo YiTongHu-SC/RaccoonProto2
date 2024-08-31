@@ -75,10 +75,10 @@ namespace Raccoon.Grid
 
         public void OnSpawn()
         {
-            ShowUnlockAble.InitRandomPic();
-            ShowLocked.InitRandomPic();
-            ShowUnlocked.InitRandomPic();
-            ShowStatic.InitRandomPic();
+            ShowUnlockAble.SetLand(HexCellState.UnLockAble);
+            ShowLocked.SetLand(HexCellState.Locked);
+            ShowUnlocked.SetLand(HexCellState.UnLocked);
+            ShowStatic.SetLand(HexCellState.Static);
             SetHexState(HexCellState.Locked);
             CellPermitShow.SetStatus(PermitStatus.DeActive);
         }
