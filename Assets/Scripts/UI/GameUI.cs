@@ -600,7 +600,6 @@ namespace UI
                 case PlaceStatus.Done:
                     Debug.Log("PlaceStatus.Done");
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
-                    // GameData.Instance.BuildingDataManager.RefreshCellState();
                     GameEvent.Instance.CellUpdateEvent.RaiseEvent();
                     if (_current.PlaceMode == PlaceMode.Once)
                     {

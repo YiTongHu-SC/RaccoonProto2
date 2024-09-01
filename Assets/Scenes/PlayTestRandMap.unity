@@ -4975,8 +4975,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   InitOffset: {x: 0, y: 0}
   GrassWeight: 0.6
-  RndDensity: 0.2
-  ItemWeights:
+  RndDensity: 0.05
+  CropWeight: 0.6
+  ItemWeightsCrops:
   - ItemID: 100000
     Weight: 1
   - ItemID: 100001
@@ -4995,13 +4996,39 @@ MonoBehaviour:
     Weight: 1
   - ItemID: 100008
     Weight: 1
+  BuildingWeight: 0.4
+  ItemWeightsBuildings:
   - ItemID: 200001
-    Weight: 1
+    Weight: 2
   - ItemID: 200002
     Weight: 1
   - ItemID: 200003
     Weight: 1
   - ItemID: 200004
+    Weight: 1
+  - ItemID: 200005
+    Weight: 1
+  - ItemID: 200006
+    Weight: 1
+  - ItemID: 200007
+    Weight: 1
+  - ItemID: 200008
+    Weight: 1
+  - ItemID: 200009
+    Weight: 1
+  - ItemID: 200010
+    Weight: 1
+  - ItemID: 200011
+    Weight: 1
+  - ItemID: 200012
+    Weight: 1
+  - ItemID: 200013
+    Weight: 2
+  - ItemID: 200014
+    Weight: 1
+  - ItemID: 200015
+    Weight: 1
+  - ItemID: 200016
     Weight: 1
 --- !u!1 &486353919
 GameObject:

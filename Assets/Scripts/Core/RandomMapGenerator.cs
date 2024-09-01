@@ -21,7 +21,10 @@ namespace Raccoon.Core
         public Vector2 InitOffset;
         public float GrassWeight = 0.5f;
         public float RndDensity = 1;
-        public List<MapItemWeight> ItemWeights;
+        public float CropWeight;
+        public List<MapItemWeight> ItemWeightsCrops;
+        public float BuildingWeight;
+        public List<MapItemWeight> ItemWeightsBuildings;
         private Dictionary<int, float> _weights;
 
         private void Awake()
@@ -38,12 +41,17 @@ namespace Raccoon.Core
         {
             // 归一化
             _weights.Clear();
-            foreach (var mapItemWeight in ItemWeights)
+            foreach (var mapItemWeight in ItemWeightsCrops)
             {
-                _weights.Add(mapItemWeight.ItemID, mapItemWeight.Weight);
+                _weights.Add(mapItemWeight.ItemID, mapItemWeight.Weight * CropWeight);
             }
 
-            float total = _weights.Values.Sum() / GrassWeight;
+            foreach (var mapItemWeight in ItemWeightsBuildings)
+            {
+                _weights.Add(mapItemWeight.ItemID, mapItemWeight.Weight * BuildingWeight);
+            }
+
+            float total = _weights.Values.Sum();
             foreach (var itemID in _weights.Keys.ToList())
             {
                 _weights[itemID] = _weights[itemID] / total;
@@ -102,7 +110,7 @@ namespace Raccoon.Core
                 cell.CellHold.CurrentPlaceable.KillSelf();
             }
 
-            var val = Random.value * GrassWeight;
+            var val = Random.value;
             float wei = 0;
             foreach (var itemID in _weights.Keys)
             {
