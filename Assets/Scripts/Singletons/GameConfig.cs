@@ -27,6 +27,7 @@ namespace Raccoon.Singletons
         public float CameraMinScale = 3;
         public float CameraMoveSpeed = 10;
         public float CameraRestriction = 5;
+        public Vector2 CameraRestrictionGlobal;
         public float PointerOffsetScale;
 
         [Header("初始化参数")] // 游戏初始参数
@@ -66,6 +67,8 @@ namespace Raccoon.Singletons
         public CardPoolData CardPoolDataCommon;
         public int LandID = 200000;
         public int MaxStaminaCount { get; private set; }
+
+
         public MapSpriteData MapSpriteData;
 
         public string CropImagePath;

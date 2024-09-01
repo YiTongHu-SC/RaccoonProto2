@@ -26,6 +26,8 @@ namespace Raccoon.Core
         private Vector2 _gameViewMaxPosSoft;
         public Vector2 GameViewMinPosHard;
         public Vector2 GameViewMaxPosHard;
+        public Vector2 GameViewMinPosHardGlobal;
+        public Vector2 GameViewMaxPosHardGlobal;
         public Volume GamePostProcessingVolume;
         private VolumeProfile _volumeProfile;
 
@@ -132,6 +134,11 @@ namespace Raccoon.Core
             currentPos.y = Mathf.Max(currentPos.y, GameViewMinPosHard.y);
             currentPos.x = Mathf.Min(currentPos.x, GameViewMaxPosHard.x);
             currentPos.y = Mathf.Min(currentPos.y, GameViewMaxPosHard.y);
+            // hard restriction Global
+            currentPos.x = Mathf.Max(currentPos.x, GameViewMinPosHardGlobal.x);
+            currentPos.y = Mathf.Max(currentPos.y, GameViewMinPosHardGlobal.y);
+            currentPos.x = Mathf.Min(currentPos.x, GameViewMaxPosHardGlobal.x);
+            currentPos.y = Mathf.Min(currentPos.y, GameViewMaxPosHardGlobal.y);
 
             transform.position = new Vector3(currentPos.x, currentPos.y, transform.position.z);
         }
@@ -170,10 +177,32 @@ namespace Raccoon.Core
                         _gameViewMaxPosSoft.y = cell.Coord.Position.y;
                     }
                 }
+
+                if (GameViewMinPosHardGlobal.x > cell.Coord.Position.x)
+                {
+                    GameViewMinPosHardGlobal.x = cell.Coord.Position.x;
+                }
+
+                if (GameViewMinPosHardGlobal.y > cell.Coord.Position.y)
+                {
+                    GameViewMinPosHardGlobal.y = cell.Coord.Position.y;
+                }
+
+                if (GameViewMaxPosHardGlobal.x < cell.Coord.Position.x)
+                {
+                    GameViewMaxPosHardGlobal.x = cell.Coord.Position.x;
+                }
+
+                if (GameViewMaxPosHardGlobal.y < cell.Coord.Position.y)
+                {
+                    GameViewMaxPosHardGlobal.y = cell.Coord.Position.y;
+                }
             }
 
             GameViewMinPosHard = _gameViewMinPosSoft - GameConfig.Instance.CameraRestriction * Vector2.one;
             GameViewMaxPosHard = _gameViewMaxPosSoft + GameConfig.Instance.CameraRestriction * Vector2.one;
+            GameViewMinPosHardGlobal += GameConfig.Instance.CameraRestrictionGlobal * Vector2.one;
+            GameViewMaxPosHardGlobal -= GameConfig.Instance.CameraRestrictionGlobal * Vector2.one;
         }
     }
 }
