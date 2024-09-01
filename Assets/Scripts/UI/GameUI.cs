@@ -50,6 +50,7 @@ namespace UI
     {
         [SerializeField] public GameCursor GameCursor;
         [SerializeField] public Transform DetailSocket;
+        [SerializeField] private List<GameObject> MainUIs;
         public GameUIPlaceState CurrentState { get; private set; }
         private List<HexCell> _activeCells;
         private List<ItemControllerUI> _itemControllerUis;
@@ -62,6 +63,7 @@ namespace UI
         private bool IsOnTouchCell { get; set; }
         private bool IsEnterNewCell { get; set; }
         private Animator ItemSlotAnimator { get; set; }
+        public bool IsUIOn { get; set; }
 
         private void Awake()
         {
@@ -90,6 +92,16 @@ namespace UI
         private void Init()
         {
             CurrentState = GameUIPlaceState.Idle;
+            SetUIOn(true);
+        }
+
+        public void SetUIOn(bool enable)
+        {
+            IsUIOn = enable;
+            foreach (var mainUI in MainUIs)
+            {
+                mainUI.SetActive(IsUIOn);
+            }
         }
 
         private void SetState(GameUIPlaceState state)

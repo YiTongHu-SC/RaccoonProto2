@@ -68,16 +68,6 @@ namespace Raccoon.Core
             }
         }
 
-        private void Update()
-        {
-#if UNITY_EDITOR
-            if (Input.GetKeyDown(KeyCode.M))
-            {
-                InitMap();
-            }
-#endif
-        }
-
         private void InitMap()
         {
             _onInitMap = true;

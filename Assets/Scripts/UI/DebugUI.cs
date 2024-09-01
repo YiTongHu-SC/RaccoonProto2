@@ -31,13 +31,31 @@ namespace UI
 #if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.G))
             {
+                // GM工具
                 OpenGm();
             }
 
             if (Input.GetKeyDown(KeyCode.H))
             {
+                // 打开测试工具栏
                 IsOpenDebugItem = !IsOpenDebugItem;
-                DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
+                if (DebugBuildingUIAnimator)
+                {
+                    DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.M))
+            {
+                // 自动刷新全局地图
+                GameEvent.Instance.GameStartEnterEvent.RaiseEvent();
+            }
+
+            if (Input.GetKeyDown(KeyCode.U))
+            {
+                // 隐藏所有UI
+                var open = !GameData.Instance.GameUI.IsUIOn;
+                GameData.Instance.GameUI.SetUIOn(open);
             }
 #endif
         }
