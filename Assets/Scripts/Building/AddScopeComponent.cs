@@ -8,6 +8,7 @@ namespace Raccoon.Core
     {
         public int Addon = 1;
         private List<HexCell> Neighbours { get; set; }
+        private bool IsDead { get; set; }
 
         public override void OnPlace()
         {
@@ -29,12 +30,11 @@ namespace Raccoon.Core
         public override void OnDespawn()
         {
             base.OnDespawn();
+            RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope);
             foreach (var cell in Neighbours)
             {
                 cell.PlaceableData.RemoveScopeAddon(Owner);
             }
-
-            RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope);
         }
     }
 }

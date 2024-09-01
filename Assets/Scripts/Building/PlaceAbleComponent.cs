@@ -25,11 +25,12 @@ namespace Raccoon.Core
         {
         }
 
-        protected void RefreshNeighbourBuildings(int range)
+        protected void RefreshNeighbourBuildings(int range, bool ignoreSelf = true)
         {
             var neighbours = PlaceOwner.CurrentCell.GetNeighbours(range);
             foreach (var cell in neighbours)
             {
+                if (ignoreSelf && cell == PlaceOwner.CurrentCell) continue;
                 if (cell.CellHold.IsHolding && (cell.CellHold.CurrentPlaceable.ItemType == ItemType.Building))
                 {
                     cell.CellHold.CurrentPlaceable.RefreshComponent();

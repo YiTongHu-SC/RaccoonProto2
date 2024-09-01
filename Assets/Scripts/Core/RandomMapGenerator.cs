@@ -25,11 +25,14 @@ namespace Raccoon.Core
         public List<MapItemWeight> ItemWeightsCrops;
         public float BuildingWeight;
         public List<MapItemWeight> ItemWeightsBuildings;
-        private Dictionary<int, float> _weights;
+        private Dictionary<int, float> _cropWeights;
+        private Dictionary<int, float> _buildingWeights;
+        private bool _onInitMap;
 
         private void Awake()
         {
-            _weights = new Dictionary<int, float>();
+            _cropWeights = new Dictionary<int, float>();
+            _buildingWeights = new Dictionary<int, float>();
         }
 
         private void Start()
@@ -40,21 +43,28 @@ namespace Raccoon.Core
         private void InitWeights()
         {
             // 归一化
-            _weights.Clear();
+            _cropWeights.Clear();
             foreach (var mapItemWeight in ItemWeightsCrops)
             {
-                _weights.Add(mapItemWeight.ItemID, mapItemWeight.Weight * CropWeight);
+                _cropWeights.Add(mapItemWeight.ItemID, mapItemWeight.Weight);
             }
 
+            _buildingWeights.Clear();
             foreach (var mapItemWeight in ItemWeightsBuildings)
             {
-                _weights.Add(mapItemWeight.ItemID, mapItemWeight.Weight * BuildingWeight);
+                _buildingWeights.Add(mapItemWeight.ItemID, mapItemWeight.Weight);
             }
 
-            float total = _weights.Values.Sum();
-            foreach (var itemID in _weights.Keys.ToList())
+            float total = _cropWeights.Values.Sum();
+            foreach (var itemID in _cropWeights.Keys.ToList())
             {
-                _weights[itemID] = _weights[itemID] / total;
+                _cropWeights[itemID] = _cropWeights[itemID] / total;
+            }
+
+            total = _buildingWeights.Values.Sum();
+            foreach (var itemID in _buildingWeights.Keys.ToList())
+            {
+                _buildingWeights[itemID] = _buildingWeights[itemID] / total;
             }
         }
 
@@ -70,6 +80,7 @@ namespace Raccoon.Core
 
         private void InitMap()
         {
+            _onInitMap = true;
             foreach (var cell in GameData.Instance.Cells)
             {
                 var x = cell.Coord.InverseX * RndDensity + InitOffset.x;
@@ -101,53 +112,97 @@ namespace Raccoon.Core
             }
 
             GameEvent.Instance.CellUpdateEvent.RaiseEvent();
+            _onInitMap = false;
         }
 
-        private void PutItem(HexCell cell)
+        private void PutItem(HexCell cell, bool isCrop)
         {
             if (cell.CellHold.IsHolding)
             {
                 cell.CellHold.CurrentPlaceable.KillSelf();
             }
 
-            var val = Random.value;
-            float wei = 0;
-            foreach (var itemID in _weights.Keys)
+            if (isCrop)
             {
-                wei += _weights[itemID];
-                if (!(val < wei)) continue;
-                var cardData = GameData.Instance.ItemDataManager.GetCardData(itemID);
-                switch (cardData.ItemType)
-                {
-                    case ItemType.Crop:
-                        var crop = GameData.Instance.SpawnCrop(itemID);
-                        cell.CellHold.SetPlaceable(crop);
-                        break;
-                    case ItemType.Building:
-                        // var cardData = GameData.Instance.ItemDataManager.GetCardData(itemID);
-                        var building = GameData.Instance.SpawnBuilding(cardData.PlaceablePrefab, cardData.ItemID);
-                        cell.CellHold.SetPlaceable(building);
-                        break;
-                }
-
+                PutRandomCrop(cell);
                 return;
             }
+
+            var rnd = Random.value * (CropWeight + BuildingWeight);
+            if (rnd < CropWeight)
+            {
+                PutRandomCrop(cell);
+            }
+            else
+            {
+                PutRandomBuilding(cell);
+            }
+        }
+
+        private void PutRandomCrop(HexCell cell)
+        {
+            int target = 100000;
+            var val = Random.value;
+            float wei = 0;
+            foreach (var itemID in _cropWeights.Keys)
+            {
+                wei += _cropWeights[itemID];
+                if (val < wei)
+                {
+                    target = itemID;
+                    break;
+                }
+            }
+
+            var crop = GameData.Instance.SpawnCrop(target);
+            cell.CellHold.SetPlaceable(crop);
+        }
+
+        private void PutRandomBuilding(HexCell cell)
+        {
+            int target = 200001;
+            var val = Random.value;
+            float wei = 0;
+            foreach (var itemID in _buildingWeights.Keys)
+            {
+                wei += _buildingWeights[itemID];
+                if (val < wei)
+                {
+                    target = itemID;
+                    break;
+                }
+            }
+
+            var cardData = GameData.Instance.ItemDataManager.GetCardData(target);
+            var building = GameData.Instance.SpawnBuilding(cardData.PlaceablePrefab, cardData.ItemID);
+            cell.CellHold.SetPlaceable(building);
         }
 
         private void OnEnable()
         {
             GameEvent.Instance.GameStartEnterEvent.EventRaised += InitMap;
+            GameEvent.Instance.OnPawnDespawn.EventRaised += OnPlaceDespawn;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.GameStartEnterEvent.EventRaised -= InitMap;
+            GameEvent.Instance.OnPawnDespawn.EventRaised -= OnPlaceDespawn;
         }
 
-        IEnumerator PutItemDelay(HexCell cell, float delay)
+        IEnumerator PutItemDelay(HexCell cell, float delay, bool isCrop = false)
         {
             yield return new WaitForSeconds(delay);
-            PutItem(cell);
+            PutItem(cell, isCrop);
+        }
+
+        private void OnPlaceDespawn(CellHold cellHold)
+        {
+            if (_onInitMap) return;
+            if (cellHold.CurrentPlaceable.ItemType == ItemType.Crop)
+            {
+                StartCoroutine(PutItemDelay(cellHold.Cell, Random.value, true));
+            }
         }
     }
 }

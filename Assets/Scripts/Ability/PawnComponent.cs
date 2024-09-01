@@ -59,7 +59,6 @@ namespace Raccoon.Ability
 
         public virtual void OnRefresh()
         {
-            
         }
     }
 }

@@ -200,12 +200,14 @@ namespace Raccoon.Core
 
         public void KillSelfDelay(float delay)
         {
+            if (IsDead) return;
             IsDead = true;
             StartCoroutine(DelayKillSelfCoro(delay));
         }
 
         public void KillSelf()
         {
+            if (IsDead) return;
             IsDead = true;
             DespawnSelf();
         }
@@ -239,6 +241,7 @@ namespace Raccoon.Core
 
         public virtual void RefreshComponent()
         {
+            if (IsDead) return;
             foreach (var component in PawnComponents)
             {
                 component.OnRefresh();

@@ -108,6 +108,7 @@ namespace Raccoon.Core
 
         protected override void DespawnSelf()
         {
+            GameEvent.Instance.OnPawnDespawn.RaiseEvent(this.CellHold);
             CellHold.DetachBuilding();
             base.DespawnSelf();
         }
