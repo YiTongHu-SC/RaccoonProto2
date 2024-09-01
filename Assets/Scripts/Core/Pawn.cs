@@ -206,6 +206,12 @@ namespace Raccoon.Core
             StartCoroutine(DelayKillSelfCoro(delay));
         }
 
+        public void KillSelf()
+        {
+            IsDead = true;
+            DespawnSelf();
+        }
+
         IEnumerator DelayKillSelfCoro(float delay)
         {
             yield return new WaitForSeconds(delay);

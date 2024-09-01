@@ -1,14 +1,54 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
+    [Serializable]
+    public struct MapItemWeight
+    {
+        public int ItemID;
+        public float Weight;
+    }
+
     public class RandomMapGenerator : MonoBehaviour
     {
+        public Vector2 InitOffset;
         public float GrassWeight = 0.5f;
         public float RndDensity = 1;
+        public List<MapItemWeight> ItemWeights;
+        private Dictionary<int, float> _weights;
+
+        private void Awake()
+        {
+            _weights = new Dictionary<int, float>();
+        }
+
+        private void Start()
+        {
+            InitWeights();
+        }
+
+        private void InitWeights()
+        {
+            // 归一化
+            _weights.Clear();
+            foreach (var mapItemWeight in ItemWeights)
+            {
+                _weights.Add(mapItemWeight.ItemID, mapItemWeight.Weight);
+            }
+
+            float total = _weights.Values.Sum() / GrassWeight;
+            foreach (var itemID in _weights.Keys.ToList())
+            {
+                _weights[itemID] = _weights[itemID] / total;
+            }
+        }
 
         private void Update()
         {
@@ -24,12 +64,13 @@ namespace Raccoon.Core
         {
             foreach (var cell in GameData.Instance.Cells)
             {
-                var x = cell.Coord.InverseX * RndDensity;
-                var y = cell.Coord.InverseY * RndDensity;
+                var x = cell.Coord.InverseX * RndDensity + InitOffset.x;
+                var y = cell.Coord.InverseY * RndDensity + InitOffset.y;
                 var rnd = Mathf.PerlinNoise(x, y);
                 if (rnd < GrassWeight)
                 {
                     cell.HexCellArea.SetHexState(HexCellState.UnLocked);
+                    StartCoroutine(PutItemDelay(cell, Random.value));
                 }
                 else
                 {
@@ -54,6 +95,37 @@ namespace Raccoon.Core
             GameEvent.Instance.CellUpdateEvent.RaiseEvent();
         }
 
+        private void PutItem(HexCell cell)
+        {
+            if (cell.CellHold.IsHolding)
+            {
+                cell.CellHold.CurrentPlaceable.KillSelf();
+            }
+
+            var val = Random.value * GrassWeight;
+            float wei = 0;
+            foreach (var itemID in _weights.Keys)
+            {
+                wei += _weights[itemID];
+                if (!(val < wei)) continue;
+                var cardData = GameData.Instance.ItemDataManager.GetCardData(itemID);
+                switch (cardData.ItemType)
+                {
+                    case ItemType.Crop:
+                        var crop = GameData.Instance.SpawnCrop(itemID);
+                        cell.CellHold.SetPlaceable(crop);
+                        break;
+                    case ItemType.Building:
+                        // var cardData = GameData.Instance.ItemDataManager.GetCardData(itemID);
+                        var building = GameData.Instance.SpawnBuilding(cardData.PlaceablePrefab, cardData.ItemID);
+                        cell.CellHold.SetPlaceable(building);
+                        break;
+                }
+
+                return;
+            }
+        }
+
         private void OnEnable()
         {
             GameEvent.Instance.GameStartEnterEvent.EventRaised += InitMap;
@@ -62,6 +134,12 @@ namespace Raccoon.Core
         private void OnDisable()
         {
             GameEvent.Instance.GameStartEnterEvent.EventRaised -= InitMap;
+        }
+
+        IEnumerator PutItemDelay(HexCell cell, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            PutItem(cell);
         }
     }
 }
