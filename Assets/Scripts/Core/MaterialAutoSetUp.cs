@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Raccoon.Core
 {
     [ExecuteAlways]
-    public class UV_AtlasAutoSetUp : MonoBehaviour
+    public class MaterialAutoSetUp : MonoBehaviour
     {
         [SerializeField] private bool IsUpdate;
         private SpriteRenderer _spriteRenderer;
@@ -17,17 +17,18 @@ namespace Raccoon.Core
         private static readonly int RectMax = Shader.PropertyToID("_RectMax");
         private static readonly int TexSize = Shader.PropertyToID("_TexSize");
         private static readonly int TexScale = Shader.PropertyToID("_TexScale");
+        private static readonly int Alpha = Shader.PropertyToID("_Alpha");
+        private static readonly int OutlineThickness = Shader.PropertyToID("_OutlineThickness");
 
-        private void OnEnable()
+        private void Start()
         {
-            Init();
             SetUpUVScale();
         }
 
         private void Init()
         {
             _spriteRenderer = GetComponent<SpriteRenderer>();
-            if (Application.isEditor)
+            if (Application.isEditor && !Application.isPlaying)
             {
                 _material = _spriteRenderer.sharedMaterial;
             }
@@ -39,19 +40,19 @@ namespace Raccoon.Core
 
         private void Update()
         {
-            if ((IsUpdate && Application.isPlaying) || (IsUpdate && Application.isEditor))
+            if ((IsUpdate && Application.isPlaying) || (IsUpdate && Application.isEditor && !Application.isPlaying))
             {
-                if (!_spriteRenderer || !_material)
-                {
-                    Init();
-                }
-
                 SetUpUVScale();
             }
         }
 
         private void SetUpUVScale()
         {
+            if (!_spriteRenderer || !_material)
+            {
+                Init();
+            }
+
             _rectMin = _spriteRenderer.sprite.rect.min;
             _rectMax = _spriteRenderer.sprite.rect.max;
             _texSize.x = _spriteRenderer.sprite.texture.width;
@@ -60,18 +61,24 @@ namespace Raccoon.Core
             _material.SetVector(RectMax, _rectMax);
             _material.SetVector(TexSize, _texSize);
             _material.SetVector(TexScale, (_rectMax - _rectMin) / _texSize);
-            var pawn = GetComponentInParent<Pawn>();
-            if (pawn)
-            {
-                Debug.Log($"{pawn.gameObject.name} Scale:{(_rectMax.x - _rectMin.x) / _texSize.x}");
-            }
         }
 
         private void Reset()
         {
             IsUpdate = false;
-            Init();
             SetUpUVScale();
+        }
+
+        public void SetVisible(bool enable)
+        {
+            SetUpUVScale();
+            _material.SetFloat(Alpha, enable ? 1 : 0);
+        }
+
+        public void SetOutline(bool enable)
+        {
+            SetUpUVScale();
+            _material.SetFloat(OutlineThickness, enable ? 1 : 0);
         }
     }
 }

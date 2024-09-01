@@ -22,7 +22,7 @@ namespace Raccoon.Core
         public bool CanTriggerClick = false;
         public bool ClickCostStamina = true;
         private Transform _model;
-        private List<Material> ModelMaterials { get; set; }
+        private List<MaterialAutoSetUp> ModelSetUps { get; set; }
         private Vector3 _modelScale;
         private bool _faceRight;
         public PawnController Controller { get; private set; }
@@ -35,8 +35,6 @@ namespace Raccoon.Core
 
         private static readonly Vector3 Left = new(-1, 1, 1);
         private static readonly Vector3 Right = new(1, 1, 1);
-        private static readonly int Alpha = Shader.PropertyToID("_Alpha");
-        private static readonly int OutlineThickness = Shader.PropertyToID("_OutlineThickness");
         public bool IsDead { get; private set; }
 
         protected virtual void Awake()
@@ -45,10 +43,10 @@ namespace Raccoon.Core
             _modelScale = _model.localScale;
             Controller = GetComponent<PawnController>();
             TryGetComponent(out _behaviourTreeOwner);
-            ModelMaterials = new List<Material>();
-            foreach (var sprite in _model.GetComponentsInChildren<SpriteRenderer>())
+            ModelSetUps = new List<MaterialAutoSetUp>();
+            foreach (var materialAutoSetUp in _model.GetComponentsInChildren<MaterialAutoSetUp>())
             {
-                ModelMaterials.Add(sprite.material);
+                ModelSetUps.Add(materialAutoSetUp);
             }
         }
 
@@ -186,17 +184,17 @@ namespace Raccoon.Core
         public void SetVisibility(bool visible)
         {
             IsVisible = visible;
-            foreach (var material in ModelMaterials)
+            foreach (var setUp in ModelSetUps)
             {
-                material.SetFloat(Alpha, IsVisible ? 1 : 0);
+                setUp.SetVisible(visible);
             }
         }
 
         public virtual void SetOutline(bool enable)
         {
-            foreach (var material in ModelMaterials)
+            foreach (var setUp in ModelSetUps)
             {
-                material.SetFloat(OutlineThickness, enable ? 1 : 0);
+                setUp.SetOutline(enable);
             }
         }
 
