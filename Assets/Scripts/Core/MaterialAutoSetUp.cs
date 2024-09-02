@@ -28,13 +28,14 @@ namespace Raccoon.Core
         private void Init()
         {
             _spriteRenderer = GetComponent<SpriteRenderer>();
-            if (Application.isEditor && !Application.isPlaying)
+            if (Application.isPlaying)
+            {
+                // _spriteRenderer.material = Instantiate(_spriteRenderer.sharedMaterial);
+                _material = _spriteRenderer.material;
+            }
+            else if (Application.isEditor && !Application.isPlaying)
             {
                 _material = _spriteRenderer.sharedMaterial;
-            }
-            else if (Application.isPlaying)
-            {
-                _material = _spriteRenderer.material;
             }
         }
 
@@ -73,6 +74,12 @@ namespace Raccoon.Core
         {
             SetUpUVScale();
             _material.SetFloat(Alpha, enable ? 1 : 0);
+        }
+
+        public void SetAlpha(float alpha)
+        {
+            SetUpUVScale();
+            _material.SetFloat(Alpha, alpha);
         }
 
         public void SetOutline(bool enable)
