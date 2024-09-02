@@ -4,36 +4,38 @@ using Raccoon.Grid;
 using Raccoon.Singletons;
 using UI;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Raccoon.Core
 {
     public enum GameState
     {
         Init,
-        Start,
-        Settle,
-        Idle
+        Main,
+        Loading,
+        Play,
     }
 
     public enum GameTransition
     {
+        Init,
         Start,
-        Settle,
-        Next
+        ReturnMain,
+        Complete
     }
 
     public class GameManager : MonoBehaviour
     {
-        [SerializeField] private Transform WorldSocket;
-        private SpawnSocket HeroSocket { get; set; }
+        [SerializeField] private SoundManager SoundManager;
         private InputManager InputManager { get; set; }
         public GameState CurrentState => StateMachine.CurrentStateID;
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
         public bool WorkPermitted { get; set; }
         private float ClickTimer { get; set; }
         private bool GamePaused { get; set; }
+        public float LoadPlayProgress { get; private set; }
 
-        public delegate void DoDelay();
+        private delegate void DoDelay();
 
         private void Awake()
         {
@@ -42,27 +44,25 @@ namespace Raccoon.Core
             GameData.Instance.Init();
 
             InputManager = GetComponent<InputManager>();
-            HeroSocket = FindFirstObjectByType<SpawnSocket>();
             StateMachine = new StateMachine<GameManager, GameState, GameTransition>(this);
             GameData.Instance.GameManager = this;
         }
 
         private void Start()
         {
-            // StateMachine
-            var idle = new IdleState(GameState.Idle);
-            var init = new InitState(GameState.Init);
-            var start = new StartState(GameState.Start);
-            var settle = new SettleState(GameState.Settle);
-            idle.AddTransition(GameTransition.Start, GameState.Init);
-            init.AddTransition(GameTransition.Start, GameState.Start);
-            start.AddTransition(GameTransition.Settle, GameState.Settle);
-            settle.AddTransition(GameTransition.Next, GameState.Start);
-            StateMachine.AddState(idle);
-            StateMachine.AddState(init);
-            StateMachine.AddState(start);
-            StateMachine.AddState(settle);
-            StateMachine.SetCurrent(GameState.Idle);
+            var initState = new InitState(GameState.Init);
+            var mainState = new MainState(GameState.Main);
+            var playState = new PlayState(GameState.Play);
+            var loadingState = new LoadingState(GameState.Loading);
+            initState.AddTransition(GameTransition.Init, GameState.Main);
+            mainState.AddTransition(GameTransition.Start, GameState.Loading);
+            loadingState.AddTransition(GameTransition.Complete, GameState.Play);
+            playState.AddTransition(GameTransition.ReturnMain, GameState.Main);
+            StateMachine.AddState(initState);
+            StateMachine.AddState(mainState);
+            StateMachine.AddState(loadingState);
+            StateMachine.AddState(playState);
+            StateMachine.SetCurrent(GameState.Init);
             ClickTimer = 0;
             WorkPermitted = true;
         }
@@ -77,7 +77,7 @@ namespace Raccoon.Core
             if (GamePaused) return;
             switch (CurrentState)
             {
-                case GameState.Start:
+                case GameState.Play:
                     GameData.Instance.FixedTick(Time.fixedDeltaTime);
 
                     ClickTimer += Time.fixedDeltaTime;
@@ -106,77 +106,18 @@ namespace Raccoon.Core
 
         private void OnEnable()
         {
-            // GameEvent.Instance.GameContinueEvent.EventRaised += Continue;
             GameEvent.Instance.GameStartEvent.EventRaised += StartGame;
         }
 
         private void OnDisable()
         {
-            // GameEvent.Instance.GameContinueEvent.EventRaised -= Continue;
             GameEvent.Instance.GameStartEvent.EventRaised -= StartGame;
         }
 
         private void Continue()
         {
-            // GameEvent.Instance.DayEndEvent.RaiseEvent();
-            // StartCoroutine(DoDelayCoroutine(
-            //     () => StateMachine.PerformTransition(GameTransition.Next), GameConfig.Instance.StartDayDelay));
             StartCoroutine(DoDelayCoroutine(
                 () => GameData.Instance.CameraController.SetVignette(0), 0.5f * GameConfig.Instance.StartDayDelay));
-        }
-
-        private class IdleState : FsmState<GameManager, GameState, GameTransition>
-        {
-            public IdleState(GameState stateId) : base(stateId)
-            {
-            }
-
-            public override void Enter()
-            {
-                GameData.Instance.InputManager = Context.InputManager;
-                GameData.Instance.WorldSocket = Context.WorldSocket;
-            }
-
-            public override void Exit()
-            {
-            }
-
-            public override void Reason(float deltaTime = 0)
-            {
-                if (GameData.Instance.InitHexMapSuccess)
-                {
-                    Context.StateMachine.PerformTransition(GameTransition.Start);
-                }
-            }
-
-            public override void Act(float deltaTime = 0)
-            {
-            }
-        }
-
-        private class InitState : FsmState<GameManager, GameState, GameTransition>
-        {
-            public InitState(GameState stateId) : base(stateId)
-            {
-            }
-
-            public override void Enter()
-            {
-                // 初始化游戏
-                Context.InitGrid();
-            }
-
-            public override void Exit()
-            {
-            }
-
-            public override void Reason(float deltaTime = 0)
-            {
-            }
-
-            public override void Act(float deltaTime = 0)
-            {
-            }
         }
 
         private void InitGrid()
@@ -191,15 +132,71 @@ namespace Raccoon.Core
             GameEvent.Instance.CellUpdateEvent.RaiseEvent();
         }
 
-        private class StartState : FsmState<GameManager, GameState, GameTransition>
+        private class InitState : FsmState<GameManager, GameState, GameTransition>
         {
-            public StartState(GameState stateId) : base(stateId)
+            public InitState(GameState stateId) : base(stateId)
             {
             }
 
             public override void Enter()
             {
-                GameData.Instance.LevelDirector.InitStart();
+                // TODO: 初始化
+                Context.SoundManager.gameObject.SetActive(true);
+                GameData.Instance.InputManager = Context.InputManager;
+                Debug.Log("Enter Init");
+            }
+
+            public override void Exit()
+            {
+            }
+
+            public override void Reason(float deltaTime = 0)
+            {
+                Context.StateMachine.PerformTransition(GameTransition.Init);
+            }
+
+            public override void Act(float deltaTime = 0)
+            {
+            }
+        }
+
+        private class MainState : FsmState<GameManager, GameState, GameTransition>
+        {
+            public MainState(GameState stateId) : base(stateId)
+            {
+            }
+
+            public override void Enter()
+            {
+                // 主界面
+                // Context.InitGrid();
+                Debug.Log("Enter Main");
+            }
+
+            public override void Exit()
+            {
+            }
+
+            public override void Reason(float deltaTime = 0)
+            {
+            }
+
+            public override void Act(float deltaTime = 0)
+            {
+            }
+        }
+
+        private class PlayState : FsmState<GameManager, GameState, GameTransition>
+        {
+            public PlayState(GameState stateId) : base(stateId)
+            {
+            }
+
+            public override void Enter()
+            {
+                // TODO: Play场景初始化
+                // GameData.Instance.LevelDirector.InitStart();
+                Debug.Log("Enter Play");
             }
 
             public override void Exit()
@@ -217,18 +214,49 @@ namespace Raccoon.Core
             }
         }
 
-        private class SettleState : FsmState<GameManager, GameState, GameTransition>
+        private void LoadPlayLevel()
         {
-            private bool IsTriggered { get; set; }
+            SceneManager.LoadScene("Scenes/Loading");
+            GameEvent.Instance.StartLoadingEvent.RaiseEvent();
+            LoadPlayProgress = 0;
+            // StartCoroutine(LoadPlayCoroutine());
+        }
 
-            public SettleState(GameState stateId) : base(stateId)
+        IEnumerator LoadPlayCoroutine()
+        {
+            var operation = SceneManager.LoadSceneAsync("Scenes/Play");
+            if (operation != null)
+            {
+                operation.allowSceneActivation = false;
+                while (!operation.isDone)
+                {
+                    // TODO: 显示加载进度
+                    if (operation.progress >= 0.9f)
+                    {
+                        // 加载完毕
+                        operation.allowSceneActivation = true;
+                    }
+                }
+            }
+
+            StateMachine.PerformTransition(GameTransition.Complete);
+            yield return null;
+        }
+
+        /// <summary>
+        /// 切换场景
+        /// 加载
+        /// 游戏资源、地图、存档等
+        /// </summary>
+        private class LoadingState : FsmState<GameManager, GameState, GameTransition>
+        {
+            public LoadingState(GameState stateId) : base(stateId)
             {
             }
 
             public override void Enter()
             {
-                IsTriggered = false;
-                GameEvent.Instance.GameSettleEvent.RaiseEvent();
+                Context.LoadPlayLevel();
             }
 
             public override void Exit()
@@ -237,11 +265,6 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
-                if (!IsTriggered)
-                {
-                    IsTriggered = true;
-                    Context.Continue();
-                }
             }
 
             public override void Act(float deltaTime = 0)
@@ -257,8 +280,8 @@ namespace Raccoon.Core
 
         public void StartGame()
         {
-            StateMachine.PerformTransition(GameTransition.Start);
             SetPauseGame(false);
+            StateMachine.PerformTransition(GameTransition.Start);
         }
     }
 }

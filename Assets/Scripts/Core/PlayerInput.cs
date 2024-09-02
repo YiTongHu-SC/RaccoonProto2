@@ -31,21 +31,12 @@ namespace Raccoon.Core
             PointerOffset = GameConfig.Instance.PointerOffsetScale
                             * (Screen.width * Screen.height) * 1e-6f
                             * offsetUnit;
-            Cursor.visible = false;
-        }
-
-        private void OnEnable()
-        {
-        }
-
-
-        private void OnDisable()
-        {
+            // Cursor.visible = false;
         }
 
         public void Update()
         {
-            Cursor.visible = false;
+            // Cursor.visible = false;
 #if UNITY_EDITOR
             Move = Vector2.zero;
             if (Input.GetKey(KeyCode.U))
@@ -107,11 +98,16 @@ namespace Raccoon.Core
                 InputPos = Input.mousePosition;
             }
 
-            // 检测玩家鼠标交互
-            if (GameData.Instance.UICamera != null)
+            // 主界面交互
+            if (GameData.Instance.GameManager.CurrentState == GameState.Main)
             {
                 // 更新鼠标状态
+            }
 
+            // Play交互
+            if (GameData.Instance.GameManager.CurrentState == GameState.Play)
+            {
+                // 更新鼠标状态
                 var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(InputPos + PointerOffset);
                 GameData.Instance.GameUI.GameCursor.UpdatePosition(mousePos);
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))

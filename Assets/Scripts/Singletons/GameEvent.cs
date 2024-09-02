@@ -9,9 +9,8 @@ namespace Raccoon.Singletons
     public class GameEvent : SingletonScriptableObject<GameEvent>
     {
         public VoidEventChannelSo CellUpdateEvent;
-        public VoidEventChannelSo GameSettleEvent;
-        public VoidEventChannelSo GameContinueEvent;
         public VoidEventChannelSo GameStartEvent;
+        public VoidEventChannelSo StartLoadingEvent;
         public VoidEventChannelSo GameStartEnterEvent;
         public CellHoldEventChannelSo TouchCellEvent;
         public CellHoldEventChannelSo ClickCellEvent0;
@@ -34,9 +33,8 @@ namespace Raccoon.Singletons
         {
             // Load In Assets
             CellUpdateEvent = Resources.Load<VoidEventChannelSo>("EventChannels/CellUpdateEvent");
-            GameSettleEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameSettleEvent");
-            GameContinueEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameContinueEvent");
             GameStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameStartEvent");
+            StartLoadingEvent = Resources.Load<VoidEventChannelSo>("EventChannels/StartLoadingEvent");
             GameStartEnterEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameStartEnterEvent");
             TouchCellEvent = Resources.Load<CellHoldEventChannelSo>("EventChannels/TouchCellEvent");
             ClickCellEvent0 = Resources.Load<CellHoldEventChannelSo>("EventChannels/ClickCellEvent0");
