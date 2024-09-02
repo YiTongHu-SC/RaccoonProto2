@@ -11,8 +11,9 @@ namespace Raccoon.Core
         public float Multiplier = 0.5f;
         private List<HexCell> Neighbours { get; set; }
 
-        private void AddMultipliers()
+        protected override void OnAddBuff()
         {
+            base.OnAddBuff();
             int addScope = PlaceOwner.ItemData.CanAddScope ? PlaceOwner.CurrentCell.PlaceableData.TotalScope : 0;
             Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope + addScope);
             foreach (var cell in Neighbours)
@@ -24,16 +25,22 @@ namespace Raccoon.Core
         public override void OnPlace()
         {
             base.OnPlace();
-            AddMultipliers();
+            OnAddBuff();
+        }
+
+        protected override void OnRemoveBuff()
+        {
+            base.OnRemoveBuff();
+            foreach (var cell in Neighbours)
+            {
+                cell.PlaceableData.RemovePriceMultiplier(Owner);
+            }
         }
 
         public override void OnDespawn()
         {
             base.OnDespawn();
-            foreach (var cell in Neighbours)
-            {
-                cell.PlaceableData.RemovePriceMultiplier(Owner);
-            }
+            OnRemoveBuff();
         }
     }
 }

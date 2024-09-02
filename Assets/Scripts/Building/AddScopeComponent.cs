@@ -13,28 +13,36 @@ namespace Raccoon.Core
         public override void OnPlace()
         {
             base.OnPlace();
-            AddAddons();
+            OnAddBuff();
+            RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope);
         }
 
-        private void AddAddons()
+        protected override void OnAddBuff()
         {
+            base.OnAddBuff();
             Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope);
             foreach (var cell in Neighbours)
             {
                 cell.PlaceableData.AddScope(Owner, Addon);
             }
 
-            RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope);
+            Debug.Log("OnAddBuff");
+        }
+
+        protected override void OnRemoveBuff()
+        {
+            base.OnRemoveBuff();
+            foreach (var cell in Neighbours)
+            {
+                cell.PlaceableData.RemoveScopeAddon(Owner);
+            }
         }
 
         public override void OnDespawn()
         {
             base.OnDespawn();
+            OnRemoveBuff();
             RefreshNeighbourBuildings(PlaceOwner.ItemData.Scope);
-            foreach (var cell in Neighbours)
-            {
-                cell.PlaceableData.RemoveScopeAddon(Owner);
-            }
         }
     }
 }

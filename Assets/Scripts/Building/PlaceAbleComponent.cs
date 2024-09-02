@@ -38,11 +38,20 @@ namespace Raccoon.Core
             }
         }
 
+        protected virtual void OnAddBuff()
+        {
+        }
+
+        protected virtual void OnRemoveBuff()
+        {
+        }
+
         public override void OnRefresh()
         {
+            if (PlaceOwner.IsDead) return;
             base.OnRefresh();
-            OnDespawn();
-            OnPlace();
+            OnRemoveBuff();
+            OnAddBuff();
         }
     }
 }
