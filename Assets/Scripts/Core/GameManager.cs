@@ -34,6 +34,8 @@ namespace Raccoon.Core
         private float ClickTimer { get; set; }
         private bool GamePaused { get; set; }
         public float LoadPlayProgress { get; private set; }
+        private float LoadPlayTimer { get; set; }
+        private bool IsLoadOver { get; set; }
 
         private delegate void DoDelay();
 
@@ -218,29 +220,32 @@ namespace Raccoon.Core
         {
             SceneManager.LoadScene("Scenes/Loading");
             GameEvent.Instance.StartLoadingEvent.RaiseEvent();
-            LoadPlayProgress = 0;
-            // StartCoroutine(LoadPlayCoroutine());
+            StartCoroutine(LoadPlayCoroutine());
         }
 
         IEnumerator LoadPlayCoroutine()
         {
+            yield return new WaitForSeconds(0.2f);
             var operation = SceneManager.LoadSceneAsync("Scenes/Play");
             if (operation != null)
             {
                 operation.allowSceneActivation = false;
-                while (!operation.isDone)
+                while (!operation.isDone || !IsLoadOver)
                 {
-                    // TODO: 显示加载进度
-                    if (operation.progress >= 0.9f)
+                    LoadPlayProgress = Mathf.Min(LoadPlayTimer / GameConfig.Instance.GameLoadingMinTime,
+                        operation.progress);
+                    LoadPlayProgress = Mathf.Clamp01(LoadPlayProgress);
+                    if (operation.progress >= 0.9f && IsLoadOver)
                     {
                         // 加载完毕
                         operation.allowSceneActivation = true;
                     }
-                }
-            }
 
-            StateMachine.PerformTransition(GameTransition.Complete);
-            yield return null;
+                    yield return null;
+                }
+
+                StateMachine.PerformTransition(GameTransition.Complete);
+            }
         }
 
         /// <summary>
@@ -256,7 +261,11 @@ namespace Raccoon.Core
 
             public override void Enter()
             {
+                Context.LoadPlayProgress = 0;
+                Context.LoadPlayTimer = 0;
+                Context.IsLoadOver = false;
                 Context.LoadPlayLevel();
+                Debug.Log("Enter Loading");
             }
 
             public override void Exit()
@@ -269,6 +278,12 @@ namespace Raccoon.Core
 
             public override void Act(float deltaTime = 0)
             {
+                if (Context.IsLoadOver) return;
+                Context.LoadPlayTimer += deltaTime;
+                if (Context.LoadPlayTimer > GameConfig.Instance.GameLoadingMinTime)
+                {
+                    Context.IsLoadOver = true;
+                }
             }
         }
 

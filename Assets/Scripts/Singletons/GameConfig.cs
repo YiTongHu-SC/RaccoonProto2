@@ -44,6 +44,7 @@ namespace Raccoon.Singletons
         public List<int> InitUnlock;
         public CardPriceData CardPriceData;
         public List<string> Tips;
+        public float GameLoadingMinTime = 5f;
 
         [Header("白天夜晚效果参数")] // 线性插值
         public List<Vector2> DayVignetteParameters;
