@@ -13,8 +13,8 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _SAMPLECORNERS_ON
+  m_InvalidKeywords:
   - _USEFIXEDPOS
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -57,24 +57,26 @@ Material:
     m_Floats:
     - _Alpha: 1
     - _EnableExternalAlpha: 0
-    - _FixedPos: 0
+    - _FixedPos: 0.624
     - _Height: 96
     - _Outline: 0.1
     - _OutlineThickness: 0
     - _SAMPLECORNERS: 1
     - _USEFIXEDPOS: 1
     - _VerticalPivot: 0
-    - _WindDensity: 1.2
-    - _WindStrength: 0
+    - _WindDensity: 6.74
+    - _WindStrength: 0.17
     m_Colors:
     - _AtlasScale: {r: 0.25, g: 1, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
-    - _RectMax: {r: 32, g: 32, b: 0, a: 0}
+    - _RectMax: {r: 576, g: 324, b: 0, a: 0}
     - _RectMin: {r: 0, g: 0, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _Scale: {r: 0, g: 0, b: 0, a: 0}
-    - _TexSize: {r: 32, g: 32, b: 0, a: 0}
+    - _TexScale: {r: 1, g: 1, b: 0, a: 0}
+    - _TexSize: {r: 576, g: 324, b: 0, a: 0}
     - _Vector2: {r: 0, g: 0, b: 0, a: 0}
     - _WindMovement: {r: 0.3, g: 0.3, b: 0, a: 0}
   m_BuildTextureStacks: []

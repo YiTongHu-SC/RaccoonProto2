@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Raccoon.Core
 {
@@ -8,6 +9,7 @@ namespace Raccoon.Core
     {
         [SerializeField] private bool IsUpdate;
         private SpriteRenderer _spriteRenderer;
+        private Image _image;
         private Material _material;
         private Vector2 _atlasScale;
         private Vector2 _rectMin;
@@ -19,6 +21,7 @@ namespace Raccoon.Core
         private static readonly int TexScale = Shader.PropertyToID("_TexScale");
         private static readonly int Alpha = Shader.PropertyToID("_Alpha");
         private static readonly int OutlineThickness = Shader.PropertyToID("_OutlineThickness");
+        private bool IsUseUI { get; set; }
 
         private void Start()
         {
@@ -27,15 +30,20 @@ namespace Raccoon.Core
 
         private void Init()
         {
-            _spriteRenderer = GetComponent<SpriteRenderer>();
+            IsUseUI = false;
+            var getSp = TryGetComponent(out _spriteRenderer);
+            if (!getSp)
+            {
+                IsUseUI = TryGetComponent(out _image);
+            }
+
             if (Application.isPlaying)
             {
-                // _spriteRenderer.material = Instantiate(_spriteRenderer.sharedMaterial);
-                _material = _spriteRenderer.material;
+                _material = IsUseUI ? _image.material : _spriteRenderer.material;
             }
             else if (Application.isEditor && !Application.isPlaying)
             {
-                _material = _spriteRenderer.sharedMaterial;
+                _material = IsUseUI ? _image.material : _spriteRenderer.sharedMaterial;
             }
         }
 
@@ -49,15 +57,26 @@ namespace Raccoon.Core
 
         private void SetUpUVScale()
         {
-            if (!_spriteRenderer || !_material)
+            if (!_material || (!_spriteRenderer && !IsUseUI) || (!_image && IsUseUI))
             {
                 Init();
             }
 
-            _rectMin = _spriteRenderer.sprite.rect.min;
-            _rectMax = _spriteRenderer.sprite.rect.max;
-            _texSize.x = _spriteRenderer.sprite.texture.width;
-            _texSize.y = _spriteRenderer.sprite.texture.height;
+            if (IsUseUI)
+            {
+                _rectMin = _image.sprite.rect.min;
+                _rectMax = _image.sprite.rect.max;
+                _texSize.x = _image.sprite.texture.width;
+                _texSize.y = _image.sprite.texture.height;
+            }
+            else
+            {
+                _rectMin = _spriteRenderer.sprite.rect.min;
+                _rectMax = _spriteRenderer.sprite.rect.max;
+                _texSize.x = _spriteRenderer.sprite.texture.width;
+                _texSize.y = _spriteRenderer.sprite.texture.height;
+            }
+
             _material.SetVector(RectMin, _rectMin);
             _material.SetVector(RectMax, _rectMax);
             _material.SetVector(TexSize, _texSize);

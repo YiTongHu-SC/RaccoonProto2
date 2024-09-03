@@ -128,6 +128,7 @@ namespace Raccoon.Core
 
             public override void Enter()
             {
+                GameEvent.Instance.Init();
                 Context.SoundManager.gameObject.SetActive(true);
                 GameData.Instance.InputManager = Context.InputManager;
                 Debug.Log("Enter Init");
@@ -212,8 +213,6 @@ namespace Raccoon.Core
         {
             yield return new WaitForSeconds(0.5f);
             SceneManager.LoadScene("Scenes/Loading");
-            yield return null;
-            GameEvent.Instance.Init();
             yield return null;
             GameConfig.Instance.Init();
             yield return null;
