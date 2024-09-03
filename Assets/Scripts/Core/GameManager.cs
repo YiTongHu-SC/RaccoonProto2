@@ -198,6 +198,7 @@ namespace Raccoon.Core
             {
                 // TODO: Play场景初始化
                 // GameData.Instance.LevelDirector.InitStart();
+                GameEvent.Instance.GameStartEvent.RaiseEvent();
                 Debug.Log("Enter Play");
             }
 
@@ -218,13 +219,14 @@ namespace Raccoon.Core
 
         private void LoadPlayLevel()
         {
-            SceneManager.LoadScene("Scenes/Loading");
             GameEvent.Instance.StartLoadingEvent.RaiseEvent();
             StartCoroutine(LoadPlayCoroutine());
         }
 
         IEnumerator LoadPlayCoroutine()
         {
+            yield return new WaitForSeconds(0.5f);
+            SceneManager.LoadScene("Scenes/Loading");
             yield return new WaitForSeconds(0.2f);
             var operation = SceneManager.LoadSceneAsync("Scenes/Play");
             if (operation != null)
