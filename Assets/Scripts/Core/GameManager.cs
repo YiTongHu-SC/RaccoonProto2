@@ -41,17 +41,13 @@ namespace Raccoon.Core
 
         private void Awake()
         {
-            GameEvent.Instance.Init();
-            GameConfig.Instance.Init();
-            GameData.Instance.Init();
-
             InputManager = GetComponent<InputManager>();
             StateMachine = new StateMachine<GameManager, GameState, GameTransition>(this);
-            GameData.Instance.GameManager = this;
         }
 
         private void Start()
         {
+            GameData.Instance.GameManager = this;
             var initState = new InitState(GameState.Init);
             var mainState = new MainState(GameState.Main);
             var playState = new PlayState(GameState.Play);
@@ -106,16 +102,6 @@ namespace Raccoon.Core
             GamePaused = pause;
         }
 
-        private void OnEnable()
-        {
-            GameEvent.Instance.GameStartEvent.EventRaised += StartGame;
-        }
-
-        private void OnDisable()
-        {
-            GameEvent.Instance.GameStartEvent.EventRaised -= StartGame;
-        }
-
         private void Continue()
         {
             StartCoroutine(DoDelayCoroutine(
@@ -142,7 +128,6 @@ namespace Raccoon.Core
 
             public override void Enter()
             {
-                // TODO: 初始化
                 Context.SoundManager.gameObject.SetActive(true);
                 GameData.Instance.InputManager = Context.InputManager;
                 Debug.Log("Enter Init");
@@ -171,7 +156,6 @@ namespace Raccoon.Core
             public override void Enter()
             {
                 // 主界面
-                // Context.InitGrid();
                 Debug.Log("Enter Main");
             }
 
@@ -197,8 +181,10 @@ namespace Raccoon.Core
             public override void Enter()
             {
                 // TODO: Play场景初始化
-                // GameData.Instance.LevelDirector.InitStart();
+                Context.InitGrid();
+                GameData.Instance.LevelDirector.InitStart();
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
+                Context.SetPauseGame(false);
                 Debug.Log("Enter Play");
             }
 
@@ -219,7 +205,6 @@ namespace Raccoon.Core
 
         private void LoadPlayLevel()
         {
-            GameEvent.Instance.StartLoadingEvent.RaiseEvent();
             StartCoroutine(LoadPlayCoroutine());
         }
 
@@ -227,6 +212,12 @@ namespace Raccoon.Core
         {
             yield return new WaitForSeconds(0.5f);
             SceneManager.LoadScene("Scenes/Loading");
+            yield return null;
+            GameEvent.Instance.Init();
+            yield return null;
+            GameConfig.Instance.Init();
+            yield return null;
+            GameData.Instance.Init();
             yield return new WaitForSeconds(0.2f);
             var operation = SceneManager.LoadSceneAsync("Scenes/Play");
             if (operation != null)

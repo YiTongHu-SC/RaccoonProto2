@@ -1,6 +1,4 @@
-﻿using System;
-using Raccoon.Core;
-using Raccoon.Singletons;
+﻿using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
 
@@ -10,7 +8,6 @@ namespace UI
     {
         [SerializeField] private GameObject Mask;
         [SerializeField] private GameObject Content;
-        [SerializeField] private GameObject GameStart;
         [SerializeField] private GameObject GameContinue;
         [SerializeField] private TextMeshProUGUI VersionText;
         private bool IsOpenSetting { get; set; }
@@ -18,24 +15,9 @@ namespace UI
         private void Start()
         {
             GameData.Instance.GameManager.SetPauseGame(true);
-            GameStart.SetActive(true);
-            GameContinue.SetActive(false);
-            EnableSettingContent(true);
-            IsOpenSetting = true;
+            IsOpenSetting = false;
+            EnableSettingContent(IsOpenSetting);
             VersionText.text = $"game_version_{Application.version}";
-        }
-
-        public void OnGameStart()
-        {
-            if (GameData.Instance.GameManager.CurrentState == GameState.Init)
-            {
-                Debug.Log("StartGame");
-                IsOpenSetting = false;
-                GameStart.SetActive(false);
-                GameContinue.SetActive(true);
-                EnableSettingContent(false);
-                GameEvent.Instance.GameStartEvent.RaiseEvent();
-            }
         }
 
         public void OpenSettings()
