@@ -58,7 +58,7 @@ namespace Raccoon.Core
             _volumeProfile = GamePostProcessingVolume.profile;
         }
 
-        public void CameraMainStart()
+        private void CameraMainStart()
         {
             MainCamera.orthographicSize = GameConfig.Instance.CameraMaxScale;
             DOTween.To(() => MainCamera.orthographicSize, (val) => MainCamera.orthographicSize = val,
@@ -68,11 +68,13 @@ namespace Raccoon.Core
         private void OnEnable()
         {
             GameEvent.Instance.CellUpdateEvent.EventRaised += UpdateGameViewScope;
+            GameEvent.Instance.GameStartEvent.EventRaised += CameraMainStart;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.CellUpdateEvent.EventRaised -= UpdateGameViewScope;
+            GameEvent.Instance.GameStartEvent.EventRaised -= CameraMainStart;
         }
 
         private void Update()

@@ -8,6 +8,7 @@ namespace Raccoon.Core
     public class MaterialAutoSetUp : MonoBehaviour
     {
         [SerializeField] private bool IsUpdate;
+        public float AlphaVal { get; private set; }
         private SpriteRenderer _spriteRenderer;
         private Image _image;
         private Material _material;
@@ -92,13 +93,15 @@ namespace Raccoon.Core
         public void SetVisible(bool enable)
         {
             SetUpUVScale();
-            _material.SetFloat(Alpha, enable ? 1 : 0);
+            AlphaVal = enable ? 1 : 0;
+            _material.SetFloat(Alpha, AlphaVal);
         }
 
         public void SetAlpha(float alpha)
         {
             SetUpUVScale();
-            _material.SetFloat(Alpha, alpha);
+            AlphaVal = alpha;
+            _material.SetFloat(Alpha, AlphaVal);
         }
 
         public void SetOutline(bool enable)

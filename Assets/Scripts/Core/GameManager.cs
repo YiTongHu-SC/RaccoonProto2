@@ -183,7 +183,6 @@ namespace Raccoon.Core
             {
                 Context.InitGrid();
                 GameData.Instance.LevelDirector.InitStart();
-                GameData.Instance.CameraController.CameraMainStart();
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
                 Context.SetPauseGame(false);
                 Debug.Log("Enter Play");
