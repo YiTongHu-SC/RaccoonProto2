@@ -31,6 +31,12 @@ namespace Raccoon.Core
         public Volume GamePostProcessingVolume;
         private VolumeProfile _volumeProfile;
 
+        private float CameraSize
+        {
+            get => MainCamera.orthographicSize;
+            set => MainCamera.orthographicSize = value;
+        }
+
         private void Awake()
         {
             _gameViewMinPosSoft = new Vector2();
@@ -50,6 +56,13 @@ namespace Raccoon.Core
             MainCamera.orthographicSize = GameConfig.Instance.CameraInitScale;
             UICamera.orthographicSize = GameConfig.Instance.CameraInitScale;
             _volumeProfile = GamePostProcessingVolume.profile;
+        }
+
+        public void CameraMainStart()
+        {
+            MainCamera.orthographicSize = GameConfig.Instance.CameraMaxScale;
+            DOTween.To(() => MainCamera.orthographicSize, (val) => MainCamera.orthographicSize = val,
+                GameConfig.Instance.CameraMinScale, GameConfig.Instance.EnterPlayDuration);
         }
 
         private void OnEnable()

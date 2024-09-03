@@ -67,6 +67,7 @@ namespace Raccoon.Singletons
         public float GiftWeight = 0.05f;
         public CardPoolData CardPoolDataCommon;
         public int LandID = 200000;
+        public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
 
 

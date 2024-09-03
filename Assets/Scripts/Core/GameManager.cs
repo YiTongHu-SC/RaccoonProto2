@@ -181,9 +181,9 @@ namespace Raccoon.Core
 
             public override void Enter()
             {
-                // TODO: Play场景初始化
                 Context.InitGrid();
                 GameData.Instance.LevelDirector.InitStart();
+                GameData.Instance.CameraController.CameraMainStart();
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
                 Context.SetPauseGame(false);
                 Debug.Log("Enter Play");
