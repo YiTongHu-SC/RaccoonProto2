@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace UI
@@ -30,6 +31,7 @@ namespace UI
         private void Start()
         {
             SetStatus(PointerStatus.Pointer);
+            GameData.Instance.GamePlayerInput.GameCursor = this;
         }
 
         public void SetStatus(PointerStatus pointerStatus)

@@ -48,7 +48,6 @@ namespace UI
 
     public class GameUI : MonoBehaviour
     {
-        [SerializeField] public GameCursor GameCursor;
         [SerializeField] public Transform DetailSocket;
         [SerializeField] private List<GameObject> MainUIs;
         public GameUIPlaceState CurrentState { get; private set; }
@@ -64,6 +63,7 @@ namespace UI
         private bool IsEnterNewCell { get; set; }
         private Animator ItemSlotAnimator { get; set; }
         public bool IsUIOn { get; set; }
+        private GameCursor GameCursor => GameData.Instance.GamePlayerInput.GameCursor;
 
         private void Awake()
         {
@@ -74,8 +74,7 @@ namespace UI
 
         private void Start()
         {
-            GameCursor.gameObject.SetActive(true);
-            GameCursor.SetStatus(PointerStatus.Pointer);
+            // GameCursor.SetStatus(PointerStatus.Pointer);
             _current = new PlaceData()
             {
                 CardData = new CardData(),

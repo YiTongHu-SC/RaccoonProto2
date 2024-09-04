@@ -13,6 +13,7 @@ namespace Raccoon.Core
         // [SerializeField] private GameCursor GameCursor;
         [SerializeField] private LayerMask BackLayerMask; // UI
         [SerializeField] private LayerMask HitTriggerMask; // HitBox
+        public GameCursor GameCursor;
         public HexCoordinates CurrentCoord { get; private set; }
         public Vector2 InputPos { get; set; }
         private List<Pawn> _touchedPawns;
@@ -21,22 +22,22 @@ namespace Raccoon.Core
         private void Awake()
         {
             _touchedPawns = new List<Pawn>();
+            GameData.Instance.RegisterInput(this);
         }
 
         private void Start()
         {
-            GameData.Instance.RegisterInput(this);
             InputPos = Vector2.zero;
             var offsetUnit = new Vector2(1, -1);
             PointerOffset = GameConfig.Instance.PointerOffsetScale
                             * (Screen.width * Screen.height) * 1e-6f
                             * offsetUnit;
-            // Cursor.visible = false;
+            Cursor.visible = false;
         }
 
         public void Update()
         {
-            // Cursor.visible = false;
+            Cursor.visible = false;
 #if UNITY_EDITOR
             Move = Vector2.zero;
             if (Input.GetKey(KeyCode.U))
@@ -101,7 +102,20 @@ namespace Raccoon.Core
             // 主界面交互
             if (GameData.Instance.GameManager.CurrentState == GameState.Main)
             {
-                // 更新鼠标状态
+                if (Camera.main != null)
+                {
+                    var mousePos = Camera.main.ScreenToWorldPoint(InputPos + PointerOffset);
+                    GameCursor.UpdatePosition(mousePos);
+                    if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
+                    {
+                        GameCursor.SetPress(true);
+                    }
+
+                    if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
+                    {
+                        GameCursor.SetPress(false);
+                    }
+                }
             }
 
             // Play交互
@@ -109,15 +123,15 @@ namespace Raccoon.Core
             {
                 // 更新鼠标状态
                 var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(InputPos + PointerOffset);
-                GameData.Instance.GameUI.GameCursor.UpdatePosition(mousePos);
+                GameCursor.UpdatePosition(mousePos);
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
                 {
-                    GameData.Instance.GameUI.GameCursor.SetPress(true);
+                    GameCursor.SetPress(true);
                 }
 
                 if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
                 {
-                    GameData.Instance.GameUI.GameCursor.SetPress(false);
+                    GameCursor.SetPress(false);
                 }
 
                 // 检查 World Obj
