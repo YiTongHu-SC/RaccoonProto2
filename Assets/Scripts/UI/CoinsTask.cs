@@ -15,6 +15,7 @@ namespace UI
         [SerializeField] private Button ConfirmButton;
         [SerializeField] private GameObject GameCompleteTest;
         [SerializeField] private CoinsCostUI CostUI;
+        private CoinsTaskProgress _coinsTaskProgress;
         private PlaceVFX _placeVfx;
         private List<CardUI> _unlockCards;
         private int TaskID { get; set; }
@@ -26,6 +27,7 @@ namespace UI
         private void Awake()
         {
             _unlockCards = new List<CardUI>();
+            _coinsTaskProgress = GetComponentInChildren<CoinsTaskProgress>();
         }
 
         private void Start()
@@ -43,6 +45,7 @@ namespace UI
         {
             _currentCost = GameData.Instance.GameCardRecord.GetPrice(CurrentCardPack.CardPackID);
             CostUI.SetCoins(_currentCost);
+            _coinsTaskProgress.SetCoins(_currentCost);
             GameData.Instance.SpawnCardPack(CurrentCardPack.CardPackID, CardPackSocket);
         }
 

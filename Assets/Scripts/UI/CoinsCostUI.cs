@@ -1,5 +1,4 @@
-﻿using System;
-using Raccoon.Singletons;
+﻿using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
 

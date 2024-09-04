@@ -8835,6 +8835,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 742240677}
+  - component: {fileID: 742240678}
   m_Layer: 5
   m_Name: Task
   m_TagString: Untagged
@@ -8865,6 +8866,19 @@ RectTransform:
   m_AnchoredPosition: {x: 68.599976, y: -266.4}
   m_SizeDelta: {x: 434.1, y: 80.4}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &742240678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742240676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e9304df8fe34d8ca7f641257e85e08b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Image: {fileID: 229114521}
 --- !u!1 &743336200
 GameObject:
   m_ObjectHideFlags: 0
@@ -8876,7 +8890,7 @@ GameObject:
   - component: {fileID: 743336201}
   - component: {fileID: 743336202}
   m_Layer: 5
-  m_Name: CardPackUnlock
+  m_Name: CoinsTask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

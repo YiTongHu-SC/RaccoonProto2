@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Lean.Pool;
+﻿using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
