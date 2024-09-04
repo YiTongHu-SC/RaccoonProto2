@@ -9,13 +9,7 @@ namespace UI
         [SerializeField] private GameObject PanelBg;
         [SerializeField] private GameObject PanelSurface;
         [SerializeField] private GameObject Content;
-        private GamePlaySettingUI _gamePlaySettingUI;
         private bool IsOpen { get; set; }
-
-        private void Awake()
-        {
-            _gamePlaySettingUI = GetComponentInParent<GamePlaySettingUI>();
-        }
 
         private void Start()
         {
@@ -33,7 +27,6 @@ namespace UI
             Content.SetActive(enable);
             PanelBg.SetActive(enable);
             PanelSurface.SetActive(enable);
-            _gamePlaySettingUI.EnableSettingContent(!enable);
         }
     }
 }
