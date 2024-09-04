@@ -19,10 +19,12 @@ namespace UI
         [SerializeField] private float JumpVal = 1f;
         [SerializeField] private float JumpDuration = 1f;
         private int _maxSliderVal;
+        private Color _tipColor;
 
         private void Start()
         {
-            var c = GameConfig.Instance.GreenColor;
+            _tipColor = ShowTipText.color;
+            var c = _tipColor;
             c.a = 0;
             ShowTipText.color = c;
             _maxSliderVal = GameConfig.Instance.MaxStamina / GameConfig.Instance.ClickStamina;
@@ -53,7 +55,7 @@ namespace UI
         IEnumerator ShowTipCoroutine()
         {
             var pos = ShowTipText.rectTransform.anchoredPosition;
-            ShowTipText.color = GameConfig.Instance.GreenColor;
+            ShowTipText.color = _tipColor;
             ShowTipText.rectTransform.DOJumpAnchorPos(pos + JumpVal * Vector2.up,
                 JumpPower, 1, JumpDuration);
             yield return new WaitForSeconds(Delay);
