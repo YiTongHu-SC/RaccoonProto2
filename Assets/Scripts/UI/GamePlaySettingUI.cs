@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace UI
 {
-    public class GameStartUI : MonoBehaviour
+    public class GamePlaySettingUI : MonoBehaviour
     {
         [SerializeField] private GameObject Mask;
         [SerializeField] private GameObject Content;
