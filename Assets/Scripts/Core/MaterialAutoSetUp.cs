@@ -40,7 +40,15 @@ namespace Raccoon.Core
 
             if (Application.isPlaying)
             {
-                _material = IsUseUI ? _image.material : _spriteRenderer.material;
+                if (IsUseUI)
+                {
+                    _material = Instantiate(_image.material);
+                    _image.material = _material;
+                }
+                else
+                {
+                    _material = _spriteRenderer.material;
+                }
             }
             else if (Application.isEditor && !Application.isPlaying)
             {
