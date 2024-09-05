@@ -192,6 +192,7 @@ namespace Raccoon.Core
 
         public virtual void SetOutline(bool enable)
         {
+            Debug.Log($"Set Outline {enable} : {this.gameObject.name}");
             foreach (var setUp in ModelSetUps)
             {
                 setUp.SetOutline(enable);
