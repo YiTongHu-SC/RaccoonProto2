@@ -9,7 +9,6 @@ namespace UI
         [SerializeField] private GameObject Mask;
         [SerializeField] private GameObject Content;
         [SerializeField] private GameObject GameContinue;
-        [SerializeField] private TextMeshProUGUI VersionText;
         private bool IsOpenSetting { get; set; }
 
         private void Start()
@@ -17,7 +16,6 @@ namespace UI
             GameData.Instance.GameManager.SetPauseGame(true);
             IsOpenSetting = false;
             EnableSettingContent(IsOpenSetting);
-            VersionText.text = $"game_version_{Application.version}";
         }
 
         public void OpenSettings()
