@@ -111,6 +111,12 @@ namespace UI
             }
 
             _unlockCards.Clear();
+            if (TaskID == 1)
+            {
+                GameData.Instance.TaskManager.OpenTask();
+            }
+
+            // 更新任务ID
             TaskID++;
             TaskID = Mathf.Clamp(TaskID, 0, _maxTaskID);
             RefreshTask();

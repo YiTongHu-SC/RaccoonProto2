@@ -16,6 +16,7 @@ namespace Raccoon.Core
 
     public class TaskManager : MonoBehaviour
     {
+        [SerializeField] private GameObject MainSocket;
         [SerializeField] private GameObject TaskDescription;
         [SerializeField] private Button GetRewardButton;
         [SerializeField] private Image TaskImage;
@@ -33,11 +34,11 @@ namespace Raccoon.Core
         private int _currentCropID;
         private int _unLockIndex;
         private TaskType _currentTask;
-
         private CompTaskDataStruct _taskData => GameData.Instance.TaskDataManager.AllTask[_currentCropID];
 
         public enum TaskStatus
         {
+            DeActive,
             Idle,
             Complete,
             Open
@@ -54,15 +55,22 @@ namespace Raccoon.Core
 
         private void Start()
         {
+            Init();
+        }
+
+        private void Init()
+        {
             CurrentTaskID = 0;
             _currentCropID = 0;
             _unLockIndex = 0;
             _giftWeight = GameConfig.Instance.GiftWeight;
             RefreshTask();
+            SetStatus(TaskStatus.DeActive);
         }
 
         private void SetFlicker(bool enable)
         {
+            // TODO: 闪烁效果
             _taskMaterial.SetFloat(FlickerFreq, enable ? 0.8f : 0);
         }
 
@@ -80,6 +88,7 @@ namespace Raccoon.Core
 
         private void GetFood(int foodID)
         {
+            if (CurrentStatus != TaskStatus.Idle) return;
             foreach (var taskProgress in TaskProgressList)
             {
                 taskProgress.UpdateProgress(foodID);
@@ -110,7 +119,11 @@ namespace Raccoon.Core
             CurrentStatus = taskStatus;
             switch (CurrentStatus)
             {
+                case TaskStatus.DeActive:
+                    MainSocket.gameObject.SetActive(false);
+                    break;
                 case TaskStatus.Idle:
+                    MainSocket.gameObject.SetActive(true);
                     SetFlicker(false);
                     EnableTrigger(true);
                     GetRewardButton.gameObject.SetActive(false);
@@ -245,6 +258,11 @@ namespace Raccoon.Core
         public void EnableTrigger(bool enable)
         {
             GetRewardButton.interactable = enable;
+        }
+
+        public void OpenTask()
+        {
+            SetStatus(TaskStatus.Idle);
         }
     }
 }
