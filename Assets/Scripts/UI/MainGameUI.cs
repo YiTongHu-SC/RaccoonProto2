@@ -5,9 +5,12 @@ namespace UI
 {
     public class MainGameUI : MonoBehaviour
     {
+        [SerializeField] private GameObject MainSocket;
+
         public void StartGame()
         {
             GameData.Instance.GameManager.StartGame();
+            MainSocket.SetActive(true);
         }
 
         public void ExitGame()
@@ -17,6 +20,11 @@ namespace UI
 #else
             Application.Quit();
 #endif
+        }
+
+        public void EnableMain(bool enable)
+        {
+            MainSocket.SetActive(enable);
         }
     }
 }

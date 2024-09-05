@@ -1,15 +1,18 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace UI
 {
     public class SoundSettingUI : MonoBehaviour
     {
-        [SerializeField] private GameObject Other;
         [SerializeField] private GameObject Panel;
-        [SerializeField] private GameObject Content;
-
+        [SerializeField] private GameObject Socket;
+        private MainGameUI _mainGameUI;
         private bool _isEnable;
+
+        private void Awake()
+        {
+            _mainGameUI = GetComponentInParent<MainGameUI>();
+        }
 
         private void Start()
         {
@@ -25,8 +28,8 @@ namespace UI
         {
             _isEnable = enable;
             Panel.SetActive(enable);
-            Content.SetActive(enable);
-            Other.SetActive(!enable);
+            Socket.SetActive(enable);
+            _mainGameUI.EnableMain(!enable);
         }
     }
 }

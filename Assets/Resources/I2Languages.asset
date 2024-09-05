@@ -16,11 +16,41 @@ MonoBehaviour:
     UserAgreesToHaveItOnTheScene: 0
     UserAgreesToHaveItInsideThePluginsFolder: 0
     GoogleLiveSyncIsUptoDate: 1
-    mTerms: []
+    mTerms:
+    - Term: UI_Title_StartGame
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u5F00\u59CB"
+      - Start
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_Title_Tutorial
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u6559\u7A0B"
+      - Tutorial
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_Title_Exit
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u9000\u51FA"
+      - Exit
+      Flags: 0000
+      Languages_Touch: []
     CaseInsensitiveTerms: 0
     OnMissingTranslation: 1
     mTerm_AppName: 
-    mLanguages: []
+    mLanguages:
+    - Name: Chinese (Simplified)
+      Code: zh-CN
+      Flags: 0
+    - Name: English
+      Code: en
+      Flags: 0
     IgnoreDeviceLanguage: 0
     _AllowUnloadingLanguages: 0
     Google_WebServiceURL: 
@@ -32,8 +62,9 @@ MonoBehaviour:
     GoogleInEditorCheckFrequency: 2
     GoogleUpdateSynchronization: 1
     GoogleUpdateDelay: 0
-    Assets: []
-    Spreadsheet_LocalFileName: 
+    Assets:
+    - {fileID: 11400000, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
+    Spreadsheet_LocalFileName: Resources/Data/Localization/Localization.csv
     Spreadsheet_LocalCSVSeparator: ','
     Spreadsheet_LocalCSVEncoding: utf-8
     Spreadsheet_SpecializationAsRows: 1
