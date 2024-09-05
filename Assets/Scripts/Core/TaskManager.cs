@@ -25,8 +25,6 @@ namespace Raccoon.Core
 
         private TaskTargetUI _targetUI;
         private Material _taskMaterial;
-        private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
-        private static readonly int Color1 = Shader.PropertyToID("_Color");
         private int CurrentTaskID { get; set; }
         public TaskStatus CurrentStatus { get; private set; }
         private List<TaskProgressUI> TaskProgressList { get; set; }
@@ -34,7 +32,7 @@ namespace Raccoon.Core
         private int _currentCropID;
         private int _unLockIndex;
         private TaskType _currentTask;
-        private CompTaskDataStruct _taskData => GameData.Instance.TaskDataManager.AllTask[_currentCropID];
+        private CompTaskDataStruct TaskData => GameData.Instance.TaskDataManager.AllTask[_currentCropID];
 
         public enum TaskStatus
         {
@@ -66,12 +64,6 @@ namespace Raccoon.Core
             _giftWeight = GameConfig.Instance.GiftWeight;
             RefreshTask();
             SetStatus(TaskStatus.DeActive);
-        }
-
-        private void SetFlicker(bool enable)
-        {
-            // TODO: 闪烁效果
-            _taskMaterial.SetFloat(FlickerFreq, enable ? 0.8f : 0);
         }
 
         private void OnEnable()
@@ -124,7 +116,6 @@ namespace Raccoon.Core
                     break;
                 case TaskStatus.Idle:
                     MainSocket.gameObject.SetActive(true);
-                    SetFlicker(false);
                     EnableTrigger(true);
                     GetRewardButton.gameObject.SetActive(false);
                     TaskDescription.SetActive(true);
@@ -133,7 +124,6 @@ namespace Raccoon.Core
                     _targetUI.SetActive(false);
                     break;
                 case TaskStatus.Complete:
-                    SetFlicker(true);
                     GetRewardButton.gameObject.SetActive(true);
                     TaskDescription.SetActive(false);
                     _targetUI.SetActive(true);
@@ -192,10 +182,10 @@ namespace Raccoon.Core
                     TaskUnlockCropUI.SetCrop(_currentCropID);
                     for (int i = 0; i < TaskProgressList.Count; i++)
                     {
-                        if (i < _taskData.TaskDataStructs.Count)
+                        if (i < TaskData.TaskDataStructs.Count)
                         {
                             TaskProgressList[i].gameObject.SetActive(true);
-                            TaskProgressList[i].SetTask(_taskData.TaskDataStructs[i]);
+                            TaskProgressList[i].SetTask(TaskData.TaskDataStructs[i]);
                         }
                         else
                         {

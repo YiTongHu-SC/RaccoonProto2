@@ -52,7 +52,10 @@ namespace Raccoon.Core
 
         protected virtual void Start()
         {
+#if UNITY_EDITOR
+
             Debug.Log("Pawn Start");
+#endif
             Controller.Init();
         }
 
@@ -192,7 +195,6 @@ namespace Raccoon.Core
 
         public virtual void SetOutline(bool enable)
         {
-            Debug.Log($"Set Outline {enable} : {this.gameObject.name}");
             foreach (var setUp in ModelSetUps)
             {
                 setUp.SetOutline(enable);
