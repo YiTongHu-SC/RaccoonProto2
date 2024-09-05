@@ -69,10 +69,12 @@ public class ExcelTools : EditorWindow
     [MenuItem("Plugins/GameExport")]
     static void RaccoonExport()
     {
-        Debug.Log("Game export");
+        Debug.Log("Export Xlsx to Csv");
         InitRaccoonExport();
         LoadGameExcel();
         GameConvert();
+        Debug.Log($"File Out to Path : {_excelToolPathConfig.OutFilePath}");
+        Debug.Log("Excel Export Succeed.");
     }
 
     private static void InitRaccoonExport()

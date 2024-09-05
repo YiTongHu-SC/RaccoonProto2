@@ -80,12 +80,12 @@ namespace UI
         {
             if (_unlockStatus == ItemUnlockStatus.Locked)
             {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("未解锁");
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Locked");
                 return;
             }
             else if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
             {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("已建造");
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Constructed");
                 return;
             }
 

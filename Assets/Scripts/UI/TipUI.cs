@@ -1,5 +1,6 @@
 ﻿using System;
 using DG.Tweening;
+using I2.Loc;
 using Lean.Pool;
 using TMPro;
 using UnityEngine;
@@ -9,13 +10,13 @@ namespace UI
     public class TipUI : MonoBehaviour, IPoolable
     {
         [SerializeField] private float TipDuration = 1;
-        private TextMeshProUGUI _textMeshProUGUI;
+        private Localize _localize;
         private RectTransform _rectTransform;
         private float _timer;
 
         private void Awake()
         {
-            _textMeshProUGUI = GetComponentInChildren<TextMeshProUGUI>();
+            _localize = GetComponentInChildren<Localize>();
             _rectTransform = GetComponent<RectTransform>();
         }
 
@@ -39,7 +40,7 @@ namespace UI
 
         public void SetContent(string content)
         {
-            _textMeshProUGUI.text = content;
+            _localize.Term = content;
             _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + 50, 0.5f);
         }
 

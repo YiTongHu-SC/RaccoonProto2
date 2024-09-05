@@ -70,13 +70,13 @@ namespace Raccoon.Core
             switch (_current)
             {
                 case State.Idle:
-                    GameEvent.Instance.ShowTipEvent.RaiseEvent("正在恢复..");
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Restoring");
                     break;
                 case State.Full:
                     // 满体力保护
                     if (GameData.Instance.IsStaminaFull)
                     {
-                        GameEvent.Instance.ShowTipEvent.RaiseEvent("体力已满");
+                        GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_StaminaFull");
                         return;
                     }
 

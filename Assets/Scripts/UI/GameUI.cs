@@ -620,15 +620,15 @@ namespace UI
                     GameData.Instance.SoundManager.PlayPlace();
                     break;
                 case PlaceStatus.CoinsInsufficient:
-                    GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientCoins");
                     GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                     break;
                 case PlaceStatus.AreaNotMatch:
-                    GameEvent.Instance.ShowTipEvent.RaiseEvent("地形不符");
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_TerrainMismatch");
                     GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                     break;
                 case PlaceStatus.StaminaInsufficient:
-                    GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientStamina");
                     GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                     break;
             }

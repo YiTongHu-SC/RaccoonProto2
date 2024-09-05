@@ -14,7 +14,7 @@ namespace Raccoon.Core
             }
             else
             {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("金币不足");
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientCoins");
             }
         }
     }

@@ -129,7 +129,7 @@ namespace Raccoon.Ability
             }
             else
             {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("体力不足");
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientStamina");
             }
         }
     }

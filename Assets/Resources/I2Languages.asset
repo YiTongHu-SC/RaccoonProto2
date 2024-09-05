@@ -41,12 +41,68 @@ MonoBehaviour:
       - Exit
       Flags: 0000
       Languages_Touch: []
-    - Term: GameObject
+    - Term: Tip_InsufficientCoins
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u91D1\u5E01\u4E0D\u8DB3"
+      - Insufficient Coins
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_InsufficientStamina
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u4F53\u529B\u4E0D\u8DB3"
+      - Insufficient Stamina
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_TerrainMismatch
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u5730\u5F62\u4E0D\u7B26"
+      - Terrain Mismatch
+      Flags: 0000
+      Languages_Touch: []
+    - Term: TitlePrefab
       TermType: 4
       Description: 
       Languages:
       - Prefab/Title_Ch
       - Prefab/Title_En
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_Restoring
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u6B63\u5728\u6062\u590D\u2026"
+      - "Restoring\u2026"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_StaminaFull
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u4F53\u529B\u5DF2\u6EE1"
+      - Stamina Full
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_Locked
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u672A\u89E3\u9501"
+      - Locked
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_Constructed
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u5DF2\u5EFA\u9020"
+      - Constructed
       Flags: 0000
       Languages_Touch: []
     CaseInsensitiveTerms: 0
@@ -72,7 +128,7 @@ MonoBehaviour:
     GoogleUpdateDelay: 0
     Assets:
     - {fileID: 11400000, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
-    Spreadsheet_LocalFileName: Resources/Data/Localization/Localization.csv
+    Spreadsheet_LocalFileName: Resources/Data/GameSheets/Localization.csv
     Spreadsheet_LocalCSVSeparator: ','
     Spreadsheet_LocalCSVEncoding: utf-8
     Spreadsheet_SpecializationAsRows: 1
