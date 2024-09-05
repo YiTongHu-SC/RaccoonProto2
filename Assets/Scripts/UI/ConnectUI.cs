@@ -6,10 +6,12 @@ namespace UI
     public class ConnectUI : MonoBehaviour
     {
         [SerializeField] private GameObject Content;
+        private MainGameUI _mainGameUI;
         private bool IsOpen { get; set; }
 
         private void Awake()
         {
+            _mainGameUI = GetComponentInParent<MainGameUI>();
             IsOpen = false;
             Content.SetActive(IsOpen);
         }
@@ -18,6 +20,7 @@ namespace UI
         {
             IsOpen = !IsOpen;
             Content.SetActive(IsOpen);
+            _mainGameUI.EnableMain(!IsOpen);
         }
     }
 }

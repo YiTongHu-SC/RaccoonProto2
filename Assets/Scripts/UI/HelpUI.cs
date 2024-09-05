@@ -9,7 +9,13 @@ namespace UI
         [SerializeField] private GameObject PanelBg;
         [SerializeField] private GameObject PanelSurface;
         [SerializeField] private GameObject Content;
+        private MainGameUI _mainGameUI;
         private bool IsOpen { get; set; }
+
+        private void Awake()
+        {
+            _mainGameUI = GetComponentInParent<MainGameUI>();
+        }
 
         private void Start()
         {
@@ -19,6 +25,7 @@ namespace UI
         public void TriggerButton()
         {
             SetHelpEnable(!IsOpen);
+            _mainGameUI.EnableMain(!IsOpen);
         }
 
         private void SetHelpEnable(bool enable)
