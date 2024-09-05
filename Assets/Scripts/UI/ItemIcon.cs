@@ -8,12 +8,11 @@ namespace UI
 {
     public class ItemIcon : MonoBehaviour, IPoolable
     {
+        [SerializeField] private GameObject Lock;
         [SerializeField] protected Image IconImage;
-        [SerializeField] private Color UnlockColor;
+        [SerializeField] private Color LockedColor;
         private CoinsCostUI _costUI;
         private Animator _animator;
-        private Material _unlockMaterial;
-        private static readonly int Color1 = Shader.PropertyToID("_Color");
         private ItemSlot Slot { get; set; }
         private CardData CardData { get; set; }
         private GameUI GameUI { get; set; }
@@ -29,8 +28,6 @@ namespace UI
 
         public virtual void Awake()
         {
-            _unlockMaterial = Instantiate(IconImage.material);
-            IconImage.material = _unlockMaterial;
             _animator = GetComponentInChildren<Animator>();
             _costUI = GetComponentInChildren<CoinsCostUI>();
         }
@@ -119,8 +116,8 @@ namespace UI
         {
             Debug.Log($"SetUnlock {ItemID}:{unlockStatus}");
             _unlockStatus = unlockStatus;
-            _unlockMaterial.SetColor(Color1,
-                _unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
+            IconImage.color = _unlockStatus == ItemUnlockStatus.Unlock ? Color.white : LockedColor;
+            Lock.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Locked);
             _costUI.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
             RefreshPrice();
         }
