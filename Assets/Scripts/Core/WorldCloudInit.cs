@@ -9,18 +9,21 @@ namespace Raccoon.Core
 {
     public class WorldCloudInit : MonoBehaviour
     {
-        private List<Cloud> _clouds;
+        [SerializeField] private List<Cloud> Clouds;
 
-        private void Awake()
+        private void Start()
         {
-            _clouds = GetComponentsInChildren<Cloud>().ToList();
+            foreach (var cloud in Clouds)
+            {
+                cloud.gameObject.SetActive(true);
+            }
         }
 
         private void CloudInitStart()
         {
-            foreach (var cloud in _clouds)
+            foreach (var cloud in Clouds)
             {
-                cloud.Alpha = 0.8f;
+                cloud.Alpha = 1f;
                 DOTween.To(
                     () => cloud.Alpha,
                     (val) => cloud.Alpha = val,
