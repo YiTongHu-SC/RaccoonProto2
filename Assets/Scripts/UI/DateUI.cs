@@ -1,4 +1,5 @@
 ﻿using System;
+using I2.Loc;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace UI
         [SerializeField] private Image NightImage;
         [SerializeField] private GameObject DayGo;
         [SerializeField] private GameObject NightGo;
-        [SerializeField] private TextMeshProUGUI DateText;
+        [SerializeField] private LocalizationParamsManager DateParamsManager;
         [SerializeField] private Animator DayAnimator;
         [SerializeField] private Animator NightAnimator;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
@@ -28,8 +29,6 @@ namespace UI
             {
                 NightImage.fillAmount = 1 - GameData.Instance.LevelDirector.NightTimeProgress;
             }
-
-            DateText.text = $"第{GameData.Instance.LevelDirector.Date}天";
         }
 
         private void OnEnable()
@@ -50,6 +49,8 @@ namespace UI
             DayGo.SetActive(true);
             NightGo.SetActive(false);
             DayAnimator.SetTrigger(Bounce);
+            DateParamsManager.SetParameterValue("Date",
+                GameData.Instance.LevelDirector.Date.ToString(), true);
         }
 
         private void OnNightStart()
