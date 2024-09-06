@@ -17,102 +17,6 @@ MonoBehaviour:
     UserAgreesToHaveItInsideThePluginsFolder: 0
     GoogleLiveSyncIsUptoDate: 1
     mTerms:
-    - Term: UI_Title_StartGame
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u5F00\u59CB"
-      - Start
-      Flags: 0000
-      Languages_Touch: []
-    - Term: UI_Title_Tutorial
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u6559\u7A0B"
-      - Tutorial
-      Flags: 0000
-      Languages_Touch: []
-    - Term: UI_Title_Exit
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u9000\u51FA"
-      - Exit
-      Flags: 0000
-      Languages_Touch: []
-    - Term: Tip_InsufficientCoins
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u91D1\u5E01\u4E0D\u8DB3"
-      - Insufficient Coins
-      Flags: 0000
-      Languages_Touch: []
-    - Term: Tip_InsufficientStamina
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u4F53\u529B\u4E0D\u8DB3"
-      - Insufficient Stamina
-      Flags: 0000
-      Languages_Touch: []
-    - Term: Tip_TerrainMismatch
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u5730\u5F62\u4E0D\u7B26"
-      - Terrain Mismatch
-      Flags: 0000
-      Languages_Touch: []
-    - Term: TitlePrefab
-      TermType: 4
-      Description: 
-      Languages:
-      - Prefab/Title_Ch
-      - Prefab/Title_En
-      Flags: 0000
-      Languages_Touch: []
-    - Term: Tip_Restoring
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u6B63\u5728\u6062\u590D\u2026"
-      - "Restoring\u2026"
-      Flags: 0000
-      Languages_Touch: []
-    - Term: Tip_StaminaFull
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u4F53\u529B\u5DF2\u6EE1"
-      - Stamina Full
-      Flags: 0000
-      Languages_Touch: []
-    - Term: Tip_Locked
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u672A\u89E3\u9501"
-      - Locked
-      Flags: 0000
-      Languages_Touch: []
-    - Term: Tip_Constructed
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u5DF2\u5EFA\u9020"
-      - Constructed
-      Flags: 0000
-      Languages_Touch: []
-    - Term: UI_NewUnlock
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u65B0\u89E3\u9501\uFF01"
-      - New!
-      Flags: 0000
-      Languages_Touch: []
     - Term: Crop_Name_100000
       TermType: 0
       Description: 
@@ -185,20 +89,92 @@ MonoBehaviour:
       - Pepper
       Flags: 0000
       Languages_Touch: []
-    - Term: UI_Title_Continue
+    - Term: Tip_Constructed
       TermType: 0
       Description: 
       Languages:
-      - "\u7EE7\u7EED"
-      - Continue
+      - "\u5DF2\u5EFA\u9020"
+      - Constructed
       Flags: 0000
       Languages_Touch: []
-    - Term: UI_Title_ReturnMain
+    - Term: Tip_InsufficientCoins
       TermType: 0
       Description: 
       Languages:
-      - "\u8FD4\u56DE\u4E3B\u9875"
-      - Return Main
+      - "\u91D1\u5E01\u4E0D\u8DB3"
+      - Insufficient Coins
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_InsufficientStamina
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u4F53\u529B\u4E0D\u8DB3"
+      - Insufficient Stamina
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_Locked
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u672A\u89E3\u9501"
+      - Locked
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_Restoring
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u6B63\u5728\u6062\u590D\u2026"
+      - "Restoring\u2026"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_StaminaFull
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u4F53\u529B\u5DF2\u6EE1"
+      - Stamina Full
+      Flags: 0000
+      Languages_Touch: []
+    - Term: Tip_TerrainMismatch
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u5730\u5F62\u4E0D\u7B26"
+      - Terrain Mismatch
+      Flags: 0000
+      Languages_Touch: []
+    - Term: TitlePrefab
+      TermType: 4
+      Description: 
+      Languages:
+      - Prefab/Title_Ch
+      - Prefab/Title_En
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_Collection
+      TermType: 0
+      Description: 
+      Languages:
+      - "<size=36>\u6536\u96C6</size>"
+      - <size=30>Collect</size>
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_Date
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u7B2C{[Date]}\u5929"
+      - Day{[Date]}
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_GetReward
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u9886\u53D6\u5956\u52B1"
+      - Get
       Flags: 0000
       Languages_Touch: []
     - Term: UI_Loading_0
@@ -213,16 +189,24 @@ MonoBehaviour:
       TermType: 0
       Description: 
       Languages:
-      - "\u52A0\u8F7D\u4E2D.."
-      - Loading..
+      - "\u52A0\u8F7D\u4E2D. ."
+      - Loading. .
       Flags: 0000
       Languages_Touch: []
     - Term: UI_Loading_2
       TermType: 0
       Description: 
       Languages:
-      - "\u52A0\u8F7D\u4E2D..."
-      - Loading...
+      - "\u52A0\u8F7D\u4E2D. . ."
+      - Loading. . .
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_NewUnlock
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u65B0\u89E3\u9501\uFF01"
+      - New!
       Flags: 0000
       Languages_Touch: []
     - Term: UI_StanimaFulled
@@ -233,22 +217,6 @@ MonoBehaviour:
       - StanimaFulled
       Flags: 0000
       Languages_Touch: []
-    - Term: UI_Date
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u7B2C{[Date]}\u5929"
-      - Day{[Date]}
-      Flags: 0000
-      Languages_Touch: []
-    - Term: UI_Collection
-      TermType: 0
-      Description: 
-      Languages:
-      - "<size=36>\u6536\u96C6</size>"
-      - <size=30>Collect</size>
-      Flags: 0000
-      Languages_Touch: []
     - Term: UI_TaskDescrip
       TermType: 0
       Description: 
@@ -257,12 +225,44 @@ MonoBehaviour:
       - Get Reward
       Flags: 0000
       Languages_Touch: []
-    - Term: UI_GetReward
+    - Term: UI_Title_Continue
       TermType: 0
       Description: 
       Languages:
-      - "\u9886\u53D6\u5956\u52B1"
-      - Get
+      - "\u7EE7\u7EED"
+      - Continue
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_Title_Exit
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u9000\u51FA"
+      - Exit
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_Title_ReturnMain
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u8FD4\u56DE\u4E3B\u9875"
+      - Return Main
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_Title_StartGame
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u5F00\u59CB"
+      - Start
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI_Title_Tutorial
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u6559\u7A0B"
+      - Tutorial
       Flags: 0000
       Languages_Touch: []
     CaseInsensitiveTerms: 0
