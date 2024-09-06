@@ -1,4 +1,5 @@
 ﻿using System;
+using I2.Loc;
 using TMPro;
 using UnityEngine;
 
@@ -6,15 +7,14 @@ namespace UI
 {
     public class LoadingText : MonoBehaviour
     {
-        public string MainText = "加载中";
+        private Localize _loading;
         public float Interval = 0.5f;
-        private TextMeshProUGUI _textMeshProUGUI;
         private float _timer;
         private int _iter;
 
         private void Awake()
         {
-            _textMeshProUGUI = GetComponent<TextMeshProUGUI>();
+            _loading = GetComponent<Localize>();
         }
 
         private void Start()
@@ -35,16 +35,16 @@ namespace UI
                     case 0:
                         break;
                     case 1:
-                        _textMeshProUGUI.text = $"{MainText}.";
+                        _loading.Term = "UI_Loading_0";
                         break;
                     case 2:
-                        _textMeshProUGUI.text = $"{MainText}..";
+                        _loading.Term = "UI_Loading_1";
                         break;
                     case 3:
-                        _textMeshProUGUI.text = $"{MainText}...";
+                        _loading.Term = "UI_Loading_2";
                         break;
                     case 4:
-                        _textMeshProUGUI.text = $"{MainText}...";
+                        _loading.Term = "UI_Loading_2";
                         _iter = 0;
                         break;
                 }
