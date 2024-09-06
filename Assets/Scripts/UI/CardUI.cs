@@ -1,4 +1,5 @@
-﻿using Lean.Pool;
+﻿using I2.Loc;
+using Lean.Pool;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
@@ -10,10 +11,7 @@ namespace UI
     public class CardUI : MonoBehaviour, IPoolable
     {
         [SerializeField] private Image Icon;
-
-        [SerializeField] private TextMeshProUGUI Title;
-
-        // [SerializeField] private CardLockUI CardLockUI;
+        [SerializeField] private Localize LocalizeTitle;
         [SerializeField] private bool HasCardLock;
         [SerializeField] private CardBgUI CardBgUI;
         [SerializeField] private CoinsCostUI Cost;
@@ -47,7 +45,7 @@ namespace UI
         {
             CardData = GameData.Instance.ItemDataManager.GetCardData(itemId);
             Icon.sprite = GameData.Instance.ItemDataManager.GetIconSprite(ItemID);
-            Title.text = ItemData.Name;
+            LocalizeTitle.Term = ItemData.Name;
             CardBgUI.SetCard(ItemData);
         }
 

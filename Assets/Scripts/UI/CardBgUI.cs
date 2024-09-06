@@ -1,4 +1,5 @@
-﻿using Raccoon.Core;
+﻿using I2.Loc;
+using Raccoon.Core;
 using TMPro;
 using UnityEngine;
 
@@ -10,12 +11,11 @@ namespace UI
         [SerializeField] private GameObject ModelCommon;
         [SerializeField] private GameObject ModelUnCommon;
         [SerializeField] private GameObject ModelRare;
-        [SerializeField] private TextMeshProUGUI ContentLand;
-        [SerializeField] private TextMeshProUGUI ContentCommon;
-        [SerializeField] private TextMeshProUGUI ContentUnCommon;
-        [SerializeField] private TextMeshProUGUI ContentRare;
         [SerializeField] private GameObject ModelCardPack;
-        [SerializeField] private TextMeshProUGUI ContentCardPack;
+        [SerializeField] private Localize LocalizeCommon;
+        [SerializeField] private Localize LocalizeUnCommon;
+        [SerializeField] private Localize LocalizeRare;
+        [SerializeField] private Localize LocalizeContentCardPack;
 
         public void SetCard(ItemData itemData)
         {
@@ -36,34 +36,34 @@ namespace UI
                             ModelCommon.SetActive(true);
                             ModelUnCommon.SetActive(false);
                             ModelRare.SetActive(false);
-                            ContentCommon.SetText(itemData.Description);
+                            LocalizeCommon.Term = itemData.Description;
                             break;
                         case ItemQuality.UnCommon:
                             ModelLand.SetActive(false);
                             ModelCommon.SetActive(false);
                             ModelUnCommon.SetActive(true);
                             ModelRare.SetActive(false);
-                            ContentUnCommon.SetText(itemData.Description);
+                            LocalizeUnCommon.Term = itemData.Description;
                             break;
                         case ItemQuality.Rare:
                             ModelLand.SetActive(false);
                             ModelCommon.SetActive(false);
                             ModelUnCommon.SetActive(false);
                             ModelRare.SetActive(true);
-                            ContentRare.SetText(itemData.Description);
+                            LocalizeRare.Term = itemData.Description;
                             break;
                         default:
                             ModelLand.SetActive(false);
                             ModelCommon.SetActive(true);
                             ModelUnCommon.SetActive(false);
                             ModelRare.SetActive(false);
-                            ContentCommon.SetText(itemData.Description);
+                            LocalizeCommon.Term = itemData.Description;
                             break;
                     }
 
                     break;
                 case ItemType.CardPack:
-                    ContentCardPack.SetText(itemData.Description);
+                    LocalizeContentCardPack.Term = itemData.Description;
                     break;
             }
         }
