@@ -31,7 +31,7 @@ namespace UI
         private void Start()
         {
             SetStatus(PointerStatus.Pointer);
-            GameData.Instance.GamePlayerInput.GameCursor = this;
+            GameData.Instance.GamePlayerInput.SetGameCursor(this);
         }
 
         public void SetStatus(PointerStatus pointerStatus)

@@ -26,10 +26,10 @@ namespace Raccoon.Core
 
     public class GameManager : MonoBehaviour
     {
-        [SerializeField] private SoundManager SoundManager;
         private InputManager InputManager { get; set; }
         public GameState CurrentState => StateMachine.CurrentStateID;
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
+        private SoundManager SoundManager { get; set; }
         public bool WorkPermitted { get; set; }
         private float ClickTimer { get; set; }
         private bool GamePaused { get; set; }
@@ -41,6 +41,7 @@ namespace Raccoon.Core
 
         private void Awake()
         {
+            SoundManager = GetComponentInChildren<SoundManager>();
             InputManager = GetComponent<InputManager>();
             StateMachine = new StateMachine<GameManager, GameState, GameTransition>(this);
         }
@@ -102,12 +103,6 @@ namespace Raccoon.Core
             GamePaused = pause;
         }
 
-        private void Continue()
-        {
-            StartCoroutine(DoDelayCoroutine(
-                () => GameData.Instance.CameraController.SetVignette(0), 0.5f * GameConfig.Instance.StartDayDelay));
-        }
-
         private void InitGrid()
         {
             foreach (var cell in GameData.Instance.BuildingDataManager.OriginCell.GetNeighbours(GameConfig.Instance
@@ -130,8 +125,10 @@ namespace Raccoon.Core
             {
                 GameEvent.Instance.Init();
                 Context.SoundManager.gameObject.SetActive(true);
+                GameData.Instance.SoundManager = Context.SoundManager;
                 GameData.Instance.InputManager = Context.InputManager;
                 Debug.Log("Enter Init");
+                Context.StateMachine.PerformTransition(GameTransition.Init);
             }
 
             public override void Exit()
@@ -140,7 +137,6 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
-                Context.StateMachine.PerformTransition(GameTransition.Init);
             }
 
             public override void Act(float deltaTime = 0)
@@ -157,6 +153,7 @@ namespace Raccoon.Core
             public override void Enter()
             {
                 // 主界面
+                Context.LoadMainScene();
                 Debug.Log("Enter Main");
             }
 
@@ -190,6 +187,7 @@ namespace Raccoon.Core
 
             public override void Exit()
             {
+                Context.LoadMainScene();
             }
 
             public override void Reason(float deltaTime = 0)
@@ -201,6 +199,11 @@ namespace Raccoon.Core
                 if (Context.GamePaused) return;
                 GameData.Instance.Tick(deltaTime);
             }
+        }
+
+        private void LoadMainScene()
+        {
+            SceneManager.LoadScene("Scenes/Main");
         }
 
         private void LoadPlayLevel()
@@ -288,6 +291,11 @@ namespace Raccoon.Core
         {
             SetPauseGame(false);
             StateMachine.PerformTransition(GameTransition.Start);
+        }
+
+        public void ReturnMain()
+        {
+            StateMachine.PerformTransition(GameTransition.ReturnMain);
         }
     }
 }

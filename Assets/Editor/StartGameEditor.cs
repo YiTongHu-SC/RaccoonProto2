@@ -9,7 +9,7 @@ namespace Raccoon.Editor
         public static void StartGame()
         {
             Debug.Log("Start Game");
-            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Main.unity");
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Init.unity");
             EditorApplication.EnterPlaymode();
         }
 

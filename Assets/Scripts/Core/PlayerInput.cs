@@ -13,7 +13,7 @@ namespace Raccoon.Core
         // [SerializeField] private GameCursor GameCursor;
         [SerializeField] private LayerMask BackLayerMask; // UI
         [SerializeField] private LayerMask HitTriggerMask; // HitBox
-        public GameCursor GameCursor;
+        public GameCursor GameCursor { get; private set; }
         public HexCoordinates CurrentCoord { get; private set; }
         public Vector2 InputPos { get; set; }
         private List<Pawn> _touchedPawns;
@@ -185,6 +185,11 @@ namespace Raccoon.Core
                     }
                 }
             }
+        }
+
+        public void SetGameCursor(GameCursor gameCursor)
+        {
+            GameCursor = gameCursor;
         }
     }
 }

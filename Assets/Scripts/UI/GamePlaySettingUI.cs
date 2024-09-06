@@ -47,13 +47,9 @@ namespace UI
             }
         }
 
-        public void OnExitGame()
+        public void OnReturnMain()
         {
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
+            GameData.Instance.GameManager.ReturnMain();
         }
     }
 }

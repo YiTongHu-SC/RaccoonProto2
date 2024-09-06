@@ -32,11 +32,6 @@ namespace Raccoon.Core
         public int SfxVolumeIntBuffer { get; private set; }
         private float SfxVolume => Mathf.Clamp01((float)SfxVolumeInt / 5);
 
-        private void Awake()
-        {
-            GameData.Instance.SoundManager = this;
-        }
-
         private void Start()
         {
             Main.Play();
@@ -46,12 +41,6 @@ namespace Raccoon.Core
             SfxVolumeIntBuffer = SfxVolumeInt;
             Main.EventInstance.setVolume(BgVolume);
             Play.EventInstance.setVolume(BgVolume);
-        }
-
-        public enum BgType
-        {
-            Main,
-            Play
         }
 
         private void Update()
