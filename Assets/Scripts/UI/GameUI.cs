@@ -48,6 +48,7 @@ namespace UI
 
     public class GameUI : MonoBehaviour, IGameUISocket
     {
+        [SerializeField] private GameObject ButtonUISocket;
         [SerializeField] public Transform DetailSocket;
         [SerializeField] private List<GameObject> MainUIs;
         public GameUIPlaceState CurrentState { get; private set; }
@@ -803,6 +804,7 @@ namespace UI
 
         public void SetSocketEnable(bool enable)
         {
+            ButtonUISocket.SetActive(enable);
         }
     }
 }

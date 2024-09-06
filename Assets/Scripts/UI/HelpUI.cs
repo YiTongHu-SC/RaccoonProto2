@@ -1,6 +1,4 @@
-﻿using System;
-using Raccoon.Core;
-using Raccoon.Singletons;
+﻿using Raccoon.Core;
 using UnityEngine;
 
 namespace UI
@@ -15,7 +13,7 @@ namespace UI
 
         private void Awake()
         {
-            _mainGameUI = GetComponentInParent<MainGameUI>();
+            _mainGameUI = GetComponentInParent<IGameUISocket>();
         }
 
         private void Start()
