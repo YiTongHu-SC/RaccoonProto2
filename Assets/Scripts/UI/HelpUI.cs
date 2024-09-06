@@ -1,4 +1,5 @@
 ﻿using System;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ namespace UI
         [SerializeField] private GameObject PanelBg;
         [SerializeField] private GameObject PanelSurface;
         [SerializeField] private GameObject Content;
-        private MainGameUI _mainGameUI;
+        private IGameUISocket _mainGameUI;
         private bool IsOpen { get; set; }
 
         private void Awake()
@@ -25,7 +26,7 @@ namespace UI
         public void TriggerButton()
         {
             SetHelpEnable(!IsOpen);
-            _mainGameUI.EnableMain(!IsOpen);
+            _mainGameUI.SetSocketEnable(!IsOpen);
         }
 
         private void SetHelpEnable(bool enable)

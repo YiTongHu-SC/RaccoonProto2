@@ -1,9 +1,10 @@
-﻿using Raccoon.Singletons;
+﻿using Raccoon.Core;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace UI
 {
-    public class MainGameUI : MonoBehaviour
+    public class MainGameUI : MonoBehaviour, IGameUISocket
     {
         [SerializeField] private GameObject MainSocket;
 
@@ -22,7 +23,7 @@ namespace UI
 #endif
         }
 
-        public void EnableMain(bool enable)
+        public void SetSocketEnable(bool enable)
         {
             MainSocket.SetActive(enable);
         }

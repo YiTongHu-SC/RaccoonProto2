@@ -1,4 +1,5 @@
-﻿using Raccoon.Core;
+﻿using I2.Loc;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace UI
     public class CropDetailSetter : MonoBehaviour, IItemSetter
     {
         [SerializeField] private Image IconImage;
-        [SerializeField] private TextMeshProUGUI TitleText;
+        [SerializeField] private Localize LocalizeTitle;
         [SerializeField] private TextMeshProUGUI ValueText;
         [SerializeField] private TextMeshProUGUI FoodNumText;
         [SerializeField] private TextMeshProUGUI LoopTimesText;
@@ -17,7 +18,7 @@ namespace UI
 
         public void SetItem(ItemData itemData)
         {
-            TitleText.text = itemData.Name;
+            LocalizeTitle.Term = itemData.Name;
             var foodData = GameData.Instance.ItemDataManager.CropDataDict[itemData.ItemID];
             var foodValue = GameData.Instance.ItemDataManager.GetItemData(foodData.FoodItemID).Value;
             var foodNum = foodData.FoodNum;

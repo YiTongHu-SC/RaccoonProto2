@@ -46,7 +46,7 @@ namespace UI
         Delete
     }
 
-    public class GameUI : MonoBehaviour
+    public class GameUI : MonoBehaviour, IGameUISocket
     {
         [SerializeField] public Transform DetailSocket;
         [SerializeField] private List<GameObject> MainUIs;
@@ -563,7 +563,6 @@ namespace UI
                             case ItemType.Building:
                                 if (GameData.Instance.TryCostCoins(_current.Cost))
                                 {
-                                    Debug.Log($"Place Building {_current.ItemData.Name}");
                                     cellHold.Cell.UnLockArea();
                                     GameData.Instance.BuildingDataManager.RefreshCellState(cellHold.Cell);
                                     if (_current.ItemData.ItemID != GameConfig.Instance.LandID)
@@ -800,6 +799,10 @@ namespace UI
         {
             yield return new WaitForSeconds(delay);
             ShowAddCoins(num, pos);
+        }
+
+        public void SetSocketEnable(bool enable)
+        {
         }
     }
 }

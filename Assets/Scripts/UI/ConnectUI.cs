@@ -1,4 +1,5 @@
 ﻿using System;
+using Raccoon.Core;
 using UnityEngine;
 
 namespace UI
@@ -6,7 +7,7 @@ namespace UI
     public class ConnectUI : MonoBehaviour
     {
         [SerializeField] private GameObject Content;
-        private MainGameUI _mainGameUI;
+        private IGameUISocket _mainGameUI;
         private bool IsOpen { get; set; }
 
         private void Awake()
@@ -20,7 +21,7 @@ namespace UI
         {
             IsOpen = !IsOpen;
             Content.SetActive(IsOpen);
-            _mainGameUI.EnableMain(!IsOpen);
+            _mainGameUI.SetSocketEnable(!IsOpen);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Raccoon.Core;
+using UnityEngine;
 
 namespace UI
 {
@@ -6,12 +7,12 @@ namespace UI
     {
         [SerializeField] private GameObject Panel;
         [SerializeField] private GameObject Socket;
-        private MainGameUI _mainGameUI;
+        private IGameUISocket _gameSocket;
         private bool _isEnable;
 
         private void Awake()
         {
-            _mainGameUI = GetComponentInParent<MainGameUI>();
+            _gameSocket = GetComponentInParent<IGameUISocket>();
         }
 
         private void Start()
@@ -29,7 +30,7 @@ namespace UI
             _isEnable = enable;
             Panel.SetActive(enable);
             Socket.SetActive(enable);
-            _mainGameUI.EnableMain(!enable);
+            _gameSocket.SetSocketEnable(!enable);
         }
     }
 }
