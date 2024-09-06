@@ -65,18 +65,28 @@ namespace Raccoon.Core
 #endif
         }
 
+        public void SetEnable(bool enable)
+        {
+            if (enable)
+            {
+                GameEvent.Instance.SoundEffectEvent.EventRaised += PlayUI;
+                GameEvent.Instance.OnPlayPlaceEvent.EventRaised += PlayPlace;
+                GameEvent.Instance.GameStartEvent.EventRaised += PlayBg;
+            }
+            else
+            {
+                GameEvent.Instance.SoundEffectEvent.EventRaised -= PlayUI;
+                GameEvent.Instance.OnPlayPlaceEvent.EventRaised -= PlayPlace;
+                GameEvent.Instance.GameStartEvent.EventRaised -= PlayBg;
+            }
+        }
+
         private void OnEnable()
         {
-            GameEvent.Instance.SoundEffectEvent.EventRaised += PlayUI;
-            GameEvent.Instance.OnPlayPlaceEvent.EventRaised += PlayPlace;
-            GameEvent.Instance.GameStartEvent.EventRaised += PlayBg;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.SoundEffectEvent.EventRaised -= PlayUI;
-            GameEvent.Instance.OnPlayPlaceEvent.EventRaised -= PlayPlace;
-            GameEvent.Instance.GameStartEvent.EventRaised -= PlayBg;
         }
 
         private void PlayUI(SoundType soundType)

@@ -125,6 +125,7 @@ namespace Raccoon.Core
             {
                 GameEvent.Instance.Init();
                 Context.SoundManager.gameObject.SetActive(true);
+                Context.SoundManager.SetEnable(true);
                 GameData.Instance.SoundManager = Context.SoundManager;
                 GameData.Instance.InputManager = Context.InputManager;
                 Debug.Log("Enter Init");

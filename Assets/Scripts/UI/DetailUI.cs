@@ -58,11 +58,25 @@ namespace UI
         {
             if (Input.mousePosition.y < GameConfig.Instance.DetailPosLimit.y * Screen.height)
             {
-                _rectTransform.pivot = new Vector2(-0.05f, -0.05f);
+                if (Input.mousePosition.x < GameConfig.Instance.DetailPosLimit.x * Screen.width)
+                {
+                    _rectTransform.pivot = new Vector2(-0.05f, -0.05f);
+                }
+                else
+                {
+                    _rectTransform.pivot = new Vector2(1.05f, -0.05f);
+                }
             }
             else
             {
-                _rectTransform.pivot = new Vector2(-0.05f, +1.05f);
+                if (Input.mousePosition.x < GameConfig.Instance.DetailPosLimit.x * Screen.width)
+                {
+                    _rectTransform.pivot = new Vector2(-0.05f, 1.05f);
+                }
+                else
+                {
+                    _rectTransform.pivot = new Vector2(1.05f, 1.05f);
+                }
             }
         }
 
