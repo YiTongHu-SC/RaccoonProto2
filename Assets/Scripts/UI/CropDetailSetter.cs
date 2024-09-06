@@ -11,10 +11,10 @@ namespace UI
     {
         [SerializeField] private Image IconImage;
         [SerializeField] private Localize LocalizeTitle;
-        [SerializeField] private TextMeshProUGUI ValueText;
-        [SerializeField] private TextMeshProUGUI FoodNumText;
-        [SerializeField] private TextMeshProUGUI LoopTimesText;
-        [SerializeField] private TextMeshProUGUI HarvestDurationText;
+        [SerializeField] private LocalizationParamsManager LocalizeValue;
+        [SerializeField] private LocalizationParamsManager LocalizeNum;
+        [SerializeField] private LocalizationParamsManager LocalizeTimes;
+        [SerializeField] private LocalizationParamsManager LocalizeDuration;
 
         public void SetItem(ItemData itemData)
         {
@@ -25,12 +25,11 @@ namespace UI
             var loopTimes = foodData.LoopNum;
             var harvestDuration = (foodData.Grow1 + foodData.Grow2 + foodData.Grow3);
 
-            ValueText.text = $"果实价值：{foodValue}";
-            FoodNumText.text = $"果实数量：{foodNum}";
-            LoopTimesText.text = $"收获次数：{loopTimes}";
-            HarvestDurationText.text = $"成熟时间：{harvestDuration}秒";
-
             IconImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(itemData.ItemID);
+            LocalizeValue.SetParameterValue("Value", foodValue.ToString());
+            LocalizeNum.SetParameterValue("Value", foodNum.ToString());
+            LocalizeTimes.SetParameterValue("Value", loopTimes.ToString());
+            LocalizeDuration.SetParameterValue("Value", harvestDuration.ToString());
         }
     }
 }

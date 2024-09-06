@@ -1,4 +1,5 @@
-﻿using Raccoon.Core;
+﻿using I2.Loc;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -9,16 +10,16 @@ namespace UI
     public class BuildingDetailSetter : MonoBehaviour, IItemSetter
     {
         [SerializeField] private Image IconImage;
-        [SerializeField] private TextMeshProUGUI TitleText;
-        [SerializeField] private TextMeshProUGUI ContentText;
-        [SerializeField] private TextMeshProUGUI ScopeText;
+        [SerializeField] private Localize LocalizeTitle;
+        [SerializeField] private Localize LocalizeContent;
+        [SerializeField] private LocalizationParamsManager LocalizeScope;
 
         public void SetItem(ItemData itemData)
         {
             IconImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(itemData.ItemID);
-            TitleText.text = itemData.Name;
-            ContentText.text = itemData.Description;
-            ScopeText.text = $"作用范围：{itemData.Scope}";
+            LocalizeTitle.Term = itemData.Name;
+            LocalizeContent.Term = itemData.Description;
+            LocalizeScope.SetParameterValue("Scope", itemData.Scope.ToString());
         }
     }
 }
