@@ -27,7 +27,7 @@ namespace Raccoon.Core
         public override void FixedTick(float deltaTime)
         {
             base.FixedTick(deltaTime);
-            if (!_character.IsActive && _character.IsOnRest)
+            if (!_character.IsOutHome && _character.IsOnRest)
             {
                 _character.AddStamina((int)(RaccoonMath.IntRate * StaminaRecoverSpeed * deltaTime));
             }

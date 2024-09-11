@@ -12,11 +12,18 @@ namespace Raccoon.Core
         private Character _characterOwner;
         private FindPathComponent _findPathComponent;
         public bool IsFindTarget;
-        public bool IsAllWorkDone;
+        public bool CanFindWork;
         private int PathIndex;
         private HexCell _currentCell;
         public bool IsTired => _characterOwner.IsTired;
-        public bool IsActive => _characterOwner.IsActive;
+        public bool IsOutHome => _characterOwner.IsOutHome;
+
+        public bool IsActive
+        {
+            get => _characterOwner.IsActive;
+            set => _characterOwner.IsActive = value;
+        }
+
         public bool IsOnRest => _characterOwner.IsOnRest;
 
         private void Awake()
@@ -35,13 +42,13 @@ namespace Raccoon.Core
             Move = TargetPos - Owner.Position;
         }
 
-        private void SetCharacterStand()
+        public void SetCharacterStand()
         {
             // Debug.Log("SetCharacterStand");
             Move = Vector2.zero;
         }
 
-        public void TryFindWork()
+        public void TryFindTarget()
         {
             IsFindTarget = _findPathComponent.TryFindTargetPlace();
             if (IsFindTarget)
@@ -52,7 +59,11 @@ namespace Raccoon.Core
                 IsWorkDone = false;
             }
 
-            IsAllWorkDone = _findPathComponent.FindType == FindType.FindWork && !IsFindTarget;
+            if (_findPathComponent.FindType == FindType.FindWork)
+            {
+                CanFindWork = IsFindTarget;
+                Debug.Log($"CanFindWork {IsFindTarget}");
+            }
         }
 
         public void PathMove()
@@ -89,7 +100,6 @@ namespace Raccoon.Core
                 }
             }
 
-            Work = false;
             ResetBehaviours();
         }
 
@@ -99,7 +109,7 @@ namespace Raccoon.Core
             IsFindTarget = false;
             IsArriveTarget = false;
             IsWorkDone = false;
-            IsAllWorkDone = false;
+            CanFindWork = true;
         }
 
         public bool TryFindCropGlobal()

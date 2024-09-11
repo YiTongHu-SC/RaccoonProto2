@@ -5,8 +5,9 @@ namespace Raccoon.Core
     public class Character : Pawn
     {
         public int MaxStamina = 100;
+        public bool IsActive { get; set; }
         public bool IsTired { get; private set; }
-        public bool IsActive { get; private set; }
+        public bool IsOutHome { get; private set; }
         public bool IsOnRest { get; private set; }
         public Tent Home { get; private set; }
         public int CurrentStamina { get; set; }
@@ -15,8 +16,9 @@ namespace Raccoon.Core
         public override void OnSpawn()
         {
             base.OnSpawn();
+            IsActive = true;
             IsTired = false;
-            IsActive = false;
+            IsOutHome = false;
             IsOnRest = false;
             RealMaxStamina = MaxStamina * RaccoonMath.IntRate;
             CurrentStamina = RealMaxStamina;
@@ -42,7 +44,7 @@ namespace Raccoon.Core
             }
         }
 
-        public void TriggerTent()
+        private void TriggerTent()
         {
             Home.TriggerBounce();
         }
@@ -50,14 +52,14 @@ namespace Raccoon.Core
         public void OnBackHome()
         {
             IsOnRest = true;
-            IsActive = false;
+            IsOutHome = false;
             SetVisibility(false);
             TriggerTent();
         }
 
         public void OnOutHome()
         {
-            IsActive = true;
+            IsOutHome = true;
             SetVisibility(true);
             TriggerTent();
         }
