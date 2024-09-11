@@ -8,5 +8,6 @@
         public const int IntRate = 1000;
         public const float ClickTriggerRadius = 0.2f;
         public const float DespawnDelay = 0.3f;
+        public const float DespawnDelay2 = 0.5f;
     }
 }
