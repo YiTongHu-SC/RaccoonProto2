@@ -62,7 +62,6 @@ namespace Raccoon.Core
             if (_findPathComponent.FindType == FindType.FindWork)
             {
                 CanFindWork = IsFindTarget;
-                Debug.Log($"CanFindWork {IsFindTarget}");
             }
         }
 

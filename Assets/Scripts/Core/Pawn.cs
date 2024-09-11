@@ -52,10 +52,6 @@ namespace Raccoon.Core
 
         protected virtual void Start()
         {
-#if UNITY_EDITOR
-
-            Debug.Log("Pawn Start");
-#endif
             Controller.Init();
         }
 

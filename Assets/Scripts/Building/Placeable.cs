@@ -23,7 +23,7 @@ namespace Raccoon.Core
         public ItemData ItemData { get; private set; }
         public ItemType ItemType => ItemData.ItemType;
         public int ItemID => ItemData.ItemID;
-        public Pawn CurrentWorker;
+        public Character CurrentWorker;
 
         protected Animator PawnAnimator { get; private set; }
 
@@ -63,6 +63,7 @@ namespace Raccoon.Core
         public override void OnSpawn()
         {
             base.OnSpawn();
+            SetWorker(null);
             WorkEnabled = true;
             CurrentProgress = 0;
             SetWorkState(InitWorkDone ? WorkState.Done : WorkState.Idle);
@@ -98,7 +99,6 @@ namespace Raccoon.Core
         {
             if (IsDead) return;
             SetWorkState(WorkState.Done);
-            SetWorker(null);
         }
 
         public void SetWorkState(WorkState w)
@@ -136,7 +136,7 @@ namespace Raccoon.Core
             RealWorkLoad = WorkLoad * RaccoonMath.IntRate;
         }
 
-        public void SetWorker(Pawn pawn)
+        public void SetWorker(Character pawn)
         {
             CurrentWorker = pawn;
         }

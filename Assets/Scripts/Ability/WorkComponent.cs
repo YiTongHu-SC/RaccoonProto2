@@ -32,7 +32,6 @@ namespace Raccoon.Ability
             IsWork = Owner.InputManager.Work;
             if (IsWork && !OnWork)
             {
-                Debug.Log("Work");
                 OnWork = true;
                 Animator.SetTrigger(Work);
             }

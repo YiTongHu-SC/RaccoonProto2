@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.Events;
 
 namespace Raccoon.Core
 {
@@ -12,6 +13,9 @@ namespace Raccoon.Core
         public Tent Home { get; private set; }
         public int CurrentStamina { get; set; }
         private int RealMaxStamina { get; set; }
+
+        public UnityAction<int> OnGotFood;
+        public UnityAction<int> OnGotCoins;
 
         public override void OnSpawn()
         {

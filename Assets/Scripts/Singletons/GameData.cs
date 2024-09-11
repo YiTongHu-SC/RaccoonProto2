@@ -15,6 +15,7 @@ namespace Raccoon.Singletons
     public class GameData : SingletonScriptableObject<GameData>
     {
         private Crop CropPrefab { get; set; }
+        private Food FoodPrefab { get; set; }
         public Placeable PlaceablePrefab { get; private set; }
         public HexCellArea HexCellAreaPrefab { get; private set; }
         public ItemIcon ItemIconPrefab { get; private set; }
@@ -130,6 +131,7 @@ namespace Raccoon.Singletons
 
         private void LoadData()
         {
+            FoodPrefab = Resources.Load<Food>("Prefab/Food");
             CropPrefab = Resources.Load<Crop>("Prefab/Crop");
             PlaceablePrefab = Resources.Load<Placeable>("Prefab/Work");
             ItemIconPrefab = Resources.Load<ItemIcon>("Prefab/ItemIcon");
@@ -404,6 +406,13 @@ namespace Raccoon.Singletons
             {
                 LeanPool.Despawn(buffer[i]);
             }
+        }
+
+        public Food SpawnFood(int foodId, Transform socket)
+        {
+            var food = LeanPool.Spawn(FoodPrefab, socket);
+            food.SetItemData(foodId);
+            return food;
         }
     }
 }

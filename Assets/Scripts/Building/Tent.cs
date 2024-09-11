@@ -9,6 +9,7 @@ namespace Raccoon.Core
         [Tooltip("每秒回复体力")] public int StaminaRecoverSpeed = 30;
         private LoopVFX _loopVFX;
         private Character _character;
+        public Character Hero => _character;
 
         protected override void Awake()
         {

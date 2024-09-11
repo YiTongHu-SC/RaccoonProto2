@@ -41,6 +41,7 @@ namespace Raccoon.Ability
         private List<HexCell> CloseCells { get; set; }
 
         public FindType FindType { get; set; }
+        private Placeable _currentPlaceable;
 
         // 计算搜索范围
         private int Distance => _owner.Home.ItemData.Scope + _owner.Home.CurrentCell.PlaceableData.TotalScope + 1;
@@ -137,6 +138,12 @@ namespace Raccoon.Ability
                     {
                         if (findTent == _owner.Home)
                         {
+                            if (_currentPlaceable)
+                            {
+                                _currentPlaceable.SetWorker(null);
+                                _currentPlaceable = findTent;
+                            }
+
                             return true;
                         }
                     }
@@ -149,6 +156,12 @@ namespace Raccoon.Ability
                             (!findWork.CurrentWorker || findWork.CurrentWorker == _owner))
                         {
                             findWork.SetWorker(_owner);
+                            if (_currentPlaceable)
+                            {
+                                _currentPlaceable.SetWorker(null);
+                                _currentPlaceable = findWork;
+                            }
+
                             return true;
                         }
                     }

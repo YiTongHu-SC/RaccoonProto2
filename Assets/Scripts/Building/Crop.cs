@@ -24,13 +24,13 @@ namespace Raccoon.Core
         private CropData CropData { get; set; }
         private int Loop { get; set; }
         public int FoodNum { get; private set; }
-        private int _addCoins;
+        public int AddCoins { get; private set; }
 
         public override void OnSpawn()
         {
             base.OnSpawn();
             Loop = 0;
-            _addCoins = 0;
+            AddCoins = 0;
         }
 
         public override void SetItemData(int itemId)
@@ -113,7 +113,14 @@ namespace Raccoon.Core
             base.WorkDone();
             if (IsDead) return;
             SetCropState(PlantStatus.Ripe);
-            _addCoins = GetFoodValue();
+            FoodNum = GetFoodNum();
+            AddCoins = GetFoodValue();
+            if (CurrentWorker)
+            {
+                CurrentWorker.OnGotFood?.Invoke(FoodNum);
+                CurrentWorker.OnGotCoins?.Invoke(AddCoins);
+            }
+
             GameData.Instance.GameUI.ShowAddCrops(ItemID, FoodNum, transform.position);
             for (int i = 0; i < FoodNum; i++)
             {
@@ -127,24 +134,26 @@ namespace Raccoon.Core
             }
         }
 
+        private int GetFoodNum()
+        {
+            var foodNum = CropData.FoodNum;
+            foodNum += CurrentCell.PlaceableData.TotalFoodNumAddon;
+            return foodNum;
+        }
+
         protected override void WorkDone()
         {
             if (IsDead) return;
             TakeFoodOnly();
-            GameData.Instance.AddCoins(_addCoins);
-            GameData.Instance.GameUI.ShowAddCoins(_addCoins, this.transform.position, delay: 0.2f);
+            GameData.Instance.AddCoins(AddCoins);
+            GameData.Instance.GameUI.ShowAddCoins(AddCoins, this.transform.position, delay: 0.2f);
         }
 
         public int GetFoodValue()
         {
-            FoodNum = CropData.FoodNum;
-            FoodNum += CurrentCell.PlaceableData.TotalFoodNumAddon;
-
             int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
             val += CurrentCell.PlaceableData.TotalPriceAddon;
-
             float mul = CurrentCell.PlaceableData.TotalPriceMultiplier;
-
             return Mathf.RoundToInt(FoodNum * val * mul);
         }
 
