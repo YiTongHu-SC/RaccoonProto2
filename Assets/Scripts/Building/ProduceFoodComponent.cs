@@ -55,9 +55,8 @@ namespace Raccoon.Core
             _currentCoins = 0;
             _hasFood = true;
             _home.CanTriggerClick = true;
-            // TODO: 生产Food
+            _home.Hero.IsActive = false;
             _food = GameData.Instance.SpawnFood(FoodID, Socket);
-            Debug.Log("Produce Food");
         }
 
         public override void OnTriggerClick()
@@ -65,13 +64,13 @@ namespace Raccoon.Core
             base.OnTriggerClick();
             _hasFood = false;
             _home.CanTriggerClick = false;
-            // TODO: 收取Food
+            _home.Hero.IsActive = true;
             if (_food)
             {
                 _food.DespawnSelf();
+                GameData.Instance.AddCoins(FullCoins);
+                GameData.Instance.GameUI.ShowAddCoins(FullCoins, this.transform.position);
             }
-
-            Debug.Log("Take Food");
         }
     }
 }

@@ -10,13 +10,14 @@ namespace Raccoon.Core
     {
         private SpriteRenderer _mainImage;
         private Animator _pawnAnimator;
-
+        private MaterialAutoSetUp _materialAutoSetUp;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
 
         private void Awake()
         {
             _mainImage = GetComponentInChildren<SpriteRenderer>();
             _pawnAnimator = GetComponentInChildren<Animator>();
+            _materialAutoSetUp = GetComponentInChildren<MaterialAutoSetUp>();
         }
 
         public void SetItemData(int foodId)
@@ -27,6 +28,7 @@ namespace Raccoon.Core
         public void OnSpawn()
         {
             TriggerBounce();
+            _materialAutoSetUp.SetOutline(true);
         }
 
         public void OnDespawn()

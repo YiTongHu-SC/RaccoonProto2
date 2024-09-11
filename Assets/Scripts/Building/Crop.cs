@@ -146,7 +146,7 @@ namespace Raccoon.Core
             if (IsDead) return;
             TakeFoodOnly();
             GameData.Instance.AddCoins(AddCoins);
-            GameData.Instance.GameUI.ShowAddCoins(AddCoins, this.transform.position, delay: 0.2f);
+            GameData.Instance.GameUI.ShowAddCoins(AddCoins, this.transform.position, delay: 0.3f);
         }
 
         public int GetFoodValue()
