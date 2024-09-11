@@ -6,6 +6,7 @@ namespace Raccoon.Core
 {
     public class Cloud : MonoBehaviour, IPoolable
     {
+        private float _speed;
         private MaterialAutoSetUp _materialAutoSetUp;
 
         public float Alpha
@@ -26,6 +27,21 @@ namespace Raccoon.Core
 
         public void OnDespawn()
         {
+        }
+
+        public void DespawnSelf()
+        {
+            LeanPool.Despawn(this);
+        }
+
+        public void SetSpeed(float speed)
+        {
+            _speed = speed;
+        }
+
+        public void Tick(float deltaTime)
+        {
+            transform.position += _speed * deltaTime * Vector3.right;
         }
     }
 }

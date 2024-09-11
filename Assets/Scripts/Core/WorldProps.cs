@@ -7,118 +7,81 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
-    [Serializable]
-    public struct CloudZone
-    {
-        public Vector2 InitPosMin;
-        public Vector2 InitPosMax;
-    }
-
     public class WorldProps : MonoBehaviour
     {
-        [SerializeField] private int CloudNum = 3;
         [SerializeField] private Transform PropSocket;
         [SerializeField] private float HorizontalOffset = 5;
         [SerializeField] private Vector2 CloudSpeedLimit;
-        [SerializeField] private List<CloudZone> CloudZones;
-        private List<List<GameObject>> _clouds;
-        private List<GameObject> CloudPrefabs { get; set; }
-        private List<float> CloudSpeed { get; set; }
-        private float MaxCoordX => GameData.Instance.CameraController.GameViewMaxPosHard.x + HorizontalOffset;
-        private float MinCoordX => GameData.Instance.CameraController.GameViewMinPosHard.x - HorizontalOffset;
-        private float MaxCoordY => GameData.Instance.CameraController.GameViewMaxPosHard.y + HorizontalOffset;
-        private float MinCoordY => GameData.Instance.CameraController.GameViewMinPosHard.y - HorizontalOffset;
+        [SerializeField] private Vector2 GenerateCloudDurationLimit;
+
+        [Tooltip("防止云重合，Lambda越大，云生成位置越可能排斥")] //
+        [SerializeField]
+        [Range(0, 1)]
+        private float CloudPosLambda;
+
+        private List<Cloud> _clouds;
+        private List<Cloud> _cloudsDespawn;
+        private float _timer;
+        private float _duration;
+        private float _lastGeneratePosY;
+        private float MinPosX => GameData.Instance.CameraController.GameViewMinPosHard.x - HorizontalOffset;
+        private float MaxPosX => GameData.Instance.CameraController.GameViewMaxPosHard.x + HorizontalOffset;
+        private float MinPosY => GameData.Instance.CameraController.GameViewMinPosHard.y - HorizontalOffset;
+        private float MaxPosY => GameData.Instance.CameraController.GameViewMaxPosHard.y + HorizontalOffset;
 
         private void Awake()
         {
-            _clouds = new List<List<GameObject>>();
-            CloudPrefabs = new List<GameObject>();
-            CloudSpeed = new List<float>();
+            _clouds = new List<Cloud>();
+            _cloudsDespawn = new List<Cloud>();
         }
 
         private void Start()
         {
-            for (int i = 0; i < CloudZones.Count; i++)
-            {
-                _clouds.Add(new List<GameObject>());
-            }
-
-            LoadData();
-            SpawnClouds();
-        }
-
-        private void SpawnClouds()
-        {
-            for (int i = 0; i < CloudZones.Count; i++)
-            {
-                for (int j = 0; j < CloudNum; j++)
-                {
-                    int ci = Random.Range(0, CloudPrefabs.Count);
-                    var cloud = LeanPool.Spawn(CloudPrefabs[ci], PropSocket, false);
-                    cloud.transform.position = GetRandomInitPos(CloudZones[i]);
-                    _clouds[i].Add(cloud);
-                    CloudSpeed.Add(GetRandomSpeed());
-                }
-            }
-        }
-
-        private void LoadData()
-        {
-            CloudPrefabs.Add(Resources.Load<GameObject>("Prefab/Cloud_0"));
-            CloudPrefabs.Add(Resources.Load<GameObject>("Prefab/Cloud_1"));
-            CloudPrefabs.Add(Resources.Load<GameObject>("Prefab/Cloud_2"));
+            _lastGeneratePosY = 0;
+            _timer = 0;
+            _duration = GenerateCloudDurationLimit[0] / (MaxPosY - MinPosX);
         }
 
         private void Update()
         {
-            int index = 0;
-            foreach (var cloudsList in _clouds)
+            if (GameData.Instance.GameManager.IsPaused) return;
+            _timer += Time.deltaTime;
+            if (_timer > _duration)
             {
-                foreach (var cloudGameObject in cloudsList)
+                _timer = 0;
+                _duration = Random.Range(GenerateCloudDurationLimit[0], GenerateCloudDurationLimit[1]);
+                _duration /= MaxPosY - MinPosX;
+                GenerateCloud();
+            }
+
+            // cloud Tick, Recycle
+            _cloudsDespawn.Clear();
+            foreach (var cloud in _clouds)
+            {
+                cloud.Tick(Time.deltaTime);
+                if (cloud.transform.position.x > MaxPosX)
                 {
-                    cloudGameObject.transform.position += Time.deltaTime * CloudSpeed[index] * Vector3.right;
-                    index++;
+                    cloud.DespawnSelf();
+                    _cloudsDespawn.Add(cloud);
                 }
             }
 
-            index = 0;
-            for (var i = 0; i < _clouds.Count; i++)
+            foreach (var cloudRemove in _cloudsDespawn)
             {
-                for (var j = 0; j < _clouds[i].Count; j++)
-                {
-                    if (_clouds[i][j].transform.position.x > MaxCoordX)
-                    {
-                        LeanPool.Despawn(_clouds[i][j]);
-                        var ci = Random.Range(0, CloudPrefabs.Count);
-                        _clouds[i][j] = LeanPool.Spawn(CloudPrefabs[ci]);
-                        _clouds[i][j].transform.position = GetRandomLeftPos(CloudZones[i]);
-                        CloudSpeed[i] = GetRandomSpeed();
-                    }
-
-                    index++;
-                }
+                _clouds.Remove(cloudRemove);
             }
         }
 
-        private Vector3 GetRandomLeftPos(CloudZone zone)
+        private void GenerateCloud()
         {
-            Vector3 initPos = Vector3.zero;
-            initPos.x = MinCoordX;
-            initPos.y = Random.Range(zone.InitPosMin.y, zone.InitPosMax.y);
-            return initPos;
-        }
-
-        private Vector3 GetRandomInitPos(CloudZone zone)
-        {
-            Vector3 initPos = Vector3.zero;
-            initPos.x = Random.Range(zone.InitPosMin.x, zone.InitPosMax.x);
-            initPos.y = Random.Range(zone.InitPosMin.y, zone.InitPosMax.y);
-            return initPos;
-        }
-
-        private float GetRandomSpeed()
-        {
-            return Random.Range(CloudSpeedLimit[0], CloudSpeedLimit[1]);
+            var index = Random.Range(0, GameData.Instance.CloudPrefabs.Count);
+            var cloud = LeanPool.Spawn(GameData.Instance.CloudPrefabs[index], PropSocket);
+            cloud.SetSpeed(Random.Range(CloudSpeedLimit[0], CloudSpeedLimit[1]));
+            var posY = Random.Range(MinPosY, MaxPosY);
+            _lastGeneratePosY += (1 + CloudPosLambda) * (posY - _lastGeneratePosY);
+            _lastGeneratePosY = Mathf.Clamp(_lastGeneratePosY, MinPosY, MaxPosY);
+            cloud.transform.position = new Vector3(MinPosX, _lastGeneratePosY, 0);
+            _clouds.Add(cloud);
         }
     }
 }

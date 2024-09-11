@@ -71,6 +71,7 @@ namespace Raccoon.Singletons
         public LevelDirector LevelDirector { get; set; }
         public bool IsActiveCropGrowAbility { get; set; }
         public Dictionary<int, int> ItemCount { get; private set; }
+        public List<Cloud> CloudPrefabs { get; private set; }
 
         public GameData(int width)
         {
@@ -88,6 +89,7 @@ namespace Raccoon.Singletons
                 new(1, -1),
                 new(1, 0)
             };
+            CloudPrefabs = new List<Cloud>();
             LoadData();
             PreloadSpawnCells();
             InitHexMapSuccess = false;
@@ -147,6 +149,9 @@ namespace Raccoon.Singletons
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
             CropDetailPrefab = Resources.Load<DetailUI>("Prefab/CropDetailPrefab");
             BuildingDetailPrefab = Resources.Load<DetailUI>("Prefab/BuildingDetailPrefab");
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_0"));
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_1"));
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_2"));
         }
 
         public Character SpawnCharacter(Character character, Transform socket)
