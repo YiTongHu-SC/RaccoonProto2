@@ -9,13 +9,12 @@ namespace Raccoon.Core
 {
     public class BuildingShow : MonoBehaviour, IPoolable
     {
-        // TODO: 重构，改材质
-        private List<SpriteRenderer> _sprites;
+        private List<MaterialAutoSetUp> ModelSetUps { get; set; }
         public bool IsAlive { get; set; }
 
         private void Awake()
         {
-            _sprites = GetComponentsInChildren<SpriteRenderer>().ToList();
+            ModelSetUps = GetComponentsInChildren<MaterialAutoSetUp>().ToList();
         }
 
         private void SetPos(Vector3 pos)
@@ -26,11 +25,9 @@ namespace Raccoon.Core
         public void OnSpawn()
         {
             IsAlive = true;
-            foreach (var sprite in _sprites)
+            foreach (var setUp in ModelSetUps)
             {
-                var c = sprite.color;
-                c.a = 0.5f;
-                sprite.color = c;
+                setUp.SetAlpha(0.5f);
             }
 
             SetPos(GameData.Instance.GamePlayerInput.CurrentCoord.Position);
