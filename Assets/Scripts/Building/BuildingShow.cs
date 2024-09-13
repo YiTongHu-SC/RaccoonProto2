@@ -9,6 +9,7 @@ namespace Raccoon.Core
 {
     public class BuildingShow : MonoBehaviour, IPoolable
     {
+        // TODO: 重构，改材质
         private List<SpriteRenderer> _sprites;
         public bool IsAlive { get; set; }
 
