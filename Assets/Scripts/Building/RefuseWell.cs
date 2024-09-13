@@ -4,9 +4,10 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public class DerrickBuilding : PlaceAbleComponent
+    public class RefuseWell : PlaceAbleComponent
     {
-        [SerializeField] private float SpeedUp = 0.2f;
+        [SerializeField] private float RefuseRate = 0.05f;
+
         private List<HexCell> Neighbours { get; set; }
 
         public override void OnPlace()
@@ -22,7 +23,7 @@ namespace Raccoon.Core
             Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope + addScope);
             foreach (var cell in Neighbours)
             {
-                cell.PlaceableData.AddBuildingSpecialParameter(Owner, SpeedUp);
+                cell.PlaceableData.AddBuildingSpecialParameter(Owner, RefuseRate);
             }
         }
 

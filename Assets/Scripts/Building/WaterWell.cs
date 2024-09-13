@@ -1,12 +1,14 @@
 ﻿using System;
 using Raccoon.Singletons;
+using Unity.VisualScripting;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
     public class WaterWell : Placeable
     {
-        [Tooltip("蓄满需要时间（分钟）")] public float CoolDown = 1;
+        [Tooltip("蓄满需要时间（秒）")] public float CoolDown = 10;
         [SerializeField] private float RefreshInterval = 1;
         private static readonly int IsFull = Animator.StringToHash("IsFull");
         private State _current;
@@ -14,6 +16,8 @@ namespace Raccoon.Core
         private float _coolDownTime;
         private float _refreshTimer;
         private float SpeedUpMultiplier { get; set; }
+        private float RefuseRate { get; set; }
+        private bool HasRefuse { get; set; }
 
         private enum State
         {
@@ -24,7 +28,7 @@ namespace Raccoon.Core
         protected override void Start()
         {
             base.Start();
-            _coolDownTime = CoolDown * 60;
+            _coolDownTime = CoolDown;
         }
 
         public override void OnSpawn()
@@ -32,24 +36,30 @@ namespace Raccoon.Core
             base.OnSpawn();
             _refreshTimer = 0;
             SpeedUpMultiplier = 1;
+            HasRefuse = false;
+            RefuseRate = 0;
             SetState(State.Full);
-            // GameEvent.Instance.OnStaminaRunOut.EventRaised += OnStaminaRunOut;
+            GameEvent.Instance.OnStaminaRunOut.EventRaised += OnStaminaRunOut;
         }
 
-        // private void OnStaminaRunOut()
-        // {
-        //     if (_current == State.Idle) return;
-        //     // 考虑多个水井同时起作用的情况,体力满的情况下不会消耗
-        //     if (GameData.Instance.IsStaminaFull) return;
-        //     GameData.Instance.SetStaminaFull();
-        //     TriggerBounce();
-        //     SetState(State.Idle);
-        // }
+        private void OnStaminaRunOut()
+        {
+            if (!HasRefuse) return;
+            if (_current == State.Idle) return;
+            // 考虑多个水井同时起作用的情况,体力满的情况下不会消耗
+            if (GameData.Instance.IsStaminaFull) return;
+            GameData.Instance.SetStaminaFull();
+            TriggerBounce();
+            if (Random.value > RefuseRate) // 有概率不消耗水井
+            {
+                SetState(State.Idle);
+            }
+        }
 
         public override void OnDespawn()
         {
             base.OnDespawn();
-            // GameEvent.Instance.OnStaminaRunOut.EventRaised -= OnStaminaRunOut;
+            GameEvent.Instance.OnStaminaRunOut.EventRaised -= OnStaminaRunOut;
         }
 
         public override void FixedTick(float deltaTime)
@@ -82,11 +92,18 @@ namespace Raccoon.Core
         private void RefreshSpeedUpMultiplier()
         {
             SpeedUpMultiplier = 1;
+            RefuseRate = 0;
+            HasRefuse = false;
             foreach (var parameter in CellHold.Cell.PlaceableData.BuildingSpecialParameters)
             {
-                if (parameter.Key.HasComponent(typeof(DerrickBuilding)))
+                if (parameter.Key.HasComponent(typeof(WaterDerrick)))
                 {
                     SpeedUpMultiplier += parameter.Value;
+                }
+                else if (parameter.Key.HasComponent(typeof(RefuseWell)))
+                {
+                    RefuseRate += parameter.Value;
+                    HasRefuse = true;
                 }
             }
         }
