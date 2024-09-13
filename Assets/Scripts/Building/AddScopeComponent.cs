@@ -25,8 +25,6 @@ namespace Raccoon.Core
             {
                 cell.PlaceableData.AddScope(Owner, Addon);
             }
-
-            Debug.Log("OnAddBuff");
         }
 
         protected override void OnRemoveBuff()

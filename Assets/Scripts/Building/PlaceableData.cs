@@ -20,6 +20,8 @@ namespace Raccoon.Core
         // 建筑Buff效果系数
         private Dictionary<Pawn, float> BuildingBuffMultipliers { get; set; } = new();
 
+        public Dictionary<Pawn, float> BuildingSpecialParameters { get; private set; } = new();
+
         public float TotalPriceMultiplier
         {
             get { return 1f + PriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
@@ -162,6 +164,19 @@ namespace Raccoon.Core
         public void RemoveScopeAddon(Pawn owner)
         {
             ScopeAddons.Remove(owner);
+        }
+
+        public void AddBuildingSpecialParameter(Pawn owner, float parameter)
+        {
+            if (!BuildingSpecialParameters.TryAdd(owner, parameter))
+            {
+                BuildingSpecialParameters[owner] += parameter;
+            }
+        }
+
+        public void RemoveBuildingSpecialParameter(Pawn owner)
+        {
+            BuildingSpecialParameters.Remove(owner);
         }
     }
 }

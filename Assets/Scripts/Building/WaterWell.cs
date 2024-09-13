@@ -7,11 +7,13 @@ namespace Raccoon.Core
     public class WaterWell : Placeable
     {
         [Tooltip("蓄满需要时间（分钟）")] public float CoolDown = 1;
-
+        [SerializeField] private float RefreshInterval = 1;
         private static readonly int IsFull = Animator.StringToHash("IsFull");
         private State _current;
         private float _timer;
         private float _coolDownTime;
+        private float _refreshTimer;
+        private float SpeedUpMultiplier { get; set; }
 
         private enum State
         {
@@ -28,6 +30,8 @@ namespace Raccoon.Core
         public override void OnSpawn()
         {
             base.OnSpawn();
+            _refreshTimer = 0;
+            SpeedUpMultiplier = 1;
             SetState(State.Full);
             // GameEvent.Instance.OnStaminaRunOut.EventRaised += OnStaminaRunOut;
         }
@@ -54,13 +58,36 @@ namespace Raccoon.Core
             switch (_current)
             {
                 case State.Idle:
-                    _timer += deltaTime;
+                    _timer += SpeedUpMultiplier * deltaTime;
                     if (_timer > _coolDownTime)
                     {
                         SetState(State.Full);
                     }
 
                     break;
+            }
+        }
+
+        public override void Tick(float deltaTime)
+        {
+            base.Tick(deltaTime);
+            _refreshTimer += deltaTime;
+            if (_refreshTimer > RefreshInterval)
+            {
+                _refreshTimer = 0;
+                RefreshSpeedUpMultiplier();
+            }
+        }
+
+        private void RefreshSpeedUpMultiplier()
+        {
+            SpeedUpMultiplier = 1;
+            foreach (var parameter in CellHold.Cell.PlaceableData.BuildingSpecialParameters)
+            {
+                if (parameter.Key.HasComponent(typeof(DerrickBuilding)))
+                {
+                    SpeedUpMultiplier += parameter.Value;
+                }
             }
         }
 

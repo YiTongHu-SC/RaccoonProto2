@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
@@ -7,6 +8,7 @@ using Raccoon.Ability;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
@@ -245,6 +247,11 @@ namespace Raccoon.Core
             {
                 component.OnRefresh();
             }
+        }
+
+        public bool HasComponent(Type t)
+        {
+            return PawnComponents.Any(pawnComponent => t == pawnComponent.GetType());
         }
     }
 }
