@@ -7,8 +7,9 @@ namespace Raccoon.Ability
     public class CharacterComponent : PawnComponent
     {
         protected Character CharacterOwner;
+        public Character CurrentCharacter => CharacterOwner;
 
-        private void Awake()
+        protected override void Awake()
         {
             TryGetComponent(out CharacterOwner);
         }

@@ -1,4 +1,5 @@
-﻿using Raccoon.Core;
+﻿using System;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -10,16 +11,24 @@ namespace Raccoon.Ability
         [SerializeField] private float Cooldown;
         [SerializeField] private float WorkForce;
         private static readonly int Work = Animator.StringToHash("Work");
+        private IOnDoWork _onDoWork;
         private bool IsWork { get; set; }
         private float _timer;
         private bool IsCooldown { get; set; }
         private bool OnWork { get; set; }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            _onDoWork = GetComponent<IOnDoWork>();
+        }
 
         public override void Init()
         {
             base.Init();
             IsWork = false;
             ResetComponent();
+            _onDoWork?.SetOwner(this);
         }
 
         public override void HandleInput()
@@ -71,6 +80,7 @@ namespace Raccoon.Ability
         private void TryWork()
         {
             IsCooldown = true;
+            _onDoWork?.Execute();
             var coord = Owner.GetCurrentCoord();
             if (GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
             {
@@ -80,6 +90,8 @@ namespace Raccoon.Ability
                 work.DoWork(realWorkForce);
                 CharacterOwner.AddStamina(-realWorkForce);
             }
+
+            _onDoWork?.ResetComponent();
         }
 
         protected override void ResetComponent()

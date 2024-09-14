@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 5263534747770235860}
   - component: {fileID: 3286608987364783697}
   - component: {fileID: 3192262432645763832}
+  - component: {fileID: 8521764988758177635}
   m_Layer: 6
   m_Name: HeroPig
   m_TagString: Untagged
@@ -266,6 +267,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 954aa30f5a2b4b2cb2019bec52da52b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8521764988758177635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788382148508199756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 886654394bbc4135a551f84a5d9fe0ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Multiplier: 0.5
 --- !u!1 &3881115629368483722
 GameObject:
   m_ObjectHideFlags: 0
