@@ -1,4 +1,5 @@
 ﻿using Raccoon.Core;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -7,16 +8,15 @@ namespace Raccoon.Ability
     public class BirdComponent : CharacterComponent
     {
         public float Startup = 1f;
-        public float Cooldown = 1f;
+        public float EndDuration = 1f;
         private CharacterInput _characterInput;
-        public bool IsWork { get; set; }
         private bool OnWork { get; set; }
         private float _timer;
-        private bool IsCooldown { get; set; }
-
+        private HexCell _cell;
+        public bool IsBirdSetUp { get; set; }
+        private bool IsTriggered { get; set; }
         private static readonly int Work = Animator.StringToHash("Work");
         private static readonly int Idle = Animator.StringToHash("Idle");
-        private bool IsWorkTriggered { get; set; }
 
         protected override void Awake()
         {
@@ -28,10 +28,13 @@ namespace Raccoon.Ability
         {
             base.Init();
             Debug.Log("Bird Init");
+            Animator.SetTrigger(Idle);
             _characterInput.IsWorkDone = false;
             _characterInput.IsArriveTarget = false;
-            IsWorkTriggered = false;
-            ResetComponent();
+            _timer = 0;
+            OnWork = false;
+            IsBirdSetUp = false;
+            IsTriggered = false;
         }
 
         public void SetOutPosTarget()
@@ -47,10 +50,9 @@ namespace Raccoon.Ability
                 return;
             }
 
-            IsWork = Owner.InputManager.Work;
-            if (IsWork && !OnWork)
+            if (Owner.InputManager.Work && !OnWork)
             {
-                Debug.Log("Work");
+                Debug.Log("BirdWork");
                 OnWork = true;
                 Animator.SetTrigger(Work);
             }
@@ -69,25 +71,21 @@ namespace Raccoon.Ability
             }
 
             _timer += deltaTime;
-            if (!IsCooldown)
+
+            if (_timer > Startup && !IsTriggered)
             {
-                if (_timer > Startup)
-                {
-                    TryWork();
-                }
+                EatCrop();
             }
 
-            if (_timer > Startup + Cooldown)
+            if (_timer > EndDuration)
             {
-                ResetComponent();
+                WorkDone();
             }
         }
 
-        private void TryWork()
+        private void EatCrop()
         {
-            Debug.Log("Bird TryWork");
-            IsCooldown = true;
-            IsWorkTriggered = true;
+            IsTriggered = true;
             var coord = Owner.GetCurrentCoord();
             if (GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
             {
@@ -98,39 +96,35 @@ namespace Raccoon.Ability
             }
         }
 
-        protected override void ResetComponent()
-        {
-            base.ResetComponent();
-            _timer = 0;
-            IsCooldown = false;
-            OnWork = false;
-            // Animator.SetTrigger(Idle);
-        }
-
-        public override void Tick(float deltaTime)
-        {
-            base.Tick(deltaTime);
-            if (!IsWorkTriggered || _characterInput.IsWorkDone) return;
-            var coord = Owner.GetCurrentCoord();
-            if (!GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
-            {
-                _characterInput.IsWorkDone = true;
-                Debug.Log("Bird IsWorkDone");
-            }
-        }
-
         public override void OnTriggerPawn()
         {
             base.OnTriggerPawn();
             if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
                                                  RaccoonMath.IntRate))
             {
-                _characterInput.IsWorkDone = true;
+                WorkDone();
             }
             else
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientStamina");
             }
+        }
+
+        private void WorkDone()
+        {
+            IsBirdSetUp = false;
+            _characterInput.IsArriveTarget = false;
+            _characterInput.IsWorkDone = true;
+            _characterInput.Work = false;
+            _cell.CellHold.RemoveEnemy(Owner);
+        }
+
+        public void BirdSetUp()
+        {
+            IsBirdSetUp = true;
+            var cord = Owner.GetCurrentCoord();
+            _cell = GameData.Instance.GetCell(cord);
+            _cell.CellHold.AddEnemy(Owner);
         }
     }
 }

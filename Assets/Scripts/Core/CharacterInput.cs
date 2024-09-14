@@ -119,6 +119,7 @@ namespace Raccoon.Core
                 {
                     if (!crop.IsDead)
                     {
+                        Debug.Log($"find crop {crop.OffsetPos}");
                         SetTargetPos(crop.OffsetPos);
                         return true;
                     }
