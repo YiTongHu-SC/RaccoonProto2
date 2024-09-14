@@ -14,11 +14,11 @@ namespace Raccoon.Ability
         public void SetOwner(WorkComponent workComponent)
         {
             _workComponent = workComponent;
-            Multiplier = 0.01f * _workComponent.CurrentCharacter.Home.BuildingParameter.Parameter0;
         }
 
         public void Execute()
         {
+            Multiplier = 0.01f * _workComponent.CurrentCharacter.Home.BuildingParameter.Parameter0;
             var coord = _workComponent.CurrentCharacter.GetCurrentCoord();
             _cell = GameData.Instance.GetCell(coord);
             _cell.PlaceableData.AddPriceMultiplier(_workComponent.CurrentCharacter, Multiplier);
