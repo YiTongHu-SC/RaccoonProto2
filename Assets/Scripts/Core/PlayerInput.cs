@@ -70,10 +70,10 @@ namespace Raccoon.Core
                 Move += Vector2.right;
             }
 
-            Work = false;
+            MainTrigger = false;
             if (Input.GetKeyDown(KeyCode.E))
             {
-                Work = true;
+                MainTrigger = true;
             }
 #endif
 

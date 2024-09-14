@@ -11,7 +11,7 @@ namespace Raccoon.Core
     {
         private Character _characterOwner;
         private FindPathComponent _findPathComponent;
-        public bool IsFindTarget;
+     
         public bool CanFindWork;
         private int PathIndex;
         private HexCell _currentCell;
@@ -94,7 +94,7 @@ namespace Raccoon.Core
             {
                 if (placeable.WorkState != WorkState.Done)
                 {
-                    Work = true;
+                    MainTrigger = true;
                     return;
                 }
             }
@@ -104,7 +104,7 @@ namespace Raccoon.Core
 
         public void ResetBehaviours()
         {
-            Work = false;
+            MainTrigger = false;
             IsFindTarget = false;
             IsArriveTarget = false;
             IsWorkDone = false;

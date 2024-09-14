@@ -14,8 +14,9 @@ namespace Raccoon.Core
     {
         public bool IsWorkDone;
         public Vector2 Move;
-        public bool Work;
+        public bool MainTrigger;
         public bool IsArriveTarget;
+        public bool IsFindTarget;
         public Placeable CurrentPlaceable { get; protected set; }
         public WorkState CurrentWorkState => CurrentPlaceable.WorkState;
         protected float TargetDistance => (TargetPos - Owner.Position).magnitude;

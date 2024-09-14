@@ -17,9 +17,9 @@ GameObject:
   - component: {fileID: 2020205646663994835}
   - component: {fileID: 3901475583253890163}
   - component: {fileID: 8781898819487099004}
-  - component: {fileID: 5263534747770235860}
   - component: {fileID: 3286608987364783697}
   - component: {fileID: 6235782736114077023}
+  - component: {fileID: 2070245421381705800}
   m_Layer: 6
   m_Name: HeroDog
   m_TagString: Untagged
@@ -187,7 +187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   IsWorkDone: 0
   Move: {x: 0, y: 0}
-  Work: 0
+  MainTrigger: 0
   IsArriveTarget: 0
   IsFindTarget: 0
   CanFindWork: 0
@@ -226,22 +226,6 @@ MonoBehaviour:
   Animator: {fileID: 2532037112915167519}
   RootMotion: 4
   MoveSpeed: 0.4
---- !u!114 &5263534747770235860
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2788382148508199756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be45bce61d444dde929e9bbbe152c860, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Animator: {fileID: 2532037112915167519}
-  Startup: 0.5
-  Cooldown: 0.5
-  WorkForce: 0.5
 --- !u!114 &3286608987364783697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -266,6 +250,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9f9cb8a9b5f4f3f9d7662a68f66fa35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2070245421381705800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788382148508199756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb2cb446b71848a8b2944c4aba4e660c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Animator: {fileID: 2532037112915167519}
+  Startup: 1
+  Cooldown: 1.2
+  WorkForce: 1
 --- !u!1 &3881115629368483722
 GameObject:
   m_ObjectHideFlags: 0

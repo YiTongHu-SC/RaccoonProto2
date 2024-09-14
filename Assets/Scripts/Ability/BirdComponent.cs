@@ -7,6 +7,7 @@ namespace Raccoon.Ability
 {
     public class BirdComponent : CharacterComponent
     {
+        public float BirdWaitOnGround = 10;
         public float Startup = 1f;
         public float EndDuration = 1f;
         private CharacterInput _characterInput;
@@ -50,7 +51,7 @@ namespace Raccoon.Ability
                 return;
             }
 
-            if (Owner.InputManager.Work && !OnWork)
+            if (Owner.InputManager.MainTrigger && !OnWork)
             {
                 Debug.Log("BirdWork");
                 OnWork = true;
@@ -60,15 +61,8 @@ namespace Raccoon.Ability
 
         public override void FixedTick(float deltaTime)
         {
-            if (!IsEnabled)
-            {
-                return;
-            }
-
-            if (!OnWork)
-            {
-                return;
-            }
+            if (!IsEnabled) return;
+            if (!OnWork) return;
 
             _timer += deltaTime;
 
@@ -112,10 +106,11 @@ namespace Raccoon.Ability
 
         private void WorkDone()
         {
+            OnWork = false;
             IsBirdSetUp = false;
             _characterInput.IsArriveTarget = false;
             _characterInput.IsWorkDone = true;
-            _characterInput.Work = false;
+            _characterInput.MainTrigger = false;
             _cell.CellHold.RemoveEnemy(Owner);
         }
 

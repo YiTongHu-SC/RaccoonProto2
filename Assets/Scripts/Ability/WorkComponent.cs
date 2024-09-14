@@ -38,7 +38,7 @@ namespace Raccoon.Ability
                 return;
             }
 
-            IsWork = Owner.InputManager.Work;
+            IsWork = Owner.InputManager.MainTrigger;
             if (IsWork && !OnWork)
             {
                 OnWork = true;
