@@ -10,11 +10,19 @@ namespace Raccoon.Core
         private LoopVFX _loopVFX;
         private Character _character;
         public Character Hero => _character;
+        private BuildingParameter _buildingParameter;
+        public BuildingParameter BuildingParameter => _buildingParameter;
 
         protected override void Awake()
         {
             base.Awake();
             _loopVFX = GetComponentInChildren<LoopVFX>();
+        }
+
+        public override void SetItemData(int itemId)
+        {
+            base.SetItemData(itemId);
+            _buildingParameter = GameData.Instance.ItemDataManager.GetBuildingParameter(itemId);
         }
 
         public override void OnPlacePawn()

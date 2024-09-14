@@ -26,9 +26,9 @@ namespace Raccoon.Core
     public struct BuildingParameter
     {
         public int ItemID;
-        public float Parameter0;
-        public float Parameter1;
-        public float Parameter2;
+        public int Parameter0;
+        public int Parameter1;
+        public int Parameter2;
     }
 
     [Serializable]

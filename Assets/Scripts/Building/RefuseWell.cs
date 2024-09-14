@@ -6,7 +6,7 @@ namespace Raccoon.Core
 {
     public class RefuseWell : PlaceAbleComponent
     {
-        [SerializeField] private float RefuseRate = 0.05f;
+        [SerializeField] public float RefuseRate = 0.05f;
 
         private List<HexCell> Neighbours { get; set; }
 

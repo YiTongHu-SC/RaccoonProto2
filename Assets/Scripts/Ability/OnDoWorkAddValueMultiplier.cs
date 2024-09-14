@@ -14,6 +14,7 @@ namespace Raccoon.Ability
         public void SetOwner(WorkComponent workComponent)
         {
             _workComponent = workComponent;
+            Multiplier = 0.01f * _workComponent.CurrentCharacter.Home.BuildingParameter.Parameter0;
         }
 
         public void Execute()

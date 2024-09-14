@@ -6,7 +6,7 @@ namespace Raccoon.Core
 {
     public class WaterDerrick : PlaceAbleComponent
     {
-        [SerializeField] private float SpeedUp = 0.2f;
+        [SerializeField] public float SpeedUp = 0.2f;
         private List<HexCell> Neighbours { get; set; }
 
         public override void OnPlace()

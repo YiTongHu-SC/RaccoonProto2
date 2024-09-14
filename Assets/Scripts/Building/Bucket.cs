@@ -13,7 +13,7 @@ namespace Raccoon.Core
 
         [Tooltip("发酵时长")] //
         [SerializeField]
-        private float WorkDuration;
+        public float WorkDuration;
 
         [SerializeField] private float CoolDown = 0.3f;
         [SerializeField] private float BaseValueMultiplier = 2;
