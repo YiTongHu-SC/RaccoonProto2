@@ -21,10 +21,10 @@ namespace UI
             LocalizeTitle.Term = itemData.Name;
             LocalizeContent.Term = itemData.Description;
             LocalizeScope.SetParameterValue("Scope", itemData.Scope.ToString());
-            var parameter = GameData.Instance.ItemDataManager.GetBuildingParameter(itemData.ItemID);
-            LocalizeContentParamsManager.SetParameterValue("Par_0", $"{parameter.Parameter0}");
-            LocalizeContentParamsManager.SetParameterValue("Par_1", $"{parameter.Parameter1}");
-            LocalizeContentParamsManager.SetParameterValue("Par_2", $"{parameter.Parameter2}");
+            var parameters = GameData.Instance.ItemDataManager.GetBuildingParameter(itemData.ItemID);
+            LocalizeContentParamsManager.SetParameterValue("Par_0", $"{parameters.Parameter0}");
+            LocalizeContentParamsManager.SetParameterValue("Par_1", $"{parameters.Parameter1}");
+            LocalizeContentParamsManager.SetParameterValue("Par_2", $"{parameters.Parameter2}");
         }
     }
 }
