@@ -35,13 +35,14 @@ namespace Raccoon.Ability
     public class FindPathComponent : MonoBehaviour
     {
         private Character _owner;
+        private IFindPathChecker _pathChecker;
         public List<PathNode> Path;
         public List<PathNode> OpenPathNodes;
         private HexCell StartCell { get; set; }
         private List<HexCell> CloseCells { get; set; }
-
+        public Character Owner => _owner;
         public FindType FindType { get; set; }
-        private Placeable _currentPlaceable;
+        private Placeable _currentPlaceableTarget;
 
         // 计算搜索范围
         private int Distance => _owner.Home.ItemData.Scope + _owner.Home.CurrentCell.PlaceableData.TotalScope + 1;
@@ -52,6 +53,12 @@ namespace Raccoon.Ability
             OpenPathNodes = new List<PathNode>();
             CloseCells = new List<HexCell>();
             _owner = GetComponent<Character>();
+            _pathChecker = GetComponent<IFindPathChecker>();
+        }
+
+        private void Start()
+        {
+            _pathChecker?.SetOwner(this);
         }
 
         private void SetStartCell()
@@ -138,10 +145,10 @@ namespace Raccoon.Ability
                     {
                         if (findTent == _owner.Home)
                         {
-                            if (_currentPlaceable)
+                            if (_currentPlaceableTarget)
                             {
-                                _currentPlaceable.SetWorker(null);
-                                _currentPlaceable = findTent;
+                                _currentPlaceableTarget.SetWorker(null);
+                                _currentPlaceableTarget = findTent;
                             }
 
                             return true;
@@ -150,26 +157,24 @@ namespace Raccoon.Ability
 
                     break;
                 case FindType.FindWork:
-                    if (GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork))
+                    if (_pathChecker is not null)
                     {
-                        if (findWork.WorkState != WorkState.Done &&
-                            (!findWork.CurrentWorker || findWork.CurrentWorker == _owner))
-                        {
-                            findWork.SetWorker(_owner);
-                            if (_currentPlaceable)
-                            {
-                                _currentPlaceable.SetWorker(null);
-                                _currentPlaceable = findWork;
-                            }
-
-                            return true;
-                        }
+                        return _pathChecker.CheckIsTarget(cell);
                     }
 
                     break;
             }
 
             return false;
+        }
+
+        public void ResetTarget(Placeable newTarget)
+        {
+            if (_currentPlaceableTarget)
+            {
+                _currentPlaceableTarget.SetWorker(null);
+                _currentPlaceableTarget = newTarget;
+            }
         }
     }
 }
