@@ -13,6 +13,7 @@ namespace UI
         [SerializeField] private Localize LocalizeTitle;
         [SerializeField] private Localize LocalizeContent;
         [SerializeField] private LocalizationParamsManager LocalizeScope;
+        [SerializeField] private LocalizationParamsManager LocalizeContentParamsManager;
 
         public void SetItem(ItemData itemData)
         {
@@ -20,6 +21,10 @@ namespace UI
             LocalizeTitle.Term = itemData.Name;
             LocalizeContent.Term = itemData.Description;
             LocalizeScope.SetParameterValue("Scope", itemData.Scope.ToString());
+            var parameter = GameData.Instance.ItemDataManager.GetBuildingParameter(itemData.ItemID);
+            LocalizeContentParamsManager.SetParameterValue("Par_0", $"{parameter.Parameter0}");
+            LocalizeContentParamsManager.SetParameterValue("Par_1", $"{parameter.Parameter1}");
+            LocalizeContentParamsManager.SetParameterValue("Par_2", $"{parameter.Parameter2}");
         }
     }
 }

@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Lightning
+  m_text: "\u95EA\u7535\u4E30\u7891"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
   m_sharedMaterial: {fileID: -7128298009395139046, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
@@ -377,6 +377,7 @@ GameObject:
   - component: {fileID: 8247433912543481017}
   - component: {fileID: 4678292972022626993}
   - component: {fileID: 687052987614700990}
+  - component: {fileID: 7611409629038559599}
   m_Layer: 5
   m_Name: DescritionContent
   m_TagString: Untagged
@@ -431,7 +432,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: An empty land where crops can be planted on it.
+  m_text: "\u4E00\u5757\u7A7A\u5730\uFF0C\u53EF\u4EE5\u5728\u4E0A\u9762\u79CD\u690D\u4F5C\u7269"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
   m_sharedMaterial: {fileID: -7128298009395139046, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
@@ -541,6 +542,26 @@ MonoBehaviour:
   mGUI_ShowCallback: 0
   mLocalizeTarget: {fileID: 0}
   mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+--- !u!114 &7611409629038559599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5281120993738263223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9586cfd190ca384a8dd72aa92c86152, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Params:
+  - Name: Par_0
+    Value: 0
+  - Name: Par_1
+    Value: 0
+  - Name: Par_2
+    Value: 0
+  _IsGlobalManager: 0
 --- !u!1 &5752634171095493934
 GameObject:
   m_ObjectHideFlags: 0
@@ -595,6 +616,7 @@ MonoBehaviour:
   LocalizeTitle: {fileID: 1501148658721222402}
   LocalizeContent: {fileID: 687052987614700990}
   LocalizeScope: {fileID: 6435429817579043088}
+  LocalizeContentParamsManager: {fileID: 7611409629038559599}
 --- !u!114 &1898989324104920041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -674,7 +696,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Scope:0
+  m_text: "\u4F5C\u7528\u8303\u56F4\uFF1A0"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
   m_sharedMaterial: {fileID: -7128298009395139046, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}

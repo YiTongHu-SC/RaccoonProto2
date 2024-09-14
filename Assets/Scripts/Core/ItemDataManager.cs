@@ -23,6 +23,15 @@ namespace Raccoon.Core
     }
 
     [Serializable]
+    public struct BuildingParameter
+    {
+        public int ItemID;
+        public float Parameter0;
+        public float Parameter1;
+        public float Parameter2;
+    }
+
+    [Serializable]
     public struct ItemData
     {
         public int ItemID;
@@ -76,6 +85,7 @@ namespace Raccoon.Core
         public List<int> CropIDs { get; private set; } = new();
         public List<int> FoodIDs { get; private set; } = new();
         public Dictionary<int, int> BuildingIndex { get; set; } = new();
+        public Dictionary<int, BuildingParameter> BuildingParameters { get; set; } = new();
 
         public void Init()
         {
@@ -152,6 +162,14 @@ namespace Raccoon.Core
             CommonBuildingIDs.Sort();
             UnCommonBuildingIDs.Sort();
             RareBuildingIDs.Sort();
+
+            // 加载建筑参数
+            var buildingParTableData = Resources.Load<TextAsset>("Data/GameSheets/BuildingParameters");
+            var buildingParDataList = CSVSerializer.Deserialize<BuildingParameter>(buildingParTableData.text);
+            foreach (var readItemData in buildingParDataList)
+            {
+                BuildingParameters.Add(readItemData.ItemID, readItemData);
+            }
 
             // 加载作物表
             var resTableData = Resources.Load<TextAsset>("Data/GameSheets/ItemData_Crop");
@@ -259,6 +277,11 @@ namespace Raccoon.Core
         public CardData GetCardData(int itemId)
         {
             return CardDataDict[itemId];
+        }
+
+        public BuildingParameter GetBuildingParameter(int itemID)
+        {
+            return BuildingParameters.TryGetValue(itemID, out var parameter) ? parameter : new BuildingParameter();
         }
 
         public void ReSortBuildings()
