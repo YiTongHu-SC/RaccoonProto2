@@ -16,18 +16,12 @@ namespace Raccoon.Core
 
         public bool CheckIsTarget(HexCell cell)
         {
-            if (GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork))
-            {
-                if (findWork.WorkState != WorkState.Done &&
-                    (!findWork.CurrentWorker || findWork.CurrentWorker == _owner.Owner))
-                {
-                    findWork.SetWorker(_owner.Owner);
-                    _owner.ResetTarget(findWork);
-                    return true;
-                }
-            }
-
-            return false;
+            if (!GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork)) return false;
+            if (findWork.WorkState == WorkState.Done ||
+                (findWork.CurrentWorker && findWork.CurrentWorker != _owner.Owner)) return false;
+            findWork.SetWorker(_owner.Owner);
+            _owner.ResetTarget(findWork);
+            return true;
         }
     }
 }
