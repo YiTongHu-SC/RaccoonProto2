@@ -6,7 +6,7 @@ namespace Raccoon.Core
     /// <summary>
     /// 粮仓
     /// </summary>
-    public class Granary : Placeable
+    public class Granary : Building
     {
         [SerializeField] private int MaxFoodNum = 10;
         [SerializeField] private float CoolDown = 0.3f;

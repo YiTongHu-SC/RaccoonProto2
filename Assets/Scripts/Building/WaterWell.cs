@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
-    public class WaterWell : Placeable
+    public class WaterWell : Building
     {
         [Tooltip("蓄满需要时间（秒）")] public float CoolDown = 10;
         [SerializeField] private float RefreshInterval = 1;

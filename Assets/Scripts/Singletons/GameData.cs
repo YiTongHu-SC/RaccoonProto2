@@ -202,11 +202,6 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(ItemIconPrefab);
         }
 
-        public void AddItem(int itemId, int num)
-        {
-            AllItemNum[itemId] += 1;
-        }
-
         public void AddCoins(int num)
         {
             Coins += num;

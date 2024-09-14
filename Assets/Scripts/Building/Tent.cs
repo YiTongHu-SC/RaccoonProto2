@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
-    public class Tent : Placeable
+    public class Tent : Building
     {
         [SerializeField] private Character HeroPrefab;
         [Tooltip("每秒回复体力")] public int StaminaRecoverSpeed = 30;

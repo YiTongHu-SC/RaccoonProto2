@@ -9,7 +9,7 @@ namespace Raccoon.Core
         Full
     }
 
-    public class Piggy : Placeable
+    public class Piggy : Building
     {
         // public float GrowSpeed = 1;
         public float HarvestDuration = 100;

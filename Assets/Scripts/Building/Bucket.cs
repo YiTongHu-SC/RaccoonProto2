@@ -7,7 +7,7 @@ namespace Raccoon.Core
     /// 酿酒桶
     /// 自动收取附近作物，经过一段时间发酵后，价值提升
     /// </summary>
-    public class Bucket : Placeable
+    public class Bucket : Building
     {
         [SerializeField] private int MaxFoodNum = 10;
 
