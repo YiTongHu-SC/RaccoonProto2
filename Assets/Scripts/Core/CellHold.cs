@@ -1,4 +1,5 @@
-﻿using Raccoon.Grid;
+﻿using System.Collections.Generic;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -9,6 +10,18 @@ namespace Raccoon.Core
         public HexCell Cell;
         public Placeable CurrentPlaceable;
         public bool IsHolding { get; private set; }
+        public List<Pawn> Enemies { get; private set; } = new();
+        public bool HasEnemy => Enemies.Count != 0;
+
+        public void AddEnemy(Pawn pawn)
+        {
+            Enemies.Add(pawn);
+        }
+
+        public void RemoveEnemy(Pawn pawn)
+        {
+            Enemies.Remove(pawn);
+        }
 
         public void SetPlaceable(Placeable placeable)
         {
