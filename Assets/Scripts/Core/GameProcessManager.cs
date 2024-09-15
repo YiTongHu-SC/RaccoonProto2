@@ -77,6 +77,14 @@ namespace Raccoon.Core
             }
         }
 
+        public void DebugUnlockAllCrops()
+        {
+            foreach (var itemid in GameData.Instance.ItemDataManager.CropIDs)
+            {
+                UnlockItem(itemid);
+            }
+        }
+
         public int GetUnlockBuildingNum()
         {
             int count = 0;

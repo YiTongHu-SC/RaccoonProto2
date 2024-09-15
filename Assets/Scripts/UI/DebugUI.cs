@@ -82,5 +82,10 @@ namespace UI
         {
             GameData.Instance.GameProcessManager.DebugUnlockAllBuildings();
         }
+
+        public void UnlockAllCrops()
+        {
+            GameData.Instance.GameProcessManager.DebugUnlockAllCrops();
+        }
     }
 }
