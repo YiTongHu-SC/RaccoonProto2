@@ -7,8 +7,8 @@ namespace Raccoon.Core
 {
     public class PlaceVFX : MonoBehaviour, IPoolable
     {
-        [SerializeField] private bool IsLoop = false;
-        [SerializeField] private float LifeTime = 2f;
+        public bool IsLoop;
+        [HideInInspector] public float LifeTime = 2f;
         private VisualEffect _visualEffect;
         private float Timer { get; set; }
         private bool IsAlive { get; set; }
