@@ -73,6 +73,7 @@ namespace Raccoon.Singletons
         public Dictionary<int, int> ItemCount { get; private set; }
         public List<Cloud> CloudPrefabs { get; private set; }
         public PlaceVFX RainVFXPrefab;
+        public WorldPropManager WorldPropManager { get; set; }
 
         public GameData(int width)
         {
@@ -174,6 +175,7 @@ namespace Raccoon.Singletons
             }
 
             LevelDirector.Tick(deltaTime);
+            WorldPropManager.Tick(deltaTime);
         }
 
         public void FixedTick(float deltaTime)

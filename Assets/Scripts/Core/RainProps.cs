@@ -1,19 +1,81 @@
-﻿using Lean.Pool;
+﻿using System;
+using Lean.Pool;
 using Raccoon.Singletons;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
-    public class RainProps : MonoBehaviour
+    public class RainProps : MonoBehaviour, IPropController
     {
         public Transform PropSocket;
-        private PlaceVFX _rainVfx;
+        public float RainProbabilityCVal = 0.2f;
+        public AnimationCurve RainRateCurve;
+        private RainVfx _rainVfx;
+        private float _currentRainVal;
+        private float RainTimer { get; set; }
+        private float RainDuration { get; set; }
+        private bool IsOnRain { get; set; }
 
-        private void Start()
+        private void RainStart()
         {
-            _rainVfx = LeanPool.Spawn(GameData.Instance.RainVFXPrefab, PropSocket, false);
+            RainTimer = 0;
+            IsOnRain = true;
+            _rainVfx = (RainVfx)LeanPool.Spawn(GameData.Instance.RainVFXPrefab, PropSocket, false);
             _rainVfx.transform.position = Vector3.zero;
-            _rainVfx.GetComponent<RainVfx>().SetSpawnRate(400);
+            _rainVfx.SetSpawnRate(0);
+        }
+
+        private void RainStop()
+        {
+            IsOnRain = false;
+            if (_rainVfx)
+            {
+                _rainVfx.KillSelf();
+            }
+        }
+
+        private void CheckRainLogic()
+        {
+            if (Random.value < _currentRainVal)
+            {
+                _currentRainVal = RainProbabilityCVal;
+                RainStart();
+            }
+            else
+            {
+                _currentRainVal += RainProbabilityCVal;
+            }
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.DayStartEvent.EventRaised -= CheckRainLogic;
+        }
+
+        private void OnEnable()
+        {
+            GameEvent.Instance.DayStartEvent.EventRaised += CheckRainLogic;
+        }
+
+        public void Init()
+        {
+            _currentRainVal = RainProbabilityCVal;
+            IsOnRain = false;
+            var totalDuration = GameConfig.Instance.DayDuration + GameConfig.Instance.NightDuration;
+            RainDuration = 0.9f * totalDuration * 60;
+        }
+
+        public void Tick(float deltaTime)
+        {
+            if (!IsOnRain) return;
+            RainTimer += deltaTime;
+            var rainRate = (int)RainRateCurve.Evaluate(RainTimer / RainDuration);
+            _rainVfx.SetSpawnRate(rainRate);
+            if (RainTimer > RainDuration)
+            {
+                RainStop();
+            }
         }
     }
 }

@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
-    public class WorldProps : MonoBehaviour
+    public class CloudProps : MonoBehaviour, IPropController
     {
         [SerializeField] private Transform PropSocket;
         [SerializeField] private float HorizontalOffset = 5;
@@ -34,17 +34,16 @@ namespace Raccoon.Core
             _cloudsDespawn = new List<Cloud>();
         }
 
-        private void Start()
+        public void Init()
         {
             _lastGeneratePosY = 0;
             _timer = 0;
             _duration = GenerateCloudDurationLimit[0] / (MaxPosY - MinPosX);
         }
 
-        private void Update()
+        public void Tick(float deltaTime)
         {
-            if (GameData.Instance.GameManager.IsPaused) return;
-            _timer += Time.deltaTime;
+            _timer += deltaTime;
             if (_timer > _duration)
             {
                 _timer = 0;
@@ -57,7 +56,7 @@ namespace Raccoon.Core
             _cloudsDespawn.Clear();
             foreach (var cloud in _clouds)
             {
-                cloud.Tick(Time.deltaTime);
+                cloud.Tick(deltaTime);
                 if (cloud.transform.position.x > MaxPosX)
                 {
                     cloud.DespawnSelf();
