@@ -13,6 +13,7 @@ namespace Raccoon.Core
         {
             _rainVfx = LeanPool.Spawn(GameData.Instance.RainVFXPrefab, PropSocket, false);
             _rainVfx.transform.position = Vector3.zero;
+            _rainVfx.GetComponent<RainVfx>().SetSpawnRate(400);
         }
     }
 }

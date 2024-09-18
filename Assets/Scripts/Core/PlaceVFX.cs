@@ -9,25 +9,30 @@ namespace Raccoon.Core
     {
         public bool IsLoop;
         [HideInInspector] public float LifeTime = 2f;
-        private VisualEffect _visualEffect;
+        protected VisualEffect VisualEffect;
         private float Timer { get; set; }
         private bool IsAlive { get; set; }
 
         private void Awake()
         {
-            _visualEffect = GetComponentInChildren<VisualEffect>();
+            VisualEffect = GetComponentInChildren<VisualEffect>();
         }
 
         private void Start()
         {
-            _visualEffect.resetSeedOnPlay = true;
+            VisualEffect.resetSeedOnPlay = true;
         }
 
         public void OnSpawn()
         {
             IsAlive = true;
             Timer = 0;
-            _visualEffect.Play();
+            VisualEffect.Play();
+            Init();
+        }
+
+        protected virtual void Init()
+        {
         }
 
         public void OnDespawn()
