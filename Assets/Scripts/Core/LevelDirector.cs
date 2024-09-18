@@ -18,8 +18,8 @@ namespace Raccoon.Core
         public float TimeProgress => DayTimeProgress + NightTimeProgress;
         public float DayTimeProgress => Mathf.Clamp01(DayTimer / MaxDayTime);
         public float NightTimeProgress => Mathf.Clamp01(NightTimer / MaxNightTime);
-        public int Date = 0;
-        public bool IsOnDayTime { get; set; }
+        public int Date { get; private set; }
+        public bool IsOnDayTime { get; private set; }
 
         private void Awake()
         {

@@ -6652,7 +6652,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bb32a0f50ea4bb2aec4eddea8f04dfa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Date: 0
 --- !u!1 &500835249
 GameObject:
   m_ObjectHideFlags: 0
@@ -14478,6 +14477,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1211504117}
   - component: {fileID: 1211504118}
+  - component: {fileID: 1211504119}
   m_Layer: 0
   m_Name: WorldPropsSocket
   m_TagString: Untagged
@@ -14517,6 +14517,19 @@ MonoBehaviour:
   CloudSpeedLimit: {x: 0.1, y: 0.2}
   GenerateCloudDurationLimit: {x: 160, y: 200}
   CloudPosLambda: 0.2
+--- !u!114 &1211504119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211504116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef61183f3fbc45c4a4325c2091955064, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  PropSocket: {fileID: 1211504117}
 --- !u!1 &1220548821
 GameObject:
   m_ObjectHideFlags: 0

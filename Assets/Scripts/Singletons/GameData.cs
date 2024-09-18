@@ -72,6 +72,7 @@ namespace Raccoon.Singletons
         public bool IsActiveCropGrowAbility { get; set; }
         public Dictionary<int, int> ItemCount { get; private set; }
         public List<Cloud> CloudPrefabs { get; private set; }
+        public PlaceVFX RainVFXPrefab;
 
         public GameData(int width)
         {
@@ -152,6 +153,7 @@ namespace Raccoon.Singletons
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_0"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_1"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_2"));
+            RainVFXPrefab = Resources.Load<PlaceVFX>("Prefab/RainVfxPrefab");
         }
 
         public Character SpawnCharacter(Character character, Transform socket)
