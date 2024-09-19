@@ -33,10 +33,11 @@ namespace UI
             EnableSettingContent(false);
         }
 
-        public void EnableSettingContent(bool enable)
+        private void EnableSettingContent(bool enable)
         {
             Mask.SetActive(enable);
             Content.SetActive(enable);
+            GameData.Instance.GameUI.SetMainSocketsEnable(!enable);
         }
 
         private void Update()

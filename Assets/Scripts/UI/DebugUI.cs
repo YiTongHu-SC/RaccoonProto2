@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using Raccoon.Tool;
 using UnityEngine;
@@ -9,20 +9,24 @@ namespace UI
 {
     public class DebugUI : MonoBehaviour
     {
-        [SerializeField] private GameObject DebugPanel;
-        [SerializeField] private Animator DebugBuildingUIAnimator;
-
-        private List<GameDebugInputData> _debugInputData;
+        [SerializeField] private GameObject MainSocket;
+        [SerializeField] private List<GameDebugInputData> DebugInputData;
         private bool _isOnGm;
+
         private static readonly int IsOpen = Animator.StringToHash("IsOpen");
-        private bool IsOpenDebugItem { get; set; }
+
+        // private bool IsOpenDebugItem { get; set; }
+        private IGameUISocket _gameUISocket;
+
+        private void Awake()
+        {
+            _gameUISocket = GetComponentInParent<IGameUISocket>();
+        }
 
         private void Start()
         {
             _isOnGm = false;
-            IsOpenDebugItem = false;
-            OpenGm();
-            _debugInputData = GetComponentsInChildren<GameDebugInputData>().ToList();
+            // IsOpenDebugItem = false;
             CloseGm();
         }
 
@@ -35,15 +39,15 @@ namespace UI
                 OpenGm();
             }
 
-            if (Input.GetKeyDown(KeyCode.H))
-            {
-                // 打开测试工具栏
-                IsOpenDebugItem = !IsOpenDebugItem;
-                if (DebugBuildingUIAnimator)
-                {
-                    DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
-                }
-            }
+            // if (Input.GetKeyDown(KeyCode.H))
+            // {
+            //     // 打开测试工具栏
+            //     IsOpenDebugItem = !IsOpenDebugItem;
+            //     if (DebugBuildingUIAnimator)
+            //     {
+            //         DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
+            //     }
+            // }
 
             if (Input.GetKeyDown(KeyCode.M))
             {
@@ -63,18 +67,22 @@ namespace UI
         private void OpenGm()
         {
             _isOnGm = !_isOnGm;
-            DebugPanel.SetActive(_isOnGm);
+            MainSocket.SetActive(_isOnGm);
+            GameData.Instance.GameManager.SetPauseGame(_isOnGm);
+            _gameUISocket.SetMainSocketsEnable(!_isOnGm);
         }
 
         public void CloseGm()
         {
             _isOnGm = false;
-            DebugPanel.SetActive(_isOnGm);
+            MainSocket.SetActive(_isOnGm);
+            GameData.Instance.GameManager.SetPauseGame(_isOnGm);
+            _gameUISocket.SetMainSocketsEnable(!_isOnGm);
         }
 
         public void AddCoins()
         {
-            var itemNum = Convert.ToInt32(_debugInputData[0].GetParameter(0));
+            var itemNum = Convert.ToInt32(DebugInputData[0].GetParameter(0));
             GameData.Instance.AddCoins(itemNum);
         }
 
