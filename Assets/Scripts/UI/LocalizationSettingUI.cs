@@ -30,7 +30,7 @@ namespace UI
             _isEnable = enable;
             Panel.SetActive(enable);
             Socket.SetActive(enable);
-            _gameSocket.SetSocketEnable(!enable);
+            _gameSocket.SetMainSocketsEnable(!enable);
         }
     }
 }

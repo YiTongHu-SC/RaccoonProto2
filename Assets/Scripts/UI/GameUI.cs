@@ -802,7 +802,7 @@ namespace UI
             ShowAddCoins(num, pos);
         }
 
-        public void SetSocketEnable(bool enable)
+        public void SetMainSocketsEnable(bool enable)
         {
             ButtonUISocket.SetActive(enable);
         }

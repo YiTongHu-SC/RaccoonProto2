@@ -1,5 +1,4 @@
-﻿using System;
-using Raccoon.Core;
+﻿using Raccoon.Core;
 using UnityEngine;
 
 namespace UI
@@ -21,7 +20,7 @@ namespace UI
         {
             IsOpen = !IsOpen;
             Content.SetActive(IsOpen);
-            _mainGameUI.SetSocketEnable(!IsOpen);
+            _mainGameUI.SetMainSocketsEnable(!IsOpen);
         }
     }
 }

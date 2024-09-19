@@ -1,4 +1,5 @@
-﻿using Raccoon.Core;
+﻿using System.Collections.Generic;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -6,12 +7,12 @@ namespace UI
 {
     public class MainGameUI : MonoBehaviour, IGameUISocket
     {
-        [SerializeField] private GameObject MainSocket;
+        [SerializeField] private List<GameObject> MainSockets;
 
         public void StartGame()
         {
             GameData.Instance.GameManager.StartGame();
-            MainSocket.SetActive(true);
+            SetMainSocketsEnable(true);
         }
 
         public void ExitGame()
@@ -23,9 +24,12 @@ namespace UI
 #endif
         }
 
-        public void SetSocketEnable(bool enable)
+        public void SetMainSocketsEnable(bool enable)
         {
-            MainSocket.SetActive(enable);
+            foreach (var socket in MainSockets)
+            {
+                socket.SetActive(enable);
+            }
         }
     }
 }

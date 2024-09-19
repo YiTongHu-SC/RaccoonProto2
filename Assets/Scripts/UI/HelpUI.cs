@@ -24,7 +24,7 @@ namespace UI
         public void TriggerButton()
         {
             SetHelpEnable(!IsOpen);
-            _mainGameUI.SetSocketEnable(!IsOpen);
+            _mainGameUI.SetMainSocketsEnable(!IsOpen);
         }
 
         private void SetHelpEnable(bool enable)
