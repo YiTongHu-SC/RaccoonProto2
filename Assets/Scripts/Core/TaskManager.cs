@@ -8,6 +8,10 @@ using UnityEngine.UI;
 
 namespace Raccoon.Core
 {
+    public class TaskData
+    {
+    }
+
     public enum TaskType
     {
         Crop,
@@ -20,20 +24,18 @@ namespace Raccoon.Core
         [SerializeField] private GameObject TaskDescription;
         [SerializeField] private Button GetRewardButton;
         [SerializeField] private Image TaskImage;
-        [SerializeField] private Color UnlockColor;
         [SerializeField] private TaskUnlockCropUI TaskUnlockCropUI;
         [SerializeField] private TaskTargetUI TargetUI;
         [SerializeField] private List<TaskProgressUI> TaskProgressList;
-        private Material _taskMaterial;
         private int CurrentTaskID { get; set; }
-        public TaskStatus CurrentStatus { get; private set; }
-        private float _giftWeight;
+        private TaskStatus CurrentStatus { get; set; }
         private int _currentCropID;
-        private int _unLockIndex;
-        private TaskType _currentTask;
+        private int _cropUnLockIndex;
+        private int _currentTaskID;
+        private TaskType _currentTaskType;
         private CompTaskDataStruct TaskData => GameData.Instance.TaskDataManager.AllTask[_currentCropID];
 
-        public enum TaskStatus
+        private enum TaskStatus
         {
             DeActive,
             Idle,
@@ -43,8 +45,6 @@ namespace Raccoon.Core
 
         private void Awake()
         {
-            _taskMaterial = Instantiate(TaskImage.material);
-            TaskImage.material = _taskMaterial;
             GameData.Instance.RegisterTaskManager(this);
         }
 
@@ -57,8 +57,8 @@ namespace Raccoon.Core
         {
             CurrentTaskID = 0;
             _currentCropID = 0;
-            _unLockIndex = 0;
-            _giftWeight = GameConfig.Instance.GiftWeight;
+            _cropUnLockIndex = 0;
+            _currentTaskID = 0;
             RefreshTask();
             SetStatus(TaskStatus.DeActive);
         }
@@ -66,13 +66,11 @@ namespace Raccoon.Core
         private void OnEnable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised += GetFood;
-            GetRewardButton.onClick.AddListener(CompleteTask);
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised -= GetFood;
-            GetRewardButton.onClick.RemoveListener(CompleteTask);
         }
 
         private void GetFood(int foodID)
@@ -137,28 +135,32 @@ namespace Raccoon.Core
         {
             SetStatus(TaskStatus.Idle);
             // 随机礼物
-            if (_unLockIndex >= GameData.Instance.ItemDataManager.CropIDs.Count)
+            if (_cropUnLockIndex >= GameData.Instance.ItemDataManager.CropIDs.Count - 1)
             {
-                _currentTask = TaskType.Card;
+                _currentTaskType = TaskType.Card;
             }
-            else if (_unLockIndex < 3)
+            else if (_cropUnLockIndex < 3)
             {
-                _currentTask = TaskType.Crop;
-            }
-            else if (GameData.Instance.GameProcessManager.GetUnlockBuildingNum() < 3)
-            {
-                _currentTask = TaskType.Crop;
+                _currentTaskType = TaskType.Crop;
             }
             else
             {
-                var rnd = Random.value;
-                _currentTask = rnd > _giftWeight ? TaskType.Crop : TaskType.Card;
+                switch (_currentTaskID % 3)
+                {
+                    case 0:
+                    case 1:
+                        _currentTaskType = TaskType.Card;
+                        break;
+                    case 2:
+                        _currentTaskType = TaskType.Crop;
+                        break;
+                }
             }
 
-            switch (_currentTask)
+            _currentTaskID += 1;
+            switch (_currentTaskType)
             {
                 case TaskType.Card:
-                    _giftWeight = GameConfig.Instance.GiftWeight;
                     TargetUI.SetTaskType(TaskType.Card);
                     var randomTasks = GetRandomTask();
                     for (int i = 0; i < TaskProgressList.Count; i++)
@@ -169,12 +171,10 @@ namespace Raccoon.Core
 
                     break;
                 case TaskType.Crop:
-                    // PRD-Alg
-                    _giftWeight += GameConfig.Instance.GiftWeight;
                     // 解锁作物
                     TargetUI.SetTaskType(TaskType.Crop);
-                    _unLockIndex++;
-                    _currentCropID = GameData.Instance.ItemDataManager.CropIDs[_unLockIndex];
+                    _cropUnLockIndex++;
+                    _currentCropID = GameData.Instance.ItemDataManager.CropIDs[_cropUnLockIndex];
                     TargetUI.SetCropImage(_currentCropID);
                     TaskUnlockCropUI.SetCrop(_currentCropID);
                     for (int i = 0; i < TaskProgressList.Count; i++)
@@ -197,26 +197,37 @@ namespace Raccoon.Core
             RefreshProgress();
         }
 
+        /// <summary>
+        /// 随机任务
+        /// 任务条目数量与主线任务相同
+        /// 任务价值与各自条目相等
+        /// </summary>
+        /// <returns></returns>
         private List<TaskDataStruct> GetRandomTask()
         {
             var res = new List<TaskDataStruct>();
-            List<int> unlockCrops = GameData.Instance.ItemDataManager.CropIDs.GetRange(0, _unLockIndex).ToList();
+            List<int> unlockCrops = GameData.Instance.ItemDataManager.CropIDs.GetRange(0, _cropUnLockIndex).ToList();
             unlockCrops.Shuffle();
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < TaskData.TaskDataStructs.Count; i++)
             {
+                var originCrop = TaskData.TaskDataStructs[i].CropID;
+                var totalVal = GameData.Instance.ItemDataManager.GetItemPrice(originCrop);
+                totalVal = totalVal * TaskData.TaskDataStructs[i].MaxCount;
+                var targetCrop = unlockCrops[i];
+                var targetNum = totalVal / GameData.Instance.ItemDataManager.GetItemPrice(targetCrop);
                 res.Add(new TaskDataStruct()
                 {
-                    CropID = unlockCrops[i],
-                    MaxCount = Random.Range(_unLockIndex * 5, _unLockIndex * 7) // TODO: random num, 根据游戏进度
+                    CropID = targetCrop,
+                    MaxCount = targetNum
                 });
             }
 
             return res;
         }
 
-        private void CompleteTask()
+        public void OpenTaskRewards()
         {
-            switch (_currentTask)
+            switch (_currentTaskType)
             {
                 case TaskType.Crop:
                     if (CurrentStatus == TaskStatus.Complete)

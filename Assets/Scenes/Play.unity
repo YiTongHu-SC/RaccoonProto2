@@ -7037,7 +7037,6 @@ MonoBehaviour:
   TaskDescription: {fileID: 1137424209}
   GetRewardButton: {fileID: 551573794}
   TaskImage: {fileID: 70169398}
-  UnlockColor: {r: 0.12, g: 0.12, b: 0.12, a: 0.8}
   TaskUnlockCropUI: {fileID: 40942522}
   TargetUI: {fileID: 934055725}
   TaskProgressList:
@@ -7344,7 +7343,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -15.98999}
+  m_AnchoredPosition: {x: -50.2, y: -15.98999}
   m_SizeDelta: {x: 196.9, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &551573794
@@ -7390,7 +7389,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 70169398}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 524881735}
+        m_TargetAssemblyTypeName: Raccoon.Core.TaskManager, Assembly-CSharp
+        m_MethodName: OpenTaskRewards
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!222 &551573796
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10793,7 +10804,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -385.7}
+  m_AnchoredPosition: {x: 50, y: -401.8}
   m_SizeDelta: {x: 480, y: 400}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &827693072
@@ -11229,7 +11240,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -90}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &842124806
@@ -11771,8 +11782,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -46, y: -91.09999}
-  m_SizeDelta: {x: 400, y: 230.2}
+  m_AnchoredPosition: {x: 27.3, y: -90}
+  m_SizeDelta: {x: 383.9, y: 230.2}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &879986082
 CanvasRenderer:
@@ -12297,7 +12308,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -16.029999, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &934055724
@@ -13568,7 +13579,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 85.600006, y: 0}
+  m_AnchoredPosition: {x: 63.600006, y: 0}
   m_SizeDelta: {x: 300, y: 80}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1141814573
@@ -24734,7 +24745,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -36.5, y: 0}
   m_SizeDelta: {x: 80, y: 80}
   m_Pivot: {x: 1, y: 1}
 --- !u!1001 &1771695735
