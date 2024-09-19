@@ -48,9 +48,8 @@ namespace UI
 
     public class GameUI : MonoBehaviour, IGameUISocket
     {
-        [SerializeField] private GameObject ButtonUISocket;
         [SerializeField] public Transform DetailSocket;
-        [SerializeField] private List<GameObject> MainUIs;
+        [SerializeField] private List<GameObject> MainSockets;
         public GameUIPlaceState CurrentState { get; private set; }
         private List<HexCell> _activeCells;
         private List<ItemControllerUI> _itemControllerUis;
@@ -63,7 +62,7 @@ namespace UI
         private bool IsOnTouchCell { get; set; }
         private bool IsEnterNewCell { get; set; }
         private Animator ItemSlotAnimator { get; set; }
-        public bool IsUIOn { get; set; }
+        public bool IsMainSocketOn { get; set; }
         private GameCursor GameCursor => GameData.Instance.GamePlayerInput.GameCursor;
 
         private void Awake()
@@ -92,16 +91,7 @@ namespace UI
         private void Init()
         {
             CurrentState = GameUIPlaceState.Idle;
-            SetUIOn(true);
-        }
-
-        public void SetUIOn(bool enable)
-        {
-            IsUIOn = enable;
-            foreach (var mainUI in MainUIs)
-            {
-                mainUI.SetActive(IsUIOn);
-            }
+            SetMainSocketsEnable(true);
         }
 
         private void SetState(GameUIPlaceState state)
@@ -804,7 +794,11 @@ namespace UI
 
         public void SetMainSocketsEnable(bool enable)
         {
-            ButtonUISocket.SetActive(enable);
+            IsMainSocketOn = enable;
+            foreach (var socket in MainSockets)
+            {
+                socket.SetActive(IsMainSocketOn);
+            }
         }
     }
 }

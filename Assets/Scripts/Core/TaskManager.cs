@@ -22,12 +22,11 @@ namespace Raccoon.Core
         [SerializeField] private Image TaskImage;
         [SerializeField] private Color UnlockColor;
         [SerializeField] private TaskUnlockCropUI TaskUnlockCropUI;
-
-        private TaskTargetUI _targetUI;
+        [SerializeField] private TaskTargetUI TargetUI;
+        [SerializeField] private List<TaskProgressUI> TaskProgressList;
         private Material _taskMaterial;
         private int CurrentTaskID { get; set; }
         public TaskStatus CurrentStatus { get; private set; }
-        private List<TaskProgressUI> TaskProgressList { get; set; }
         private float _giftWeight;
         private int _currentCropID;
         private int _unLockIndex;
@@ -46,9 +45,7 @@ namespace Raccoon.Core
         {
             _taskMaterial = Instantiate(TaskImage.material);
             TaskImage.material = _taskMaterial;
-            _targetUI = GetComponentInChildren<TaskTargetUI>();
             GameData.Instance.RegisterTaskManager(this);
-            TaskProgressList = GetComponentsInChildren<TaskProgressUI>().ToList();
         }
 
         private void Start()
@@ -121,13 +118,13 @@ namespace Raccoon.Core
                     TaskDescription.SetActive(true);
                     TaskUnlockCropUI.gameObject.SetActive(false);
                     GameData.Instance.GameManager.SetPauseGame(false);
-                    _targetUI.SetActive(false);
+                    TargetUI.SetActive(false);
                     break;
                 case TaskStatus.Complete:
                     GetRewardButton.gameObject.SetActive(true);
                     TaskDescription.SetActive(false);
-                    _targetUI.SetActive(true);
-                    _targetUI.SetUnlock(ItemUnlockStatus.Unlock);
+                    TargetUI.SetActive(true);
+                    TargetUI.SetUnlock(ItemUnlockStatus.Unlock);
                     break;
                 case TaskStatus.Open:
                     TaskUnlockCropUI.gameObject.SetActive(true);
@@ -162,7 +159,7 @@ namespace Raccoon.Core
             {
                 case TaskType.Card:
                     _giftWeight = GameConfig.Instance.GiftWeight;
-                    _targetUI.SetTaskType(TaskType.Card);
+                    TargetUI.SetTaskType(TaskType.Card);
                     var randomTasks = GetRandomTask();
                     for (int i = 0; i < TaskProgressList.Count; i++)
                     {
@@ -175,10 +172,10 @@ namespace Raccoon.Core
                     // PRD-Alg
                     _giftWeight += GameConfig.Instance.GiftWeight;
                     // 解锁作物
-                    _targetUI.SetTaskType(TaskType.Crop);
+                    TargetUI.SetTaskType(TaskType.Crop);
                     _unLockIndex++;
                     _currentCropID = GameData.Instance.ItemDataManager.CropIDs[_unLockIndex];
-                    _targetUI.SetCropImage(_currentCropID);
+                    TargetUI.SetCropImage(_currentCropID);
                     TaskUnlockCropUI.SetCrop(_currentCropID);
                     for (int i = 0; i < TaskProgressList.Count; i++)
                     {
@@ -196,9 +193,7 @@ namespace Raccoon.Core
                     break;
             }
 
-            _targetUI.SetUnlock(ItemUnlockStatus.Locked);
-
-
+            TargetUI.SetUnlock(ItemUnlockStatus.Locked);
             RefreshProgress();
         }
 

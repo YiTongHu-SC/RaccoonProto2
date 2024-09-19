@@ -54,8 +54,8 @@ namespace UI
             if (Input.GetKeyDown(KeyCode.U))
             {
                 // 隐藏所有UI
-                var open = !GameData.Instance.GameUI.IsUIOn;
-                GameData.Instance.GameUI.SetUIOn(open);
+                var open = !GameData.Instance.GameUI.IsMainSocketOn;
+                GameData.Instance.GameUI.SetMainSocketsEnable(open);
             }
 #endif
         }

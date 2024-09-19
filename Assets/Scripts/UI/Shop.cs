@@ -2,7 +2,6 @@
 using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace UI
 {
