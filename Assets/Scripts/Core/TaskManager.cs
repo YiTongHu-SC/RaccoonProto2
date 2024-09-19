@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using I2.Loc;
 using Matrix.Tools;
 using Raccoon.Singletons;
 using UI;
@@ -8,10 +9,6 @@ using UnityEngine.UI;
 
 namespace Raccoon.Core
 {
-    public class TaskData
-    {
-    }
-
     public enum TaskType
     {
         Crop,
@@ -21,12 +18,10 @@ namespace Raccoon.Core
     public class TaskManager : MonoBehaviour
     {
         [SerializeField] private GameObject MainSocket;
-        [SerializeField] private GameObject TaskDescription;
-        [SerializeField] private Button GetRewardButton;
-        [SerializeField] private Image TaskImage;
         [SerializeField] private TaskUnlockCropUI TaskUnlockCropUI;
         [SerializeField] private TaskTargetUI TargetUI;
         [SerializeField] private List<TaskProgressUI> TaskProgressList;
+        [SerializeField] private Localize TaskLocalize;
         private int CurrentTaskID { get; set; }
         private TaskStatus CurrentStatus { get; set; }
         private int _currentCropID;
@@ -109,17 +104,14 @@ namespace Raccoon.Core
                     MainSocket.gameObject.SetActive(false);
                     break;
                 case TaskStatus.Idle:
+                    TaskLocalize.Term = "UI_TaskTipIdle";
                     MainSocket.gameObject.SetActive(true);
-                    EnableTrigger(true);
-                    GetRewardButton.gameObject.SetActive(false);
-                    TaskDescription.SetActive(true);
                     TaskUnlockCropUI.gameObject.SetActive(false);
                     GameData.Instance.GameManager.SetPauseGame(false);
                     TargetUI.SetActive(false);
                     break;
                 case TaskStatus.Complete:
-                    GetRewardButton.gameObject.SetActive(true);
-                    TaskDescription.SetActive(false);
+                    TaskLocalize.Term = "UI_TaskTipComplete";
                     TargetUI.SetActive(true);
                     break;
                 case TaskStatus.Open:
@@ -242,7 +234,14 @@ namespace Raccoon.Core
 
         public void OpenTaskRewards()
         {
-            SetStatus(TaskStatus.Open);
+            if (CurrentStatus == TaskStatus.Complete)
+            {
+                SetStatus(TaskStatus.Open);
+            }
+            else
+            {
+                GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_TaskRewardTip");
+            }
         }
 
         public void ConfirmReward()
@@ -250,11 +249,6 @@ namespace Raccoon.Core
             CurrentTaskID += 1;
             CurrentTaskID = Mathf.Clamp(CurrentTaskID, 0, GameData.Instance.TaskDataManager.AllTask.Count - 1);
             RefreshTask();
-        }
-
-        public void EnableTrigger(bool enable)
-        {
-            GetRewardButton.interactable = enable;
         }
 
         public void OpenTask()

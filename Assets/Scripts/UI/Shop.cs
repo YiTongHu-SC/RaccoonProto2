@@ -129,7 +129,6 @@ namespace UI
             IsOpen = enable;
             ShopPanel.SetActive(enable);
             ShopMask.SetActive(enable);
-            GameData.Instance.TaskManager.EnableTrigger(!enable);
             GameData.Instance.CoinsTask.EnableTrigger(!enable);
             GameData.Instance.GameManager.SetPauseGame(enable);
         }
