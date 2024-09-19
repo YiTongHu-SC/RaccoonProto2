@@ -25,7 +25,7 @@ namespace UI
             ResetTask();
         }
 
-        private void ResetTask()
+        public void ResetTask()
         {
             IsActive = false;
             Current = 0;

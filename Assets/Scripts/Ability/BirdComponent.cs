@@ -111,7 +111,10 @@ namespace Raccoon.Ability
             _characterInput.IsArriveTarget = false;
             _characterInput.IsWorkDone = true;
             _characterInput.MainTrigger = false;
-            _cell.CellHold.RemoveEnemy(Owner);
+            if (_cell && _cell.CellHold != null)
+            {
+                _cell.CellHold.RemoveEnemy(Owner);
+            }
         }
 
         public void BirdSetUp()

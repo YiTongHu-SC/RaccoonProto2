@@ -31,7 +31,6 @@ namespace Raccoon.Core
         private TaskStatus CurrentStatus { get; set; }
         private int _currentCropID;
         private int _cropUnLockIndex;
-        private int _currentTaskID;
         private TaskType _currentTaskType;
         private CompTaskDataStruct TaskData => GameData.Instance.TaskDataManager.AllTask[_currentCropID];
 
@@ -58,7 +57,6 @@ namespace Raccoon.Core
             CurrentTaskID = 0;
             _currentCropID = 0;
             _cropUnLockIndex = 0;
-            _currentTaskID = 0;
             RefreshTask();
             SetStatus(TaskStatus.DeActive);
         }
@@ -75,6 +73,7 @@ namespace Raccoon.Core
 
         private void GetFood(int foodID)
         {
+            Debug.Log("GetFood");
             if (CurrentStatus != TaskStatus.Idle) return;
             foreach (var taskProgress in TaskProgressList)
             {
@@ -125,8 +124,19 @@ namespace Raccoon.Core
                     TargetUI.SetUnlock(ItemUnlockStatus.Unlock);
                     break;
                 case TaskStatus.Open:
-                    TaskUnlockCropUI.gameObject.SetActive(true);
-                    GameData.Instance.GameManager.SetPauseGame(true);
+                    switch (_currentTaskType)
+                    {
+                        case TaskType.Crop:
+                            TaskUnlockCropUI.gameObject.SetActive(true);
+                            GameData.Instance.GameManager.SetPauseGame(true);
+                            GameData.Instance.GameProcessManager.UnlockItem(_currentCropID);
+                            break;
+                        case TaskType.Card:
+                            GameData.Instance.Shop.RefreshShop();
+                            GameData.Instance.Shop.OpenCardSelect();
+                            break;
+                    }
+
                     break;
             }
         }
@@ -145,7 +155,7 @@ namespace Raccoon.Core
             }
             else
             {
-                switch (_currentTaskID % 3)
+                switch (CurrentTaskID % 3)
                 {
                     case 0:
                     case 1:
@@ -157,7 +167,6 @@ namespace Raccoon.Core
                 }
             }
 
-            _currentTaskID += 1;
             switch (_currentTaskType)
             {
                 case TaskType.Card:
@@ -165,8 +174,16 @@ namespace Raccoon.Core
                     var randomTasks = GetRandomTask();
                     for (int i = 0; i < TaskProgressList.Count; i++)
                     {
-                        TaskProgressList[i].gameObject.SetActive(true);
-                        TaskProgressList[i].SetTask(randomTasks[i]);
+                        if (i < randomTasks.Count)
+                        {
+                            TaskProgressList[i].gameObject.SetActive(true);
+                            TaskProgressList[i].SetTask(randomTasks[i]);
+                        }
+                        else
+                        {
+                            TaskProgressList[i].ResetTask();
+                            TaskProgressList[i].gameObject.SetActive(false);
+                        }
                     }
 
                     break;
@@ -186,6 +203,7 @@ namespace Raccoon.Core
                         }
                         else
                         {
+                            TaskProgressList[i].ResetTask();
                             TaskProgressList[i].gameObject.SetActive(false);
                         }
                     }
@@ -210,11 +228,10 @@ namespace Raccoon.Core
             unlockCrops.Shuffle();
             for (int i = 0; i < TaskData.TaskDataStructs.Count; i++)
             {
-                var originCrop = TaskData.TaskDataStructs[i].CropID;
-                var totalVal = GameData.Instance.ItemDataManager.GetItemPrice(originCrop);
-                totalVal = totalVal * TaskData.TaskDataStructs[i].MaxCount;
                 var targetCrop = unlockCrops[i];
-                var targetNum = totalVal / GameData.Instance.ItemDataManager.GetItemPrice(targetCrop);
+                var targetFood = GameData.Instance.ItemDataManager.CropDataDict[targetCrop];
+                var targetNum = TaskData.TotalVal /
+                                GameData.Instance.ItemDataManager.GetItemPrice(targetFood.FoodItemID);
                 res.Add(new TaskDataStruct()
                 {
                     CropID = targetCrop,
@@ -227,21 +244,7 @@ namespace Raccoon.Core
 
         public void OpenTaskRewards()
         {
-            switch (_currentTaskType)
-            {
-                case TaskType.Crop:
-                    if (CurrentStatus == TaskStatus.Complete)
-                    {
-                        SetStatus(TaskStatus.Open);
-                        GameData.Instance.GameProcessManager.UnlockItem(_currentCropID);
-                    }
-
-                    break;
-                case TaskType.Card:
-                    GameData.Instance.Shop.RefreshShop();
-                    GameData.Instance.Shop.OpenCardSelect();
-                    break;
-            }
+            SetStatus(TaskStatus.Open);
         }
 
         public void ConfirmReward()

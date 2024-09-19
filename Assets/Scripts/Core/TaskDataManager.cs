@@ -17,6 +17,7 @@ namespace Raccoon.Core
     public struct CompTaskDataStruct
     {
         public int UnLockCrop;
+        public int TotalVal;
         public List<TaskDataStruct> TaskDataStructs;
     }
 
@@ -38,6 +39,7 @@ namespace Raccoon.Core
         public int TaskCount1;
         public int Task2;
         public int TaskCount2;
+        public int TotalVal;
     }
 
     [Serializable]
@@ -67,6 +69,7 @@ namespace Raccoon.Core
                 AllTask.Add(rawTaskData.UnLockID, new CompTaskDataStruct()
                 {
                     UnLockCrop = rawTaskData.UnLockID,
+                    TotalVal = rawTaskData.TotalVal,
                     TaskDataStructs = new List<TaskDataStruct>()
                 });
 
