@@ -757,7 +757,6 @@ namespace UI
             ItemSlotAnimator.SetBool(IsOpen, enable);
         }
 
-
         public void OpenDetail()
         {
             SetState(GameUIPlaceState.Idle);

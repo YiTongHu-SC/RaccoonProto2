@@ -121,7 +121,6 @@ namespace Raccoon.Core
                     GetRewardButton.gameObject.SetActive(true);
                     TaskDescription.SetActive(false);
                     TargetUI.SetActive(true);
-                    TargetUI.SetUnlock(ItemUnlockStatus.Unlock);
                     break;
                 case TaskStatus.Open:
                     switch (_currentTaskType)
@@ -211,7 +210,6 @@ namespace Raccoon.Core
                     break;
             }
 
-            TargetUI.SetUnlock(ItemUnlockStatus.Locked);
             RefreshProgress();
         }
 

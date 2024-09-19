@@ -93,7 +93,6 @@ namespace UI
         [SerializeField] private GameObject ShopPanel;
         [SerializeField] private GameObject ShopMask;
         private ShopCardPool _cardPoolCommon;
-        private static readonly int GiftActive = Animator.StringToHash("IsActive");
 
         private bool IsOpen { get; set; }
         private bool IsActive { get; set; }
@@ -145,6 +144,7 @@ namespace UI
             }
 
             GameData.Instance.GameUI.SetItemSlot(false);
+            GameData.Instance.GameUI.SetMainSocketsEnable(false);
             SetPanelOpen(true);
         }
 
@@ -160,6 +160,7 @@ namespace UI
             HasChooseCard = false;
             GameData.Instance.TaskManager.ConfirmReward();
             GameData.Instance.GameUI.SetItemSlot(true);
+            GameData.Instance.GameUI.SetMainSocketsEnable(true);
             CloseShop();
         }
 

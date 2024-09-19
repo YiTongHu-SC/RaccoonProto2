@@ -11,19 +11,12 @@ namespace UI
         [SerializeField] private Image Card;
         [SerializeField] private Color UnlockColor;
         private Animator _animator;
-        private Material _cropMat;
-        private Material _cardMat;
         private static readonly int IsActive = Animator.StringToHash("IsActive");
-        private static readonly int Color1 = Shader.PropertyToID("_Color");
         private TaskType _taskType;
 
         private void Awake()
         {
             _animator = GetComponent<Animator>();
-            _cropMat = Instantiate(Crop.material);
-            _cardMat = Instantiate(Card.material);
-            Crop.material = _cropMat;
-            Card.material = _cardMat;
         }
 
         public void SetActive(bool active)
@@ -45,12 +38,6 @@ namespace UI
                     Card.gameObject.SetActive(true);
                     break;
             }
-        }
-
-        public void SetUnlock(ItemUnlockStatus unlockStatus)
-        {
-            _cropMat.SetColor(Color1, unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
-            _cardMat.SetColor(Color1, unlockStatus == ItemUnlockStatus.Unlock ? Color.white : UnlockColor);
         }
 
         public void SetCropImage(int cropID)

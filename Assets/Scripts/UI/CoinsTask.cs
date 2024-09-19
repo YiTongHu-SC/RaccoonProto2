@@ -16,6 +16,7 @@ namespace UI
         [SerializeField] private GameObject GameCompleteTest;
         [SerializeField] private CoinsCostUI CostUI;
         [SerializeField] private CoinsTaskProgress CoinsTaskProgress;
+        private bool IsUnlockCardOpen { get; set; }
         private PlaceVFX _placeVfx;
         private List<CardUI> _unlockCards;
         private int TaskID { get; set; }
@@ -32,6 +33,7 @@ namespace UI
         private void Start()
         {
             TaskID = 0;
+            IsUnlockCardOpen = false;
             _maxTaskID = GameData.Instance.TaskDataManager.AllCardPackTask.Count - 1;
             RefreshTask();
             ConfirmButton.gameObject.SetActive(false);
@@ -66,18 +68,22 @@ namespace UI
             TaskPanel.SetActive(true);
             CardPackSocket.gameObject.SetActive(true);
             GameData.Instance.GameManager.SetPauseGame(true);
+            GameData.Instance.GameUI.SetItemSlot(false);
         }
 
         private void CloseCardPackPanel()
         {
+            if (IsUnlockCardOpen) return;
             IsPanelOpen = false;
             TaskPanel.SetActive(false);
             CardPackSocket.gameObject.SetActive(false);
             GameData.Instance.GameManager.SetPauseGame(false);
+            GameData.Instance.GameUI.SetItemSlot(true);
         }
 
         private void OnPurchaseCardPack()
         {
+            IsUnlockCardOpen = true;
             UnlockCards();
             ConfirmButton.gameObject.SetActive(true);
             if (TaskID == _maxTaskID)
@@ -101,6 +107,7 @@ namespace UI
 
         public void OnConfirm()
         {
+            IsUnlockCardOpen = false;
             _placeVfx.KillSelf();
             ConfirmButton.gameObject.SetActive(false);
             GameCompleteTest.gameObject.SetActive(false);
