@@ -3,9 +3,8 @@ using UnityEngine;
 
 namespace UI
 {
-    public class SoundSettingUI : MonoBehaviour
+    public class PanelSettingUI : MonoBehaviour
     {
-        [SerializeField] private GameObject Panel;
         [SerializeField] private GameObject Socket;
         private IGameUISocket _gameSocket;
         private bool _isEnable;
@@ -20,15 +19,19 @@ namespace UI
             SetEnable(false);
         }
 
-        public void TriggerOpen()
+        public void Open()
         {
-            SetEnable(!_isEnable);
+            SetEnable(true);
+        }
+
+        public void Close()
+        {
+            SetEnable(false);
         }
 
         private void SetEnable(bool enable)
         {
             _isEnable = enable;
-            Panel.SetActive(enable);
             Socket.SetActive(enable);
             _gameSocket.SetMainSocketsEnable(!enable);
         }
