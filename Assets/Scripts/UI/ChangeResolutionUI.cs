@@ -16,10 +16,31 @@ namespace UI
 
         private void Start()
         {
+            Init();
+        }
+
+        private void Init()
+        {
             _resolutionOption = 0;
             _isFullScreen = true;
-            _width = Screen.width;
-            _height = Screen.height;
+            if (PlayerPrefs.HasKey("HasLoadGame"))
+            {
+                _isFullScreen = PlayerPrefs.GetInt("FullScreen") == 1;
+                _resolutionOption = PlayerPrefs.GetInt("ResolutionOption");
+                if (_resolutionOption == 0)
+                {
+                    _width = Screen.width;
+                    _height = Screen.height;
+                }
+                else
+                {
+                    _width = PlayerPrefs.GetInt("ScreenWidth");
+                    _height = PlayerPrefs.GetInt("ScreenHeight");
+                }
+            }
+
+            ToggleUI.SetIsOnWithoutNotify(_isFullScreen);
+            DropdownUI.SetValueWithoutNotify(_resolutionOption);
             PerformSetResolution();
         }
 
@@ -65,6 +86,10 @@ namespace UI
 
         private void PerformSetResolution()
         {
+            PlayerPrefs.SetInt("FullScreen", _isFullScreen ? 1 : 0);
+            PlayerPrefs.SetInt("ResolutionOption", _resolutionOption);
+            PlayerPrefs.SetInt("ScreenWidth", _width);
+            PlayerPrefs.SetInt("ScreenHeight", _height);
             if (_isFullScreen)
             {
                 Screen.fullScreenMode = FullScreenMode.FullScreenWindow;

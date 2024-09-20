@@ -130,6 +130,7 @@ namespace Raccoon.Core
                 GameData.Instance.InputManager = Context.InputManager;
                 Debug.Log("Enter Init");
                 Context.StateMachine.PerformTransition(GameTransition.Init);
+                Context.GameInit();
             }
 
             public override void Exit()
@@ -142,6 +143,16 @@ namespace Raccoon.Core
 
             public override void Act(float deltaTime = 0)
             {
+            }
+        }
+
+        private void GameInit()
+        {
+            if (!PlayerPrefs.HasKey("HasLoadGame"))
+            {
+                PlayerPrefs.SetInt("HasLoadGame", 1);
+                PlayerPrefs.SetInt("FullScreen", 1);
+                PlayerPrefs.SetInt("ResolutionOption", 0);
             }
         }
 
@@ -188,6 +199,8 @@ namespace Raccoon.Core
 
             public override void Exit()
             {
+                PlayerPrefs.SetInt("ScreenWidth", Screen.width);
+                PlayerPrefs.SetInt("ScreenHeight", Screen.height);
                 Context.LoadMainScene();
             }
 
@@ -297,6 +310,17 @@ namespace Raccoon.Core
         public void ReturnMain()
         {
             StateMachine.PerformTransition(GameTransition.ReturnMain);
+        }
+
+        public void ExitGame()
+        {
+            PlayerPrefs.SetInt("ScreenWidth", Screen.width);
+            PlayerPrefs.SetInt("ScreenHeight", Screen.height);
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
     }
 }
