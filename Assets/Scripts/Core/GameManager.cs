@@ -1,7 +1,9 @@
 ﻿using System.Collections;
+using I2.Loc;
 using Matrix.Tools;
 using Raccoon.Grid;
 using Raccoon.Singletons;
+using Steamworks;
 using UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -26,6 +28,7 @@ namespace Raccoon.Core
 
     public class GameManager : MonoBehaviour
     {
+        public GameObject SteamWorkGo;
         private InputManager InputManager { get; set; }
         public GameState CurrentState => StateMachine.CurrentStateID;
         private StateMachine<GameManager, GameState, GameTransition> StateMachine { get; set; }
@@ -150,9 +153,37 @@ namespace Raccoon.Core
         {
             if (!PlayerPrefs.HasKey("HasLoadGame"))
             {
+#if UNITY_EDITOR
+                Debug.Log("First Load Game");
+#endif
+                // Save PlayerPrefs
+                Debug.Log("Set ResolutionOption Parameters");
                 PlayerPrefs.SetInt("HasLoadGame", 1);
                 PlayerPrefs.SetInt("FullScreen", 1);
                 PlayerPrefs.SetInt("ResolutionOption", 0);
+                // Set Language
+                Debug.Log("Set Language");
+                string language = "English";
+                if (SteamManager.Initialized)
+                {
+                    switch (SteamApps.GetCurrentGameLanguage())
+                    {
+                        case "schinese":
+                            language = "Chinese (Simplified)";
+                            break;
+                        case "english":
+                            language = "English";
+                            break;
+                        default:
+                            language = "English";
+                            break;
+                    }
+                }
+
+                if (LocalizationManager.HasLanguage(language))
+                {
+                    LocalizationManager.CurrentLanguage = language;
+                }
             }
         }
 
@@ -316,6 +347,7 @@ namespace Raccoon.Core
         {
             PlayerPrefs.SetInt("ScreenWidth", Screen.width);
             PlayerPrefs.SetInt("ScreenHeight", Screen.height);
+            Destroy(SteamWorkGo);
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

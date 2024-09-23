@@ -7,12 +7,15 @@ namespace SteamWork
     {
         void Start()
         {
+#if UNITY_EDITOR
+
             if (SteamManager.Initialized)
             {
                 string name = SteamFriends.GetPersonaName();
                 Debug.Log(name);
                 Debug.Log($"game lang : {SteamApps.GetCurrentGameLanguage()}");
             }
+#endif
         }
     }
 }
