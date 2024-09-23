@@ -1,11 +1,116 @@
-﻿Key,Type,Desc,Chinese (Simplified),English,
-UI_Title_StartGame,Text,,开始,Start,
-UI_Title_Tutorial,Text,,教程,Tutorial,
-UI_Title_Exit,Text,,退出,Exit,
-Tip_InsufficientCoins,Text,,金币不足,Insufficient Coins,
-Tip_InsufficientStamina,Text,,体力不足,Insufficient Stamina,
-Tip_TerrainMismatch,Text,,地形不符,Terrain Mismatch,
-Tip_Restoring,Text,,正在恢复…,Restoring…,
-Tip_StaminaFull,Text,,体力已满,Stamina Full,
-Tip_Locked,Text,,未解锁,Locked,
-Tip_Constructed,Text,,已建造,Constructed,
+﻿Key,Type,Desc,Chinese (Simplified),Chinese (Traditional),English
+App_Name,Text,,动物农场,動物農場,AnimalFarmland
+Building_Desc,Text,,建筑效果：,建築效果：,Description:
+Building_Desc_200000,Text,,一块空地，可以在上面种植作物,一塊空地，可以在上面種植作物,A vacant plot where crops can be grown
+Building_Desc_200001,Text,,自律的喵喵，工作累了后就会回家休息,自律的喵喵，工作累了後就會回家休息,A self-disciplined cat that will go home to rest after working hard
+Building_Desc_200002,Text,,附近作物生长速度 + {[Par_0]}%,附近作物生長速度 + {[Par_0]}%,Growth speed of nearby crops + {[Par_0]}%
+Building_Desc_200003,Text,,每秒存储{[Par_0]}金币，容量{[Par_1]}，存满后村民来收取,每秒存儲 {[Par_0]} 金幣，容量 {[Par_1]}，存滿後村民來收取,"Stores {[Par_0]} coin per second, with a capacity of {[Par_1]}. Villagers will collect when it is full"
+Building_Desc_200004,Text,,附近作物价值 + {[Par_0]}%,附近作物價值 + {[Par_0]}%,Value of nearby crops + {[Par_0]}%
+Building_Desc_200005,Text,,附近作物价值 + {[Par_0]},附近作物價值 + {[Par_0]},Value of nearby crops + {[Par_0]}
+Building_Desc_200006,Text,,附近作物每次生产 + {[Par_0]} 果实,附近作物每次生產 + {[Par_0]} 果實,Each production of nearby crops + {[Par_0]} fruit
+Building_Desc_200007,Text,,附近地块上村民的移动速度 + {[Par_0]}%,附近地塊上村民的移動速度 + {[Par_0]}%,Movement speed of villagers on nearby plots + {[Par_0]}%
+Building_Desc_200008,Text,,附近地块上村民的工作速度 + {[Par_0]}%,附近地塊上村民的工作速度 + {[Par_0]}%,Working speed of villagers on nearby plots + {[Par_0]}%
+Building_Desc_200009,Text,,附近地块的建筑效果 + {[Par_0]}%,附近地塊的建築效果 + {[Par_0]}%,Building effect of nearby plots + {[Par_0]}%
+Building_Desc_200010,Text,,附近作物成熟后自动进入酿酒桶，{[Par_0]} 秒后价值翻倍,附近作物成熟後自動進入釀酒桶，{[Par_0]} 秒後價值翻倍,"Nearby crops will automatically enter the wine barrel after ripening, and their value will double after {[Par_0]} sec"
+Building_Desc_200011,Text,,自动存储附近的作物，需要村民取出,自動存儲附近的作物，需要村民取出,"Automatically stores nearby crops, and villagers need to take them out"
+Building_Desc_200012,Text,,点击回满体力，需要 {[Par_0]}分钟 蓄满井水,點擊回滿體力，需要 {[Par_0]} 分鐘 蓄滿井水,"Click to restore full stamina, and it takes {[Par_0]} min to fill the well water"
+Building_Desc_200013,Text,,勤奋的牛牛，收集作物后产出牛奶,勤奮的牛牛，收集作物後產出牛奶,A diligent cow that produces milk after collecting crops
+Building_Desc_200014,Text,,点击可以让作物加速生长，唯一，只能建造一个,點擊可以讓作物加速生長，唯一，只能建造一個,"Click to accelerate the growth of crops. Unique, only one can be built"
+Building_Desc_200015,Text,,点击 + {[Par_0]} 金币，唯一，只能建造一个,點擊 + {[Par_0]} 金幣，唯一，只能建造一個,"Click to add {[Par_0]} coin. Unique, only one can be built"
+Building_Desc_200016,Text,,附近建筑作用范围 + {[Par_0]}，自身不可提升,附近建築作用範圍 + {[Par_0]}，自身不可提升,"Range of nearby buildings + {[Par_0]}, cannot be upgraded itself"
+Building_Desc_200017,Text,,驱赶附近敌人,驅趕附近敵人,Drives away nearby enemies
+Building_Desc_200018,Text,,只能进行收获工作，收获价值 + {[Par_0]}%,只能進行收穫工作，收穫價值 + {[Par_0]}%,"Can only perform harvesting work, and the harvest value + {[Par_0]}%"
+Building_Desc_200019,Text,,附近水井恢复速度 + {[Par_0]}%,附近水井恢復速度 + {[Par_0]}%,Recovery speed of nearby wells + {[Par_0]}%
+Building_Desc_200020,Text,,体力不足时，自动从附近水井取水，5%概率不消耗井水,體力不足時，自動從附近水井取水，5% 概率不消耗井水,"When stamina is insufficient, it automatically fetches water from nearby wells, with a 5% chance of not consuming well water"
+Building_Name_200000,Text,,地块,地塊,Land
+Building_Name_200001,Text,,打工喵,打工喵,Working Cat
+Building_Name_200002,Text,,喷泉,噴泉,Fountain
+Building_Name_200003,Text,,存钱罐,存錢罐,Money Box
+Building_Name_200004,Text,,风车,風車,Windmill
+Building_Name_200005,Text,,广告牌,廣告牌,Billboard
+Building_Name_200006,Text,,星星,星星,Star
+Building_Name_200007,Text,,火堆,火堆,Bonfire
+Building_Name_200008,Text,,锤子,錘子,Hammer
+Building_Name_200009,Text,,高塔,高塔,High Tower
+Building_Name_200010,Text,,酒桶,酒桶,Wine Barrel
+Building_Name_200011,Text,,粮仓,糧倉,Granary
+Building_Name_200012,Text,,水井,水井,Well
+Building_Name_200013,Text,,牛牛,牛牛,Cow
+Building_Name_200014,Text,,闪电,閃電,Lightning
+Building_Name_200015,Text,,硬币,硬幣,Coin
+Building_Name_200016,Text,,望远镜,望遠鏡,Telescope
+Building_Name_200017,Text,,狗子,狗子,Dog
+Building_Name_200018,Text,,猪猪,猪猪,Pig
+Building_Name_200019,Text,,钻井,鑽井,Drilling Rig
+Building_Name_200020,Text,,辘轳,轆轤,Windlass
+Building_Scope,Text,,作用范围：{[Scope]},作用範圍：{[Scope]},Scope:{[Scope]}
+CardPack_Desc_500000,Text,,通关游戏（测试）,通關遊戲（測試）,Beat the Game (Testing)
+CardPack_Desc_500001,Text,,累了就休息,累了就休息,Rest when tired
+CardPack_Desc_500002,Text,,扩大你的农场吧！,擴大你的農場吧！,Expand your farm!
+CardPack_Desc_500003,Text,,劳动光荣,勞動光榮,Labor is honorable
+CardPack_Desc_500004,Text,,第一个打工仔,第一個打工仔,First worker
+CardPack_Desc_500005,Text,,磨刀不误砍柴工,磨刀不誤砍柴工,Sharp tools don't hinder the chop
+CardPack_Desc_500006,Text,,是时候提升售价了,是時候提升售價了,Time to raise prices
+CardPack_Desc_500007,Text,,扩大生产吧,擴大生產吧,Expand production
+CardPack_Desc_500008,Text,,需要更多劳动力,需要更多勞動力,Need more labor
+CardPack_Desc_500009,Text,,钱生钱,錢生錢,Money begets money
+CardPack_Desc_500010,Text,,达成一个小目标,達成一個小目標,Achieve a small goal
+CardPack_Desc_500011,Text,,测试狗子描述,測試狗子描述,Test Doggo Description
+CardPack_Desc_500012,Text,,测试猪猪描述,測試豬豬描述,Test Piggy Description
+CardPack_Desc_500013,Text,,测试钻井描述,測試鑽井描述,Test Oil Derrick Description
+CardPack_Desc_500014,Text,,测试辘轳描述,測試轆轤描述,Test Windlass Description
+CardPack_Name_500000,Text,,通关游戏！,通關遊戲！,Beat the Game!
+CardPack_Name_500001,Text,,补充体力,補充體力,Refill Stamina
+CardPack_Name_500002,Text,,新的开始,新的開始,Fresh Start
+CardPack_Name_500003,Text,,丰碑,豐碑,Monument
+CardPack_Name_500004,Text,,新成员,新成員,New Member
+CardPack_Name_500005,Text,,加速加速,加速加速,Speed Up
+CardPack_Name_500006,Text,,营销,營銷,Marketing
+CardPack_Name_500007,Text,,丰收,豐收,Harvest
+CardPack_Name_500008,Text,,新成员,新成員,New Member
+CardPack_Name_500009,Text,,变有钱,變有錢,Get Rich
+CardPack_Name_500010,Text,,里程碑,里程碑,Milestone
+CardPack_Name_500011,Text,,狗子,狗子,Doggo
+CardPack_Name_500012,Text,,猪猪,豬豬,Piggy
+CardPack_Name_500013,Text,,钻井,鑽井,Oil Derrick
+CardPack_Name_500014,Text,,辘轳,轆轤,Windlass
+Crop_CollectTimes,Text,,收获次数：{[Value]},收穫次數：{[Value]},Collect Times: {[Value]}
+Crop_Duration,Text,,收获时间：{[Value]} 秒,收穫時間：{[Value]} 秒,Duration: {[Value]} sec
+Crop_Name_100000,Text,,萝卜,蘿蔔,Radish
+Crop_Name_100001,Text,,茄子,茄子,Eggplant
+Crop_Name_100002,Text,,水稻,水稻,Rice
+Crop_Name_100003,Text,,土豆,土豆,Potato
+Crop_Name_100004,Text,,蔓越莓,蔓越莓,Cranberry
+Crop_Name_100005,Text,,玉米,玉米,Corn
+Crop_Name_100006,Text,,豆角,豆角,Green Bean
+Crop_Name_100007,Text,,黄瓜,黃瓜,Cucumber
+Crop_Name_100008,Text,,辣椒,辣椒,Pepper
+Crop_Num,Text,,果实数量：{[Value]},果實數量：{[Value]},Food Num: {[Value]}
+Crop_Value,Text,,果实价值：{[Value]},果實價值：{[Value]},Food Value: {[Value]}
+Tip_Constructed,Text,,已建造,已建造,Constructed
+Tip_InsufficientCoins,Text,,金币不足,金幣不足,Insufficient Coins
+Tip_InsufficientStamina,Text,,体力不足,體力不足,Insufficient Stamina
+Tip_Locked,Text,,未解锁,未解鎖,Locked
+Tip_Restoring,Text,,正在恢复…,正在恢復…,Restoring…
+Tip_StaminaFull,Text,,体力已满,體力已滿,Stamina Full
+Tip_TaskRewardTip,Text,,完成任务领取,完成任務領取,Complete Tasks First
+Tip_TerrainMismatch,Text,,地形不符,地形不符,Terrain Mismatch
+TitlePrefab,GameObject,,Prefab/Title_Ch,Prefab/Title_Ch,Prefab/Title_En
+UI_ChooseCard,Text,,选择,選擇,Take
+UI_ChooseRewardCard,Text,,选择一张奖励卡牌,選擇一張獎勵卡牌,Take a reward card
+UI_Collection,Text,,<size=36>收集</size>,<size=36> 收集</size>,<size=30>Collect</size>
+UI_Date,Text,,第{[Date]}天,第 {[Date]} 天,Day{[Date]}
+UI_GetReward,Text,,领取奖励,領取獎勵,Get
+UI_Loading_0,Text,,加载中.,加載中.,Loading.
+UI_Loading_1,Text,,加载中. .,加載中..,Loading. .
+UI_Loading_2,Text,,加载中. . .,加載中...,Loading. . .
+UI_NewUnlock,Text,,新解锁！,新解鎖！,New!
+UI_Purchase,Text,,购买,購買,Purchase
+UI_StanimaFulled,Text,,体力已补满,體力已補滿,StanimaFulled
+UI_TaskTipComplete,Text,,点击领取奖励,點擊領取獎勵,Take Reward
+UI_TaskTipIdle,Text,,完成任务领取,完成任務領取,Task Reward
+UI_Title_Continue,Text,,继续,繼續,Continue
+UI_Title_Exit,Text,,退出,退出,Exit
+UI_Title_ReturnMain,Text,,返回主页,返回主頁,Return Main
+UI_Title_StartGame,Text,,开始,開始,Start
+UI_Title_Tutorial,Text,,教程,教程,Tutorial
