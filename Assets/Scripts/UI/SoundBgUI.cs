@@ -1,4 +1,4 @@
-﻿using System;
+﻿using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,54 +7,46 @@ namespace UI
 {
     public class SoundBgUI : MonoBehaviour
     {
-        // [SerializeField] private GameObject SoundOn;
-        // [SerializeField] private GameObject SoundOff;
-        [SerializeField] private Slider Slider;
-        private bool IsSoundOn { get; set; }
+        public Slider Slider;
+        public GameObject MuteSurface;
 
-        private void Start()
+        private void OnEnable()
         {
-            IsSoundOn = true;
-            // SoundOn.SetActive(IsSoundOn);
-            // SoundOff.SetActive(!IsSoundOn);
+            ShowVolume();
         }
 
-        public void TriggerSoundSwitch()
+        public void MuteSound()
         {
-            IsSoundOn = !IsSoundOn;
-            SetSound(IsSoundOn);
+            EnableSound(!GameData.Instance.SoundManager.IsBgSoundOn);
         }
 
-        public void PlusVolume()
+        private void ShowVolume()
         {
-            GameData.Instance.SoundManager.BgVolumePlus();
-            SetSound(true);
+            Slider.value = GameData.Instance.SoundManager.BgVolume;
+            EnableSound(GameData.Instance.SoundManager.IsBgSoundOn);
         }
 
-        public void MinusVolume()
+        public void UpdateVolume()
         {
-            GameData.Instance.SoundManager.BgVolumeMinus();
-            if (GameData.Instance.SoundManager.BgVolumeInt == 0)
+            var volume = Slider.value;
+            if (volume < RaccoonMath.Epsilon)
             {
-                SetSound(false);
+                volume = 0;
+                Slider.value = volume;
+                EnableSound(false);
             }
             else
             {
-                SetSound(true);
+                EnableSound(true);
             }
+
+            GameData.Instance.SoundManager.SetBgVolume(volume);
         }
 
-        private void Update()
+        private void EnableSound(bool enable)
         {
-            Slider.value = GameData.Instance.SoundManager.BgVolumeInt;
-        }
-
-        private void SetSound(bool enable)
-        {
-            IsSoundOn = enable;
-            // SoundOn.SetActive(enable);
-            // SoundOff.SetActive(!enable);
-            GameData.Instance.SoundManager.SetBgSound(enable);
+            GameData.Instance.SoundManager.EnableBgSound(enable);
+            MuteSurface.SetActive(!enable);
         }
     }
 }
