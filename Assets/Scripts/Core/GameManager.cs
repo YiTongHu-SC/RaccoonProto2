@@ -155,6 +155,10 @@ namespace Raccoon.Core
             {
 #if UNITY_EDITOR
                 Debug.Log("First Load Game");
+                if (SteamManager.Initialized)
+                {
+                    Debug.Log($"check game lang: {SteamApps.GetCurrentGameLanguage()}");
+                }
 #endif
                 // Save PlayerPrefs
                 Debug.Log("Set ResolutionOption Parameters");
@@ -171,8 +175,17 @@ namespace Raccoon.Core
                         case "schinese":
                             language = "Chinese (Simplified)";
                             break;
+                        case "tchinese":
+                            language = "Chinese (Traditional)";
+                            break;
                         case "english":
                             language = "English";
+                            break;
+                        case "japanese":
+                            language = "Japanese";
+                            break;
+                        case "koreana":
+                            language = "Korean";
                             break;
                         default:
                             language = "English";
