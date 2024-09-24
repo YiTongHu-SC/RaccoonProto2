@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using FMOD;
 using I2.Loc;
 using Matrix.Tools;
 using Raccoon.Grid;
@@ -7,6 +8,7 @@ using Steamworks;
 using UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Debug = UnityEngine.Debug;
 
 namespace Raccoon.Core
 {
@@ -214,6 +216,7 @@ namespace Raccoon.Core
             {
                 // 主界面
                 Context.LoadMainScene();
+                Context.SoundManager.PlayMain();
                 Debug.Log("Enter Main");
             }
 

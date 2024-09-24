@@ -48,12 +48,7 @@ namespace Raccoon.Core
                 SfxVolume = 0.5f;
             }
 
-            Main.Play();
-            Play.Stop();
-            SetBgVolume(BgVolume);
-            SetSfxVolume(SfxVolume);
-            EnableBgSound(IsBgSoundOn);
-            EnableSfxSound(IsSfxSoundOn);
+            PlayMain();
         }
 
         public void SaveSound()
@@ -70,13 +65,13 @@ namespace Raccoon.Core
             {
                 GameEvent.Instance.SoundEffectEvent.EventRaised += PlayUI;
                 GameEvent.Instance.OnPlayPlaceEvent.EventRaised += PlayPlace;
-                GameEvent.Instance.GameStartEvent.EventRaised += PlayBg;
+                GameEvent.Instance.GameStartEvent.EventRaised += PlayAmbience;
             }
             else
             {
                 GameEvent.Instance.SoundEffectEvent.EventRaised -= PlayUI;
                 GameEvent.Instance.OnPlayPlaceEvent.EventRaised -= PlayPlace;
-                GameEvent.Instance.GameStartEvent.EventRaised -= PlayBg;
+                GameEvent.Instance.GameStartEvent.EventRaised -= PlayAmbience;
             }
         }
 
@@ -104,10 +99,14 @@ namespace Raccoon.Core
             }
         }
 
-        private void PlayBg()
+        private void PlayAmbience()
         {
             Main.Stop();
             Play.Play();
+            SetBgVolume(BgVolume);
+            SetSfxVolume(SfxVolume);
+            EnableBgSound(IsBgSoundOn);
+            EnableSfxSound(IsSfxSoundOn);
         }
 
         public void PlayPlace()
@@ -141,6 +140,16 @@ namespace Raccoon.Core
         public void SetSfxVolume(float volume)
         {
             SfxVolume = volume;
+        }
+
+        public void PlayMain()
+        {
+            Main.Play();
+            Play.Stop();
+            SetBgVolume(BgVolume);
+            SetSfxVolume(SfxVolume);
+            EnableBgSound(IsBgSoundOn);
+            EnableSfxSound(IsSfxSoundOn);
         }
     }
 }
