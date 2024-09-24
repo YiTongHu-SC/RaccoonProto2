@@ -198,6 +198,10 @@ namespace Raccoon.Core
                     LocalizationManager.CurrentLanguage = language;
                 }
             }
+            else
+            {
+                SoundManager.LoadSound();
+            }
         }
 
         private class MainState : FsmState<GameManager, GameState, GameTransition>
@@ -360,6 +364,7 @@ namespace Raccoon.Core
         {
             PlayerPrefs.SetInt("ScreenWidth", Screen.width);
             PlayerPrefs.SetInt("ScreenHeight", Screen.height);
+            SoundManager.SaveSound();
             Destroy(SteamWorkGo);
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;

@@ -30,16 +30,38 @@ namespace Raccoon.Core
         public float BgVolume { get; private set; }
         public float SfxVolume { get; private set; }
 
-        private void Start()
+
+        public void LoadSound()
         {
+            if (PlayerPrefs.HasKey("HasLoadGame"))
+            {
+                IsBgSoundOn = PlayerPrefs.GetInt("IsBgSoundOn", 1) == 1;
+                IsSfxSoundOn = PlayerPrefs.GetInt("IsSfxSoundOn", 1) == 1;
+                BgVolume = PlayerPrefs.GetFloat("BgVolume", 0.5f);
+                SfxVolume = PlayerPrefs.GetFloat("SfxVolume", 0.5f);
+            }
+            else
+            {
+                IsBgSoundOn = true;
+                IsSfxSoundOn = true;
+                BgVolume = 0.5f;
+                SfxVolume = 0.5f;
+            }
+
             Main.Play();
             Play.Stop();
-            IsBgSoundOn = true;
-            IsSfxSoundOn = true;
-            BgVolume = 0.5f;
-            SfxVolume = 0.5f;
             SetBgVolume(BgVolume);
             SetSfxVolume(SfxVolume);
+            EnableBgSound(IsBgSoundOn);
+            EnableSfxSound(IsSfxSoundOn);
+        }
+
+        public void SaveSound()
+        {
+            PlayerPrefs.SetInt("IsBgSoundOn", IsBgSoundOn ? 1 : 0);
+            PlayerPrefs.SetInt("IsSfxSoundOn", IsSfxSoundOn ? 1 : 0);
+            PlayerPrefs.SetFloat("BgVolume", BgVolume);
+            PlayerPrefs.SetFloat("SfxVolume", SfxVolume);
         }
 
         public void SetEnable(bool enable)
