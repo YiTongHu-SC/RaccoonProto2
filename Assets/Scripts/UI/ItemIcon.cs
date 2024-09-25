@@ -81,11 +81,13 @@ namespace UI
             if (_unlockStatus == ItemUnlockStatus.Locked)
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Locked");
+                GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                 return;
             }
             else if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Constructed");
+                GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                 return;
             }
 

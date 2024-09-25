@@ -96,6 +96,7 @@ namespace UI
 
         public void TurnLeft()
         {
+            GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.UI);
             _indexLeft += _maxIndex;
             _indexLeft -= _indexDelta;
             _indexLeft -= (_indexLeft / _maxIndex) * _maxIndex;
@@ -105,6 +106,7 @@ namespace UI
 
         public void TurnRight()
         {
+            GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.UI);
             _indexLeft += _indexDelta;
             _indexLeft -= (_indexLeft / _maxIndex) * _maxIndex;
             _indexRight = _indexLeft + _indexDelta;
@@ -113,6 +115,7 @@ namespace UI
 
         public void ResetIndex()
         {
+            GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.UI);
             _indexLeft = 0;
             _indexRight = _indexLeft + _indexDelta;
             RefreshItemIcons();
