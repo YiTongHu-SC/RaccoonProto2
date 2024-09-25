@@ -123,7 +123,7 @@ namespace UI
 
         private void OnDisable()
         {
-            GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
+            GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised -= OnTouchCell;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= CheckClickMainTransition;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= OnPlayerClickMain;
