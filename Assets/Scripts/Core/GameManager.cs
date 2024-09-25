@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using FMOD;
 using I2.Loc;
 using Matrix.Tools;
 using Raccoon.Grid;
@@ -7,6 +8,7 @@ using Steamworks;
 using UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Debug = UnityEngine.Debug;
 
 namespace Raccoon.Core
 {
@@ -198,6 +200,10 @@ namespace Raccoon.Core
                     LocalizationManager.CurrentLanguage = language;
                 }
             }
+            else
+            {
+                SoundManager.LoadSound();
+            }
         }
 
         private class MainState : FsmState<GameManager, GameState, GameTransition>
@@ -210,6 +216,7 @@ namespace Raccoon.Core
             {
                 // 主界面
                 Context.LoadMainScene();
+                Context.SoundManager.PlayMain();
                 Debug.Log("Enter Main");
             }
 
@@ -360,6 +367,7 @@ namespace Raccoon.Core
         {
             PlayerPrefs.SetInt("ScreenWidth", Screen.width);
             PlayerPrefs.SetInt("ScreenHeight", Screen.height);
+            SoundManager.SaveSound();
             Destroy(SteamWorkGo);
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;

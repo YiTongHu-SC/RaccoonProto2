@@ -1144,11 +1144,11 @@ MonoBehaviour:
       TermType: 4
       Description: "\u6E38\u620F\u4E3B\u754C\u9762\u6807\u9898"
       Languages:
-      - Prefab/Title_Ch
-      - Prefab/Title_Ch
+      - Prefab/Title_SCH
+      - Prefab/Title_TCH
       - Prefab/Title_En
-      - "\u30D7\u30EC\u30D5\u30A1\u30D6 / \u30BF\u30A4\u30C8\u30EB_Ch"
-      - "\uD504\uB9AC\uD339/\uD0C0\uC774\uD2C0_Ch"
+      - Prefab/Title_TCH
+      - Prefab/Title_KR
       Flags: 0000000000
       Languages_Touch: []
     - Term: UI_ChooseCard
@@ -1180,8 +1180,8 @@ MonoBehaviour:
       - "\u6536\u96C6"
       - "\u6536\u96C6"
       - Collect
-      - "<size = 36> \u53CE\u96C6</size>"
-      - "<size = 36>\uC218\uC9D1</size>"
+      - "\u53CE\u96C6"
+      - "\uC218\uC9D1"
       Flags: 0000000000
       Languages_Touch: []
     - Term: UI_Date
@@ -1291,8 +1291,8 @@ MonoBehaviour:
       - "\u65B0\u89E3\u9501\uFF01"
       - "\u65B0\u89E3\u9396\uFF01"
       - New!
-      - "\u65B0\u3057\u304F\u30A2\u30F3\u30ED\u30C3\u30AF\uFF01"
-      - "\uC0C8\uB85C\uC6B4 \uC7A0\uAE08 \uD574\uC81C!"
+      - "\u65B0\u3057\u304F\uFF01"
+      - "\uC0C8\uB85C\uC6B4!"
       Flags: 0000000000
       Languages_Touch: []
     - Term: UI_Purchase
@@ -1313,8 +1313,8 @@ MonoBehaviour:
       - "\u4F53\u529B\u5DF2\u8865\u6EE1"
       - "\u9AD4\u529B\u5DF2\u88DC\u6EFF"
       - StanimaFulled
-      - "\u4F53\u529B\u304C\u5B8C\u5168\u306B\u56DE\u5FA9\u3057\u307E\u3057\u305F"
-      - "\uCCB4\uB825\uC774 \uC644\uC804\uD788 \uCC44\uC6CC\uC84C\uC2B5\uB2C8\uB2E4"
+      - "\u4F53\u529B\u304C\u5B8C\u5168\u306B\u56DE\u5FA9"
+      - "\uCCB4\uB825\uC774\uC644\uC804\uD788\uCC44\uC6CC"
       Flags: 0000000000
       Languages_Touch: []
     - Term: UI_TaskTipComplete
@@ -1324,7 +1324,7 @@ MonoBehaviour:
       - "\u70B9\u51FB\u9886\u53D6\u5956\u52B1"
       - "\u9EDE\u64CA\u9818\u53D6\u734E\u52F5"
       - Take Reward
-      - "\u5831\u916C\u3092\u53D7\u3051\u53D6\u308B\u305F\u3081\u306B\u30AF\u30EA\u30C3\u30AF"
+      - "\u5831\u916C\u3092\u53D7\u3051\u53D6"
       - "\uBCF4\uC0C1\uC744 \uBC1B\uAE30 \uC704\uD574 \uD074\uB9AD"
       Flags: 0000000000
       Languages_Touch: []
@@ -1488,6 +1488,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: da9da2a27c2912f409c39fc922bf803f, type: 2}
     - {fileID: 11400000, guid: caed02fa6b747d842a8cdd3c9e2e2532, type: 2}
     - {fileID: 11400000, guid: d67c15ff42949c74cae34750bb327529, type: 2}
+    - {fileID: 0}
     Spreadsheet_LocalFileName: Resources/Data/GameSheets/Localization.csv
     Spreadsheet_LocalCSVSeparator: ','
     Spreadsheet_LocalCSVEncoding: utf-8

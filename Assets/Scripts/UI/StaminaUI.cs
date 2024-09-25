@@ -14,15 +14,18 @@ namespace UI
         [SerializeField] private Slider StaminaSlider;
         [SerializeField] private TextMeshProUGUI ShowTipText;
         [SerializeField] private float FadeDuration = 2f;
-        [SerializeField] private float Delay = 1f;
         [SerializeField] private float JumpPower = 1f;
         [SerializeField] private float JumpVal = 1f;
         [SerializeField] private float JumpDuration = 1f;
+        private bool _isStaminaFull;
         private int _maxSliderVal;
         private Color _tipColor;
+        private Vector2 _staminaPos;
 
         private void Start()
         {
+            _isStaminaFull = false;
+            _staminaPos = ShowTipText.rectTransform.anchoredPosition;
             _tipColor = ShowTipText.color;
             var c = _tipColor;
             c.a = 0;
@@ -49,17 +52,19 @@ namespace UI
 
         private void OnStaminaFull()
         {
+            if (_isStaminaFull) return;
             StartCoroutine(ShowTipCoroutine());
         }
 
         IEnumerator ShowTipCoroutine()
         {
-            var pos = ShowTipText.rectTransform.anchoredPosition;
+            _isStaminaFull = true;
             ShowTipText.color = _tipColor;
-            ShowTipText.rectTransform.DOJumpAnchorPos(pos + JumpVal * Vector2.up,
+            ShowTipText.rectTransform.DOJumpAnchorPos(_staminaPos + JumpVal * Vector2.up,
                 JumpPower, 1, JumpDuration);
-            yield return new WaitForSeconds(Delay);
+            yield return new WaitForSeconds(FadeDuration);
             ShowTipText.DOFade(0f, FadeDuration);
+            _isStaminaFull = false;
         }
     }
 }
