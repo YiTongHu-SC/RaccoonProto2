@@ -434,9 +434,6 @@ namespace UI
                         {
                             case ItemType.Crop:
                                 var crop = (Crop)cellHold.CurrentPlaceable;
-                                int workForce = GameConfig.Instance.ClickWorkForce > 0
-                                    ? GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate
-                                    : int.MaxValue;
                                 if (crop.WorkState == WorkState.Idle)
                                 {
                                     switch (crop.PlantState)
@@ -462,7 +459,7 @@ namespace UI
                                                         RaccoonMath.IntRate))
                                                 {
                                                     GameData.Instance.GameManager.WorkPermitted = false;
-                                                    crop.DoWork(workForce);
+                                                    crop.DoWorkPercent(GameConfig.Instance.ClickWorkPercent);
                                                     ClosePlaceable();
                                                     GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
                                                 }

@@ -39,6 +39,7 @@ namespace Raccoon.Singletons
         public int StaminaRecovery = 10;
         public int ClickStamina = 10;
         public int ClickWorkForce = 10;
+        public float ClickWorkPercent = 0.16f;
         public float ClickWorkInterval = 0;
         public int InitExp = 0;
         public List<int> InitUnlock;
@@ -69,12 +70,8 @@ namespace Raccoon.Singletons
         public int LandID = 200000;
         public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
-
-
         public MapSpriteData MapSpriteData;
-
         public string CropImagePath;
-
         public int PreloadNum = 1000;
 
 
