@@ -3,16 +3,18 @@ using System.Linq;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UI
 {
     public class ItemControllerUI : MonoBehaviour
     {
-        [SerializeField] public Transform Socket;
         [SerializeField] public ItemType ItemType;
+        [SerializeField] private Button LeftButton;
+        [SerializeField] private Button RightButton;
         private List<ItemSlot> ItemSlots { get; set; }
         private List<ItemIcon> ItemIcons { get; set; }
-        private List<int> _itemIds;
+        private List<int> ItemIds { get; set; }
         private GameUI GameUI { get; set; }
         private int _indexLeft;
         private int _indexRight;
@@ -24,7 +26,6 @@ namespace UI
             GameUI = GetComponentInParent<GameUI>();
             ItemIcons = new List<ItemIcon>();
             ItemSlots = GetComponentsInChildren<ItemSlot>().ToList();
-            _itemIds = new List<int>();
         }
 
         private void Start()
@@ -44,29 +45,44 @@ namespace UI
             switch (ItemType)
             {
                 case ItemType.Crop:
-                    _itemIds.AddRange(GameData.Instance.ItemDataManager.CropIDs);
+                    ItemIds = GameData.Instance.ItemDataManager.CropIDs;
                     break;
                 case ItemType.Building:
-                    _itemIds.AddRange(GameData.Instance.ItemDataManager.BuildingIDs);
+                    ItemIds = GameData.Instance.ItemDataManager.BuildingIDs;
                     break;
             }
 
-            _maxIndex = _itemIds.Count / _indexDelta * _indexDelta + _indexDelta;
+            _maxIndex = ItemIds.Count / _indexDelta * _indexDelta + _indexDelta;
         }
 
-        private void RefreshItemIcons()
+        /// <summary>
+        /// 刷新Slots
+        /// </summary>
+        public void RefreshItemIcons()
         {
+            // 刷新按钮
+            var unlockedNum = ItemType switch
+            {
+                ItemType.Building => GameData.Instance.GameProcessManager.UnlockedBuildingNum,
+                ItemType.Crop => GameData.Instance.GameProcessManager.UnlockedCropNum,
+                _ => 0
+            };
+
+            RightButton.interactable = _indexRight != _maxIndex && _indexRight < unlockedNum;
+            LeftButton.interactable = _indexLeft != 0;
+
+            // 刷新Icon
             foreach (var itemSlot in ItemSlots)
             {
                 itemSlot.ClearItem();
             }
 
             ItemIcons.Clear();
-            int num = Mathf.Min(_indexRight, _itemIds.Count);
+            int num = Mathf.Min(_indexRight, ItemIds.Count);
             int current = 0;
             for (int i = _indexLeft; i < num; i++)
             {
-                int itemId = _itemIds[i];
+                int itemId = ItemIds[i];
                 var itemIcon = GameData.Instance.SpawnItemIcon();
                 itemIcon.SetItem(itemId);
                 itemIcon.SetGameUI(GameUI);

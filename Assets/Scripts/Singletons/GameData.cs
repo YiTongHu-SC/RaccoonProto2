@@ -105,7 +105,6 @@ namespace Raccoon.Singletons
             ItemDataManager.Init();
             GameProcessManager.Init();
             RandomCardPoolCommon.Init();
-            GameProcessManager.UnlockInitItems();
             InitItemNums();
             Coins = GameConfig.Instance.InitCoins;
             RealStamina = GameConfig.Instance.InitStamina * RaccoonMath.IntRate;

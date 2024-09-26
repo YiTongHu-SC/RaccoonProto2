@@ -242,6 +242,7 @@ namespace Raccoon.Core
                 Context.InitGrid();
                 GameData.Instance.LevelDirector.InitStart();
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
+                GameData.Instance.GameProcessManager.UnlockInitItems();
                 Context.SetPauseGame(false);
                 Debug.Log("Enter Play");
             }

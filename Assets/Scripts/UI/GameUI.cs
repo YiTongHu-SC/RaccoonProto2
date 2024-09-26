@@ -706,6 +706,7 @@ namespace UI
             {
                 itemController.CloseSlotHighlight();
                 itemController.RefreshSlotPrice();
+                itemController.RefreshItemIcons();
             }
         }
 

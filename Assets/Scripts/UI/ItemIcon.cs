@@ -118,9 +118,9 @@ namespace UI
         {
             Debug.Log($"SetUnlock {ItemID}:{unlockStatus}");
             _unlockStatus = unlockStatus;
-            IconImage.color = _unlockStatus == ItemUnlockStatus.Unlock ? Color.white : LockedColor;
+            IconImage.color = _unlockStatus == ItemUnlockStatus.Unlocked ? Color.white : LockedColor;
             Lock.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Locked);
-            _costUI.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
+            _costUI.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlocked);
             RefreshPrice();
         }
 
@@ -128,7 +128,7 @@ namespace UI
         {
             if (itemID == ItemID)
             {
-                SetUnlock(ItemUnlockStatus.Unlock);
+                SetUnlock(ItemUnlockStatus.Unlocked);
             }
         }
 
@@ -142,7 +142,7 @@ namespace UI
             {
                 _costUI.gameObject.SetActive(false);
             }
-            else if (_unlockStatus == ItemUnlockStatus.Unlock)
+            else if (_unlockStatus == ItemUnlockStatus.Unlocked)
             {
                 _costUI.gameObject.SetActive(true);
                 _costUI.SetCoins(Cost);

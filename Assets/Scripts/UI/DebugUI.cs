@@ -82,8 +82,8 @@ namespace UI
 
         public void AddCoins()
         {
-            var itemNum = Convert.ToInt32(DebugInputData[0].GetParameter(0));
-            GameData.Instance.AddCoins(itemNum);
+            var itemNum = DebugInputData[0].GetParameter(0);
+            GameData.Instance.AddCoins(Convert.ToInt32(itemNum));
         }
 
         public void UnlockAllBuildings()
@@ -94,6 +94,12 @@ namespace UI
         public void UnlockAllCrops()
         {
             GameData.Instance.GameProcessManager.DebugUnlockAllCrops();
+        }
+
+        public void UnlockItem()
+        {
+            var itemID = DebugInputData[1].GetParameter(0);
+            GameData.Instance.GameProcessManager.UnlockItem(Convert.ToInt32(itemID));
         }
     }
 }
