@@ -32,6 +32,7 @@ namespace Raccoon.Ability
         FindWork
     }
 
+    [DisallowMultipleComponent]
     public class FindPathComponent : MonoBehaviour
     {
         private Character _owner;
