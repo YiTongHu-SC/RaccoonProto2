@@ -3,6 +3,10 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    /// <summary>
+    /// 根据收获价值产出食物
+    /// </summary>
+    [DisallowMultipleComponent]
     public class ProduceFoodComponent : PlaceAbleComponent
     {
         [SerializeField] private int FullCoins;
