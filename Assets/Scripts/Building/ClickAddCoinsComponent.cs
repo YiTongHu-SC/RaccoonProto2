@@ -15,7 +15,7 @@ namespace Raccoon.Core
             float mul = PlaceOwner.CurrentCell.PlaceableData.TotalBuildingBuffMultiplier;
             _addCoins = Mathf.RoundToInt(AddCoins * mul);
             GameData.Instance.AddCoins(_addCoins);
-            GameData.Instance.GameUI.ShowAddCoins(_addCoins,
+            GameData.Instance.GameUI.ShowAddCoinsDelay(_addCoins,
                 this.transform.position + PlaceOwner.ShowTipOffset * Vector3.up);
             PlaceOwner.TriggerBounce();
         }

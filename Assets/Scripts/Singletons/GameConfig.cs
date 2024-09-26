@@ -70,6 +70,9 @@ namespace Raccoon.Singletons
         public int LandID = 200000;
         public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
+        public float ShowAddDelayFirst = 0.2f;
+        public float ShowAddDelaySecond = 0.5f;
+
         public MapSpriteData MapSpriteData;
         public string CropImagePath;
         public int PreloadNum = 1000;

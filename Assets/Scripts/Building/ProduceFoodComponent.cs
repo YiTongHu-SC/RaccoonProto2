@@ -73,7 +73,7 @@ namespace Raccoon.Core
             {
                 _food.DespawnSelf();
                 GameData.Instance.AddCoins(FullCoins);
-                GameData.Instance.GameUI.ShowAddCoins(FullCoins, this.transform.position);
+                GameData.Instance.GameUI.ShowAddCoinsDelay(FullCoins, this.transform.position);
             }
         }
     }
