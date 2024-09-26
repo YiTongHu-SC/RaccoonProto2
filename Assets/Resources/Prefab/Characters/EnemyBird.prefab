@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7577532901944634517}
+  - component: {fileID: 7401842086477461159}
   m_Layer: 6
   m_Name: Model
   m_TagString: Untagged
@@ -32,6 +33,18 @@ Transform:
   - {fileID: 297096979877448507}
   m_Father: {fileID: 2435651110453445524}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &7401842086477461159
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2348514635312581934}
+  m_Enabled: 1
+  m_SortingLayerID: 2078880245
+  m_SortingLayer: 3
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
 --- !u!1 &2788382148508199756
 GameObject:
   m_ObjectHideFlags: 0
@@ -50,6 +63,7 @@ GameObject:
   - component: {fileID: 3901475583253890163}
   - component: {fileID: 8781898819487099004}
   - component: {fileID: 2618629093624354159}
+  - component: {fileID: 4921211932908986751}
   m_Layer: 6
   m_Name: EnemyBird
   m_TagString: Untagged
@@ -308,6 +322,22 @@ MonoBehaviour:
   BirdWaitOnGround: 5
   Startup: 1
   EndDuration: 1.5
+--- !u!114 &4921211932908986751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788382148508199756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eebcb403ecf243609274662df908c362, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Animator: {fileID: 0}
+  PawnSortingGroup: {fileID: 7401842086477461159}
+  SortingOrderIdle: 0
+  SortingOrderMove: 1
 --- !u!1 &4913145334958822963
 GameObject:
   m_ObjectHideFlags: 0
