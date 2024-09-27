@@ -133,7 +133,6 @@ namespace Raccoon.Core
                 Context.SoundManager.SetEnable(true);
                 GameData.Instance.SoundManager = Context.SoundManager;
                 GameData.Instance.InputManager = Context.InputManager;
-                Debug.Log("Enter Init");
                 Context.StateMachine.PerformTransition(GameTransition.Init);
                 Context.GameInit();
             }
@@ -217,7 +216,6 @@ namespace Raccoon.Core
                 // 主界面
                 Context.LoadMainScene();
                 Context.SoundManager.PlayMain();
-                Debug.Log("Enter Main");
             }
 
             public override void Exit()
@@ -244,6 +242,7 @@ namespace Raccoon.Core
                 Context.InitGrid();
                 GameData.Instance.LevelDirector.InitStart();
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
+                GameData.Instance.GameProcessManager.UnlockInitItems();
                 Context.SetPauseGame(false);
                 Debug.Log("Enter Play");
             }

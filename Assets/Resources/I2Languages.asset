@@ -215,12 +215,12 @@ MonoBehaviour:
       TermType: 0
       Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
       Languages:
-      - "\u52E4\u594B\u7684\u725B\u725B\uFF0C\u6536\u96C6\u4F5C\u7269\u540E\u4EA7\u51FA\u725B\u5976"
-      - "\u52E4\u596E\u7684\u725B\u725B\uFF0C\u6536\u96C6\u4F5C\u7269\u5F8C\u7522\u51FA\u725B\u5976"
-      - A diligent cow that produces milk after collecting crops
-      - "\u52E4\u52C9\u306A\u725B\u3067\u3001\u4F5C\u7269\u3092\u53CE\u96C6\u3057\u305F\u5F8C\u306B\u725B\u4E73\u3092\u751F\u7523\u3057\u307E\u3059"
-      - "\uBD80\uC9C0\uB7F0\uD55C \uC18C\uB85C, \uC791\uBB3C\uC744 \uC218\uC9D1\uD55C
-        \uD6C4\uC5D0 \uC6B0\uC720\uB97C \uC0DD\uC0B0\uD569\uB2C8\uB2E4"
+      - "\u53EA\u80FD\u8FDB\u884C\u6536\u83B7\u5DE5\u4F5C\uFF0C\u6536\u96C6\u4F5C\u7269\u540E\u4EA7\u51FA\u725B\u5976"
+      - "\u53EA\u80FD\u9032\u884C\u6536\u7A6B\u5DE5\u4F5C\uFF0C\u6536\u96C6\u4F5C\u7269\u5F8C\u7522\u51FA\u725B\u5976"
+      - Can only perform harvesting work, produces milk after collecting crops
+      - "\u53CE\u7A6B\u4F5C\u696D\u306E\u307F\u884C\u3046\u3053\u3068\u304C\u3067\u304D\u3001\u4F5C\u7269\u3092\u53CE\u96C6\u3057\u305F\u5F8C\u306B\u725B\u4E73\u3092\u751F\u7523\u3057\u307E\u3059"
+      - "\uC218\uD655 \uC791\uC5C5\uB9CC \uC218\uD589\uD560 \uC218 \uC788\uC73C\uBA70,
+        \uC791\uBB3C\uC744 \uC218\uC9D1\uD55C \uD6C4\uC5D0 \uC6B0\uC720\uB97C \uC0DD\uC0B0\uD569\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: Building_Desc_200014
@@ -558,157 +558,158 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500000
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u901A\u5173\u6E38\u620F\uFF08\u6D4B\u8BD5\uFF09"
-      - "\u901A\u95DC\u904A\u6232\uFF08\u6E2C\u8A66\uFF09"
-      - Beat the Game (Testing)
-      - "\u30B2\u30FC\u30E0\u30AF\u30EA\u30A2\uFF08\u30C6\u30B9\u30C8\uFF09"
-      - "\uAC8C\uC784 \uD074\uB9AC\uC5B4(\uD14C\uC2A4\uD2B8)"
+      - "\u606D\u559C\u901A\u5173\uFF08\u6D4B\u8BD5\u7248\u672C\uFF09"
+      - "\u606D\u559C\u901A\u95DC\uFF08\u6E2C\u8A66\u7248\u672C\uFF09"
+      - Congratulations on Clearing the Game (Test Version)
+      - "\u30B2\u30FC\u30E0\u30AF\u30EA\u30A2\u304A\u3081\u3067\u3068\u3046\uFF08\u30C6\u30B9\u30C8\u30D0\u30FC\u30B8\u30E7\u30F3\uFF09"
+      - "\uAC8C\uC784 \uD074\uB9AC\uC5B4\uB97C \uCD95\uD558\uD569\uB2C8\uB2E4 (\uD14C\uC2A4\uD2B8
+        \uBC84\uC804)"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500001
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u7D2F\u4E86\u5C31\u4F11\u606F"
-      - "\u7D2F\u4E86\u5C31\u4F11\u606F"
-      - Rest when tired
-      - "\u75B2\u308C\u305F\u3089\u4F11\u307F\u307E\u3059"
-      - "\uD53C\uACE4\uD558\uBA74 \uC27D\uB2C8\uB2E4"
+      - "\u4F53\u529B\u4E0D\u591F\u7528\u4E48"
+      - "\u9AD4\u529B\u4E0D\u5920\u7528\u9EBC"
+      - Is Your Stamina Not Enough?
+      - "\u4F53\u529B\u304C\u8DB3\u308A\u306A\u3044\u306E\u3067\u3059\u304B\uFF1F"
+      - "\uCCB4\uB825\uC774 \uBD80\uC871\uD569\uB2C8\uAE4C?"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500002
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
       - "\u6269\u5927\u4F60\u7684\u519C\u573A\u5427\uFF01"
       - "\u64F4\u5927\u4F60\u7684\u8FB2\u5834\u5427\uFF01"
-      - Expand your farm!
+      - Expand Your Farm!
       - "\u3042\u306A\u305F\u306E\u8FB2\u5834\u3092\u62E1\u5927\u3057\u307E\u3057\u3087\u3046\uFF01"
-      - "\uB2F9\uC2E0\uC758 \uB18D\uC7A5\uC744 \uD655\uC7A5\uD558\uC138\uC694!"
+      - "\uB2F9\uC2E0\uC758 \uB18D\uC7A5\uC744 \uD655\uB300\uD558\uC138\uC694!"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500003
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
       - "\u52B3\u52A8\u5149\u8363"
       - "\u52DE\u52D5\u5149\u69AE"
-      - Labor is honorable
+      - Labor is Honorable
       - "\u52B4\u50CD\u306F\u5149\u6804\u3067\u3059"
       - "\uB178\uB3D9\uC740 \uC601\uAD11\uC785\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500004
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u7B2C\u4E00\u4E2A\u6253\u5DE5\u4ED4"
-      - "\u7B2C\u4E00\u500B\u6253\u5DE5\u4ED4"
-      - First worker
-      - "\u6700\u521D\u306E\u52B4\u50CD\u8005"
-      - "\uCCAB \uBC88\uC9F8 \uC77C\uAFBC"
+      - "\u89E3\u9501\u4E00\u4E2A\u65B0\u6751\u6C11"
+      - "\u89E3\u9396\u4E00\u500B\u65B0\u6751\u6C11"
+      - Unlock a New Villager
+      - "\u65B0\u3057\u3044\u6751\u4EBA\u3092\u30A2\u30F3\u30ED\u30C3\u30AF\u3059\u308B"
+      - "\uC0C8\uB85C\uC6B4 \uB9C8\uC744 \uC8FC\uBBFC\uC744 \uD574\uC81C\uD569\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500005
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
       - "\u78E8\u5200\u4E0D\u8BEF\u780D\u67F4\u5DE5"
       - "\u78E8\u5200\u4E0D\u8AA4\u780D\u67F4\u5DE5"
-      - Sharp tools don't hinder the chop
-      - "\u7814\u3044\u3060\u5200\u306F\u85AA\u3092\u5207\u308B\u306E\u306B\u652F\u969C\u304C\u3042\u308A\u307E\u305B\u3093"
+      - Sharpening the Knife Does Not Delay the Cutting of Firewood
+      - "\u7814\u304E\u3059\u304E\u3066\u85AA\u3092\u5207\u308B\u306E\u3092\u9045\u3089\u305B\u306A\u3044"
       - "\uCE7C\uC744 \uAC08\uBA74 \uB098\uBB34\uB97C \uBCA0\uB294 \uB370 \uC9C0\uC7A5\uC774
         \uC5C6\uC2B5\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500006
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u662F\u65F6\u5019\u63D0\u5347\u552E\u4EF7\u4E86"
-      - "\u662F\u6642\u5019\u63D0\u5347\u552E\u50F9\u4E86"
-      - Time to raise prices
-      - "\u4FA1\u683C\u3092\u5F15\u304D\u4E0A\u3052\u308B\u6642\u3067\u3059"
-      - "\uAC00\uACA9\uC744 \uC62C\uB9B4 \uB54C\uC785\uB2C8\uB2E4"
+      - "\u89E3\u9501\u4E00\u4E2A\u65B0\u6751\u6C11"
+      - "\u89E3\u9396\u4E00\u500B\u65B0\u6751\u6C11"
+      - Unlock a New Villager
+      - "\u65B0\u3057\u3044\u6751\u4EBA\u3092\u30A2\u30F3\u30ED\u30C3\u30AF\u3059\u308B"
+      - "\uC0C8\uB85C\uC6B4 \uB9C8\uC744 \uC8FC\uBBFC\uC744 \uD574\uC81C\uD569\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500007
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u6269\u5927\u751F\u4EA7\u5427"
-      - "\u64F4\u5927\u751F\u7522\u5427"
-      - Expand production
-      - "\u751F\u7523\u3092\u62E1\u5927\u3057\u307E\u3057\u3087\u3046"
-      - "\uC0DD\uC0B0\uC744 \uD655\uB300\uD558\uC138\uC694"
+      - "\u662F\u65F6\u5019\u63D0\u5347\u552E\u4EF7\u4E86"
+      - "\u662F\u6642\u5019\u63D0\u5347\u552E\u50F9\u4E86"
+      - It's Time to Raise the Price
+      - "\u4FA1\u683C\u3092\u5F15\u304D\u4E0A\u3052\u308B\u6642\u3067\u3059"
+      - "\uAC00\uACA9\uC744 \uC62C\uB9B4 \uB54C\uC785\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500008
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u9700\u8981\u66F4\u591A\u52B3\u52A8\u529B"
-      - "\u9700\u8981\u66F4\u591A\u52DE\u52D5\u529B"
-      - Need more labor
-      - "\u3082\u3063\u3068\u52B4\u50CD\u529B\u304C\u5FC5\u8981\u3067\u3059"
-      - "\uB354 \uB9CE\uC740 \uB178\uB3D9\uB825\uC774 \uD544\uC694\uD569\uB2C8\uB2E4"
+      - "\u89E3\u9501\u4E00\u4E2A\u65B0\u6751\u6C11"
+      - "\u89E3\u9396\u4E00\u500B\u65B0\u6751\u6C11"
+      - Unlock a New Villager
+      - "\u65B0\u3057\u3044\u6751\u4EBA\u3092\u30A2\u30F3\u30ED\u30C3\u30AF\u3059\u308B"
+      - "\uC0C8\uB85C\uC6B4 \uB9C8\uC744 \uC8FC\uBBFC\uC744 \uD574\uC81C\uD569\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500009
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u94B1\u751F\u94B1"
-      - "\u9322\u751F\u9322"
-      - Money begets money
-      - "\u304A\u91D1\u306F\u304A\u91D1\u3092\u751F\u307F\u307E\u3059"
-      - "\uB3C8\uC774 \uB3C8\uC744 \uB0B3\uC2B5\uB2C8\uB2E4"
+      - "\u6269\u5927\u751F\u4EA7\u5427\uFF01"
+      - "\u64F4\u5927\u751F\u7522\u5427\uFF01"
+      - Expand Production!
+      - "\u751F\u7523\u3092\u62E1\u5927\u3057\u307E\u3057\u3087\u3046\uFF01"
+      - "\uC0DD\uC0B0\uC744 \uD655\uB300\uD558\uC138\uC694!"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500010
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u8FBE\u6210\u4E00\u4E2A\u5C0F\u76EE\u6807"
-      - "\u9054\u6210\u4E00\u500B\u5C0F\u76EE\u6A19"
-      - Achieve a small goal
-      - "\u5C0F\u3055\u306A\u76EE\u6A19\u3092\u9054\u6210\u3057\u307E\u3059"
-      - "\uC791\uC740 \uBAA9\uD45C\uB97C \uB2EC\uC131\uD569\uB2C8\uB2E4"
+      - "\u89E3\u9501\u4E00\u4E2A\u65B0\u6751\u6C11"
+      - "\u89E3\u9396\u4E00\u500B\u65B0\u6751\u6C11"
+      - Unlock a New Villager
+      - "\u65B0\u3057\u3044\u6751\u4EBA\u3092\u30A2\u30F3\u30ED\u30C3\u30AF\u3059\u308B"
+      - "\uC0C8\uB85C\uC6B4 \uB9C8\uC744 \uC8FC\uBBFC\uC744 \uD574\uC81C\uD569\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500011
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u6D4B\u8BD5\u72D7\u5B50\u63CF\u8FF0"
-      - "\u6E2C\u8A66\u72D7\u5B50\u63CF\u8FF0"
-      - Test Doggo Description
-      - "\u30C6\u30B9\u30C8\u72AC\u306E\u8AAC\u660E"
-      - "\uD14C\uC2A4\uD2B8 \uAC1C \uC124\uBA85"
+      - "\u94B1\u751F\u94B1"
+      - "\u9322\u751F\u9322"
+      - Money Makes Money
+      - "\u304A\u91D1\u304C\u304A\u91D1\u3092\u751F\u3080"
+      - "\uB3C8\uC774 \uB3C8\uC744 \uB0B3\uC2B5\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500012
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u6D4B\u8BD5\u732A\u732A\u63CF\u8FF0"
-      - "\u6E2C\u8A66\u8C6C\u8C6C\u63CF\u8FF0"
-      - Test Piggy Description
-      - "\u30C6\u30B9\u30C8\u8C5A\u306E\u8AAC\u660E"
-      - "\uD14C\uC2A4\uD2B8 \uB3FC\uC9C0 \uC124\uBA85"
+      - "\u8FBE\u6210\u4E00\u4E2A\u5C0F\u76EE\u6807"
+      - "\u9054\u6210\u4E00\u500B\u5C0F\u76EE\u6A19"
+      - Achieve a Small Goal
+      - "\u5C0F\u3055\u306A\u76EE\u6A19\u3092\u9054\u6210\u3059\u308B"
+      - "\uC791\uC740 \uBAA9\uD45C\uB97C \uB2EC\uC131\uD558\uC138\uC694"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500013
       TermType: 0
-      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
+      Description: 
       Languages:
-      - "\u6D4B\u8BD5\u94BB\u4E95\u63CF\u8FF0"
-      - "\u6E2C\u8A66\u947D\u4E95\u63CF\u8FF0"
-      - Test Oil Derrick Description
-      - "\u30C6\u30B9\u30C8\u6398\u524A\u88C5\u7F6E\u306E\u8AAC\u660E"
-      - "\uD14C\uC2A4\uD2B8 \uC2DC\uCD94 \uC7A5\uBE44 \uC124\uBA85"
+      - "\u89E3\u653E\u5DE6\u952E"
+      - "\u89E3\u653E\u5DE6\u9375"
+      - Liberate the Left Button
+      - "\u5DE6\u30DC\u30BF\u30F3\u3092\u89E3\u653E\u3059\u308B"
+      - "\uC67C\uCABD \uBC84\uD2BC \uD574\uC81C"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500014
@@ -724,62 +725,62 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500000
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
       - "\u901A\u5173\u6E38\u620F\uFF01"
       - "\u901A\u95DC\u904A\u6232\uFF01"
-      - Beat the Game!
+      - Clear the Game!
       - "\u30B2\u30FC\u30E0\u30AF\u30EA\u30A2\uFF01"
       - "\uAC8C\uC784 \uD074\uB9AC\uC5B4!"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500001
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
       - "\u8865\u5145\u4F53\u529B"
       - "\u88DC\u5145\u9AD4\u529B"
-      - Refill Stamina
-      - "\u4F53\u529B\u88DC\u5145"
+      - Replenish Stamina
+      - "\u4F53\u529B\u3092\u88DC\u5145\u3059\u308B"
       - "\uCCB4\uB825 \uBCF4\uCDA9"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500002
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
       - "\u65B0\u7684\u5F00\u59CB"
       - "\u65B0\u7684\u958B\u59CB"
-      - Fresh Start
-      - "\u65B0\u305F\u306A\u30B9\u30BF\u30FC\u30C8"
+      - A New Beginning
+      - "\u65B0\u305F\u306A\u59CB\u307E\u308A"
       - "\uC0C8\uB85C\uC6B4 \uC2DC\uC791"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500003
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
       - "\u4E30\u7891"
       - "\u8C50\u7891"
       - Monument
       - "\u8A18\u5FF5\u7891"
-      - "\uAE30\uB150\uBE44"
+      - "\uD6C8\uC7A5"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500004
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
       - "\u65B0\u6210\u5458"
       - "\u65B0\u6210\u54E1"
       - New Member
-      - "\u65B0\u30E1\u30F3\u30D0\u30FC"
+      - "\u65B0\u3057\u3044\u30E1\u30F3\u30D0\u30FC"
       - "\uC0C8\uB85C\uC6B4 \uBA64\uBC84"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500005
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
       - "\u52A0\u901F\u52A0\u901F"
       - "\u52A0\u901F\u52A0\u901F"
@@ -790,7 +791,18 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500006
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
+      Languages:
+      - "\u65B0\u6210\u5458"
+      - "\u65B0\u6210\u54E1"
+      - New Member
+      - "\u65B0\u3057\u3044\u30E1\u30F3\u30D0\u30FC"
+      - "\uC0C8\uB85C\uC6B4 \uBA64\uBC84"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: CardPack_Name_500007
+      TermType: 0
+      Description: 
       Languages:
       - "\u8425\u9500"
       - "\u71DF\u92B7"
@@ -799,81 +811,70 @@ MonoBehaviour:
       - "\uB9C8\uCF00\uD305"
       Flags: 0000000000
       Languages_Touch: []
-    - Term: CardPack_Name_500007
-      TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
-      Languages:
-      - "\u4E30\u6536"
-      - "\u8C50\u6536"
-      - Harvest
-      - "\u8C4A\u4F5C"
-      - "\uD48D\uC791"
-      Flags: 0000000000
-      Languages_Touch: []
     - Term: CardPack_Name_500008
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
       - "\u65B0\u6210\u5458"
       - "\u65B0\u6210\u54E1"
       - New Member
-      - "\u65B0\u30E1\u30F3\u30D0\u30FC"
+      - "\u65B0\u3057\u3044\u30E1\u30F3\u30D0\u30FC"
       - "\uC0C8\uB85C\uC6B4 \uBA64\uBC84"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500009
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
-      - "\u53D8\u6709\u94B1"
-      - "\u8B8A\u6709\u9322"
-      - Get Rich
-      - "\u91D1\u6301\u3061\u306B\u306A\u308B"
-      - "\uBD80\uC790\uAC00 \uB418\uAE30"
+      - "\u6269\u5F20"
+      - "\u64F4\u5F35"
+      - Expansion
+      - "\u62E1\u5F35"
+      - "\uD655\uC7A5"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500010
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
+      Languages:
+      - "\u65B0\u6210\u5458"
+      - "\u65B0\u6210\u54E1"
+      - New Member
+      - "\u65B0\u3057\u3044\u30E1\u30F3\u30D0\u30FC"
+      - "\uC0C8\uB85C\uC6B4 \uBA64\uBC84"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: CardPack_Name_500011
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u53D8\u6709\u94B1"
+      - "\u8B8A\u6709\u9322"
+      - Become Rich
+      - "\u304A\u91D1\u6301\u3061\u306B\u306A\u308B"
+      - "\uB3C8\uC774 \uB9CE\uC544\uC9C0\uB2E4"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: CardPack_Name_500012
+      TermType: 0
+      Description: 
       Languages:
       - "\u91CC\u7A0B\u7891"
       - "\u91CC\u7A0B\u7891"
       - Milestone
       - "\u30DE\u30A4\u30EB\u30B9\u30C8\u30FC\u30F3"
-      - "\uB9C8\uC77C\uC2A4\uD1A4"
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: CardPack_Name_500011
-      TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
-      Languages:
-      - "\u72D7\u5B50"
-      - "\u72D7\u5B50"
-      - Doggo
-      - "\u30A4\u30CC"
-      - "\uAC1C"
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: CardPack_Name_500012
-      TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
-      Languages:
-      - "\u732A\u732A"
-      - "\u8C6C\u8C6C"
-      - Piggy
-      - "\u30D6\u30BF"
-      - "\uB3FC\uC9C0"
+      - "\uD68D\uAE30\uC801\uC778 \uC0AC\uAC74"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500013
       TermType: 0
-      Description: "\u5361\u5305\u540D\u79F0"
+      Description: 
       Languages:
-      - "\u94BB\u4E95"
-      - "\u947D\u4E95"
-      - Oil Derrick
-      - "\u77F3\u6CB9\u6398\u524A\u88C5\u7F6E"
-      - "\uC11D\uC720 \uC2DC\uCD94 \uC7A5\uCE58"
+      - "\u81EA\u52A8\u5316"
+      - "\u81EA\u52D5\u5316"
+      - Automation
+      - "\u81EA\u52D5\u5316"
+      - "\uC790\uB3D9\uD654"
       Flags: 0000000000
       Languages_Touch: []
     - Term: CardPack_Name_500014
@@ -1034,9 +1035,9 @@ MonoBehaviour:
       TermType: 9
       Description: "TMP\u5B57\u4F53\u6587\u4EF6"
       Languages:
-      - AlimamaFangYuanTiVF-Thin SDF
+      - DingTalkJinBuTi-Regular SDF
       - AlibabaSansHK-55 SDF
-      - AlimamaFangYuanTiVF-Thin SDF
+      - DingTalkJinBuTi-Regular SDF
       - AlibabaSansJP-Regular SDF
       - AlibabaSansKR-Regular SDF
       Flags: 0000000000
@@ -1045,9 +1046,9 @@ MonoBehaviour:
       TermType: 9
       Description: "TMP\u5B57\u4F53\u6587\u4EF6"
       Languages:
-      - AlimamaFangYuanTiVF-Thin SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
       - AlibabaSansHK-55 SDF Outline
-      - AlimamaFangYuanTiVF-Thin SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
       - AlibabaSansJP-Regular SDF Outline
       - AlibabaSansKR-Regular SDF Outline
       Flags: 0000000000
@@ -1449,6 +1450,41 @@ MonoBehaviour:
       - 3840, 2160
       Flags: 0000000000
       Languages_Touch: []
+    - Term: Font_Num
+      TermType: 9
+      Description: 
+      Languages:
+      - DingTalkJinBuTi-Regular SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_Connect_Title
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u611F\u8C22\u8BD5\u73A9\u300A\u52A8\u7269\u519C\u573A\u300BDemo\u7248\u672C"
+      - "\u611F\u8B1D\u8A66\u73A9\u300A\u52D5\u7269\u8FB2\u5834\u300BDemo\u7248\u672C"
+      - Thank you for playing the demo version of Animal Farmland
+      - "\u300C\u52D5\u7269\u8FB2\u5834\u300D\u306E\u30C7\u30E2\u7248\u3092\u8A66\u3057\u3066\u304F\u308C\u3066\u3042\u308A\u304C\u3068\u3046"
+      - "\uB3D9\uBB3C \uB18D\uC7A5\uC758 \uB370\uBAA8 \uBC84\uC804\uC744 \uC7AC\uC0DD\uD574
+        \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4."
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_Connect_Content
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u6B22\u8FCE\u5927\u5BB6\u7ED9\u51FA\u5B9D\u8D35\u610F\u89C1\u53CD\u9988\uFF01"
+      - "\u6B61\u8FCE\u5927\u5BB6\u7D66\u51FA\u5BF6\u8CB4\u610F\u898B\u53CD\u994B\uFF01"
+      - Everyone is welcome to give valuable feedback!
+      - "\u7686\u69D8\u304B\u3089\u306E\u8CB4\u91CD\u306A\u610F\u898B\u3084\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u3092\u6B53\u8FCE\u3057\u307E\u3059!"
+      - "\uC18C\uC911\uD55C \uD53C\uB4DC\uBC31\uC744 \uC8FC\uC2E0 \uBAA8\uB4E0 \uBD84\uB4E4\uC744
+        \uD658\uC601\uD569\uB2C8\uB2E4!"
+      Flags: 0000000000
+      Languages_Touch: []
     CaseInsensitiveTerms: 0
     OnMissingTranslation: 1
     mTerm_AppName: App_Name
@@ -1480,16 +1516,15 @@ MonoBehaviour:
     GoogleUpdateSynchronization: 1
     GoogleUpdateDelay: 0
     Assets:
-    - {fileID: 11400000, guid: 4668359a540fbd540a0d6fef122861b5, type: 2}
     - {fileID: 11400000, guid: 05fd8bd18141266429abbb9338a71a05, type: 2}
     - {fileID: 11400000, guid: d54950fc3c9294242aeca98a7e239455, type: 2}
     - {fileID: 11400000, guid: a40d4d613ec1990478e7c13d55462e6e, type: 2}
-    - {fileID: 11400000, guid: e2b924db20ac99847abb3bf243990676, type: 2}
     - {fileID: 11400000, guid: da9da2a27c2912f409c39fc922bf803f, type: 2}
     - {fileID: 11400000, guid: caed02fa6b747d842a8cdd3c9e2e2532, type: 2}
     - {fileID: 11400000, guid: d67c15ff42949c74cae34750bb327529, type: 2}
-    - {fileID: 0}
-    Spreadsheet_LocalFileName: Resources/Data/GameSheets/Localization.csv
+    - {fileID: 11400000, guid: 0db67640e51558542927bbf84a209e3f, type: 2}
+    - {fileID: 11400000, guid: b94b7a706f848dd489f71aae60a45fd2, type: 2}
+    Spreadsheet_LocalFileName: Resources/Data/GameSheets/Localization_CardPack.csv
     Spreadsheet_LocalCSVSeparator: ','
     Spreadsheet_LocalCSVEncoding: utf-8
     Spreadsheet_SpecializationAsRows: 1

@@ -3,6 +3,10 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    /// <summary>
+    /// 根据收获价值产出食物
+    /// </summary>
+    [DisallowMultipleComponent]
     public class ProduceFoodComponent : PlaceAbleComponent
     {
         [SerializeField] private int FullCoins;
@@ -69,7 +73,7 @@ namespace Raccoon.Core
             {
                 _food.DespawnSelf();
                 GameData.Instance.AddCoins(FullCoins);
-                GameData.Instance.GameUI.ShowAddCoins(FullCoins, this.transform.position);
+                GameData.Instance.GameUI.ShowAddCoinsDelay(FullCoins, this.transform.position);
             }
         }
     }

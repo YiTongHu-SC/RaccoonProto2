@@ -81,11 +81,13 @@ namespace UI
             if (_unlockStatus == ItemUnlockStatus.Locked)
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Locked");
+                GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                 return;
             }
             else if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Constructed");
+                GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                 return;
             }
 
@@ -116,9 +118,9 @@ namespace UI
         {
             Debug.Log($"SetUnlock {ItemID}:{unlockStatus}");
             _unlockStatus = unlockStatus;
-            IconImage.color = _unlockStatus == ItemUnlockStatus.Unlock ? Color.white : LockedColor;
+            IconImage.color = _unlockStatus == ItemUnlockStatus.Unlocked ? Color.white : LockedColor;
             Lock.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Locked);
-            _costUI.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlock);
+            _costUI.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Unlocked);
             RefreshPrice();
         }
 
@@ -126,7 +128,7 @@ namespace UI
         {
             if (itemID == ItemID)
             {
-                SetUnlock(ItemUnlockStatus.Unlock);
+                SetUnlock(ItemUnlockStatus.Unlocked);
             }
         }
 
@@ -140,7 +142,7 @@ namespace UI
             {
                 _costUI.gameObject.SetActive(false);
             }
-            else if (_unlockStatus == ItemUnlockStatus.Unlock)
+            else if (_unlockStatus == ItemUnlockStatus.Unlocked)
             {
                 _costUI.gameObject.SetActive(true);
                 _costUI.SetCoins(Cost);

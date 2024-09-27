@@ -121,7 +121,8 @@ namespace Raccoon.Core
                 CurrentWorker.OnGotCoins?.Invoke(AddCoins);
             }
 
-            GameData.Instance.GameUI.ShowAddCrops(ItemID, FoodNum, transform.position);
+            GameData.Instance.GameUI.ShowAddCropsDelay(ItemID, FoodNum, transform.position,
+                GameConfig.Instance.ShowAddDelayFirst);
             for (int i = 0; i < FoodNum; i++)
             {
                 GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);
@@ -146,7 +147,8 @@ namespace Raccoon.Core
             if (IsDead) return;
             TakeFoodOnly();
             GameData.Instance.AddCoins(AddCoins);
-            GameData.Instance.GameUI.ShowAddCoins(AddCoins, this.transform.position, delay: 0.3f);
+            GameData.Instance.GameUI.ShowAddCoinsDelay(AddCoins, this.transform.position,
+                GameConfig.Instance.ShowAddDelaySecond);
         }
 
         public int GetFoodValue()

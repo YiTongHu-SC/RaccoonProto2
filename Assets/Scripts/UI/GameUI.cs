@@ -123,7 +123,7 @@ namespace UI
 
         private void OnDisable()
         {
-            GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
+            GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised -= OnTouchCell;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= CheckClickMainTransition;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= OnPlayerClickMain;
@@ -434,9 +434,6 @@ namespace UI
                         {
                             case ItemType.Crop:
                                 var crop = (Crop)cellHold.CurrentPlaceable;
-                                int workForce = GameConfig.Instance.ClickWorkForce > 0
-                                    ? GameConfig.Instance.ClickWorkForce * RaccoonMath.IntRate
-                                    : int.MaxValue;
                                 if (crop.WorkState == WorkState.Idle)
                                 {
                                     switch (crop.PlantState)
@@ -462,7 +459,7 @@ namespace UI
                                                         RaccoonMath.IntRate))
                                                 {
                                                     GameData.Instance.GameManager.WorkPermitted = false;
-                                                    crop.DoWork(workForce);
+                                                    crop.DoWorkPercent(GameConfig.Instance.ClickWorkPercent);
                                                     ClosePlaceable();
                                                     GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
                                                 }
@@ -706,6 +703,7 @@ namespace UI
             {
                 itemController.CloseSlotHighlight();
                 itemController.RefreshSlotPrice();
+                itemController.RefreshItemIcons();
             }
         }
 
@@ -722,7 +720,7 @@ namespace UI
             tip.SetContent(content);
         }
 
-        public void ShowAddCoins(int coins, Vector3 pos, float delay = 0)
+        public void ShowAddCoinsDelay(int coins, Vector3 pos, float delay = 0)
         {
             if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
             StartCoroutine(ShowCoinsDelay(coins, pos, delay));
@@ -731,13 +729,13 @@ namespace UI
         private void ShowAddCoins(int coins, Vector3 pos)
         {
             var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
-            addCoins.SetCoins(coins);
+            addCoins.SetItem(0, coins);
             var screenPos = GameData.Instance.MainCamera.WorldToScreenPoint(pos);
             var uiPos = GameData.Instance.UICamera.ScreenToWorldPoint(screenPos);
             addCoins.SetPos(uiPos);
         }
 
-        public void ShowAddCrops(int itemId, int num, Vector3 pos, float delay = 0)
+        public void ShowAddCropsDelay(int itemId, int num, Vector3 pos, float delay = 0)
         {
             if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
             StartCoroutine(ShowCropsDelay(itemId, num, pos, delay));
@@ -746,7 +744,7 @@ namespace UI
         private void ShowAddCrops(int itemId, int num, Vector3 pos)
         {
             var addCrops = LeanPool.Spawn(GameData.Instance.AddCropsPrefab, this.transform, false);
-            addCrops.SetCrop(itemId, num);
+            addCrops.SetItem(itemId, num);
             var screenPos = GameData.Instance.MainCamera.WorldToScreenPoint(pos);
             var uiPos = GameData.Instance.UICamera.ScreenToWorldPoint(screenPos);
             addCrops.SetPos(uiPos);

@@ -59,7 +59,7 @@ namespace Raccoon.Core
                     _loopVFX.Stop();
                     TriggerBounce();
                     GameData.Instance.AddCoins(FoodValue);
-                    GameData.Instance.GameUI.ShowAddCoins(FoodValue, CurrentCell.Coord.Position);
+                    GameData.Instance.GameUI.ShowAddCoinsDelay(FoodValue, CurrentCell.Coord.Position);
                     FoodValue = 0;
                     CurrentFoodNum = 0;
                 }
