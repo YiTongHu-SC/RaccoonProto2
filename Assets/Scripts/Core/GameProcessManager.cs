@@ -8,7 +8,7 @@ namespace Raccoon.Core
     public enum ItemUnlockStatus
     {
         Locked,
-        Unlock
+        Unlocked
     }
 
     public class ItemStatusData
@@ -19,6 +19,8 @@ namespace Raccoon.Core
 
     public class GameProcessManager
     {
+        public int UnlockedCropNum { get; private set; }
+        public int UnlockedBuildingNum { get; private set; }
         public Dictionary<int, ItemStatusData> ItemStatusData { get; private set; }
 
         public void Init()
@@ -41,6 +43,9 @@ namespace Raccoon.Core
                     UnlockStatus = ItemUnlockStatus.Locked
                 });
             }
+
+            UnlockedCropNum = 0;
+            UnlockedBuildingNum = 0;
         }
 
         public void UnlockInitItems()
@@ -55,18 +60,28 @@ namespace Raccoon.Core
         {
             if (ItemStatusData.TryGetValue(itemID, out var value))
             {
-                value.UnlockStatus = ItemUnlockStatus.Unlock;
+                if (value.UnlockStatus == ItemUnlockStatus.Unlocked) return;
+                value.UnlockStatus = ItemUnlockStatus.Unlocked;
                 GameEvent.Instance.ItemUnlockEvent.RaiseEvent(itemID);
-                if (GameData.Instance.ItemDataManager.GetItemData(itemID).ItemType == ItemType.Building)
+                var itemData = GameData.Instance.ItemDataManager.GetItemData(itemID);
+                switch (itemData.ItemType)
                 {
-                    GameData.Instance.RandomCardPoolCommon.RefreshBuildings();
+                    case ItemType.Building:
+                        UnlockedBuildingNum += 1;
+                        GameData.Instance.RandomCardPoolCommon.RefreshBuildings();
+                        break;
+                    case ItemType.Crop:
+                        UnlockedCropNum += 1;
+                        break;
                 }
+
+                GameData.Instance.GameUI.RefreshItemSlot();
             }
         }
 
-        public ItemUnlockStatus GetItemStatus(int cropID)
+        public ItemUnlockStatus GetItemStatus(int itemId)
         {
-            return ItemStatusData.TryGetValue(cropID, out var value) ? value.UnlockStatus : ItemUnlockStatus.Locked;
+            return ItemStatusData.TryGetValue(itemId, out var value) ? value.UnlockStatus : ItemUnlockStatus.Locked;
         }
 
         public void DebugUnlockAllBuildings()
@@ -90,7 +105,7 @@ namespace Raccoon.Core
             int count = 0;
             foreach (var building in GameData.Instance.ItemDataManager.BuildingIDs)
             {
-                if (ItemStatusData[building].UnlockStatus == ItemUnlockStatus.Unlock)
+                if (ItemStatusData[building].UnlockStatus == ItemUnlockStatus.Unlocked)
                 {
                     count += 1;
                 }

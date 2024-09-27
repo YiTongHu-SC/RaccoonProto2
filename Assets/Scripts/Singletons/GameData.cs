@@ -31,7 +31,6 @@ namespace Raccoon.Singletons
         public List<Pawn> Pawns { get; private set; }
         public int Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
-        public Transform WorldSocket { get; set; }
         public List<HexCell> Cells { get; private set; }
         private int Height { get; set; }
         private int Width { get; set; }
@@ -40,8 +39,8 @@ namespace Raccoon.Singletons
         public List<Vector2Int> NeighbourVec { get; private set; }
         public CameraController CameraController { get; private set; }
         public TipUI TipUIPrefab { get; private set; }
-        public AddCoinsUI AddCoinsPrefab { get; private set; }
-        public AddCropsUI AddCropsPrefab { get; private set; }
+        public AddPropsUI AddCoinsPrefab { get; private set; }
+        public AddPropsUI AddCropsPrefab { get; private set; }
         public ItemType CurrentPlace { get; private set; }
         public GameUI GameUI { get; private set; }
         public PlayerInput GamePlayerInput { get; private set; }
@@ -105,7 +104,6 @@ namespace Raccoon.Singletons
             ItemDataManager.Init();
             GameProcessManager.Init();
             RandomCardPoolCommon.Init();
-            GameProcessManager.UnlockInitItems();
             InitItemNums();
             Coins = GameConfig.Instance.InitCoins;
             RealStamina = GameConfig.Instance.InitStamina * RaccoonMath.IntRate;
@@ -144,8 +142,8 @@ namespace Raccoon.Singletons
             CardUIPrefab = Resources.Load<CardUI>("Prefab/CardUIPrefab");
             CardPackPrefab = Resources.Load<CardUI>("Prefab/CardPackPrefab");
             TipUIPrefab = Resources.Load<TipUI>("Prefab/TipUI");
-            AddCoinsPrefab = Resources.Load<AddCoinsUI>("Prefab/AddCoinsTip");
-            AddCropsPrefab = Resources.Load<AddCropsUI>("Prefab/AddCropsTip");
+            AddCoinsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCoinsTip");
+            AddCropsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCropsTip");
             CellPermitShowPrefab = Resources.Load<CellPermitShow>("Prefab/CellPermitShowPrefab");
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");

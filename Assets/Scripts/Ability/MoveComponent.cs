@@ -15,13 +15,13 @@ namespace Raccoon.Ability
         [SerializeField] private float RootMotion = 1;
         [SerializeField] private float MoveSpeed = 3;
         private Vector2 _moveVector;
-        private MoveState _currentMoveState;
+        public MoveState CurrentMoveState { get; private set; }
         private static readonly int Idle = Animator.StringToHash("Idle");
         private static readonly int Move = Animator.StringToHash("Move");
 
         public override void Init()
         {
-            _currentMoveState = MoveState.Idle;
+            CurrentMoveState = MoveState.Idle;
         }
 
         public override void HandleInput()
@@ -35,11 +35,11 @@ namespace Raccoon.Ability
             }
 
             _moveVector = moveSpeed * Owner.InputManager.Move.normalized;
-            if (_currentMoveState == MoveState.Idle && _moveVector.magnitude > RaccoonMath.Epsilon)
+            if (CurrentMoveState == MoveState.Idle && _moveVector.magnitude > RaccoonMath.Epsilon)
             {
                 SetMoveState(MoveState.Move);
             }
-            else if (_currentMoveState == MoveState.Move && _moveVector.magnitude < RaccoonMath.Epsilon)
+            else if (CurrentMoveState == MoveState.Move && _moveVector.magnitude < RaccoonMath.Epsilon)
             {
                 Owner.Controller.Movement = Vector2.zero;
                 SetMoveState(MoveState.Idle);
@@ -48,7 +48,7 @@ namespace Raccoon.Ability
 
         public override void Tick(float deltaTime)
         {
-            switch (_currentMoveState)
+            switch (CurrentMoveState)
             {
                 case MoveState.Idle:
                     Animator.speed = MoveSpeed;
@@ -59,7 +59,7 @@ namespace Raccoon.Ability
                     break;
             }
 
-            if (_currentMoveState == MoveState.Move)
+            if (CurrentMoveState == MoveState.Move)
             {
                 Owner.Controller.Movement = _moveVector;
             }
@@ -71,7 +71,7 @@ namespace Raccoon.Ability
 
         private void SetMoveState(MoveState moveState)
         {
-            _currentMoveState = moveState;
+            CurrentMoveState = moveState;
             switch (moveState)
             {
                 case MoveState.Idle:

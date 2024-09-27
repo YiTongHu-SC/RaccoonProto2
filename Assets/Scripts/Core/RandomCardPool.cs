@@ -208,7 +208,7 @@ namespace Raccoon.Core
             foreach (var building in GameData.Instance.ItemDataManager.BuildingIDs)
             {
                 if (GameData.Instance.GameProcessManager.ItemStatusData[building].UnlockStatus ==
-                    ItemUnlockStatus.Unlock)
+                    ItemUnlockStatus.Unlocked)
                 {
                     _buildings.Add(building);
                 }

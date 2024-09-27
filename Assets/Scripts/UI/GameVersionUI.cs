@@ -10,12 +10,13 @@ namespace UI
 
         private void Awake()
         {
-            _versionText = GetComponent<TextMeshProUGUI>();
+            _versionText = GetComponentInChildren<TextMeshProUGUI>();
         }
 
         private void Start()
         {
             _versionText.text = $"game_version_{Application.version}";
+            Debug.Log($"{_versionText.text}");
         }
     }
 }

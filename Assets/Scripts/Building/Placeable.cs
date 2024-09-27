@@ -75,6 +75,17 @@ namespace Raccoon.Core
             WorkEnabled = false;
         }
 
+        public void DoWorkPercent(float percent)
+        {
+            if (WorkState == WorkState.Done)
+            {
+                return;
+            }
+
+            var val = (int)(RealWorkLoad * percent);
+            OverrideWork(val);
+        }
+
         public void DoWork(int val)
         {
             if (WorkState == WorkState.Done)

@@ -237,10 +237,12 @@ namespace Raccoon.Core
             if (CurrentStatus == TaskStatus.Complete)
             {
                 SetStatus(TaskStatus.Open);
+                GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.UI);
             }
             else
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_TaskRewardTip");
+                GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
             }
         }
 
