@@ -215,12 +215,12 @@ MonoBehaviour:
       TermType: 0
       Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
       Languages:
-      - "\u52E4\u594B\u7684\u725B\u725B\uFF0C\u6536\u96C6\u4F5C\u7269\u540E\u4EA7\u51FA\u725B\u5976"
-      - "\u52E4\u596E\u7684\u725B\u725B\uFF0C\u6536\u96C6\u4F5C\u7269\u5F8C\u7522\u51FA\u725B\u5976"
-      - A diligent cow that produces milk after collecting crops
-      - "\u52E4\u52C9\u306A\u725B\u3067\u3001\u4F5C\u7269\u3092\u53CE\u96C6\u3057\u305F\u5F8C\u306B\u725B\u4E73\u3092\u751F\u7523\u3057\u307E\u3059"
-      - "\uBD80\uC9C0\uB7F0\uD55C \uC18C\uB85C, \uC791\uBB3C\uC744 \uC218\uC9D1\uD55C
-        \uD6C4\uC5D0 \uC6B0\uC720\uB97C \uC0DD\uC0B0\uD569\uB2C8\uB2E4"
+      - "\u53EA\u80FD\u8FDB\u884C\u6536\u83B7\u5DE5\u4F5C\uFF0C\u6536\u96C6\u4F5C\u7269\u540E\u4EA7\u51FA\u725B\u5976"
+      - "\u53EA\u80FD\u9032\u884C\u6536\u7A6B\u5DE5\u4F5C\uFF0C\u6536\u96C6\u4F5C\u7269\u5F8C\u7522\u51FA\u725B\u5976"
+      - Can only perform harvesting work, produces milk after collecting crops
+      - "\u53CE\u7A6B\u4F5C\u696D\u306E\u307F\u884C\u3046\u3053\u3068\u304C\u3067\u304D\u3001\u4F5C\u7269\u3092\u53CE\u96C6\u3057\u305F\u5F8C\u306B\u725B\u4E73\u3092\u751F\u7523\u3057\u307E\u3059"
+      - "\uC218\uD655 \uC791\uC5C5\uB9CC \uC218\uD589\uD560 \uC218 \uC788\uC73C\uBA70,
+        \uC791\uBB3C\uC744 \uC218\uC9D1\uD55C \uD6C4\uC5D0 \uC6B0\uC720\uB97C \uC0DD\uC0B0\uD569\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     - Term: Building_Desc_200014
@@ -1459,6 +1459,30 @@ MonoBehaviour:
       - DingTalkJinBuTi-Regular SDF Outline
       - DingTalkJinBuTi-Regular SDF Outline
       - DingTalkJinBuTi-Regular SDF Outline
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_Connect_Title
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u611F\u8C22\u8BD5\u73A9\u300A\u52A8\u7269\u519C\u573A\u300BDemo\u7248\u672C"
+      - "\u611F\u8B1D\u8A66\u73A9\u300A\u52D5\u7269\u8FB2\u5834\u300BDemo\u7248\u672C"
+      - Thank you for playing the demo version of Animal Farmland
+      - "\u300C\u52D5\u7269\u8FB2\u5834\u300D\u306E\u30C7\u30E2\u7248\u3092\u8A66\u3057\u3066\u304F\u308C\u3066\u3042\u308A\u304C\u3068\u3046"
+      - "\uB3D9\uBB3C \uB18D\uC7A5\uC758 \uB370\uBAA8 \uBC84\uC804\uC744 \uC7AC\uC0DD\uD574
+        \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4."
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_Connect_Content
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u6B22\u8FCE\u5927\u5BB6\u7ED9\u51FA\u5B9D\u8D35\u610F\u89C1\u53CD\u9988\uFF01"
+      - "\u6B61\u8FCE\u5927\u5BB6\u7D66\u51FA\u5BF6\u8CB4\u610F\u898B\u53CD\u994B\uFF01"
+      - Everyone is welcome to give valuable feedback!
+      - "\u7686\u69D8\u304B\u3089\u306E\u8CB4\u91CD\u306A\u610F\u898B\u3084\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u3092\u6B53\u8FCE\u3057\u307E\u3059!"
+      - "\uC18C\uC911\uD55C \uD53C\uB4DC\uBC31\uC744 \uC8FC\uC2E0 \uBAA8\uB4E0 \uBD84\uB4E4\uC744
+        \uD658\uC601\uD569\uB2C8\uB2E4!"
       Flags: 0000000000
       Languages_Touch: []
     CaseInsensitiveTerms: 0
