@@ -215,12 +215,12 @@ MonoBehaviour:
       TermType: 0
       Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
       Languages:
-      - "\u53EA\u80FD\u8FDB\u884C\u6536\u83B7\u5DE5\u4F5C\uFF0C\u6536\u96C6\u4F5C\u7269\u540E\u4EA7\u51FA\u725B\u5976"
-      - "\u53EA\u80FD\u9032\u884C\u6536\u7A6B\u5DE5\u4F5C\uFF0C\u6536\u96C6\u4F5C\u7269\u5F8C\u7522\u51FA\u725B\u5976"
-      - Can only perform harvesting work, produces milk after collecting crops
-      - "\u53CE\u7A6B\u4F5C\u696D\u306E\u307F\u884C\u3046\u3053\u3068\u304C\u3067\u304D\u3001\u4F5C\u7269\u3092\u53CE\u96C6\u3057\u305F\u5F8C\u306B\u725B\u4E73\u3092\u751F\u7523\u3057\u307E\u3059"
-      - "\uC218\uD655 \uC791\uC5C5\uB9CC \uC218\uD589\uD560 \uC218 \uC788\uC73C\uBA70,
-        \uC791\uBB3C\uC744 \uC218\uC9D1\uD55C \uD6C4\uC5D0 \uC6B0\uC720\uB97C \uC0DD\uC0B0\uD569\uB2C8\uB2E4"
+      - "\u6536\u96C6\u4F5C\u7269\u540E\u4EA7\u51FA\u725B\u5976\uFF0C\u53EA\u80FD\u8FDB\u884C\u6536\u83B7\u5DE5\u4F5C"
+      - "\u6536\u96C6\u4F5C\u7269\u5F8C\u7522\u51FA\u725B\u5976\uFF0C\u53EA\u80FD\u9032\u884C\u6536\u7A6B\u5DE5\u4F5C\u3002"
+      - Produce milk after collecting crops. Only perform harvesting work.
+      - "\u4F5C\u7269\u3092\u53CE\u96C6\u3057\u305F\u5F8C\u3001\u725B\u4E73\u3092\u751F\u7523\u3057\u307E\u3059\u3002\u53CE\u7A6B\u4F5C\u696D\u306E\u307F\u3092\u884C\u3046\u3053\u3068\u304C\u3067\u304D\u307E\u3059\u3002"
+      - "\uC791\uBB3C\uC744 \uC218\uC9D1\uD55C \uD6C4 \uC6B0\uC720\uB97C \uC0DD\uC0B0\uD569\uB2C8\uB2E4.
+        \uC218\uD655 \uC791\uC5C5\uB9CC \uC9C4\uD589\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
       Flags: 0000000000
       Languages_Touch: []
     - Term: Building_Desc_200014
@@ -277,15 +277,12 @@ MonoBehaviour:
       TermType: 0
       Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
       Languages:
-      - "\u53EA\u80FD\u8FDB\u884C\u6536\u83B7\u5DE5\u4F5C\uFF0C\u6536\u83B7\u4EF7\u503C
-        + {[Par_0]}%"
-      - "\u53EA\u80FD\u9032\u884C\u6536\u7A6B\u5DE5\u4F5C\uFF0C\u6536\u7A6B\u50F9\u503C
-        + {[Par_0]}%"
-      - Can only perform harvesting work, and the harvest value + {[Par_0]}%
-      - "\u53CE\u7A6B\u4F5C\u696D\u306E\u307F\u884C\u3046\u3053\u3068\u304C\u3067\u304D\u3001\u53CE\u7A6B\u4FA1\u5024
-        + {[Par_0]}\uFF05"
-      - "\uC218\uD655 \uC791\uC5C5\uB9CC \uC218\uD589\uD560 \uC218 \uC788\uC73C\uBA70,
-        \uC218\uD655 \uAC00\uCE58 + {[Par_0]}%"
+      - "\u6536\u83B7\u4EF7\u503C + {[Par_0]}%\uFF0C\u53EA\u80FD\u8FDB\u884C\u6536\u83B7\u5DE5\u4F5C"
+      - "\u6536\u7A6B\u50F9\u503C + {[Par_0]}%\uFF0C\u53EA\u9032\u884C\u6536\u7A6B\u5DE5\u4F5C\u3002"
+      - Harvest value + {[Par_0]}%, only perform harvesting work.
+      - "\u53CE\u7A6B\u4FA1\u5024 + {[Par_0]}%\u3001\u53CE\u7A6B\u4F5C\u696D\u306E\u307F\u3092\u884C\u3046\u3002"
+      - "\uC218\uD655 \uAC00\uCE58 + {[Par_0]}%, \uC218\uD655 \uC791\uC5C5\uB9CC
+        \uC9C4\uD589\uD569\uB2C8\uB2E4."
       Flags: 0000000000
       Languages_Touch: []
     - Term: Building_Desc_200019
@@ -1053,6 +1050,17 @@ MonoBehaviour:
       - AlibabaSansKR-Regular SDF Outline
       Flags: 0000000000
       Languages_Touch: []
+    - Term: Font_Num
+      TermType: 9
+      Description: 
+      Languages:
+      - AlimamaFangYuanTiVF-Thin SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
+      - DingTalkJinBuTi-Regular SDF Outline
+      Flags: 0000000000
+      Languages_Touch: []
     - Term: Tip_Constructed
       TermType: 0
       Description: "\u63D0\u793A"
@@ -1185,6 +1193,30 @@ MonoBehaviour:
       - "\uC218\uC9D1"
       Flags: 0000000000
       Languages_Touch: []
+    - Term: UI_Connect_Content
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u6B22\u8FCE\u5927\u5BB6\u7ED9\u51FA\u5B9D\u8D35\u610F\u89C1\u53CD\u9988\uFF01"
+      - "\u6B61\u8FCE\u5927\u5BB6\u7D66\u51FA\u5BF6\u8CB4\u610F\u898B\u53CD\u994B\uFF01"
+      - Everyone is welcome to give valuable feedback!
+      - "\u7686\u69D8\u304B\u3089\u306E\u8CB4\u91CD\u306A\u610F\u898B\u3084\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u3092\u6B53\u8FCE\u3057\u307E\u3059!"
+      - "\uC18C\uC911\uD55C \uD53C\uB4DC\uBC31\uC744 \uC8FC\uC2E0 \uBAA8\uB4E0 \uBD84\uB4E4\uC744
+        \uD658\uC601\uD569\uB2C8\uB2E4!"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_Connect_Title
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u611F\u8C22\u8BD5\u73A9\u300A\u52A8\u7269\u519C\u573A\u300BDemo\u7248\u672C"
+      - "\u611F\u8B1D\u8A66\u73A9\u300A\u52D5\u7269\u8FB2\u5834\u300BDemo\u7248\u672C"
+      - Thank you for playing the demo version of Animal Farmland
+      - "\u300C\u52D5\u7269\u8FB2\u5834\u300D\u306E\u30C7\u30E2\u7248\u3092\u8A66\u3057\u3066\u304F\u308C\u3066\u3042\u308A\u304C\u3068\u3046"
+      - "\uB3D9\uBB3C \uB18D\uC7A5\uC758 \uB370\uBAA8 \uBC84\uC804\uC744 \uC7AC\uC0DD\uD574
+        \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4."
+      Flags: 0000000000
+      Languages_Touch: []
     - Term: UI_Date
       TermType: 0
       Description: "\u65E5\u671F"
@@ -1194,6 +1226,17 @@ MonoBehaviour:
       - Day{[Date]}
       - "\u7B2C {[Date]} \u65E5"
       - "\uC81C{[Date]}\uC77C"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_FullScreen
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u5168\u5C4F"
+      - "\u5168\u5C4F"
+      - Full Screen
+      - "\u30D5\u30EB\u30B9\u30AF\u30EA\u30FC\u30F3"
+      - "\uD480\uC2A4\uD06C\uB9B0"
       Flags: 0000000000
       Languages_Touch: []
     - Term: UI_GetReward
@@ -1307,6 +1350,50 @@ MonoBehaviour:
       - "\uAD6C\uB9E4"
       Flags: 0000000000
       Languages_Touch: []
+    - Term: UI_Res1k
+      TermType: 0
+      Description: 
+      Languages:
+      - 1920, 1080
+      - 1920, 1080
+      - 1920, 1080
+      - 1920, 1080
+      - 1920, 1080
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_Res2k
+      TermType: 0
+      Description: 
+      Languages:
+      - 2560, 1440
+      - 2560, 1440
+      - 2560, 1440
+      - 2560, 1440
+      - 2560, 1440
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_Res4k
+      TermType: 0
+      Description: 
+      Languages:
+      - 3840, 2160
+      - 3840, 2160
+      - 3840, 2160
+      - 3840, 2160
+      - 3840, 2160
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_ResAuto
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u81EA\u52A8\u5206\u8FA8\u7387"
+      - "\u81EA\u52D5\u89E3\u6790\u5EA6"
+      - Auto Resolution
+      - "\u81EA\u52D5\u89E3\u50CF\u5EA6"
+      - "\uC790\uB3D9 \uD574\uC0C1\uB3C4"
+      Flags: 0000000000
+      Languages_Touch: []
     - Term: UI_StanimaFulled
       TermType: 0
       Description: "\u4F53\u529B\u8865\u6EE1\u63D0\u793A"
@@ -1395,96 +1482,6 @@ MonoBehaviour:
       - "\uD29C\uD1A0\uB9AC\uC5BC"
       Flags: 0000000000
       Languages_Touch: []
-    - Term: UI_FullScreen
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u5168\u5C4F"
-      - "\u5168\u5C4F"
-      - Full Screen
-      - "\u30D5\u30EB\u30B9\u30AF\u30EA\u30FC\u30F3"
-      - "\uD480\uC2A4\uD06C\uB9B0"
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: UI_ResAuto
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u81EA\u52A8\u5206\u8FA8\u7387"
-      - "\u81EA\u52D5\u89E3\u6790\u5EA6"
-      - Auto Resolution
-      - "\u81EA\u52D5\u89E3\u50CF\u5EA6"
-      - "\uC790\uB3D9 \uD574\uC0C1\uB3C4"
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: UI_Res1k
-      TermType: 0
-      Description: 
-      Languages:
-      - 1920, 1080
-      - 1920, 1080
-      - 1920, 1080
-      - 1920, 1080
-      - 1920, 1080
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: UI_Res2k
-      TermType: 0
-      Description: 
-      Languages:
-      - 2560, 1440
-      - 2560, 1440
-      - 2560, 1440
-      - 2560, 1440
-      - 2560, 1440
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: UI_Res4k
-      TermType: 0
-      Description: 
-      Languages:
-      - 3840, 2160
-      - 3840, 2160
-      - 3840, 2160
-      - 3840, 2160
-      - 3840, 2160
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: Font_Num
-      TermType: 9
-      Description: 
-      Languages:
-      - AlimamaFangYuanTiVF-Thin SDF Outline
-      - DingTalkJinBuTi-Regular SDF Outline
-      - DingTalkJinBuTi-Regular SDF Outline
-      - DingTalkJinBuTi-Regular SDF Outline
-      - DingTalkJinBuTi-Regular SDF Outline
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: UI_Connect_Title
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u611F\u8C22\u8BD5\u73A9\u300A\u52A8\u7269\u519C\u573A\u300BDemo\u7248\u672C"
-      - "\u611F\u8B1D\u8A66\u73A9\u300A\u52D5\u7269\u8FB2\u5834\u300BDemo\u7248\u672C"
-      - Thank you for playing the demo version of Animal Farmland
-      - "\u300C\u52D5\u7269\u8FB2\u5834\u300D\u306E\u30C7\u30E2\u7248\u3092\u8A66\u3057\u3066\u304F\u308C\u3066\u3042\u308A\u304C\u3068\u3046"
-      - "\uB3D9\uBB3C \uB18D\uC7A5\uC758 \uB370\uBAA8 \uBC84\uC804\uC744 \uC7AC\uC0DD\uD574
-        \uC8FC\uC154\uC11C \uAC10\uC0AC\uD569\uB2C8\uB2E4."
-      Flags: 0000000000
-      Languages_Touch: []
-    - Term: UI_Connect_Content
-      TermType: 0
-      Description: 
-      Languages:
-      - "\u6B22\u8FCE\u5927\u5BB6\u7ED9\u51FA\u5B9D\u8D35\u610F\u89C1\u53CD\u9988\uFF01"
-      - "\u6B61\u8FCE\u5927\u5BB6\u7D66\u51FA\u5BF6\u8CB4\u610F\u898B\u53CD\u994B\uFF01"
-      - Everyone is welcome to give valuable feedback!
-      - "\u7686\u69D8\u304B\u3089\u306E\u8CB4\u91CD\u306A\u610F\u898B\u3084\u30D5\u30A3\u30FC\u30C9\u30D0\u30C3\u30AF\u3092\u6B53\u8FCE\u3057\u307E\u3059!"
-      - "\uC18C\uC911\uD55C \uD53C\uB4DC\uBC31\uC744 \uC8FC\uC2E0 \uBAA8\uB4E0 \uBD84\uB4E4\uC744
-        \uD658\uC601\uD569\uB2C8\uB2E4!"
-      Flags: 0000000000
-      Languages_Touch: []
     CaseInsensitiveTerms: 0
     OnMissingTranslation: 1
     mTerm_AppName: App_Name
@@ -1528,7 +1525,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 2cf7f2df91c11f94f9c785009626bcd4, type: 2}
     - {fileID: 11400000, guid: 123803de55405624bb513f5b93a93684, type: 2}
     - {fileID: 11400000, guid: 9cfe755b15fb6854db09b5116cc650e2, type: 2}
-    Spreadsheet_LocalFileName: Resources/Data/GameSheets/Localization_CardPack.csv
+    Spreadsheet_LocalFileName: Resources/Data/GameSheets/Localization.csv
     Spreadsheet_LocalCSVSeparator: ','
     Spreadsheet_LocalCSVEncoding: utf-8
     Spreadsheet_SpecializationAsRows: 1
