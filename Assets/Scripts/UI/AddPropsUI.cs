@@ -10,11 +10,11 @@ namespace UI
     public class AddPropsUI : MonoBehaviour, IPoolable
     {
         [SerializeField] private float TipDuration = 1;
-        [SerializeField] private float WorldOffset = 0.2f;
         [SerializeField] private float UIOffset = 100;
-        [SerializeField] private float JumpDistance = 20;
-        [SerializeField] private float JumpPower = 20;
-        [SerializeField] private float JumpDuration = 0.2f;
+        [SerializeField] private float JumpDistance1 = 20;
+        [SerializeField] private float JumpDistance2 = 20;
+        [SerializeField] private float JumpDuration1 = 0.2f;
+        [SerializeField] private float JumpDuration2 = 0.2f;
         protected Image IconImage;
         protected TextMeshProUGUI Content;
         private RectTransform _rectTransform;
@@ -51,22 +51,21 @@ namespace UI
 
         public void SetPos(Vector3 pos)
         {
-            transform.position = pos + WorldOffset * Vector3.up;
+            // transform.position = pos + WorldOffset * Vector3.up;
+            transform.position = pos;
             _rectTransform.anchoredPosition += UIOffset * Vector2.up;
-            _rectTransform.DOJumpAnchorPos(_rectTransform.anchoredPosition + JumpDistance * Vector2.up,
-                JumpPower
-                , 1,
-                JumpDuration);
-            StartCoroutine(JumpCoroutine());
+            _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + JumpDistance1, JumpDuration1);
+            StartCoroutine(JumpFadeCoroutine());
         }
 
-        IEnumerator JumpCoroutine()
+        IEnumerator JumpFadeCoroutine()
         {
             IconImage.color = Color.white;
             Content.color = Color.black;
-            yield return new WaitForSeconds(0.5f * TipDuration);
-            IconImage.DOFade(0, 0.5f * TipDuration);
-            Content.DOFade(0, 0.5f * TipDuration);
+            yield return new WaitForSeconds(JumpDuration1);
+            IconImage.DOFade(0, JumpDuration2);
+            Content.DOFade(0, JumpDuration2);
+            _rectTransform.DOAnchorPosY(_rectTransform.anchoredPosition.y + JumpDistance2, JumpDuration2);
         }
     }
 }
