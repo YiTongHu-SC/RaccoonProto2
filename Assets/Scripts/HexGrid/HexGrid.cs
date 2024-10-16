@@ -43,6 +43,10 @@ namespace Raccoon.Grid
             _gridCanvas.gameObject.SetActive(ShowCellLabel);
             GameData.Instance.SetGameGrid(this);
             InitHexCellNeighbours();
+
+#if UNITY_EDITOR
+            Debug.Log("Init hex cells complete.");
+#endif
         }
 
         private void InitCells()

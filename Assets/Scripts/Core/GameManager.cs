@@ -245,6 +245,11 @@ namespace Raccoon.Core
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
                 GameData.Instance.GameProcessManager.UnlockInitItems();
                 GameData.Instance.SaveManager.EnterPlay();
+                if (!Context.IsStartNewGame)
+                {
+                    GameData.Instance.SaveManager.InitPlayScene();
+                }
+
                 Context.SetPauseGame(false);
                 Debug.Log("Enter Play");
             }
