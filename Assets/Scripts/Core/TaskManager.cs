@@ -68,7 +68,6 @@ namespace Raccoon.Core
 
         private void GetFood(int foodID)
         {
-            Debug.Log("GetFood");
             if (CurrentStatus != TaskStatus.Idle) return;
             foreach (var taskProgress in TaskProgressList)
             {

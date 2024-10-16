@@ -11,5 +11,6 @@ namespace Raccoon.Core
     {
         public const string HasSaveData = "HasSaveData";
         public const string UnlockItemData = "UnlockItemData";
+        public const string Coins = "Coins";
     }
 }

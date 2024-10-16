@@ -409,5 +409,10 @@ namespace Raccoon.Singletons
             food.SetItemData(foodId);
             return food;
         }
+
+        public void SetCoins(int coins)
+        {
+            Coins = coins;
+        }
     }
 }

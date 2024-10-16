@@ -17,8 +17,6 @@ namespace UI
 
         public void ContinueGame()
         {
-            // TODO：加载存档
-            Debug.Log("load save data");
             GameData.Instance.GameManager.ContinueGame();
             SetMainSocketsEnable(true);
         }
