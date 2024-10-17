@@ -325,7 +325,6 @@ namespace Raccoon.Singletons
         public CardUI SpawnCardPack(int cardID, Transform parent, bool hasCost = true)
         {
             var card = LeanPool.Spawn(CardPackPrefab, parent, false);
-            // card.ResetAnchor();
             card.SetItem(cardID);
             card.SetCostEnable(hasCost);
             card.SetChooseEnable(true);

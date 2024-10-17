@@ -6,6 +6,11 @@ using UnityEngine.UI;
 
 namespace UI
 {
+    public class CoinsTaskData
+    {
+        public int TaskID;
+    }
+
     public class CoinsTask : MonoBehaviour
     {
         [SerializeField] private GameObject TaskPanel;
@@ -16,6 +21,7 @@ namespace UI
         [SerializeField] private GameObject GameCompleteTest;
         [SerializeField] private CoinsCostUI CostUI;
         [SerializeField] private CoinsTaskProgress CoinsTaskProgress;
+        private CardUI _cardPack;
         private bool IsUnlockCardOpen { get; set; }
         private PlaceVFX _placeVfx;
         private List<CardUI> _unlockCards;
@@ -47,7 +53,7 @@ namespace UI
             _currentCost = GameData.Instance.GameCardRecord.GetPrice(CurrentCardPack.CardPackID);
             CostUI.SetCoins(_currentCost);
             CoinsTaskProgress.SetCoins(_currentCost);
-            GameData.Instance.SpawnCardPack(CurrentCardPack.CardPackID, CardPackSocket);
+            _cardPack = GameData.Instance.SpawnCardPack(CurrentCardPack.CardPackID, CardPackSocket);
         }
 
         public void TriggerCardPackTask()
@@ -142,6 +148,26 @@ namespace UI
         public void EnableTrigger(bool enable)
         {
             TaskButton.interactable = enable;
+        }
+
+        public CoinsTaskData GetCoinsTaskData()
+        {
+            var coinsTaskData = new CoinsTaskData()
+            {
+                TaskID = TaskID
+            };
+            return coinsTaskData;
+        }
+
+        public void LoadCoinsTaskData(CoinsTaskData coinsTaskData)
+        {
+            TaskID = coinsTaskData.TaskID;
+            if (_cardPack && _cardPack.IsAlive)
+            {
+                _cardPack.ForceKillSelf();
+            }
+
+            RefreshTask();
         }
     }
 }
