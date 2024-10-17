@@ -70,6 +70,8 @@ namespace Raccoon.Core
         /// <returns></returns>
         IEnumerator SaveGameCoroutine()
         {
+            IsSaveGameSucceed = false;
+            GameEvent.Instance.OnGameSaving.RaiseEvent();
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Save Game Start");
 #endif
