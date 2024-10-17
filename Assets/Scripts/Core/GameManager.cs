@@ -134,8 +134,9 @@ namespace Raccoon.Core
                 Context.SoundManager.SetEnable(true);
                 GameData.Instance.SoundManager = Context.SoundManager;
                 GameData.Instance.InputManager = Context.InputManager;
-                Context.StateMachine.PerformTransition(GameTransition.Init);
+                GameData.Instance.SaveManager.Init();
                 Context.GameInit();
+                Context.StateMachine.PerformTransition(GameTransition.Init);
             }
 
             public override void Exit()
@@ -217,6 +218,7 @@ namespace Raccoon.Core
                 // 主界面
                 Context.LoadMainScene();
                 Context.SoundManager.PlayMain();
+                GameData.Instance.SaveManager.EnterMain();
             }
 
             public override void Exit()

@@ -595,7 +595,6 @@ namespace UI
             switch (_current.PlaceStatus)
             {
                 case PlaceStatus.Done:
-                    Debug.Log("PlaceStatus.Done");
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     GameEvent.Instance.CellUpdateEvent.RaiseEvent();
                     if (_current.PlaceMode == PlaceMode.Once)

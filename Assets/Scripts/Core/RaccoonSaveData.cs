@@ -47,5 +47,6 @@ namespace Raccoon.Core
         public const string TaskSavingData = "TaskSavingData";
         public const string CoinsTaskSavingData = "CoinsTaskSavingData";
         public const string LevelData = "LevelData";
+        public const string IsAutoSaving = "IsAutoSaving";
     }
 }

@@ -1,4 +1,6 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
+using Matrix.Events;
 using Raccoon.Singletons;
 using UI;
 using UnityEngine;
@@ -9,6 +11,7 @@ namespace Raccoon.Core
     {
         public bool IsLoadGameSucceed { get; private set; }
         public bool IsSaveGameSucceed { get; private set; }
+        public bool IsAutoSaving { get; private set; }
         private UnlockItemData _unlockItemData;
         private GameMapData _gameMapData;
         private TaskSavingData _taskSavingData;
@@ -23,7 +26,21 @@ namespace Raccoon.Core
             _gameMapData = new GameMapData();
         }
 
-        private void Start()
+        public void Init()
+        {
+            var autoSave = PlayerPrefs.GetInt(RaccoonSaveData.IsAutoSaving, 0);
+            switch (autoSave)
+            {
+                case 0:
+                    IsAutoSaving = false;
+                    break;
+                case 1:
+                    IsAutoSaving = true;
+                    break;
+            }
+        }
+
+        public void EnterMain()
         {
             IsLoadGameSucceed = false;
             IsSaveGameSucceed = false;
@@ -208,6 +225,32 @@ namespace Raccoon.Core
             GameData.Instance.CoinsTask.LoadCoinsTaskData(_coinsTaskData);
             yield return null;
             GameData.Instance.LevelDirector.LoadLevelData(_levelData);
+            yield return null;
+            GameEvent.Instance.OnGameInit.RaiseEvent();
+        }
+
+        public void SetAutoSaving(bool toggleAutoSaving)
+        {
+            IsAutoSaving = toggleAutoSaving;
+            PlayerPrefs.SetInt(RaccoonSaveData.IsAutoSaving, toggleAutoSaving ? 1 : 0);
+        }
+
+        private void OnEnable()
+        {
+            GameEvent.Instance.DayStartEvent.EventRaised += OnDayStart;
+        }
+
+        private void OnDayStart()
+        {
+            if (IsAutoSaving && GameData.Instance.LevelDirector.Date > 1)
+            {
+                SaveGame();
+            }
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
         }
     }
 }
