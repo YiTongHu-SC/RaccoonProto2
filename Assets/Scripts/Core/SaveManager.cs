@@ -13,6 +13,7 @@ namespace Raccoon.Core
         private GameMapData _gameMapData;
         private TaskSavingData _taskSavingData;
         private CoinsTaskData _coinsTaskData;
+        private LevelData _levelData;
         private int _coins;
 
         private void Awake()
@@ -108,6 +109,10 @@ namespace Raccoon.Core
             _coinsTaskData = GameData.Instance.CoinsTask.GetCoinsTaskData();
             ES3.Save(RaccoonSaveData.CoinsTaskSavingData, _coinsTaskData);
             yield return null;
+            // save Leve Data
+            _levelData = GameData.Instance.LevelDirector.GetLevelData();
+            ES3.Save(RaccoonSaveData.LevelData, _levelData);
+            yield return null;
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Save Game Data Succeed.");
 #endif
@@ -139,6 +144,8 @@ namespace Raccoon.Core
             _taskSavingData = ES3.Load<TaskSavingData>(RaccoonSaveData.TaskSavingData);
             yield return null;
             _coinsTaskData = ES3.Load<CoinsTaskData>(RaccoonSaveData.CoinsTaskSavingData);
+            yield return null;
+            _levelData = ES3.Load<LevelData>(RaccoonSaveData.LevelData);
             yield return null;
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Load Game Data Succeed.");
@@ -200,6 +207,7 @@ namespace Raccoon.Core
             GameData.Instance.TaskManager.LoadTaskSavingData(_taskSavingData);
             GameData.Instance.CoinsTask.LoadCoinsTaskData(_coinsTaskData);
             yield return null;
+            GameData.Instance.LevelDirector.LoadLevelData(_levelData);
         }
     }
 }
