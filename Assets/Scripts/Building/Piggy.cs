@@ -1,4 +1,6 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using System.Collections.Generic;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -76,6 +78,21 @@ namespace Raccoon.Core
         {
             GameData.Instance.AddCoins(
                 Mathf.RoundToInt(FullCoins * CurrentCell.PlaceableData.TotalBuildingBuffMultiplier));
+        }
+
+        public override void GetSavingData(out List<string> output)
+        {
+            base.GetSavingData(out output);
+            output.Add(PiggyState.ToString());
+            output.Add(Progress.ToString("E"));
+        }
+
+        public override void CopyFromSavingData(List<string> output)
+        {
+            base.CopyFromSavingData(output);
+            Progress = Convert.ToSingle(output[1]);
+            Enum.TryParse(output[0], out PiggyState piggyState);
+            SetState(piggyState);
         }
     }
 }
