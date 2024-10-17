@@ -165,6 +165,10 @@ namespace Raccoon.Core
                             GameData.Instance.Cells[i].CellHold.SetPlaceable(crop);
                             break;
                         case ItemType.Building:
+                            var cardData = GameData.Instance.ItemDataManager.GetCardData(hexCellData.HoldItem.ItemID);
+                            var building = GameData.Instance.SpawnBuilding(cardData.PlaceablePrefab, cardData.ItemID);
+                            building.CopyFromSavingData(hexCellData.HoldItem.SavingData);
+                            GameData.Instance.Cells[i].CellHold.SetPlaceable(building);
                             break;
                     }
                 }
