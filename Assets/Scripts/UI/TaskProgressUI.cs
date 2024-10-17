@@ -8,6 +8,13 @@ using UnityEngine.UI;
 
 namespace UI
 {
+    public class TaskProgressData
+    {
+        public bool IsActive;
+        public int ProgressCount;
+        public TaskDataStruct TaskDataStruct;
+    }
+
     public class TaskProgressUI : MonoBehaviour
     {
         [SerializeField] private Image ProgressImage;
@@ -16,7 +23,7 @@ namespace UI
         [SerializeField] private GameObject TaskCompleteImage;
         public bool IsComplete { get; private set; }
         private int MaxCount { get; set; }
-        private int Current { get; set; }
+        private int CurrentCount { get; set; }
         private int CropID { get; set; }
         private bool IsActive { get; set; }
 
@@ -28,7 +35,7 @@ namespace UI
         public void ResetTask()
         {
             IsActive = false;
-            Current = 0;
+            CurrentCount = 0;
             IsComplete = true;
             TaskCompleteImage.gameObject.SetActive(false);
             ProgressText.gameObject.SetActive(true);
@@ -41,22 +48,22 @@ namespace UI
             CropID = taskData.CropID;
             MaxCount = taskData.MaxCount;
             TaskNeedImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(taskData.CropID);
-            ProgressText.text = $"{MaxCount - Current}";
+            ProgressText.text = $"{MaxCount - CurrentCount}";
             IsComplete = false;
         }
 
         public void UpdateProgress(int crop)
         {
             if (crop != CropID) return;
-            Current++;
-            Current = Mathf.Clamp(Current, 0, MaxCount);
+            CurrentCount++;
+            CurrentCount = Mathf.Clamp(CurrentCount, 0, MaxCount);
             RefreshTask();
         }
 
         public void RefreshTask()
         {
             if (!IsActive) return;
-            IsComplete = MaxCount == Current;
+            IsComplete = MaxCount == CurrentCount;
             if (IsComplete)
             {
                 TaskCompleteImage.gameObject.SetActive(true);
@@ -65,8 +72,35 @@ namespace UI
 
             Debug.Assert(MaxCount > 0, "任务量必须大于0");
             ProgressImage.fillAmount =
-                Mathf.Clamp01((float)Current / MaxCount);
-            ProgressText.text = $"{MaxCount - Current}";
+                Mathf.Clamp01((float)CurrentCount / MaxCount);
+            ProgressText.text = $"{MaxCount - CurrentCount}";
+        }
+
+        public TaskProgressData GetTaskProgressData()
+        {
+            var taskProgressData = new TaskProgressData()
+            {
+                IsActive = IsActive,
+                ProgressCount = CurrentCount,
+                TaskDataStruct = new TaskDataStruct()
+                {
+                    CropID = CropID,
+                    MaxCount = MaxCount
+                }
+            };
+            return taskProgressData;
+        }
+
+        public void LoadTaskProgressData(TaskProgressData taskProgressData)
+        {
+            gameObject.SetActive(taskProgressData.IsActive);
+            ResetTask();
+            if (taskProgressData.IsActive)
+            {
+                SetTask(taskProgressData.TaskDataStruct);
+                CurrentCount = taskProgressData.ProgressCount;
+                RefreshTask();
+            }
         }
     }
 }

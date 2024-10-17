@@ -367,6 +367,7 @@ namespace Raccoon.Core
         {
             IsStartNewGame = true;
             SetPauseGame(false);
+            GameData.Instance.SaveManager.ClearGameSavingData();
             StateMachine.PerformTransition(GameTransition.Start);
         }
 

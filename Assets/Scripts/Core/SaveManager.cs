@@ -11,6 +11,7 @@ namespace Raccoon.Core
         public bool IsSaveGameSucceed { get; private set; }
         private UnlockItemData _unlockItemData;
         private GameMapData _gameMapData;
+        private TaskSavingData _taskSavingData;
         private int _coins;
 
         private void Awake()
@@ -34,6 +35,14 @@ namespace Raccoon.Core
         public void SaveGame()
         {
             StartCoroutine(SaveGameCoroutine());
+        }
+
+        public void ClearGameSavingData()
+        {
+            ES3.DeleteFile();
+            ES3.Save(RaccoonSaveData.HasSaveData, false);
+            IsLoadGameSucceed = false;
+            IsSaveGameSucceed = false;
         }
 
         /// <summary>
@@ -90,7 +99,10 @@ namespace Raccoon.Core
 
             ES3.Save(RaccoonSaveData.GameMapData, _gameMapData);
             yield return null;
-            // TODO: save tasks
+            // save tasks
+            _taskSavingData = GameData.Instance.TaskManager.GetTaskSavingData();
+            ES3.Save(RaccoonSaveData.TaskSavingData, _taskSavingData);
+            yield return null;
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Save Game Data Succeed.");
 #endif
@@ -118,6 +130,8 @@ namespace Raccoon.Core
             _coins = ES3.Load<int>(RaccoonSaveData.Coins, 0);
             yield return null;
             _gameMapData = ES3.Load<GameMapData>(RaccoonSaveData.GameMapData);
+            yield return null;
+            _taskSavingData = ES3.Load<TaskSavingData>(RaccoonSaveData.TaskSavingData);
             yield return null;
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Load Game Data Succeed.");
@@ -174,6 +188,9 @@ namespace Raccoon.Core
                 }
             }
 
+            yield return null;
+            // set task
+            GameData.Instance.TaskManager.LoadTaskSavingData(_taskSavingData);
             yield return null;
         }
     }

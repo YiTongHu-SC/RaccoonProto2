@@ -5,7 +5,6 @@ using Matrix.Tools;
 using Raccoon.Singletons;
 using UI;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Raccoon.Core
 {
@@ -13,6 +12,16 @@ namespace Raccoon.Core
     {
         Crop,
         Card
+    }
+
+
+    public class TaskSavingData
+    {
+        public int CurrentCropID;
+        public int CropUnLockIndex;
+        public TaskType CurrentTaskType;
+        public TaskManager.TaskStatus TaskStatus;
+        public List<TaskProgressData> TaskProgressDataList = new();
     }
 
     public class TaskManager : MonoBehaviour
@@ -29,7 +38,7 @@ namespace Raccoon.Core
         private TaskType _currentTaskType;
         private CompTaskDataStruct TaskData => GameData.Instance.TaskDataManager.AllTask[_currentCropID];
 
-        private enum TaskStatus
+        public enum TaskStatus
         {
             DeActive,
             Idle,
@@ -111,9 +120,11 @@ namespace Raccoon.Core
                     break;
                 case TaskStatus.Complete:
                     TaskLocalize.Term = "UI_TaskTipComplete";
+                    MainSocket.gameObject.SetActive(true);
                     TargetUI.SetActive(true);
                     break;
                 case TaskStatus.Open:
+                    MainSocket.gameObject.SetActive(true);
                     switch (_currentTaskType)
                     {
                         case TaskType.Crop:
@@ -255,6 +266,53 @@ namespace Raccoon.Core
         public void OpenTask()
         {
             SetStatus(TaskStatus.Idle);
+        }
+
+        public TaskSavingData GetTaskSavingData()
+        {
+            var taskSavingData = new TaskSavingData()
+            {
+                TaskStatus = CurrentStatus,
+                CurrentCropID = _currentCropID,
+                CropUnLockIndex = _cropUnLockIndex,
+                CurrentTaskType = _currentTaskType
+            };
+            taskSavingData.TaskProgressDataList.Clear();
+            foreach (var taskProgressUI in TaskProgressList)
+            {
+                taskSavingData.TaskProgressDataList.Add(taskProgressUI.GetTaskProgressData());
+            }
+
+            return taskSavingData;
+        }
+
+        /// <summary>
+        /// 从存档加载任务进度
+        /// </summary>
+        /// <param name="taskSavingData"></param>
+        public void LoadTaskSavingData(TaskSavingData taskSavingData)
+        {
+            SetStatus(taskSavingData.TaskStatus);
+            for (int i = 0; i < taskSavingData.TaskProgressDataList.Count; i++)
+            {
+                TaskProgressList[i].LoadTaskProgressData(taskSavingData.TaskProgressDataList[i]);
+            }
+
+            _currentCropID = taskSavingData.CurrentCropID;
+            _cropUnLockIndex = taskSavingData.CropUnLockIndex;
+            _currentTaskType = taskSavingData.CurrentTaskType;
+            switch (_currentTaskType)
+            {
+                case TaskType.Card:
+                    TargetUI.SetTaskType(TaskType.Card);
+                    break;
+                case TaskType.Crop:
+                    // 解锁作物
+                    TargetUI.SetTaskType(TaskType.Crop);
+                    TargetUI.SetCropImage(_currentCropID);
+                    TaskUnlockCropUI.SetCrop(_currentCropID);
+                    break;
+            }
         }
     }
 }
