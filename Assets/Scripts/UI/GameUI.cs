@@ -521,7 +521,6 @@ namespace UI
                                 GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
                                                                  RaccoonMath.IntRate);
                                 var crop = GameData.Instance.SpawnCrop(_current.ItemData.ItemID);
-                                // crop.SetItemData(_current.ItemData.ItemID);
                                 cellHold.SetPlaceable(crop);
                                 _current.PlaceStatus = PlaceStatus.Done;
                             }

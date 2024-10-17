@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Collections.Generic;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -9,11 +10,14 @@ namespace Raccoon.Core
         public bool IsLoadGameSucceed { get; private set; }
         public bool IsSaveGameSucceed { get; private set; }
         private UnlockItemData _unlockItemData;
+        private GameMapData _gameMapData;
         private int _coins;
 
         private void Awake()
         {
             GameData.Instance.RegisterSaveManager(this);
+            _unlockItemData = new UnlockItemData();
+            _gameMapData = new GameMapData();
         }
 
         private void Start()
@@ -44,23 +48,49 @@ namespace Raccoon.Core
             ES3.Save(RaccoonSaveData.HasSaveData, true);
             yield return null;
             // save unlock items
-            var unlockItemData = new UnlockItemData();
-            unlockItemData.UnlockItems.Clear();
+            _unlockItemData.Clear();
             foreach (var itemStatusData in GameData.Instance.GameProcessManager.ItemStatusData.Values)
             {
                 if (itemStatusData.UnlockStatus == ItemUnlockStatus.Unlocked)
                 {
-                    unlockItemData.UnlockItems.Add(itemStatusData.ItemID);
+                    _unlockItemData.UnlockItems.Add(itemStatusData.ItemID);
                 }
             }
 
-            ES3.Save(RaccoonSaveData.UnlockItemData, unlockItemData);
+            ES3.Save(RaccoonSaveData.UnlockItemData, _unlockItemData);
             yield return null;
             // save coins
             ES3.Save(RaccoonSaveData.Coins, GameData.Instance.Coins);
             yield return null;
+            // save map data
+            _gameMapData.Clear();
+            int cellIndex = 0;
+            foreach (var hexCell in GameData.Instance.Cells)
+            {
+                var hexCellData = new HexCellData()
+                {
+                    CellID = cellIndex,
+                    HexCellState = hexCell.HexCellArea.HexCellState,
+                    IsHoldItem = hexCell.CellHold.IsHolding
+                };
+                if (hexCellData.IsHoldItem)
+                {
+                    hexCellData.HoldItem = new HoldItem()
+                    {
+                        ItemID = hexCell.CellHold.CurrentPlaceable.ItemID,
+                        ItemType = hexCell.CellHold.CurrentPlaceable.ItemType
+                    };
+                    hexCell.CellHold.CurrentPlaceable.GetSavingData(out var output);
+                    hexCellData.HoldItem.SavingData = output;
+                }
+
+                _gameMapData.HexCellDataList.Add(hexCellData);
+                cellIndex++;
+            }
+
+            ES3.Save(RaccoonSaveData.GameMapData, _gameMapData);
+            yield return null;
             // TODO: save tasks
-            // TODO: save map data
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Save Game Data Succeed.");
 #endif
@@ -86,6 +116,8 @@ namespace Raccoon.Core
             yield return null;
             // Load Coins
             _coins = ES3.Load<int>(RaccoonSaveData.Coins, 0);
+            yield return null;
+            _gameMapData = ES3.Load<GameMapData>(RaccoonSaveData.GameMapData);
             yield return null;
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Load Game Data Succeed.");
@@ -116,6 +148,29 @@ namespace Raccoon.Core
             yield return null;
             // Set Coins
             GameData.Instance.SetCoins(_coins);
+            yield return null;
+            // inti game map
+            foreach (var hexCellData in _gameMapData.HexCellDataList)
+            {
+                var i = hexCellData.CellID;
+                GameData.Instance.Cells[i].HexCellArea.SetHexState(_gameMapData.HexCellDataList[i].HexCellState);
+                // set hold item
+                if (hexCellData.IsHoldItem)
+                {
+                    switch (hexCellData.HoldItem.ItemType)
+                    {
+                        case ItemType.Crop:
+                            var crop = GameData.Instance.SpawnCrop(hexCellData.HoldItem.ItemID);
+                            crop.CopyFromSavingData(hexCellData.HoldItem.SavingData);
+                            GameData.Instance.Cells[i].CellHold.SetPlaceable(crop);
+                            break;
+                        case ItemType.Building:
+                            break;
+                    }
+                }
+            }
+
+            yield return null;
         }
     }
 }

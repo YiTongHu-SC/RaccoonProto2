@@ -1,4 +1,5 @@
-﻿using Raccoon.Grid;
+﻿using System.Collections.Generic;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -150,6 +151,15 @@ namespace Raccoon.Core
         public void SetWorker(Character pawn)
         {
             CurrentWorker = pawn;
+        }
+
+        public virtual void GetSavingData(out List<string> output)
+        {
+            output = new List<string>();
+        }
+
+        public virtual void CopyFromSavingData(List<string> output)
+        {
         }
     }
 }
