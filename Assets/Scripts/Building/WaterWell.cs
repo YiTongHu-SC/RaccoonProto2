@@ -1,6 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
 using Raccoon.Singletons;
-using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -145,6 +145,27 @@ namespace Raccoon.Core
                     TriggerBounce();
                     break;
             }
+        }
+
+        public override void GetSavingData(out List<string> output)
+        {
+            base.GetSavingData(out output);
+            output.Add(_timer.ToString("E"));
+            output.Add(_current.ToString());
+            output.Add(HasRefuse.ToString());
+            output.Add(RefuseRate.ToString("E"));
+            output.Add(SpeedUpMultiplier.ToString("E"));
+        }
+
+        public override void CopyFromSavingData(List<string> output, WorkState workState, int progress)
+        {
+            base.CopyFromSavingData(output, workState, progress);
+            _timer = Convert.ToSingle(output[0]);
+            Enum.TryParse(output[1], out State state);
+            SetState(state);
+            HasRefuse = Convert.ToBoolean(output[2]);
+            RefuseRate = Convert.ToSingle(output[3]);
+            SpeedUpMultiplier = Convert.ToSingle(output[4]);
         }
     }
 }
