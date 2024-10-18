@@ -208,14 +208,14 @@ namespace Raccoon.Core
                     {
                         case ItemType.Crop:
                             var crop = GameData.Instance.SpawnCrop(hexCellData.HoldItem.ItemID);
-                            crop.CopyFromSavingData(hexCellData.HoldItem.SavingData);
                             GameData.Instance.Cells[i].CellHold.SetPlaceable(crop);
+                            crop.CopyFromSavingData(hexCellData.HoldItem.SavingData);
                             break;
                         case ItemType.Building:
                             var cardData = GameData.Instance.ItemDataManager.GetCardData(hexCellData.HoldItem.ItemID);
                             var building = GameData.Instance.SpawnBuilding(cardData.PlaceablePrefab, cardData.ItemID);
-                            building.CopyFromSavingData(hexCellData.HoldItem.SavingData);
                             GameData.Instance.Cells[i].CellHold.SetPlaceable(building);
+                            building.CopyFromSavingData(hexCellData.HoldItem.SavingData);
                             break;
                     }
                 }

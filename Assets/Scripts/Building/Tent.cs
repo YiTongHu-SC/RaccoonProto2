@@ -14,7 +14,6 @@ namespace Raccoon.Core
         public Character Hero => _character;
         private BuildingParameter _buildingParameter;
         public BuildingParameter BuildingParameter => _buildingParameter;
-        private int _savedStamina;
 
         protected override void Awake()
         {
@@ -33,7 +32,7 @@ namespace Raccoon.Core
             _character = GameData.Instance.SpawnCharacter(HeroPrefab, this.transform);
             _character.SetVisibility(false);
             _character.SetHome(this);
-            _character.SetStamina(_savedStamina);
+            
             base.OnPlacePawn();
         }
 
@@ -44,12 +43,6 @@ namespace Raccoon.Core
             {
                 _character.AddStamina((int)(RaccoonMath.IntRate * StaminaRecoverSpeed * deltaTime));
             }
-        }
-
-        public override void OnSpawn()
-        {
-            base.OnSpawn();
-            _savedStamina = 0;
         }
 
         public override void OnDespawn()
@@ -90,10 +83,7 @@ namespace Raccoon.Core
         public override void CopyFromSavingData(List<string> output)
         {
             base.CopyFromSavingData(output);
-            if (output.Count > 0)
-            {
-                _savedStamina = Convert.ToInt32(output[0]);
-            }
+            _character.SetStamina(Convert.ToInt32(output[0]));
         }
     }
 }
