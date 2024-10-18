@@ -521,7 +521,6 @@ namespace UI
                                 GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
                                                                  RaccoonMath.IntRate);
                                 var crop = GameData.Instance.SpawnCrop(_current.ItemData.ItemID);
-                                // crop.SetItemData(_current.ItemData.ItemID);
                                 cellHold.SetPlaceable(crop);
                                 _current.PlaceStatus = PlaceStatus.Done;
                             }
@@ -596,7 +595,6 @@ namespace UI
             switch (_current.PlaceStatus)
             {
                 case PlaceStatus.Done:
-                    Debug.Log("PlaceStatus.Done");
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     GameEvent.Instance.CellUpdateEvent.RaiseEvent();
                     if (_current.PlaceMode == PlaceMode.Once)

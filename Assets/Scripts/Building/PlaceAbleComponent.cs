@@ -1,4 +1,5 @@
-﻿using Raccoon.Ability;
+﻿using System.Collections.Generic;
+using Raccoon.Ability;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -52,6 +53,15 @@ namespace Raccoon.Core
             base.OnRefresh();
             OnRemoveBuff();
             OnAddBuff();
+        }
+
+        public virtual void GetPlaceableParameters(out List<string> output)
+        {
+            output = new List<string>();
+        }
+
+        public virtual void LoadPlaceableParameters(List<string> output)
+        {
         }
     }
 }

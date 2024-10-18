@@ -28,6 +28,8 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo OnStaminaRunOut;
         public VoidEventChannelSo OnStaminaFull;
         public CellHoldEventChannelSo OnPawnDespawn;
+        public VoidEventChannelSo OnGameInit;
+        public VoidEventChannelSo OnGameSaving;
 
         public override void Init()
         {
@@ -52,6 +54,8 @@ namespace Raccoon.Singletons
             OnStaminaRunOut = Resources.Load<VoidEventChannelSo>("EventChannels/OnStaminaRunOut");
             OnStaminaFull = Resources.Load<VoidEventChannelSo>("EventChannels/OnStaminaFull");
             OnPawnDespawn = Resources.Load<CellHoldEventChannelSo>("EventChannels/OnPawnDespawn");
+            OnGameInit = Resources.Load<VoidEventChannelSo>("EventChannels/OnGameInitEvent");
+            OnGameSaving = Resources.Load<VoidEventChannelSo>("EventChannels/OnGameSavingEvent");
         }
     }
 }

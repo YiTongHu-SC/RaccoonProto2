@@ -1,4 +1,7 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -108,6 +111,38 @@ namespace Raccoon.Core
                     }
                 }
             }
+        }
+
+        public override void GetSavingData(out List<string> output)
+        {
+            base.GetSavingData(out output);
+            output.Add(IsWorking.ToString());
+            output.Add(IsCoolDown.ToString());
+            output.Add(FoodValue.ToString());
+            output.Add(WorkTimer.ToString("E"));
+            output.Add(CoolDownTimer.ToString("E"));
+        }
+
+        public override void CopyFromSavingData(List<string> output, WorkState workState, int progress)
+        {
+            base.CopyFromSavingData(output, workState, progress);
+            IsWorking = Convert.ToBoolean(output[0]);
+            IsCoolDown = Convert.ToBoolean(output[1]);
+            FoodValue = Convert.ToInt32(output[2]);
+            WorkTimer = Convert.ToSingle(output[3]);
+            CoolDownTimer = Convert.ToSingle(output[4]);
+            if (IsWorking)
+            {
+                _animator.SetBool(IsOnWork, true);
+                StartCoroutine(PlayVfxDelay(0.5f));
+            }
+        }
+
+        IEnumerator PlayVfxDelay(float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            _loopVFX.Play();
+            Debug.Log("Loop VFX");
         }
     }
 }

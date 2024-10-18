@@ -48,6 +48,20 @@ namespace Raccoon.Core
             }
         }
 
+        public void SetStamina(int stamina)
+        {
+            CurrentStamina = stamina;
+            if (CurrentStamina == 0)
+            {
+                IsTired = true;
+            }
+            else if (CurrentStamina == RealMaxStamina)
+            {
+                IsTired = false;
+                IsOnRest = false;
+            }
+        }
+
         private void TriggerTent()
         {
             Home.TriggerBounce();
