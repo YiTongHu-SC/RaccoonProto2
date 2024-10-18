@@ -259,7 +259,6 @@ namespace Raccoon.Core
         public void ConfirmReward()
         {
             CurrentTaskID += 1;
-            CurrentTaskID = Mathf.Clamp(CurrentTaskID, 0, GameData.Instance.TaskDataManager.AllTask.Count - 1);
             RefreshTask();
         }
 
