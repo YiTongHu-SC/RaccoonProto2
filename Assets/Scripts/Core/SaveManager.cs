@@ -249,6 +249,7 @@ namespace Raccoon.Core
             GameData.Instance.LevelDirector.LoadLevelData(_levelData);
             yield return null;
             GameEvent.Instance.OnGameInit.RaiseEvent();
+            GameEvent.Instance.CellUpdateEvent.RaiseEvent();
         }
 
         public void SetAutoSaving(bool toggleAutoSaving)
