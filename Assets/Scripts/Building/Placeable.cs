@@ -158,8 +158,10 @@ namespace Raccoon.Core
             output = new List<string>();
         }
 
-        public virtual void CopyFromSavingData(List<string> output)
+        public virtual void CopyFromSavingData(List<string> output, WorkState workState, int progress)
         {
+            SetWorkState(workState);
+            CurrentProgress = progress;
         }
     }
 }

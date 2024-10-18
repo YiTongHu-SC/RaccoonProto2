@@ -108,7 +108,9 @@ namespace Raccoon.Core
                     hexCellData.HoldItem = new HoldItem()
                     {
                         ItemID = hexCell.CellHold.CurrentPlaceable.ItemID,
-                        ItemType = hexCell.CellHold.CurrentPlaceable.ItemType
+                        ItemType = hexCell.CellHold.CurrentPlaceable.ItemType,
+                        WorkState = hexCell.CellHold.CurrentPlaceable.WorkState,
+                        Progress = hexCell.CellHold.CurrentPlaceable.CurrentProgress
                     };
                     hexCell.CellHold.CurrentPlaceable.GetSavingData(out var output);
                     hexCellData.HoldItem.SavingData = output;
@@ -209,13 +211,17 @@ namespace Raccoon.Core
                         case ItemType.Crop:
                             var crop = GameData.Instance.SpawnCrop(hexCellData.HoldItem.ItemID);
                             GameData.Instance.Cells[i].CellHold.SetPlaceable(crop);
-                            crop.CopyFromSavingData(hexCellData.HoldItem.SavingData);
+                            crop.CopyFromSavingData(hexCellData.HoldItem.SavingData,
+                                hexCellData.HoldItem.WorkState,
+                                hexCellData.HoldItem.Progress);
                             break;
                         case ItemType.Building:
                             var cardData = GameData.Instance.ItemDataManager.GetCardData(hexCellData.HoldItem.ItemID);
                             var building = GameData.Instance.SpawnBuilding(cardData.PlaceablePrefab, cardData.ItemID);
                             GameData.Instance.Cells[i].CellHold.SetPlaceable(building);
-                            building.CopyFromSavingData(hexCellData.HoldItem.SavingData);
+                            building.CopyFromSavingData(hexCellData.HoldItem.SavingData,
+                                hexCellData.HoldItem.WorkState,
+                                hexCellData.HoldItem.Progress);
                             break;
                     }
                 }

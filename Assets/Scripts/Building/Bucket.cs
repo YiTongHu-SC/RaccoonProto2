@@ -123,9 +123,9 @@ namespace Raccoon.Core
             output.Add(CoolDownTimer.ToString("E"));
         }
 
-        public override void CopyFromSavingData(List<string> output)
+        public override void CopyFromSavingData(List<string> output, WorkState workState, int progress)
         {
-            base.CopyFromSavingData(output);
+            base.CopyFromSavingData(output, workState, progress);
             IsWorking = Convert.ToBoolean(output[0]);
             IsCoolDown = Convert.ToBoolean(output[1]);
             FoodValue = Convert.ToInt32(output[2]);

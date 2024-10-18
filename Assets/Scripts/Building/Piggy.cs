@@ -87,9 +87,9 @@ namespace Raccoon.Core
             output.Add(Progress.ToString("E"));
         }
 
-        public override void CopyFromSavingData(List<string> output)
+        public override void CopyFromSavingData(List<string> output, WorkState workState, int progress)
         {
-            base.CopyFromSavingData(output);
+            base.CopyFromSavingData(output, workState, progress);
             Progress = Convert.ToSingle(output[1]);
             Enum.TryParse(output[0], out PiggyState piggyState);
             SetState(piggyState);

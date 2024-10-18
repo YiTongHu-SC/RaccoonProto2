@@ -196,15 +196,13 @@ namespace Raccoon.Core
         public override void GetSavingData(out List<string> output)
         {
             base.GetSavingData(out output);
-            output.Add($"{CurrentProgress}");
             output.Add($"{PlantState}");
         }
 
-        public override void CopyFromSavingData(List<string> output)
+        public override void CopyFromSavingData(List<string> output, WorkState workState, int progress)
         {
-            base.CopyFromSavingData(output);
-            CurrentProgress = Convert.ToInt32(output[0]);
-            if (Enum.TryParse(output[1], out PlantStatus plantStatus))
+            base.CopyFromSavingData(output, workState, progress);
+            if (Enum.TryParse(output[0], out PlantStatus plantStatus))
             {
                 SetCropState(plantStatus);
             }

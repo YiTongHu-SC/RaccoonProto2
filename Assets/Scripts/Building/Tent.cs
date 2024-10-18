@@ -32,7 +32,7 @@ namespace Raccoon.Core
             _character = GameData.Instance.SpawnCharacter(HeroPrefab, this.transform);
             _character.SetVisibility(false);
             _character.SetHome(this);
-            
+
             base.OnPlacePawn();
         }
 
@@ -80,9 +80,9 @@ namespace Raccoon.Core
             output.Add(_character.CurrentStamina.ToString());
         }
 
-        public override void CopyFromSavingData(List<string> output)
+        public override void CopyFromSavingData(List<string> output, WorkState workState, int progress)
         {
-            base.CopyFromSavingData(output);
+            base.CopyFromSavingData(output, workState, progress);
             _character.SetStamina(Convert.ToInt32(output[0]));
         }
     }

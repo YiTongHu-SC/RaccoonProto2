@@ -35,6 +35,8 @@ namespace Raccoon.Core
     {
         public int ItemID;
         public ItemType ItemType;
+        public WorkState WorkState;
+        public int Progress;
         public List<string> SavingData;
     }
 
