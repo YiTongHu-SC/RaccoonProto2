@@ -673,22 +673,23 @@ PlayerSettings:
   webGLWebAssemblyBigInt: 0
   webGLCloseOnQuit: 0
   scriptingDefineSymbols:
-    Android: DOTWEEN;NODECANVAS;TextMeshPro
-    Bratwurst: DOTWEEN;TextMeshPro
-    EmbeddedLinux: DOTWEEN;TextMeshPro
+    Android: DOTWEEN;NODECANVAS;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    Bratwurst: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    EmbeddedLinux: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
     GameCoreScarlett: DOTWEEN
     GameCoreXboxOne: DOTWEEN;TextMeshPro
-    LinuxHeadlessSimulation: DOTWEEN
-    Nintendo Switch: DOTWEEN;TextMeshPro
-    PS4: DOTWEEN;TextMeshPro
-    PS5: DOTWEEN;TextMeshPro
-    QNX: DOTWEEN;TextMeshPro
-    Standalone: DOTWEEN;NODECANVAS;TextMeshPro;STEAMWORKS_NET
-    WebGL: DOTWEEN;TextMeshPro
-    Windows Store Apps: DOTWEEN
-    XboxOne: DOTWEEN;TextMeshPro
-    iPhone: DOTWEEN;TextMeshPro
-    tvOS: DOTWEEN;TextMeshPro
+    LinuxHeadlessSimulation: DOTWEEN;UNITY_VISUAL_SCRIPTING
+    Nintendo Switch: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    PS4: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    PS5: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    QNX: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    Server: UNITY_VISUAL_SCRIPTING
+    Standalone: DOTWEEN;NODECANVAS;TextMeshPro;STEAMWORKS_NET;UNITY_VISUAL_SCRIPTING
+    WebGL: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    Windows Store Apps: DOTWEEN;UNITY_VISUAL_SCRIPTING
+    XboxOne: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    iPhone: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
+    tvOS: DOTWEEN;TextMeshPro;UNITY_VISUAL_SCRIPTING
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

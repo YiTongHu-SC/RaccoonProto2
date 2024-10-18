@@ -15,6 +15,12 @@ namespace UI
             SetMainSocketsEnable(true);
         }
 
+        public void ContinueGame()
+        {
+            GameData.Instance.GameManager.ContinueGame();
+            SetMainSocketsEnable(true);
+        }
+
         public void ExitGame()
         {
             GameData.Instance.GameManager.ExitGame();

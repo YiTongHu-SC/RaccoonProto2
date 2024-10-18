@@ -1,6 +1,7 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using System.Collections.Generic;
+using Raccoon.Singletons;
 using UnityEngine;
-using UnityEngine.U2D.Animation;
 
 namespace Raccoon.Core
 {
@@ -84,9 +85,9 @@ namespace Raccoon.Core
             switch (status)
             {
                 case PlantStatus.Init:
-                    SetVisibility(false);
                     MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{0}"];
                     SeedImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{0}"];
+                    SetVisibility(false);
                     SeedImage.gameObject.SetActive(true);
                     break;
                 case PlantStatus.Grow:
@@ -96,12 +97,16 @@ namespace Raccoon.Core
                     TriggerBounce();
                     break;
                 case PlantStatus.Ripe:
+                    SetVisibility(true);
+                    SeedImage.gameObject.SetActive(false);
                     CurrentProgress = GrowVal;
                     MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{2}"];
                     TriggerBounce();
                     SetWorkState(WorkState.Idle);
                     break;
                 case PlantStatus.Harvest:
+                    SetVisibility(true);
+                    SeedImage.gameObject.SetActive(false);
                     MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{3}"];
                     TriggerBounce();
                     break;
@@ -186,6 +191,21 @@ namespace Raccoon.Core
         public void KillByEnemy()
         {
             KillSelfDelay(RaccoonMath.DespawnDelay);
+        }
+
+        public override void GetSavingData(out List<string> output)
+        {
+            base.GetSavingData(out output);
+            output.Add($"{PlantState}");
+        }
+
+        public override void CopyFromSavingData(List<string> output, WorkState workState, int progress)
+        {
+            base.CopyFromSavingData(output, workState, progress);
+            if (Enum.TryParse(output[0], out PlantStatus plantStatus))
+            {
+                SetCropState(plantStatus);
+            }
         }
     }
 }

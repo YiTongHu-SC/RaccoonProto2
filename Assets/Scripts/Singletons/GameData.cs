@@ -1,13 +1,10 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Lean.Pool;
 using Matrix.Tools;
 using Raccoon.Core;
 using Raccoon.Grid;
 using UnityEngine;
 using UI;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 
 namespace Raccoon.Singletons
 {
@@ -44,14 +41,10 @@ namespace Raccoon.Singletons
         public ItemType CurrentPlace { get; private set; }
         public GameUI GameUI { get; private set; }
         public PlayerInput GamePlayerInput { get; private set; }
-        public CellPermitShow CellPermitShowPrefab { get; private set; }
         public Shop GameShop { get; private set; }
         public TaskManager TaskManager { get; private set; }
         public GameProcessManager GameProcessManager { get; private set; }
-
         public RandomCardPool RandomCardPoolCommon { get; private set; }
-
-        // public RandomCardPool RandomCardPoolRare { get; private set; }
         public GameCardRecord GameCardRecord { get; private set; }
         public PlaceVFX FogVfxPrefab { get; private set; }
         public PlaceVFX CelebrateFireworkVfxPrefab { get; private set; }
@@ -73,6 +66,7 @@ namespace Raccoon.Singletons
         public List<Cloud> CloudPrefabs { get; private set; }
         public PlaceVFX RainVFXPrefab;
         public WorldPropManager WorldPropManager { get; set; }
+        public SaveManager SaveManager { get; private set; }
 
         public GameData(int width)
         {
@@ -144,7 +138,6 @@ namespace Raccoon.Singletons
             TipUIPrefab = Resources.Load<TipUI>("Prefab/TipUI");
             AddCoinsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCoinsTip");
             AddCropsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCropsTip");
-            CellPermitShowPrefab = Resources.Load<CellPermitShow>("Prefab/CellPermitShowPrefab");
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
             CropDetailPrefab = Resources.Load<DetailUI>("Prefab/CropDetailPrefab");
@@ -304,6 +297,11 @@ namespace Raccoon.Singletons
             GameUI = gameUI;
         }
 
+        public void RegisterSaveManager(SaveManager saveManager)
+        {
+            SaveManager = saveManager;
+        }
+
         public void RegisterInput(PlayerInput playerInput)
         {
             GamePlayerInput = playerInput;
@@ -312,11 +310,6 @@ namespace Raccoon.Singletons
         public BuildingShow SpawnBuildingShow(int buildingID)
         {
             return LeanPool.Spawn(ItemDataManager.GetBuildingShow(buildingID)).GetComponent<BuildingShow>();
-        }
-
-        public CellPermitShow SpawnCellPermitShow()
-        {
-            return LeanPool.Spawn(CellPermitShowPrefab);
         }
 
         public CardUI SpawnCard(int cardID, Transform parent, bool hasCost = false, bool hasChoose = false)
@@ -332,7 +325,6 @@ namespace Raccoon.Singletons
         public CardUI SpawnCardPack(int cardID, Transform parent, bool hasCost = true)
         {
             var card = LeanPool.Spawn(CardPackPrefab, parent, false);
-            // card.ResetAnchor();
             card.SetItem(cardID);
             card.SetCostEnable(hasCost);
             card.SetChooseEnable(true);
@@ -415,6 +407,11 @@ namespace Raccoon.Singletons
             var food = LeanPool.Spawn(FoodPrefab, socket);
             food.SetItemData(foodId);
             return food;
+        }
+
+        public void SetCoins(int coins)
+        {
+            Coins = coins;
         }
     }
 }

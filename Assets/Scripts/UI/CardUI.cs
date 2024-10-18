@@ -59,7 +59,6 @@ namespace UI
 
         public void OnDespawn()
         {
-            Debug.Log($"DeSpawnCard : {ItemID}");
             IsAlive = false;
             if (_shopSlot != null)
             {

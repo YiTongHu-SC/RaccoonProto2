@@ -1,4 +1,6 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using System.Collections.Generic;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -72,6 +74,24 @@ namespace Raccoon.Core
                     }
                 }
             }
+        }
+
+        public override void GetSavingData(out List<string> output)
+        {
+            base.GetSavingData(out output);
+            output.Add(IsCoolDown.ToString());
+            output.Add(FoodValue.ToString());
+            output.Add(CurrentFoodNum.ToString());
+            output.Add(_timer.ToString("E"));
+        }
+
+        public override void CopyFromSavingData(List<string> output, WorkState workState, int progress)
+        {
+            base.CopyFromSavingData(output, workState, progress);
+            IsCoolDown = Convert.ToBoolean(output[0]);
+            FoodValue = Convert.ToInt32(output[1]);
+            CurrentFoodNum = Convert.ToInt32(output[2]);
+            _timer = Convert.ToSingle(output[3]);
         }
     }
 }

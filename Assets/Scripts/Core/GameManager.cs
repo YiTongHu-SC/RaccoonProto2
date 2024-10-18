@@ -41,6 +41,7 @@ namespace Raccoon.Core
         public float LoadPlayProgress { get; private set; }
         private float LoadPlayTimer { get; set; }
         private bool IsLoadOver { get; set; }
+        private bool IsStartNewGame { get; set; }
 
         private delegate void DoDelay();
 
@@ -133,8 +134,9 @@ namespace Raccoon.Core
                 Context.SoundManager.SetEnable(true);
                 GameData.Instance.SoundManager = Context.SoundManager;
                 GameData.Instance.InputManager = Context.InputManager;
-                Context.StateMachine.PerformTransition(GameTransition.Init);
+                GameData.Instance.SaveManager.Init();
                 Context.GameInit();
+                Context.StateMachine.PerformTransition(GameTransition.Init);
             }
 
             public override void Exit()
@@ -216,6 +218,7 @@ namespace Raccoon.Core
                 // 主界面
                 Context.LoadMainScene();
                 Context.SoundManager.PlayMain();
+                GameData.Instance.SaveManager.EnterMain();
             }
 
             public override void Exit()
@@ -243,6 +246,12 @@ namespace Raccoon.Core
                 GameData.Instance.LevelDirector.InitStart();
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
                 GameData.Instance.GameProcessManager.UnlockInitItems();
+                GameData.Instance.SaveManager.EnterPlay();
+                if (!Context.IsStartNewGame)
+                {
+                    GameData.Instance.SaveManager.InitPlayScene();
+                }
+
                 Context.SetPauseGame(false);
                 Debug.Log("Enter Play");
             }
@@ -272,6 +281,11 @@ namespace Raccoon.Core
 
         private void LoadPlayLevel()
         {
+            if (!IsStartNewGame)
+            {
+                GameData.Instance.SaveManager.LoadGame();
+            }
+
             StartCoroutine(LoadPlayCoroutine());
         }
 
@@ -340,7 +354,7 @@ namespace Raccoon.Core
                 Context.LoadPlayTimer += deltaTime;
                 if (Context.LoadPlayTimer > GameConfig.Instance.GameLoadingMinTime)
                 {
-                    Context.IsLoadOver = true;
+                    Context.IsLoadOver = Context.IsStartNewGame || GameData.Instance.SaveManager.IsLoadGameSucceed;
                 }
             }
         }
@@ -353,12 +367,32 @@ namespace Raccoon.Core
 
         public void StartGame()
         {
+            IsStartNewGame = true;
+            SetPauseGame(false);
+            GameData.Instance.SaveManager.ClearGameSavingData();
+            StateMachine.PerformTransition(GameTransition.Start);
+        }
+
+        public void ContinueGame()
+        {
+            IsStartNewGame = false;
             SetPauseGame(false);
             StateMachine.PerformTransition(GameTransition.Start);
         }
 
         public void ReturnMain()
         {
+            GameData.Instance.SaveManager.SaveGame();
+            StartCoroutine(ReturnMainCoroutine());
+        }
+
+        IEnumerator ReturnMainCoroutine()
+        {
+            while (!GameData.Instance.SaveManager.IsSaveGameSucceed)
+            {
+                yield return null;
+            }
+
             StateMachine.PerformTransition(GameTransition.ReturnMain);
         }
 

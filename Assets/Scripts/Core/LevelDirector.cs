@@ -4,6 +4,14 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    public class LevelData
+    {
+        public bool IsOnDayTime;
+        public int Date;
+        public float DayTimer;
+        public float NightTimer;
+    }
+
     /// <summary>
     /// 关卡管理
     /// 时间系统、天气系统、敌人刷新
@@ -96,6 +104,25 @@ namespace Raccoon.Core
                 GameData.Instance.SetStaminaFull();
                 GameEvent.Instance.DayStartEvent.RaiseEvent();
             }
+        }
+
+        public LevelData GetLevelData()
+        {
+            return new LevelData()
+            {
+                IsOnDayTime = IsOnDayTime,
+                Date = Date,
+                DayTimer = DayTimer,
+                NightTimer = NightTimer
+            };
+        }
+
+        public void LoadLevelData(LevelData levelData)
+        {
+            IsOnDayTime = levelData.IsOnDayTime;
+            Date = levelData.Date;
+            DayTimer = levelData.DayTimer;
+            NightTimer = levelData.NightTimer;
         }
     }
 }

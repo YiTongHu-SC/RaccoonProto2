@@ -35,19 +35,39 @@ namespace UI
         {
             GameEvent.Instance.DayStartEvent.EventRaised += OnDayStart;
             GameEvent.Instance.NightStartEvent.EventRaised += OnNightStart;
+            GameEvent.Instance.OnGameInit.EventRaised += OnGameInit;
+        }
+
+        private void OnGameInit()
+        {
+            IsOnDay = GameData.Instance.LevelDirector.IsOnDayTime;
+            DayGo.SetActive(IsOnDay);
+            NightGo.SetActive(!IsOnDay);
+            if (IsOnDay)
+            {
+                DayAnimator.SetTrigger(Bounce);
+            }
+            else
+            {
+                NightAnimator.SetTrigger(Bounce);
+            }
+
+            DateParamsManager.SetParameterValue("Date",
+                GameData.Instance.LevelDirector.Date.ToString(), true);
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
             GameEvent.Instance.NightStartEvent.EventRaised -= OnNightStart;
+            GameEvent.Instance.OnGameInit.EventRaised -= OnGameInit;
         }
 
         private void OnDayStart()
         {
             IsOnDay = true;
-            DayGo.SetActive(true);
-            NightGo.SetActive(false);
+            DayGo.SetActive(IsOnDay);
+            NightGo.SetActive(!IsOnDay);
             DayAnimator.SetTrigger(Bounce);
             DateParamsManager.SetParameterValue("Date",
                 GameData.Instance.LevelDirector.Date.ToString(), true);
@@ -56,8 +76,8 @@ namespace UI
         private void OnNightStart()
         {
             IsOnDay = false;
-            DayGo.SetActive(false);
-            NightGo.SetActive(true);
+            DayGo.SetActive(IsOnDay);
+            NightGo.SetActive(!IsOnDay);
             NightAnimator.SetTrigger(Bounce);
         }
     }

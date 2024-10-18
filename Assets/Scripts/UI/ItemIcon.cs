@@ -116,7 +116,6 @@ namespace UI
 
         public void SetUnlock(ItemUnlockStatus unlockStatus)
         {
-            Debug.Log($"SetUnlock {ItemID}:{unlockStatus}");
             _unlockStatus = unlockStatus;
             IconImage.color = _unlockStatus == ItemUnlockStatus.Unlocked ? Color.white : LockedColor;
             Lock.gameObject.SetActive(_unlockStatus == ItemUnlockStatus.Locked);
