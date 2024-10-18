@@ -1,4 +1,6 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using System.Collections.Generic;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -74,6 +76,24 @@ namespace Raccoon.Core
                 _food.DespawnSelf();
                 GameData.Instance.AddCoins(FullCoins);
                 GameData.Instance.GameUI.ShowAddCoinsDelay(FullCoins, this.transform.position);
+            }
+        }
+
+        public override void GetPlaceableParameters(out List<string> output)
+        {
+            base.GetPlaceableParameters(out output);
+            output.Add(_hasFood.ToString());
+            output.Add(_currentCoins.ToString());
+        }
+
+        public override void LoadPlaceableParameters(List<string> output)
+        {
+            base.LoadPlaceableParameters(output);
+            _hasFood = Convert.ToBoolean(output[0]);
+            _currentCoins = Convert.ToInt32(output[1]);
+            if (_hasFood)
+            {
+                ProduceFood();
             }
         }
     }

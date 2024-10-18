@@ -38,6 +38,7 @@ namespace Raccoon.Core
         public WorkState WorkState;
         public int Progress;
         public List<string> SavingData;
+        public List<List<string>> PlaceableParameters;
     }
 
     public static class RaccoonSaveData

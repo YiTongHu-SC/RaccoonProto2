@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using Matrix.Events;
 using Raccoon.Singletons;
 using UI;
@@ -114,6 +115,12 @@ namespace Raccoon.Core
                     };
                     hexCell.CellHold.CurrentPlaceable.GetSavingData(out var output);
                     hexCellData.HoldItem.SavingData = output;
+                    hexCellData.HoldItem.PlaceableParameters = new List<List<string>>();
+                    foreach (var placeAble in hexCell.CellHold.CurrentPlaceable.GetComponents<PlaceAbleComponent>())
+                    {
+                        placeAble.GetPlaceableParameters(out var outputPars);
+                        hexCellData.HoldItem.PlaceableParameters.Add(outputPars);
+                    }
                 }
 
                 _gameMapData.HexCellDataList.Add(hexCellData);
@@ -222,6 +229,13 @@ namespace Raccoon.Core
                             building.CopyFromSavingData(hexCellData.HoldItem.SavingData,
                                 hexCellData.HoldItem.WorkState,
                                 hexCellData.HoldItem.Progress);
+                            int index = 0;
+                            foreach (var placeAble in building.GetComponents<PlaceAbleComponent>())
+                            {
+                                placeAble.LoadPlaceableParameters(hexCellData.HoldItem.PlaceableParameters[index]);
+                                index++;
+                            }
+
                             break;
                     }
                 }
