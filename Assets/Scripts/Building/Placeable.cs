@@ -26,7 +26,7 @@ namespace Raccoon.Core
         public int ItemID => ItemData.ItemID;
         public Character CurrentWorker;
 
-        protected Animator PawnAnimator { get; private set; }
+        protected Animator PawnAnimator;
 
         private static readonly int Bounce = Animator.StringToHash("Bounce");
 
@@ -127,7 +127,12 @@ namespace Raccoon.Core
 
         public void TriggerBounce()
         {
-            PawnAnimator.SetTrigger(Bounce);
+            if (!PawnAnimator)
+            {
+                PawnAnimator = GetComponentInChildren<Animator>();
+            }
+
+            PawnAnimator?.SetTrigger(Bounce);
         }
 
         public override void OnPlacePawn()
