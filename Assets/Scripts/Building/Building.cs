@@ -1,4 +1,6 @@
-﻿namespace Raccoon.Core
+﻿using Raccoon.Singletons;
+
+namespace Raccoon.Core
 {
     public class Building : Placeable
     {
@@ -14,6 +16,14 @@
         {
             base.SetItemData(itemId);
             _buildingSetter?.SetBuilding(itemId);
+            GameData.Instance.GameCardRecord.AddBuilding(itemId);
+        }
+
+        public override void OnDespawn()
+        {
+            base.OnDespawn();
+            GameData.Instance.GameCardRecord.RemoveBuilding(ItemData.ItemID);
+            GameData.Instance.GameUI.RefreshSlotsPrice();
         }
     }
 }
