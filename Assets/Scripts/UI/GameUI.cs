@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Lean.Pool;
+using Matrix.Events;
 using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
@@ -74,7 +75,6 @@ namespace UI
 
         private void Start()
         {
-            // GameCursor.SetStatus(PointerStatus.Pointer);
             _current = new PlaceData()
             {
                 CardData = new CardData(),
@@ -112,6 +112,11 @@ namespace UI
             }
         }
 
+        private void OnGameInit()
+        {
+            RefreshSlotsPrice();
+        }
+
         private void OnEnable()
         {
             GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
@@ -119,7 +124,9 @@ namespace UI
             GameEvent.Instance.ClickCellEvent0.EventRaised += CheckClickMainTransition;
             GameEvent.Instance.ClickCellEvent0.EventRaised += OnPlayerClickMain;
             GameEvent.Instance.ClickCellEvent1.EventRaised += OnPlayerClickDeputy;
+            GameEvent.Instance.OnGameInit.EventRaised += OnGameInit;
         }
+
 
         private void OnDisable()
         {
@@ -128,6 +135,7 @@ namespace UI
             GameEvent.Instance.ClickCellEvent0.EventRaised -= CheckClickMainTransition;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= OnPlayerClickMain;
             GameEvent.Instance.ClickCellEvent1.EventRaised -= OnPlayerClickDeputy;
+            GameEvent.Instance.OnGameInit.EventRaised -= OnGameInit;
         }
 
         private void ResetActiveCells()
@@ -552,7 +560,11 @@ namespace UI
                                 {
                                     cellHold.Cell.UnLockArea();
                                     GameData.Instance.BuildingDataManager.RefreshCellState(cellHold.Cell);
-                                    if (_current.ItemData.ItemID != GameConfig.Instance.LandID)
+                                    if (_current.ItemData.ItemID == GameConfig.Instance.LandID)
+                                    {
+                                        GameData.Instance.GameCardRecord.AddBuilding(GameConfig.Instance.LandID);
+                                    }
+                                    else
                                     {
                                         var building = GameData.Instance.SpawnBuilding(
                                             _current.CardData.PlaceablePrefab,
@@ -562,11 +574,6 @@ namespace UI
                                     }
 
                                     GameData.Instance.SpawnFogVfx(cellHold.Cell.Coord.Position);
-                                    if (_current.Cost > 0)
-                                    {
-                                        GameData.Instance.GameCardRecord.UpdateCardNum(_current.ItemData.ItemID);
-                                    }
-
                                     _current.PlaceStatus = PlaceStatus.Done;
                                 }
                                 else
@@ -584,6 +591,11 @@ namespace UI
 
                     break;
                 case GameUIPlaceState.Delete:
+                    if (!cellHold.IsHolding)
+                    {
+                        GameData.Instance.GameCardRecord.RemoveBuilding(GameConfig.Instance.LandID);
+                    }
+
                     cellHold.DeleteCell();
                     SetState(GameUIPlaceState.Idle);
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
@@ -700,8 +712,16 @@ namespace UI
             foreach (var itemController in _itemControllerUis)
             {
                 itemController.CloseSlotHighlight();
-                itemController.RefreshSlotPrice();
+                itemController.RefreshSlotsPrice();
                 itemController.RefreshItemIcons();
+            }
+        }
+
+        public void RefreshSlotsPrice()
+        {
+            foreach (var itemController in _itemControllerUis)
+            {
+                itemController.RefreshSlotsPrice();
             }
         }
 

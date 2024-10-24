@@ -34,7 +34,7 @@ namespace UI
             InitSlots();
             RefreshItemIcons();
             CloseSlotHighlight();
-            RefreshSlotPrice();
+            RefreshSlotsPrice();
         }
 
         private void InitSlots()
@@ -102,7 +102,7 @@ namespace UI
             }
         }
 
-        public void RefreshSlotPrice()
+        public void RefreshSlotsPrice()
         {
             foreach (var itemIcon in ItemIcons)
             {

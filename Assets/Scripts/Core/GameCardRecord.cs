@@ -7,7 +7,7 @@ namespace Raccoon.Core
     public class GameCardRecord
     {
         private CardPriceData _cardPriceData;
-        public Dictionary<int, int> ItemCounts = new();
+        public Dictionary<int, int> BuildingCounts = new();
 
         public GameCardRecord(CardPriceData data)
         {
@@ -18,15 +18,28 @@ namespace Raccoon.Core
         {
             foreach (var itemId in GameData.Instance.ItemDataManager.BuildingIDs)
             {
-                ItemCounts.Add(itemId, 0);
+                BuildingCounts.TryAdd(itemId, 0);
+                BuildingCounts[itemId] = 0;
             }
         }
 
-        public void UpdateCardNum(int itemId)
+        public void AddBuilding(int itemId)
         {
-            if (ItemCounts.ContainsKey(itemId))
+            if (BuildingCounts.ContainsKey(itemId))
             {
-                ItemCounts[itemId] += 1;
+                BuildingCounts[itemId] += 1;
+            }
+        }
+
+        public void RemoveBuilding(int itemId)
+        {
+            if (BuildingCounts.ContainsKey(itemId))
+            {
+                BuildingCounts[itemId] -= 1;
+                if (BuildingCounts[itemId] < 0)
+                {
+                    BuildingCounts[itemId] = 0;
+                }
             }
         }
 
@@ -45,14 +58,14 @@ namespace Raccoon.Core
                 case ItemType.Building:
                     if (itemData.ItemID == GameConfig.Instance.LandID) // 地块单独处理
                     {
-                        num = ItemCounts[itemData.ItemID];
+                        num = BuildingCounts[itemData.ItemID];
                         var growLand = _cardPriceData.LandPriceGrow;
                         return Mathf.FloorToInt(itemData.Value * Mathf.Pow(growLand, num));
                     }
                     else
                     {
                         var grow = 1;
-                        num = ItemCounts[itemData.ItemID] +
+                        num = BuildingCounts[itemData.ItemID] +
                               GameData.Instance.ItemDataManager.BuildingIndex[itemData.ItemID] /
                               _cardPriceData.BaseGrowNum;
                         switch (itemData.Quality)
@@ -81,6 +94,19 @@ namespace Raccoon.Core
             }
 
             return 99;
+        }
+
+        public int GetSavingData()
+        {
+            return BuildingCounts[GameConfig.Instance.LandID];
+        }
+
+        public void LoadSavingData(int num)
+        {
+            if (!BuildingCounts.TryAdd(GameConfig.Instance.LandID, num))
+            {
+                BuildingCounts[GameConfig.Instance.LandID] = num;
+            }
         }
     }
 }
