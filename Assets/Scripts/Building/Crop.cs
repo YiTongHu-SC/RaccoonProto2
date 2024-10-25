@@ -168,6 +168,14 @@ namespace Raccoon.Core
         {
             if (IsDead) return;
             TriggerBounce();
+            if (PlantState != PlantStatus.Harvest)
+            {
+                if (CurrentProgress + val > HarvestVal)
+                {
+                    val = HarvestVal - CurrentProgress;
+                }
+            }
+
             base.OverrideWork(val);
         }
 
