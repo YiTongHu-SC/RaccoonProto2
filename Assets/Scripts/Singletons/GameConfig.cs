@@ -26,6 +26,7 @@ namespace Raccoon.Singletons
         public float CameraMaxScale = 10;
         public float CameraMinScale = 3;
         public float CameraMoveSpeed = 10;
+        public float CameraMoveSpeed1 = 10;
         public float CameraRestriction = 5;
         public Vector2 CameraRestrictionGlobal;
         public float PointerOffsetScale;

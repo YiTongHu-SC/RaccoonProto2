@@ -19,7 +19,8 @@ namespace Raccoon.Core
         public float CameraMinScale { get; set; }
 
         private Vector3 MouseMoveOrigin { get; set; }
-        public float MoveSpeed;
+        public float CameraMoveSpeed0;
+        public float CameraMoveSpeed1;
         private Vector3 CameraOrigin { get; set; }
 
         private Vector2 _gameViewMinPosSoft;
@@ -51,7 +52,8 @@ namespace Raccoon.Core
             CameraScaleSpeed = GameConfig.Instance.CameraScaleSpeed;
             CameraMinScale = GameConfig.Instance.CameraMinScale;
             CameraMaxScale = GameConfig.Instance.CameraMaxScale;
-            MoveSpeed = GameConfig.Instance.CameraMoveSpeed;
+            CameraMoveSpeed0 = GameConfig.Instance.CameraMoveSpeed;
+            CameraMoveSpeed1 = GameConfig.Instance.CameraMoveSpeed1;
             GameData.Instance.RegisterCamera(this);
             MainCamera.orthographicSize = GameConfig.Instance.CameraInitScale;
             UICamera.orthographicSize = GameConfig.Instance.CameraInitScale;
@@ -80,6 +82,8 @@ namespace Raccoon.Core
         private void Update()
         {
             // 鼠标控制
+
+            // 滚轮镜头缩放
             float scrollDelta = CameraScaleSpeed * Input.mouseScrollDelta.y;
             if (Mathf.Abs(scrollDelta) > RaccoonMath.Epsilon)
             {
@@ -88,6 +92,8 @@ namespace Raccoon.Core
                     Mathf.Clamp(MainCamera.orthographicSize, CameraMinScale, CameraMaxScale);
             }
 
+            // 移动地图
+            // 鼠标右键按住、鼠标中键按住移动地图
             if (UseAbsMovePos && (Input.GetMouseButtonDown(2) || Input.GetMouseButtonDown(1)))
             {
                 MouseMoveOrigin = MainCamera.ScreenToWorldPoint(Input.mousePosition);
@@ -98,16 +104,38 @@ namespace Raccoon.Core
                 if (UseAbsMovePos)
                 {
                     var mouseTarget = MainCamera.ScreenToWorldPoint(Input.mousePosition);
-                    transform.position += (MouseMoveOrigin - mouseTarget) * (MoveSpeed * Time.deltaTime);
+                    transform.position += (MouseMoveOrigin - mouseTarget) * (CameraMoveSpeed0 * Time.deltaTime);
                 }
                 else
                 {
-                    var moveX = -Input.GetAxis("Mouse X") * MoveSpeed * Time.deltaTime;
-                    var moveY = -Input.GetAxis("Mouse Y") * MoveSpeed * Time.deltaTime;
+                    var moveX = -Input.GetAxis("Mouse X") * CameraMoveSpeed0 * Time.deltaTime;
+                    var moveY = -Input.GetAxis("Mouse Y") * CameraMoveSpeed0 * Time.deltaTime;
                     transform.position += moveX * Vector3.right + moveY * Vector3.up;
                 }
             }
+            // 方向键控制镜头移动
 
+            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+            {
+                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.up;
+            }
+
+            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
+            {
+                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.down;
+            }
+
+            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+            {
+                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.left;
+            }
+
+            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
+            {
+                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.right;
+            }
+
+            // 空格，将镜头移动到中心
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 if (SpaceHardMove)
