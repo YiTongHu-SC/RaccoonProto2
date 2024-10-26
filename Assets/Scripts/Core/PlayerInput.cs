@@ -40,15 +40,6 @@ namespace Raccoon.Core
             Cursor.visible = false;
 #if UNITY_EDITOR
             Move = Vector2.zero;
-            if (Input.GetKey(KeyCode.U))
-            {
-                GameData.Instance.GameUI.SetItemSlot(true);
-            }
-
-            if (Input.GetKey(KeyCode.I))
-            {
-                GameData.Instance.GameUI.SetItemSlot(false);
-            }
 
             if (Input.GetKey(KeyCode.W))
             {
@@ -76,6 +67,69 @@ namespace Raccoon.Core
                 MainTrigger = true;
             }
 #endif
+            // SelectItem
+            if (Input.GetKeyDown(KeyCode.Alpha0))
+            {
+                GameData.Instance.GameUI.OnChooseItem(9);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                GameData.Instance.GameUI.OnChooseItem(0);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha2))
+            {
+                GameData.Instance.GameUI.OnChooseItem(1);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha3))
+            {
+                GameData.Instance.GameUI.OnChooseItem(2);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha4))
+            {
+                GameData.Instance.GameUI.OnChooseItem(3);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha5))
+            {
+                GameData.Instance.GameUI.OnChooseItem(4);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha6))
+            {
+                GameData.Instance.GameUI.OnChooseItem(5);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha7))
+            {
+                GameData.Instance.GameUI.OnChooseItem(6);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha8))
+            {
+                GameData.Instance.GameUI.OnChooseItem(7);
+            }
+            else if (Input.GetKeyDown(KeyCode.Alpha9))
+            {
+                GameData.Instance.GameUI.OnChooseItem(8);
+            }
+
+            // Page Turn
+            if (Input.GetKeyDown(KeyCode.R))
+            {
+                // Crop Turn Left
+                GameData.Instance.GameUI.ItemControllerUIList[0].TurnLeft();
+            }
+            else if (Input.GetKeyDown(KeyCode.T))
+            {
+                // Crop Turn Right
+                GameData.Instance.GameUI.ItemControllerUIList[0].TurnRight();
+            }
+            else if (Input.GetKeyDown(KeyCode.U))
+            {
+                // Building Turn Left
+                GameData.Instance.GameUI.ItemControllerUIList[1].TurnLeft();
+            }
+            else if (Input.GetKeyDown(KeyCode.I))
+            {
+                // Building Turn Right
+                GameData.Instance.GameUI.ItemControllerUIList[1].TurnRight();
+            }
 
             // 检查触控操作
             if (Application.isMobilePlatform)

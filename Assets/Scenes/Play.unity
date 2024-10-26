@@ -7986,6 +7986,9 @@ MonoBehaviour:
   DetailSocket: {fileID: 357222534}
   MainSockets:
   - {fileID: 2122034752}
+  ItemControllerUIList:
+  - {fileID: 2092991637}
+  - {fileID: 1081486272}
 --- !u!114 &633580904
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12389,7 +12392,8 @@ MonoBehaviour:
   UICamera: {fileID: 309140926}
   MainCamera: {fileID: 1058030803}
   ViewBackSpeed: 15
-  MoveSpeed: 5
+  CameraMoveSpeed0: 0
+  CameraMoveSpeed1: 0
   GameViewMinPosHard: {x: 0, y: 0}
   GameViewMaxPosHard: {x: 0, y: 0}
   GameViewMinPosHardGlobal: {x: 0, y: 0}
@@ -19517,7 +19521,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 45.6, y: 0}
+  m_AnchoredPosition: {x: 45.600006, y: 0}
   m_SizeDelta: {x: -45.599983, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1721160923
