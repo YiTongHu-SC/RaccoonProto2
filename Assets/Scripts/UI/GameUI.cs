@@ -51,9 +51,9 @@ namespace UI
     {
         [SerializeField] public Transform DetailSocket;
         [SerializeField] private List<GameObject> MainSockets;
+        [SerializeField] public List<ItemControllerUI> ItemControllerUIList;
         public GameUIPlaceState CurrentState { get; private set; }
         private List<HexCell> _activeCells;
-        private List<ItemControllerUI> _itemControllerUis;
         private BuildingShow _buildingShow;
         private PlaceData _current;
         private DetailUI _detailUI;
@@ -69,7 +69,6 @@ namespace UI
         private void Awake()
         {
             ItemSlotAnimator = GetComponent<Animator>();
-            _itemControllerUis = new List<ItemControllerUI>();
             _activeCells = new List<HexCell>();
         }
 
@@ -709,7 +708,7 @@ namespace UI
 
         public void RefreshItemSlot()
         {
-            foreach (var itemController in _itemControllerUis)
+            foreach (var itemController in ItemControllerUIList)
             {
                 itemController.CloseSlotHighlight();
                 itemController.RefreshSlotsPrice();
@@ -719,15 +718,10 @@ namespace UI
 
         public void RefreshSlotsPrice()
         {
-            foreach (var itemController in _itemControllerUis)
+            foreach (var itemController in ItemControllerUIList)
             {
                 itemController.RefreshSlotsPrice();
             }
-        }
-
-        public void RegisterController(ItemControllerUI itemControllerUI)
-        {
-            _itemControllerUis.Add(itemControllerUI);
         }
 
         private void ShowTips(string content)
@@ -813,6 +807,18 @@ namespace UI
             foreach (var socket in MainSockets)
             {
                 socket.SetActive(IsMainSocketOn);
+            }
+        }
+
+        public void OnChooseItem(int index)
+        {
+            if (index < 5)
+            {
+                ItemControllerUIList[0].SelectItem(index);
+            }
+            else if (index < 10)
+            {
+                ItemControllerUIList[1].SelectItem(index - 5);
             }
         }
     }
