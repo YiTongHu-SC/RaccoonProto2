@@ -810,6 +810,11 @@ namespace UI
             }
         }
 
+        public void MainUISocketTurn()
+        {
+            SetMainSocketsEnable(!IsMainSocketOn);
+        }
+
         public void OnChooseItem(int index)
         {
             if (index < 5)
