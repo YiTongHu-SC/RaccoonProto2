@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -43,13 +44,13 @@ namespace Raccoon.Core
             }
         }
 
-        public int GetPrice(int itemID)
+        public ulong GetPrice(int itemID)
         {
             var itemData = GameData.Instance.ItemDataManager.GetItemData(itemID);
             return GetPrice(itemData);
         }
 
-        public int GetPrice(ItemData itemData)
+        public ulong GetPrice(ItemData itemData)
         {
             var num = 0;
 
@@ -60,7 +61,7 @@ namespace Raccoon.Core
                     {
                         num = BuildingCounts[itemData.ItemID];
                         var growLand = _cardPriceData.LandPriceGrow;
-                        return Mathf.FloorToInt(itemData.Value * Mathf.Pow(growLand, num));
+                        return Convert.ToUInt64(itemData.Value * Mathf.Pow(growLand, num));
                     }
                     else
                     {
@@ -81,7 +82,7 @@ namespace Raccoon.Core
                                 break;
                         }
 
-                        return itemData.Value + grow * num * (num + 1) / 2;
+                        return (itemData.Value) + Convert.ToUInt64(grow * num * (num + 1) / 2);
                     }
 
                     break;

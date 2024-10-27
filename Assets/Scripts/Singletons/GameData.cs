@@ -26,7 +26,7 @@ namespace Raccoon.Singletons
         public ItemDataManager ItemDataManager { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
         public List<Pawn> Pawns { get; private set; }
-        public int Coins { get; private set; }
+        public ulong Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
         public List<HexCell> Cells { get; private set; }
         private int Height { get; set; }
@@ -197,10 +197,9 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(ItemIconPrefab);
         }
 
-        public void AddCoins(int num)
+        public void AddCoins(ulong num)
         {
             Coins += num;
-            Coins = Mathf.Max(Coins, 0);
         }
 
         /// <summary>
@@ -258,10 +257,10 @@ namespace Raccoon.Singletons
             return pawn;
         }
 
-        public bool TryCostCoins(int cost)
+        public bool TryCostCoins(ulong cost)
         {
             if (cost > Coins) return false;
-            AddCoins(-cost);
+            Coins -= cost;
             return true;
         }
 
@@ -270,11 +269,6 @@ namespace Raccoon.Singletons
             if (cost > RealStamina) return false;
             AddStamina(-cost);
             return true;
-        }
-
-        public bool CheckCoinCost(int cost)
-        {
-            return cost <= Coins;
         }
 
         public void RegisterCamera(CameraController cameraController)
@@ -409,7 +403,7 @@ namespace Raccoon.Singletons
             return food;
         }
 
-        public void SetCoins(int coins)
+        public void SetCoins(ulong coins)
         {
             Coins = coins;
         }

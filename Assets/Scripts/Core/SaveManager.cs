@@ -18,7 +18,7 @@ namespace Raccoon.Core
         private TaskSavingData _taskSavingData;
         private CoinsTaskData _coinsTaskData;
         private LevelData _levelData;
-        private int _coins;
+        private ulong _coins;
         private int _landNum;
 
         private void Awake()
@@ -168,7 +168,17 @@ namespace Raccoon.Core
             _unlockItemData = ES3.Load<UnlockItemData>(RaccoonSaveData.UnlockItemData);
             yield return null;
             // Load Coins
-            _coins = ES3.Load<int>(RaccoonSaveData.Coins, 0);
+            try
+            {
+                _coins = ES3.Load<ulong>(RaccoonSaveData.Coins, 0);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                _coins = Convert.ToUInt64(ES3.Load<int>(RaccoonSaveData.Coins, 0));
+                // throw;
+            }
+
             yield return null;
             _gameMapData = ES3.Load<GameMapData>(RaccoonSaveData.GameMapData);
             yield return null;

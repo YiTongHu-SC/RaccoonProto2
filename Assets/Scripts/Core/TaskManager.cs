@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using I2.Loc;
 using Matrix.Tools;
@@ -230,8 +231,8 @@ namespace Raccoon.Core
             {
                 var targetCrop = unlockCrops[i];
                 var targetFood = GameData.Instance.ItemDataManager.CropDataDict[targetCrop];
-                var targetNum = TaskData.TotalVal /
-                                GameData.Instance.ItemDataManager.GetItemPrice(targetFood.FoodItemID);
+                var targetNum = Convert.ToInt32(TaskData.TotalVal /
+                                                GameData.Instance.ItemDataManager.GetItemPrice(targetFood.FoodItemID));
                 res.Add(new TaskDataStruct()
                 {
                     CropID = targetCrop,

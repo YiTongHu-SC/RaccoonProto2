@@ -77,7 +77,7 @@ namespace Raccoon.Core
         private void AddCoins()
         {
             GameData.Instance.AddCoins(
-                Mathf.RoundToInt(FullCoins * CurrentCell.PlaceableData.TotalBuildingBuffMultiplier));
+                Convert.ToUInt64(FullCoins * CurrentCell.PlaceableData.TotalBuildingBuffMultiplier));
         }
 
         public override void GetSavingData(out List<string> output)

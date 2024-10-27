@@ -47,7 +47,7 @@ namespace UI
         {
         }
 
-        public virtual void SetItem(int itemId, int num)
+        public virtual void SetItem(int itemId, ulong num)
         {
         }
 
