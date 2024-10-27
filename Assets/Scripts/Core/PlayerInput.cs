@@ -131,6 +131,12 @@ namespace Raccoon.Core
                 GameData.Instance.GameUI.ItemControllerUIList[1].TurnRight();
             }
 
+            // Change UI
+            if (Input.GetKeyDown(KeyCode.C))
+            {
+                GameData.Instance.GameUI.MainUISocketTurn();
+            }
+
             // 检查触控操作
             if (Application.isMobilePlatform)
             {
