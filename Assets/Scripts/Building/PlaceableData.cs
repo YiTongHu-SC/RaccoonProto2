@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -27,14 +28,14 @@ namespace Raccoon.Core
             get { return 1f + PriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
-        public int TotalPriceAddon
+        public ulong TotalPriceAddon
         {
-            get { return Mathf.RoundToInt(PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+            get { return Convert.ToUInt64(PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
         }
 
-        public int TotalFoodNumAddon
+        public ulong TotalFoodNumAddon
         {
-            get { return Mathf.RoundToInt(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+            get { return Convert.ToUInt64(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
         }
 
         public float TotalGrowSpeedMultiplier

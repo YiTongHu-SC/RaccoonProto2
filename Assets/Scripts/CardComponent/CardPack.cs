@@ -1,4 +1,5 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using Raccoon.Singletons;
 
 namespace Raccoon.Core
 {
@@ -6,7 +7,7 @@ namespace Raccoon.Core
     {
         public override void OnPurchase()
         {
-            if (GameData.Instance.TryCostCoins(Owner.ItemData.Value))
+            if (GameData.Instance.TryCostCoins(Convert.ToUInt64(Owner.ItemData.Value)))
             {
                 GameEvent.Instance.OnPurchaseCardPack.RaiseEvent();
                 GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.UI);

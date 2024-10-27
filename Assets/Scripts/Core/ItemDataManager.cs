@@ -41,7 +41,7 @@ namespace Raccoon.Core
         public string GameObjectPath;
         public string Description;
         public ItemQuality Quality;
-        public int Value;
+        public ulong Value;
         public int Scope;
         public bool CanAddScope;
         public bool IsUnique;
@@ -53,7 +53,7 @@ namespace Raccoon.Core
         public int CropItemID;
         public int FoodItemID;
         public int LoopNum;
-        public int FoodNum;
+        public ulong FoodNum;
         public int Grow1;
         public int Grow2;
         public int Grow3;
@@ -269,7 +269,7 @@ namespace Raccoon.Core
             return BuildingShowPrefabs[itemID];
         }
 
-        public int GetItemPrice(int selectItemId)
+        public ulong GetItemPrice(int selectItemId)
         {
             return ItemDataDict.TryGetValue(selectItemId, out var res) ? res.Value : 0;
         }

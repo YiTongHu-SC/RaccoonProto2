@@ -12,7 +12,7 @@ namespace Raccoon.Core
     /// </summary>
     public class Bucket : Building
     {
-        [SerializeField] private int MaxFoodNum = 10;
+        [SerializeField] private ulong MaxFoodNum = 10;
 
         [Tooltip("发酵时长")] //
         [SerializeField]
@@ -25,9 +25,9 @@ namespace Raccoon.Core
         private LoopVFX _loopVFX;
         private float WorkTimer { get; set; }
         private bool IsWorking { get; set; }
-        private int FoodValue { get; set; }
+        private ulong FoodValue { get; set; }
         private bool IsCoolDown { get; set; }
-        private int CurrentFoodNum { get; set; }
+        private ulong CurrentFoodNum { get; set; }
         private float CoolDownTimer { get; set; }
 
         protected override void Awake()
@@ -101,7 +101,7 @@ namespace Raccoon.Core
                     CurrentFoodNum += crop.FoodNum;
                     var value = BaseValueMultiplier * crop.GetFoodValue() *
                                 CurrentCell.PlaceableData.TotalBuildingBuffMultiplier;
-                    FoodValue += Mathf.RoundToInt(value);
+                    FoodValue += Convert.ToUInt64(value);
                     if (CurrentFoodNum >= MaxFoodNum)
                     {
                         IsWorking = true;
@@ -128,7 +128,7 @@ namespace Raccoon.Core
             base.CopyFromSavingData(output, workState, progress);
             IsWorking = Convert.ToBoolean(output[0]);
             IsCoolDown = Convert.ToBoolean(output[1]);
-            FoodValue = Convert.ToInt32(output[2]);
+            FoodValue = Convert.ToUInt64(output[2]);
             WorkTimer = Convert.ToSingle(output[3]);
             CoolDownTimer = Convert.ToSingle(output[4]);
             if (IsWorking)

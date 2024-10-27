@@ -34,7 +34,7 @@ namespace Raccoon.Singletons
         [Header("初始化参数")] // 游戏初始参数
         public int InitCellRange = 3;
 
-        public int InitCoins = 10;
+        public ulong InitCoins = 10;
         public int InitStamina = 10;
         public int MaxStamina = 10;
         public int StaminaRecovery = 10;

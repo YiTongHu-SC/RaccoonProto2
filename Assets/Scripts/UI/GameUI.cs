@@ -27,7 +27,7 @@ namespace UI
         public bool IsPermitted;
         public PlaceMode PlaceMode;
         public PlaceStatus PlaceStatus = PlaceStatus.None;
-        public int Cost;
+        public ulong Cost;
         public int Scope = 0;
         public ItemData ItemData => CardData.ItemData;
         public ItemType ItemType => CardData.ItemType;
@@ -630,7 +630,7 @@ namespace UI
             }
         }
 
-        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, int cost = 0)
+        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, ulong cost = 0)
         {
             _current.CardData = cardData;
             _current.IsPermitted = false;
@@ -732,13 +732,13 @@ namespace UI
             tip.SetContent(content);
         }
 
-        public void ShowAddCoinsDelay(int coins, Vector3 pos, float delay = 0)
+        public void ShowAddCoinsDelay(ulong coins, Vector3 pos, float delay = 0)
         {
             if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
             StartCoroutine(ShowCoinsDelay(coins, pos, delay));
         }
 
-        private void ShowAddCoins(int coins, Vector3 pos)
+        private void ShowAddCoins(ulong coins, Vector3 pos)
         {
             var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
             addCoins.SetItem(0, coins);
@@ -747,13 +747,13 @@ namespace UI
             addCoins.SetPos(uiPos);
         }
 
-        public void ShowAddCropsDelay(int itemId, int num, Vector3 pos, float delay = 0)
+        public void ShowAddCropsDelay(int itemId, ulong num, Vector3 pos, float delay = 0)
         {
             if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
             StartCoroutine(ShowCropsDelay(itemId, num, pos, delay));
         }
 
-        private void ShowAddCrops(int itemId, int num, Vector3 pos)
+        private void ShowAddCrops(int itemId, ulong num, Vector3 pos)
         {
             var addCrops = LeanPool.Spawn(GameData.Instance.AddCropsPrefab, this.transform, false);
             addCrops.SetItem(itemId, num);
@@ -789,13 +789,13 @@ namespace UI
             SetItemSlot(false);
         }
 
-        IEnumerator ShowCropsDelay(int itemId, int num, Vector3 pos, float delay)
+        IEnumerator ShowCropsDelay(int itemId, ulong num, Vector3 pos, float delay)
         {
             yield return new WaitForSeconds(delay);
             ShowAddCrops(itemId, num, pos);
         }
 
-        IEnumerator ShowCoinsDelay(int num, Vector3 pos, float delay)
+        IEnumerator ShowCoinsDelay(ulong num, Vector3 pos, float delay)
         {
             yield return new WaitForSeconds(delay);
             ShowAddCoins(num, pos);
