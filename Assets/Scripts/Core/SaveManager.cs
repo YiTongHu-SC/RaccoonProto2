@@ -72,7 +72,7 @@ namespace Raccoon.Core
                 $"{RaccoonSaveData.SavingPath}{fileId}{RaccoonSaveData.SavingFileTail}";
             // ES3.Save(RaccoonSaveData.HasSaveData, false, _es3Settings);
             ES3.Save(RaccoonSaveData.FileID, fileId, _es3Settings);
-            ES3.Save(RaccoonSaveData.FileName, $"SaveFile{SavingFileDataDict.Count}", _es3Settings);
+            ES3.Save(RaccoonSaveData.FileName, $"Save{fileId}", _es3Settings);
             ES3.Save(RaccoonSaveData.CreateFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             IsLoadGameSucceed = false;

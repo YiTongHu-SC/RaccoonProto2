@@ -77,8 +77,7 @@ namespace Raccoon.Core
 
         public static string GetCurrentFileTime()
         {
-            return
-                $"{DateTime.Now.Year}/{DateTime.Now.Month}/{DateTime.Now.Day} {DateTime.Now.Hour}:{DateTime.Now.Minute}";
+            return DateTime.Now.ToString("yyyy-MM-dd HH:mm");
         }
     }
 }

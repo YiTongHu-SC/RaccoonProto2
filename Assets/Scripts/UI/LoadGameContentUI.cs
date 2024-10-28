@@ -10,6 +10,7 @@ namespace UI
     public class LoadGameContentUI : MonoBehaviour
     {
         [SerializeField] private float ContentHeight;
+        [SerializeField] private float ContentHeightAddon;
         [SerializeField] private Button StartGameButton;
         private RectTransform _rectTransform;
         private List<LoadGameSocketUI> _loadGameSocketUis;
@@ -24,7 +25,7 @@ namespace UI
         private void Update()
         {
             var sizeDelta = _rectTransform.sizeDelta;
-            sizeDelta.y = ContentHeight * _rectTransform.childCount;
+            sizeDelta.y = ContentHeight * _rectTransform.childCount + ContentHeightAddon;
             _rectTransform.sizeDelta = sizeDelta;
             if (_selectSaving && _selectSaving.IsAlive)
             {
