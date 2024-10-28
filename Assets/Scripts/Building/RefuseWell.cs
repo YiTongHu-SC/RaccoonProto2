@@ -21,10 +21,9 @@ namespace Raccoon.Core
             base.OnAddBuff();
             int addScope = PlaceOwner.ItemData.CanAddScope ? PlaceOwner.CurrentCell.PlaceableData.TotalScope : 0;
             Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope + addScope);
-            var currentRefuseRate = RefuseRate * PlaceOwner.CurrentCell.PlaceableData.TotalBuildingBuffMultiplier;
             foreach (var cell in Neighbours)
             {
-                cell.PlaceableData.AddBuildingSpecialParameter(Owner, currentRefuseRate);
+                cell.PlaceableData.AddBuildingSpecialParameter(Owner, RefuseRate);
             }
         }
 
