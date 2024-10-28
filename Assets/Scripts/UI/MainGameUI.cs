@@ -12,13 +12,13 @@ namespace UI
         public void StartGame()
         {
             GameData.Instance.GameManager.StartGame();
-            SetMainSocketsEnable(true);
+            // SetMainSocketsEnable(true);
         }
 
         public void ContinueGame()
         {
             GameData.Instance.GameManager.ContinueGame();
-            SetMainSocketsEnable(true);
+            // SetMainSocketsEnable(true);
         }
 
         public void ExitGame()

@@ -42,6 +42,7 @@ namespace Raccoon.Core
         private float LoadPlayTimer { get; set; }
         private bool IsLoadOver { get; set; }
         private bool IsStartNewGame { get; set; }
+        public float PlayDuration;
 
         private delegate void DoDelay();
 
@@ -83,6 +84,7 @@ namespace Raccoon.Core
             switch (CurrentState)
             {
                 case GameState.Play:
+                    PlayDuration += Time.fixedDeltaTime;
                     GameData.Instance.FixedTick(Time.fixedDeltaTime);
 
                     ClickTimer += Time.fixedDeltaTime;
@@ -132,6 +134,7 @@ namespace Raccoon.Core
                 GameEvent.Instance.Init();
                 Context.SoundManager.gameObject.SetActive(true);
                 Context.SoundManager.SetEnable(true);
+                GameData.Instance.LoadDataMain();
                 GameData.Instance.SoundManager = Context.SoundManager;
                 GameData.Instance.InputManager = Context.InputManager;
                 GameData.Instance.SaveManager.Init();
@@ -338,6 +341,7 @@ namespace Raccoon.Core
                 Context.IsLoadOver = false;
                 Context.LoadPlayLevel();
                 Debug.Log("Enter Loading");
+                GameEvent.Instance.StartLoadingEvent.RaiseEvent();
             }
 
             public override void Exit()
@@ -369,7 +373,7 @@ namespace Raccoon.Core
         {
             IsStartNewGame = true;
             SetPauseGame(false);
-            GameData.Instance.SaveManager.ClearGameSavingData();
+            GameData.Instance.SaveManager.StartNewSave();
             StateMachine.PerformTransition(GameTransition.Start);
         }
 

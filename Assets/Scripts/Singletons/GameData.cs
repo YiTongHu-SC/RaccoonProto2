@@ -67,6 +67,7 @@ namespace Raccoon.Singletons
         public PlaceVFX RainVFXPrefab;
         public WorldPropManager WorldPropManager { get; set; }
         public SaveManager SaveManager { get; private set; }
+        public LoadGameSocketUI LoadGameSocketUIPrefab { get; private set; }
 
         public GameData(int width)
         {
@@ -123,6 +124,11 @@ namespace Raccoon.Singletons
             {
                 AllItemNum.Add(itemID, 0);
             }
+        }
+
+        public void LoadDataMain()
+        {
+            LoadGameSocketUIPrefab = Resources.Load<LoadGameSocketUI>("Prefab/LoadGameSocketUIPrefab");
         }
 
         private void LoadData()
@@ -406,6 +412,13 @@ namespace Raccoon.Singletons
         public void SetCoins(ulong coins)
         {
             Coins = coins;
+        }
+
+        public LoadGameSocketUI SpawnLoadGameSocketUI(SavingFileData savingFileData, Transform socket)
+        {
+            var loadGame = LeanPool.Spawn(LoadGameSocketUIPrefab, socket);
+            loadGame.SetSavingData(savingFileData);
+            return loadGame;
         }
     }
 }

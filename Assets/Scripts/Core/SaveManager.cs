@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using Matrix.Events;
 using Raccoon.Singletons;
 using UI;
 using UnityEngine;
@@ -20,16 +19,23 @@ namespace Raccoon.Core
         private LevelData _levelData;
         private ulong _coins;
         private int _landNum;
+        private ES3Settings _es3Settings;
+        private string[] _savingFiles;
+        public Dictionary<long, SavingFileData> SavingFileDataDict { get; private set; }
+        public bool HasSavingData { get; set; }
 
         private void Awake()
         {
             GameData.Instance.RegisterSaveManager(this);
             _unlockItemData = new UnlockItemData();
             _gameMapData = new GameMapData();
+            _es3Settings = new ES3Settings();
+            SavingFileDataDict = new Dictionary<long, SavingFileData>();
         }
 
         public void Init()
         {
+            HasSavingData = false;
             var autoSave = PlayerPrefs.GetInt(RaccoonSaveData.IsAutoSaving, 0);
             switch (autoSave)
             {
@@ -46,6 +52,7 @@ namespace Raccoon.Core
         {
             IsLoadGameSucceed = false;
             IsSaveGameSucceed = false;
+            LoadSavingFiles();
         }
 
         public void EnterPlay()
@@ -58,10 +65,16 @@ namespace Raccoon.Core
             StartCoroutine(SaveGameCoroutine());
         }
 
-        public void ClearGameSavingData()
+        public void StartNewSave()
         {
-            ES3.DeleteFile();
-            ES3.Save(RaccoonSaveData.HasSaveData, false);
+            var fileId = RaccoonSaveData.GetCurrentTimestamp();
+            _es3Settings.path =
+                $"{RaccoonSaveData.SavingPath}{fileId}{RaccoonSaveData.SavingFileTail}";
+            // ES3.Save(RaccoonSaveData.HasSaveData, false, _es3Settings);
+            ES3.Save(RaccoonSaveData.FileID, fileId, _es3Settings);
+            ES3.Save(RaccoonSaveData.FileName, $"SaveFile{SavingFileDataDict.Count}", _es3Settings);
+            ES3.Save(RaccoonSaveData.CreateFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
+            ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             IsLoadGameSucceed = false;
             IsSaveGameSucceed = false;
         }
@@ -77,7 +90,6 @@ namespace Raccoon.Core
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Save Game Start");
 #endif
-            ES3.Save(RaccoonSaveData.HasSaveData, true);
             yield return null;
             // save unlock items
             _unlockItemData.Clear();
@@ -89,10 +101,11 @@ namespace Raccoon.Core
                 }
             }
 
-            ES3.Save(RaccoonSaveData.UnlockItemData, _unlockItemData);
+            ES3.Save(RaccoonSaveData.UnlockItemData, _unlockItemData, _es3Settings);
             yield return null;
             // save coins
-            ES3.Save(RaccoonSaveData.Coins, GameData.Instance.Coins);
+            ES3.Save(RaccoonSaveData.Coins, GameData.Instance.Coins, _es3Settings);
+            ES3.Save(RaccoonSaveData.PlayDuration, GameData.Instance.GameManager.PlayDuration, _es3Settings);
             yield return null;
             // save map data
             _gameMapData.Clear();
@@ -128,21 +141,21 @@ namespace Raccoon.Core
                 cellIndex++;
             }
 
-            ES3.Save(RaccoonSaveData.GameMapData, _gameMapData);
+            ES3.Save(RaccoonSaveData.GameMapData, _gameMapData, _es3Settings);
             yield return null;
             // save tasks
             _taskSavingData = GameData.Instance.TaskManager.GetTaskSavingData();
-            ES3.Save(RaccoonSaveData.TaskSavingData, _taskSavingData);
+            ES3.Save(RaccoonSaveData.TaskSavingData, _taskSavingData, _es3Settings);
             yield return null;
             // save coins task
             _coinsTaskData = GameData.Instance.CoinsTask.GetCoinsTaskData();
-            ES3.Save(RaccoonSaveData.CoinsTaskSavingData, _coinsTaskData);
+            ES3.Save(RaccoonSaveData.CoinsTaskSavingData, _coinsTaskData, _es3Settings);
             yield return null;
             // save Leve Data
             _levelData = GameData.Instance.LevelDirector.GetLevelData();
-            ES3.Save(RaccoonSaveData.LevelData, _levelData);
+            ES3.Save(RaccoonSaveData.LevelData, _levelData, _es3Settings);
             _landNum = GameData.Instance.GameCardRecord.GetSavingData();
-            ES3.Save(RaccoonSaveData.LandNum, _landNum);
+            ES3.Save(RaccoonSaveData.LandNum, _landNum, _es3Settings);
             yield return null;
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Save Game Data Succeed.");
@@ -155,6 +168,11 @@ namespace Raccoon.Core
             StartCoroutine(LoadGameCoroutine());
         }
 
+        public void SetSavingID(long savingId)
+        {
+            _es3Settings.path = SavingFileDataDict[savingId].FilePath;
+        }
+
         /// <summary>
         /// 加载存档数据
         /// </summary>
@@ -165,29 +183,30 @@ namespace Raccoon.Core
             Debug.Log("SaveManager: Load Game Data Start.");
 #endif
             // Load unlock items
-            _unlockItemData = ES3.Load<UnlockItemData>(RaccoonSaveData.UnlockItemData);
+            _unlockItemData = ES3.Load<UnlockItemData>(RaccoonSaveData.UnlockItemData, _es3Settings);
             yield return null;
             // Load Coins
             try
             {
-                _coins = ES3.Load<ulong>(RaccoonSaveData.Coins, 0);
+                _coins = ES3.Load<ulong>(RaccoonSaveData.Coins, 0, _es3Settings);
             }
             catch (Exception e)
             {
                 Console.WriteLine(e);
-                _coins = Convert.ToUInt64(ES3.Load<int>(RaccoonSaveData.Coins, 0));
+                _coins = Convert.ToUInt64(ES3.Load<int>(RaccoonSaveData.Coins, 0, _es3Settings));
                 // throw;
             }
 
+            GameData.Instance.GameManager.PlayDuration = ES3.Load<float>(RaccoonSaveData.PlayDuration, 0, _es3Settings);
             yield return null;
-            _gameMapData = ES3.Load<GameMapData>(RaccoonSaveData.GameMapData);
+            _gameMapData = ES3.Load<GameMapData>(RaccoonSaveData.GameMapData, _es3Settings);
             yield return null;
-            _taskSavingData = ES3.Load<TaskSavingData>(RaccoonSaveData.TaskSavingData);
+            _taskSavingData = ES3.Load<TaskSavingData>(RaccoonSaveData.TaskSavingData, _es3Settings);
             yield return null;
-            _coinsTaskData = ES3.Load<CoinsTaskData>(RaccoonSaveData.CoinsTaskSavingData);
+            _coinsTaskData = ES3.Load<CoinsTaskData>(RaccoonSaveData.CoinsTaskSavingData, _es3Settings);
             yield return null;
-            _levelData = ES3.Load<LevelData>(RaccoonSaveData.LevelData);
-            _landNum = ES3.Load<int>(RaccoonSaveData.LandNum, 0);
+            _levelData = ES3.Load<LevelData>(RaccoonSaveData.LevelData, _es3Settings);
+            _landNum = ES3.Load<int>(RaccoonSaveData.LandNum, 0, _es3Settings);
             yield return null;
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Load Game Data Succeed.");
@@ -290,6 +309,39 @@ namespace Raccoon.Core
         private void OnDisable()
         {
             GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
+        }
+
+        private void LoadSavingFiles()
+        {
+            SavingFileDataDict.Clear();
+            _savingFiles = ES3.GetFiles(RaccoonSaveData.SavingPath);
+            foreach (var fileName in _savingFiles)
+            {
+                _es3Settings.path = $"{RaccoonSaveData.SavingPath}{fileName}";
+                long fileId = ES3.Load<long>(RaccoonSaveData.FileID, _es3Settings);
+                SavingFileDataDict.Add(fileId, new SavingFileData()
+                {
+                    FileID = fileId,
+                    FileName = ES3.Load<string>(RaccoonSaveData.FileName, _es3Settings),
+                    CreateFileTime = ES3.Load<string>(RaccoonSaveData.CreateFileTime, _es3Settings),
+                    SavingFileTime = ES3.Load<string>(RaccoonSaveData.SavingFileTime, _es3Settings),
+                    PlayDuration = ES3.Load<float>(RaccoonSaveData.PlayDuration, 0f, _es3Settings),
+                    FilePath = _es3Settings.path
+                });
+            }
+
+            HasSavingData = SavingFileDataDict.Count > 0;
+        }
+
+        public void RemoveFile(long savingID)
+        {
+            if (SavingFileDataDict.ContainsKey(savingID))
+            {
+                ES3.DeleteFile(SavingFileDataDict[savingID].FilePath);
+                SavingFileDataDict.Remove(savingID);
+            }
+
+            HasSavingData = SavingFileDataDict.Count > 0;
         }
     }
 }

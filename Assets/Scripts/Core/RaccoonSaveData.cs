@@ -1,8 +1,19 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Raccoon.Grid;
 
 namespace Raccoon.Core
 {
+    public class SavingFileData
+    {
+        public long FileID;
+        public string FileName;
+        public string CreateFileTime;
+        public string SavingFileTime;
+        public float PlayDuration;
+        public string FilePath;
+    }
+
     public class UnlockItemData
     {
         public List<int> UnlockItems = new();
@@ -43,7 +54,13 @@ namespace Raccoon.Core
 
     public static class RaccoonSaveData
     {
-        public const string HasSaveData = "HasSaveData";
+        public const string SavingPath = "SaveFiles/";
+        public const string SavingFileTail = ".es3";
+        public const string FileID = "FileID";
+        public const string FileName = "FileName";
+        public const string CreateFileTime = "CreateFileTime";
+        public const string SavingFileTime = "SavingFileTime";
+        public const string PlayDuration = "PlayDuration";
         public const string UnlockItemData = "UnlockItemData";
         public const string Coins = "Coins";
         public const string GameMapData = "GameMapData";
@@ -52,5 +69,16 @@ namespace Raccoon.Core
         public const string LevelData = "LevelData";
         public const string IsAutoSaving = "IsAutoSaving";
         public const string LandNum = "LandNum";
+
+        public static long GetCurrentTimestamp()
+        {
+            return new DateTimeOffset(DateTime.UtcNow).ToUnixTimeSeconds();
+        }
+
+        public static string GetCurrentFileTime()
+        {
+            return
+                $"{DateTime.Now.Year}/{DateTime.Now.Month}/{DateTime.Now.Day} {DateTime.Now.Hour}:{DateTime.Now.Minute}";
+        }
     }
 }
