@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,7 +37,9 @@ namespace UI
 
         public void ShowSavings()
         {
-            foreach (var sValue in GameData.Instance.SaveManager.SavingFileDataDict.Values)
+            var sortingFiles = GameData.Instance.SaveManager.SavingFileDataDict.Values.ToList();
+            sortingFiles.Sort(((s2, s1) => (int)(s1.SavingFileTimeStamp - s2.SavingFileTimeStamp)));
+            foreach (var sValue in sortingFiles)
             {
                 var loadGameSocketUI = GameData.Instance.SpawnLoadGameSocketUI(sValue, this.transform);
                 loadGameSocketUI.SetOwner(this);

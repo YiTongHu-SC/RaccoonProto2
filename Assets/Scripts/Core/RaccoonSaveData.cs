@@ -7,6 +7,7 @@ namespace Raccoon.Core
     public class SavingFileData
     {
         public long FileID;
+        public long SavingFileTimeStamp;
         public string FileName;
         public string CreateFileTime;
         public string SavingFileTime;
@@ -60,6 +61,7 @@ namespace Raccoon.Core
         public const string FileName = "FileName";
         public const string CreateFileTime = "CreateFileTime";
         public const string SavingFileTime = "SavingFileTime";
+        public const string SavingFileTimeStamp = "SavingFileTimeStamp";
         public const string PlayDuration = "PlayDuration";
         public const string UnlockItemData = "UnlockItemData";
         public const string Coins = "Coins";
@@ -69,6 +71,7 @@ namespace Raccoon.Core
         public const string LevelData = "LevelData";
         public const string IsAutoSaving = "IsAutoSaving";
         public const string LandNum = "LandNum";
+        public const string GameVersion = "GameVersion";
 
         public static long GetCurrentTimestamp()
         {

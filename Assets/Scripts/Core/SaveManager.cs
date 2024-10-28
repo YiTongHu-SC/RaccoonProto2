@@ -71,10 +71,12 @@ namespace Raccoon.Core
             _es3Settings.path =
                 $"{RaccoonSaveData.SavingPath}{fileId}{RaccoonSaveData.SavingFileTail}";
             // ES3.Save(RaccoonSaveData.HasSaveData, false, _es3Settings);
+            ES3.Save(RaccoonSaveData.GameVersion, "Application.version");
             ES3.Save(RaccoonSaveData.FileID, fileId, _es3Settings);
             ES3.Save(RaccoonSaveData.FileName, $"Save{fileId}", _es3Settings);
             ES3.Save(RaccoonSaveData.CreateFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
+            ES3.Save(RaccoonSaveData.SavingFileTimeStamp, fileId, _es3Settings);
             IsLoadGameSucceed = false;
             IsSaveGameSucceed = false;
         }
@@ -106,6 +108,7 @@ namespace Raccoon.Core
             // save coins
             ES3.Save(RaccoonSaveData.Coins, GameData.Instance.Coins, _es3Settings);
             ES3.Save(RaccoonSaveData.PlayDuration, GameData.Instance.GameManager.PlayDuration, _es3Settings);
+            ES3.Save(RaccoonSaveData.SavingFileTimeStamp, RaccoonSaveData.GetCurrentTimestamp(), _es3Settings);
             yield return null;
             // save map data
             _gameMapData.Clear();
@@ -323,6 +326,7 @@ namespace Raccoon.Core
                 {
                     FileID = fileId,
                     FileName = ES3.Load<string>(RaccoonSaveData.FileName, _es3Settings),
+                    SavingFileTimeStamp = ES3.Load<long>(RaccoonSaveData.SavingFileTimeStamp, _es3Settings),
                     CreateFileTime = ES3.Load<string>(RaccoonSaveData.CreateFileTime, _es3Settings),
                     SavingFileTime = ES3.Load<string>(RaccoonSaveData.SavingFileTime, _es3Settings),
                     PlayDuration = ES3.Load<float>(RaccoonSaveData.PlayDuration, 0f, _es3Settings),
