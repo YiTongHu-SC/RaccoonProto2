@@ -111,6 +111,8 @@ namespace Raccoon.Core
                     HasRefuse = true;
                 }
             }
+
+            RefuseRate *= CurrentCell.PlaceableData.TotalBuildingBuffMultiplier;
         }
 
         public override void OnTriggerClick()
