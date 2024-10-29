@@ -24,6 +24,11 @@ namespace Raccoon.Ability
             CurrentMoveState = MoveState.Idle;
         }
 
+        public void SetMoveSpeed(float moveSpeed)
+        {
+            MoveSpeed = moveSpeed;
+        }
+
         public override void HandleInput()
         {
             // MoveBuff

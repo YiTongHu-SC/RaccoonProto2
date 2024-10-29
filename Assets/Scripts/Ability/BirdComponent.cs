@@ -7,6 +7,8 @@ namespace Raccoon.Ability
 {
     public class BirdComponent : CharacterComponent
     {
+        public float MinMoveSpeed = 1.5f;
+        public float MaxMoveSpeed = 2.5f;
         public float BirdWaitOnGround = 10;
         public float Startup = 1f;
         public float EndDuration = 1f;
@@ -20,11 +22,13 @@ namespace Raccoon.Ability
         private static readonly int Work = Animator.StringToHash("Work");
         private static readonly int Idle = Animator.StringToHash("Idle");
         private Vector2 _runOutOffset;
+        private MoveComponent _moveComponent;
 
         protected override void Awake()
         {
             base.Awake();
             _characterInput = GetComponent<CharacterInput>();
+            _moveComponent = GetComponent<MoveComponent>();
         }
 
         public override void Init()
@@ -39,6 +43,7 @@ namespace Raccoon.Ability
             IsBirdSetUp = false;
             IsTriggered = false;
             _runOutOffset = new Vector2(OffsetWidth * (Random.value - 0.5f), 0);
+            _moveComponent.SetMoveSpeed(Random.Range(MinMoveSpeed, MaxMoveSpeed));
         }
 
         public void SetOutPosTarget()
