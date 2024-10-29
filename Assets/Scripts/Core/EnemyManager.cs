@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Raccoon.Singletons;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -7,11 +8,10 @@ namespace Raccoon.Core
 {
     public class EnemyManager : MonoBehaviour
     {
-        [SerializeField] private Character EnemyPrefab;
+        public AnimationCurve EnemyNumCurve;
         [SerializeField] private Transform EnemySocket;
         [SerializeField] private Vector2 EnemySpawnOffset;
         public float EnemyProbability = 0.8f;
-
         private float _randomHorizontal = 0;
 
         [Tooltip("最晚刷新时间")] // 最晚刷新时间
@@ -27,15 +27,28 @@ namespace Raccoon.Core
 
         private void SpawnEnemies()
         {
-            EnemySocket.position = GetOutSidePos();
-            GameData.Instance.SpawnCharacter(EnemyPrefab, EnemySocket);
+            StartCoroutine(SpawnEnemiesCoroutine());
+        }
+
+        IEnumerator SpawnEnemiesCoroutine()
+        {
+            var timeIndex =
+                Mathf.Clamp01((float)GameData.Instance.LevelDirector.Date / GameConfig.Instance.MaxEnemyDate);
+            int enemyNum = Mathf.RoundToInt(GameConfig.Instance.MaxEnemyNum *
+                                            EnemyNumCurve.Evaluate(timeIndex));
+            for (int i = 0; i < enemyNum; i++)
+            {
+                yield return new WaitForSeconds(0.5f);
+                RefreshRandPos();
+                EnemySocket.position = GetOutSidePos();
+                GameData.Instance.SpawnEnemy(EnemySocket);
+            }
         }
 
         public void Tick(float deltaTime)
         {
             if (IsRefreshEnemy && GameData.Instance.LevelDirector.NightTimeProgress > RefreshTime)
             {
-                RefreshRandPos();
                 SpawnEnemies();
                 IsRefreshEnemy = false;
             }

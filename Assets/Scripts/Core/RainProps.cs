@@ -6,6 +6,13 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
+    public class RainPropsData
+    {
+        public bool IsOnRain;
+        public float CurrentRainVal;
+        public float RainTimer;
+    }
+
     public class RainProps : MonoBehaviour, IPropController
     {
         public Transform PropSocket;
@@ -16,6 +23,7 @@ namespace Raccoon.Core
         private float RainTimer { get; set; }
         private float RainDuration { get; set; }
         private bool IsOnRain { get; set; }
+
 
         private void RainStart()
         {
@@ -60,6 +68,7 @@ namespace Raccoon.Core
 
         public void Init()
         {
+            RainProbabilityCVal = GameConfig.Instance.RainProbabilityCVal;
             _currentRainVal = RainProbabilityCVal;
             IsOnRain = false;
             var totalDuration = GameConfig.Instance.DayDuration + GameConfig.Instance.NightDuration;
@@ -76,6 +85,29 @@ namespace Raccoon.Core
             {
                 RainStop();
             }
+        }
+
+        public RainPropsData GetSavingData()
+        {
+            var savingData = new RainPropsData()
+            {
+                IsOnRain = IsOnRain,
+                CurrentRainVal = _currentRainVal,
+                RainTimer = RainTimer
+            };
+            return savingData;
+        }
+
+        public void LoadSavingData(RainPropsData rainPropsData)
+        {
+            IsOnRain = rainPropsData.IsOnRain;
+            if (IsOnRain)
+            {
+                RainStart();
+            }
+
+            _currentRainVal = rainPropsData.CurrentRainVal;
+            RainTimer = rainPropsData.RainTimer;
         }
     }
 }

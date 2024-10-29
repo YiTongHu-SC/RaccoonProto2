@@ -1,4 +1,5 @@
-﻿using Raccoon.Core;
+﻿using System;
+using Raccoon.Singletons;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,9 +14,9 @@ namespace UI
             _button = GetComponent<Button>();
         }
 
-        private void Start()
+        private void Update()
         {
-            _button.interactable = ES3.Load<bool>(RaccoonSaveData.HasSaveData, false);
+            _button.interactable = GameData.Instance.SaveManager.HasSavingData;
         }
     }
 }

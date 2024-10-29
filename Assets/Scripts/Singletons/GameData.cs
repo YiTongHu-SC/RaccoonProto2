@@ -67,6 +67,8 @@ namespace Raccoon.Singletons
         public PlaceVFX RainVFXPrefab;
         public WorldPropManager WorldPropManager { get; set; }
         public SaveManager SaveManager { get; private set; }
+        public LoadGameSocketUI LoadGameSocketUIPrefab { get; private set; }
+        public Character EnemyPrefab { get; private set; }
 
         public GameData(int width)
         {
@@ -125,6 +127,11 @@ namespace Raccoon.Singletons
             }
         }
 
+        public void LoadDataMain()
+        {
+            LoadGameSocketUIPrefab = Resources.Load<LoadGameSocketUI>("Prefab/LoadGameSocketUIPrefab");
+        }
+
         private void LoadData()
         {
             FoodPrefab = Resources.Load<Food>("Prefab/Food");
@@ -146,13 +153,22 @@ namespace Raccoon.Singletons
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_1"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_2"));
             RainVFXPrefab = Resources.Load<PlaceVFX>("Prefab/RainVfxPrefab");
+            EnemyPrefab = Resources.Load<Character>("Prefab/Characters/EnemyBird");
         }
+
 
         public Character SpawnCharacter(Character character, Transform socket)
         {
             var hero = LeanPool.Spawn(character, socket.position, socket.rotation);
             TryAddPawn(hero);
             return hero;
+        }
+
+        public Character SpawnEnemy(Transform posAt)
+        {
+            var character = LeanPool.Spawn(EnemyPrefab, posAt.position, posAt.rotation);
+            TryAddPawn(character);
+            return character;
         }
 
         public void Tick(float deltaTime)
@@ -406,6 +422,13 @@ namespace Raccoon.Singletons
         public void SetCoins(ulong coins)
         {
             Coins = coins;
+        }
+
+        public LoadGameSocketUI SpawnLoadGameSocketUI(SavingFileData savingFileData, Transform socket)
+        {
+            var loadGame = LeanPool.Spawn(LoadGameSocketUIPrefab, socket);
+            loadGame.SetSavingData(savingFileData);
+            return loadGame;
         }
     }
 }

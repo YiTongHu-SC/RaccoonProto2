@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75af99d0ee5e4ab0994b45a6f792bc98, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
-  DayDuration: 2
-  NightDuration: 1
+  DayDuration: 0.2
+  NightDuration: 0.1
+  RainProbabilityCVal: 0.0322
   CoordW: 20
   CoordH: 20
   CameraScaleSpeed: 1
@@ -64,7 +65,7 @@ MonoBehaviour:
   LandID: 200000
   EnterPlayDuration: 2
   ShowAddDelayFirst: 0
-  ShowAddDelaySecond: 0.35
+  ShowAddDelaySecond: 0.4
   MapSpriteData: {fileID: 11400000, guid: 0840dddece8001741b63c2ee195381e9, type: 2}
   CropImagePath: Sprites/Crops
   PreloadNum: 0

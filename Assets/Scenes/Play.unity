@@ -2058,7 +2058,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 250, y: -110}
+  m_AnchoredPosition: {x: 249.99994, y: -110}
   m_SizeDelta: {x: 632.4, y: 100}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &191537409
@@ -5720,6 +5720,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5a92b7a0a294e82b67c87c253ae6eca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InitOpen: 0
   Socket: {fileID: 284134338}
 --- !u!1 &458108109
 GameObject:
@@ -10736,6 +10737,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5a92b7a0a294e82b67c87c253ae6eca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  InitOpen: 0
   Socket: {fileID: 1599576708}
 --- !u!1 &899193753
 GameObject:
@@ -11943,7 +11945,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 481ab606793a67349be805c13febeba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mTarget: {fileID: 1721160924}
+  mTarget: {fileID: 571966329}
   mAlignment_RTL: 516
   mAlignment_LTR: 513
   mAlignmentWasRTL: 0
@@ -13833,7 +13835,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PropSocket: {fileID: 1211504117}
-  RainProbabilityCVal: 1
+  RainProbabilityCVal: 0.038
   RainRateCurve:
     serializedVersion: 2
     m_Curve:
@@ -15040,7 +15042,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 250, y: -20}
+  m_AnchoredPosition: {x: 249.99994, y: -20}
   m_SizeDelta: {x: 632.4, y: 100}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1313581838
@@ -15246,15 +15248,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4F53\u529B\u5DF2\u8865\u6EE1"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 176750b3de61a814494220af42195950, type: 2}
-  m_sharedMaterial: {fileID: 7150694923808453964, guid: 176750b3de61a814494220af42195950, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 2cf7f2df91c11f94f9c785009626bcd4, type: 2}
+  m_sharedMaterial: {fileID: 7150694923808453964, guid: 2cf7f2df91c11f94f9c785009626bcd4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281110231
-  m_fontColor: {r: 0.84400004, g: 0.55764294, b: 0.17332143, a: 1}
+    rgba: 4279128301
+  m_fontColor: {r: 0.929, g: 0.31529862, b: 0.052952982, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -15271,13 +15273,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
+  m_fontSize: 35
   m_fontSizeBase: 35
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 30
-  m_fontStyle: 0
+  m_fontSizeMax: 35
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -15336,7 +15338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mTerm: UI_StanimaFulled
-  mTermSecondary: Font_Material
+  mTermSecondary: Font_Material_Outline
   PrimaryTermModifier: 0
   SecondaryTermModifier: 0
   TermPrefix: 
@@ -23400,11 +23402,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323a5329404e45529dc06f93e4a633f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EnemyPrefab: {fileID: 3901475583253890163, guid: 72338e43f54d98b468fdf37919cbaf0e, type: 3}
+  EnemyNumCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.30114844
+      value: 0.29789084
+      inSlope: 0.0057397736
+      outSlope: 0.0057397736
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.08377295
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   EnemySocket: {fileID: 1796654578}
   EnemySpawnOffset: {x: 0, y: 2}
-  EnemyProbability: 1
-  LateRefreshTimeScale: 0
+  EnemyProbability: 0.8
+  LateRefreshTimeScale: 0.3
 --- !u!224 &2101180641 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5186378372697353848, guid: 1ce5ab0e9c48dc946aec406a30b000ef, type: 3}

@@ -6,13 +6,20 @@ using UnityEngine;
 
 namespace Raccoon.Core
 {
+    public class WorldPropData
+    {
+        public RainPropsData RainPropsData;
+    }
+
     public class WorldPropManager : MonoBehaviour
     {
+        private RainProps _rainProps;
         private List<IPropController> _propControllers;
 
         private void Awake()
         {
             _propControllers = GetComponents<IPropController>().ToList();
+            _rainProps = GetComponent<RainProps>();
         }
 
         private void Start()
@@ -29,6 +36,22 @@ namespace Raccoon.Core
             foreach (var controller in _propControllers)
             {
                 controller.Tick(deltaTime);
+            }
+        }
+
+        public WorldPropData GetSavingData()
+        {
+            return new WorldPropData()
+            {
+                RainPropsData = _rainProps.GetSavingData()
+            };
+        }
+
+        public void LoadSavingData(WorldPropData worldPropData)
+        {
+            if (worldPropData.RainPropsData != null)
+            {
+                _rainProps.LoadSavingData(worldPropData.RainPropsData);
             }
         }
     }
