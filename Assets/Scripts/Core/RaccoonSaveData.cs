@@ -72,6 +72,7 @@ namespace Raccoon.Core
         public const string IsAutoSaving = "IsAutoSaving";
         public const string LandNum = "LandNum";
         public const string GameVersion = "GameVersion";
+        public const string WorldPropData = "WorldPropData";
 
         public static long GetCurrentTimestamp()
         {

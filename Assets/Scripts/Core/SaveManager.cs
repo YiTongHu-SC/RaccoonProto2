@@ -21,6 +21,7 @@ namespace Raccoon.Core
         private int _landNum;
         private ES3Settings _es3Settings;
         private string[] _savingFiles;
+        private WorldPropData _worldPropData;
         public Dictionary<long, SavingFileData> SavingFileDataDict { get; private set; }
         public bool HasSavingData { get; set; }
 
@@ -160,6 +161,8 @@ namespace Raccoon.Core
             _landNum = GameData.Instance.GameCardRecord.GetSavingData();
             ES3.Save(RaccoonSaveData.LandNum, _landNum, _es3Settings);
             yield return null;
+            _worldPropData = GameData.Instance.WorldPropManager.GetSavingData();
+            ES3.Save(RaccoonSaveData.WorldPropData, _worldPropData, _es3Settings);
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Save Game Data Succeed.");
 #endif
@@ -210,6 +213,8 @@ namespace Raccoon.Core
             yield return null;
             _levelData = ES3.Load<LevelData>(RaccoonSaveData.LevelData, _es3Settings);
             _landNum = ES3.Load<int>(RaccoonSaveData.LandNum, 0, _es3Settings);
+            yield return null;
+            _worldPropData = ES3.Load<WorldPropData>(RaccoonSaveData.WorldPropData, new WorldPropData(), _es3Settings);
             yield return null;
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Load Game Data Succeed.");
@@ -284,6 +289,8 @@ namespace Raccoon.Core
             yield return null;
             GameData.Instance.LevelDirector.LoadLevelData(_levelData);
             GameData.Instance.GameCardRecord.LoadSavingData(_landNum);
+            yield return null;
+            GameData.Instance.WorldPropManager.LoadSavingData(_worldPropData);
             yield return null;
             // load game init
             GameEvent.Instance.OnGameInit.RaiseEvent();

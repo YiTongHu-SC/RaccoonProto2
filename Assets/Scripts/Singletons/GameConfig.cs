@@ -14,8 +14,11 @@ namespace Raccoon.Singletons
         //
         public float DayDuration = 2f; // 白天时间
 
+
         [Tooltip("夜晚时长（分钟）")] // 
         public float NightDuration = 1f;
+
+        public float RainProbabilityCVal = 0.3f;
 
         [Header("相机参数")] // 相机移动、缩放
         public int CoordW = 10;
@@ -71,6 +74,7 @@ namespace Raccoon.Singletons
         public int LandID = 200000;
         public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
+
         public float ShowAddDelayFirst = 0.2f;
         public float ShowAddDelaySecond = 0.5f;
 
