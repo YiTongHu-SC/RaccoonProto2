@@ -23402,11 +23402,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323a5329404e45529dc06f93e4a633f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EnemyPrefab: {fileID: 3901475583253890163, guid: 72338e43f54d98b468fdf37919cbaf0e, type: 3}
+  EnemyNumCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.30114844
+      value: 0.29789084
+      inSlope: 0.0057397736
+      outSlope: 0.0057397736
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.08377295
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   EnemySocket: {fileID: 1796654578}
   EnemySpawnOffset: {x: 0, y: 2}
-  EnemyProbability: 1
-  LateRefreshTimeScale: 0
+  EnemyProbability: 0.8
+  LateRefreshTimeScale: 0.3
 --- !u!224 &2101180641 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5186378372697353848, guid: 1ce5ab0e9c48dc946aec406a30b000ef, type: 3}

@@ -68,6 +68,7 @@ namespace Raccoon.Singletons
         public WorldPropManager WorldPropManager { get; set; }
         public SaveManager SaveManager { get; private set; }
         public LoadGameSocketUI LoadGameSocketUIPrefab { get; private set; }
+        public Character EnemyPrefab { get; private set; }
 
         public GameData(int width)
         {
@@ -152,13 +153,22 @@ namespace Raccoon.Singletons
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_1"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_2"));
             RainVFXPrefab = Resources.Load<PlaceVFX>("Prefab/RainVfxPrefab");
+            EnemyPrefab = Resources.Load<Character>("Prefab/Characters/EnemyBird");
         }
+
 
         public Character SpawnCharacter(Character character, Transform socket)
         {
             var hero = LeanPool.Spawn(character, socket.position, socket.rotation);
             TryAddPawn(hero);
             return hero;
+        }
+
+        public Character SpawnEnemy(Transform posAt)
+        {
+            var character = LeanPool.Spawn(EnemyPrefab, posAt.position, posAt.rotation);
+            TryAddPawn(character);
+            return character;
         }
 
         public void Tick(float deltaTime)

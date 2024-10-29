@@ -10,6 +10,7 @@ namespace Raccoon.Ability
         public float BirdWaitOnGround = 10;
         public float Startup = 1f;
         public float EndDuration = 1f;
+        public float OffsetWidth = 10;
         private CharacterInput _characterInput;
         private bool OnWork { get; set; }
         private float _timer;
@@ -18,6 +19,7 @@ namespace Raccoon.Ability
         private bool IsTriggered { get; set; }
         private static readonly int Work = Animator.StringToHash("Work");
         private static readonly int Idle = Animator.StringToHash("Idle");
+        private Vector2 _runOutOffset;
 
         protected override void Awake()
         {
@@ -36,11 +38,12 @@ namespace Raccoon.Ability
             OnWork = false;
             IsBirdSetUp = false;
             IsTriggered = false;
+            _runOutOffset = new Vector2(OffsetWidth * (Random.value - 0.5f), 0);
         }
 
         public void SetOutPosTarget()
         {
-            var position = GameData.Instance.LevelDirector.EnemyManager.GetOutSidePos();
+            var position = GameData.Instance.LevelDirector.EnemyManager.GetOutSidePos() + _runOutOffset;
             _characterInput.SetTargetPos(position);
         }
 

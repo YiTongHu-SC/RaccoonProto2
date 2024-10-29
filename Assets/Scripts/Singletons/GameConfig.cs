@@ -19,6 +19,8 @@ namespace Raccoon.Singletons
         public float NightDuration = 1f;
 
         public float RainProbabilityCVal = 0.3f;
+        public int MaxEnemyNum = 12;
+        public int MaxEnemyDate = 30;
 
         [Header("相机参数")] // 相机移动、缩放
         public int CoordW = 10;
