@@ -12,6 +12,7 @@ namespace Raccoon.Ability
 
     public class MoveComponent : PawnComponent
     {
+        [SerializeField] private bool HasMoveSpeedUpMultiplier = true;
         [SerializeField] private float RootMotion = 1;
         [SerializeField] private float MoveSpeed = 3;
         private Vector2 _moveVector;
@@ -34,7 +35,7 @@ namespace Raccoon.Ability
             // MoveBuff
             var currentCell = GameData.Instance.GetCell(Owner.Position);
             var moveSpeed = MoveSpeed;
-            if (currentCell)
+            if (currentCell && HasMoveSpeedUpMultiplier)
             {
                 moveSpeed = MoveSpeed * currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
             }

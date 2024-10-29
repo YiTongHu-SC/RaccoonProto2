@@ -304,6 +304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
+  HasMoveSpeedUpMultiplier: 0
   RootMotion: 1
   MoveSpeed: 2
 --- !u!114 &2618629093624354159
@@ -319,9 +320,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
+  MinMoveSpeed: 1.5
+  MaxMoveSpeed: 2.5
   BirdWaitOnGround: 5
   Startup: 1
   EndDuration: 1.5
+  OffsetWidth: 10
 --- !u!114 &4921211932908986751
 MonoBehaviour:
   m_ObjectHideFlags: 0
