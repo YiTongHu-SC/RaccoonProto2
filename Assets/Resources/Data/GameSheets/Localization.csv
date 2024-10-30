@@ -22,6 +22,15 @@ Building_Desc_200017,Text,建筑效果描述,驱赶附近敌人,驅趕附近敵�
 Building_Desc_200018,Text,建筑效果描述,收获价值 + {[Par_0]}%，只能进行收获工作,收穫價值 + {[Par_0]}%，只進行收穫工作。,"Harvest value + {[Par_0]}%, only perform harvesting work.",収穫価値 + {[Par_0]}%、収穫作業のみを行う。,"수확 가치 + {[Par_0]}%, 수확 작업만 진행합니다."
 Building_Desc_200019,Text,建筑效果描述,附近水井恢复速度 + {[Par_0]}%,附近水井恢復速度 + {[Par_0]}%,Recovery speed of nearby wells + {[Par_0]}%,近くの井戸の回復速度 + {[Par_0]}％,부근 우물의 회복 속도 + {[Par_0]}%
 Building_Desc_200020,Text,建筑效果描述,体力不足时，自动从附近水井取水，5%概率不消耗井水,體力不足時，自動從附近水井取水，5% 概率不消耗井水,"When stamina is insufficient, it automatically fetches water from nearby wells, with a 5% chance of not consuming well water",体力が不足すると、自動的に近くの井戸から水を汲み取り、5％の確率で井戸水を消費しません,"체력이 부족할 때, 자동으로 부근 우물에서 물을 뽑으며, 5% 확률로 우물물을 소비하지 않습니다"
+Building_Desc_200021,Text,建筑效果描述,雨天作物生长速度+10%，唯一，只能建造一个,,,,
+Building_Desc_200022,Text,建筑效果描述,点击消耗1000金币，下雨概率提升1%，唯一，只能建造一个,,,,
+Building_Desc_200023,Text,建筑效果描述,驱赶乌鸦时掉落金币，唯一，只能建造一个,,,,
+Building_Desc_200024,Text,建筑效果描述,保护附近地块不会被雷击,,,,
+Building_Desc_200025,Text,建筑效果描述,附近帐篷内的村民体力恢复速度+10%,,,,
+Building_Desc_200026,Text,建筑效果描述,附近作物生长速度+10%，周期性产出蜂蜜,,,,
+Building_Desc_200027,Text,建筑效果描述,工作效率比较高，但只在白天工作,,,,
+Building_Desc_200028,Text,建筑效果描述,不需要休息，但移动和工作速度很慢,,,,
+Building_Desc_200029,Text,建筑效果描述,雨天工作效率+30%,,,,
 Building_Name_200000,Text,建筑名称,地块,地塊,Land,土地,땅
 Building_Name_200001,Text,建筑名称,打工喵,打工喵,Working Cat,アルバイト猫,일하는 고양이
 Building_Name_200002,Text,建筑名称,喷泉,噴泉,Fountain,噴水,분수
@@ -43,6 +52,15 @@ Building_Name_200017,Text,建筑名称,狗子,狗子,Dog,犬,개
 Building_Name_200018,Text,建筑名称,猪猪,猪猪,Pig,豚,돼지
 Building_Name_200019,Text,建筑名称,钻井,鑽井,Drilling Rig,掘削装置,시추 장비
 Building_Name_200020,Text,建筑名称,辘轳,轆轤,Windlass,ウィンドラス,두레
+Building_Name_200021,Text,建筑名称,水滴丰碑,,,,
+Building_Name_200022,Text,建筑名称,求雨丰碑,,,,
+Building_Name_200023,Text,建筑名称,乌鸦丰碑,,,,
+Building_Name_200024,Text,建筑名称,避雷针,,,,
+Building_Name_200025,Text,建筑名称,温泉,,,,
+Building_Name_200026,Text,建筑名称,蜂箱,,,,
+Building_Name_200027,Text,建筑名称,奋斗鸡,,,,
+Building_Name_200028,Text,建筑名称,大象,,,,
+Building_Name_200029,Text,建筑名称,青蛙,,,,
 Building_Scope,Text,建筑作用范围,作用范围：{[Scope]},作用範圍：{[Scope]},Scope:{[Scope]},作用範囲：{[Scope]},작용 범위: {[Scope]}
 CardPack_Desc_500000,Text,卡包内容描述,恭喜通关（测试版本）,恭喜通關（測試版本）,Congratulations on Clearing the Game (Test Version),ゲームクリアおめでとう（テストバージョン）,게임 클리어를 축하합니다 (테스트 버전)
 CardPack_Desc_500001,Text,卡包内容描述,体力不够用么,體力不夠用麼,Is Your Stamina Not Enough?,体力が足りないのですか？,체력이 부족합니까?
@@ -121,6 +139,12 @@ UI_Help_01,Text,帮助内容,左键点击-种菜,左鍵點擊 - 種菜,Left Clic
 UI_Help_02,Text,帮助内容,右键点击-取消放置,右鍵點擊 - 取消放置,Right Click to Cancel,右クリックで配置をキャンセルする,오른쪽 클릭 - 배치 취소
 UI_Help_03,Text,帮助内容,滚轮滚动-缩放视角,滾輪滾動 - 縮放視角,Scroll to Zoom,スクロールでズームする,휠 스크롤 - 시야 확대/축소
 UI_Help_04,Text,帮助内容,右键/中键按住-拖拽地图,右鍵 / 中鍵按住 - 拖拽地圖,Press Right/Middle to Move,右クリック / 中ボタンを押してマップをドラッグする,오른쪽/중간 버튼 누르고 - 지도 드래그
+UI_Help_05,Text,,道具栏快速选择,道具欄快速選擇,Quick selection in the item bar,アイテムバーでの素早い選択,아이템 바에서 빠른 선택
+UI_Help_06,Text,,道具栏翻页,道具欄翻頁,Page turning in the item bar,アイテムバーのページ送り,아이템 바 페이지 넘기기
+UI_Help_07,Text,,视角移动,視角移動,Viewpoint movement,視点移動（してんいどう）,시점 이동
+UI_Help_08,Text,,隐藏、打开UI,隱藏、打開使用者介面（UI）,"Hide, open UI (User Interface)",UI を隠す、開く,"UI 숨기기, 열기"
+UI_Help_Keys,Text,,键盘,鍵盤,Keyboard,キーボード,키보드
+UI_Help_Mouse,Text,,鼠标,滑鼠,Mouse,マウス,마우스
 UI_Loading_0,Text,加载,加载中.,加載中.,Loading.,読み込み中.,로딩 중.
 UI_Loading_1,Text,加载,加载中. .,加載中..,Loading..,読み込み中..,로딩 중..
 UI_Loading_2,Text,加载,加载中. . .,加載中...,Loading...,読み込み中...,로딩 중...
