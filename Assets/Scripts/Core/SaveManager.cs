@@ -189,7 +189,8 @@ namespace Raccoon.Core
             Debug.Log("SaveManager: Load Game Data Start.");
 #endif
             // Load unlock items
-            _unlockItemData = ES3.Load<UnlockItemData>(RaccoonSaveData.UnlockItemData, _es3Settings);
+            _unlockItemData =
+                ES3.Load<UnlockItemData>(RaccoonSaveData.UnlockItemData, new UnlockItemData(), _es3Settings);
             yield return null;
             // Load Coins
             try
