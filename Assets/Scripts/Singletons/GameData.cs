@@ -156,6 +156,10 @@ namespace Raccoon.Singletons
             EnemyPrefab = Resources.Load<Character>("Prefab/Characters/EnemyBird");
         }
 
+        public void InitPlay()
+        {
+            IsActiveCropGrowAbility = false;
+        }
 
         public Character SpawnCharacter(Character character, Transform socket)
         {
@@ -391,6 +395,21 @@ namespace Raccoon.Singletons
                 else
                 {
                     ItemCount.Add(placeable.ItemID, 1);
+                }
+            }
+
+            return true;
+        }
+
+        public bool TryRemovePawn(Pawn pawn)
+        {
+            if (!Pawns.Contains(pawn)) return false;
+            Pawns.Remove(pawn);
+            if (pawn is Placeable placeable)
+            {
+                if (ItemCount.ContainsKey(placeable.ItemID) && ItemCount[placeable.ItemID] > 0)
+                {
+                    ItemCount[placeable.ItemID] -= 1;
                 }
             }
 

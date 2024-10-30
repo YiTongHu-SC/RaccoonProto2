@@ -84,7 +84,8 @@ namespace UI
                 GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                 return;
             }
-            else if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
+            else if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID) &&
+                     GameData.Instance.ItemCount[ItemID] > 0)
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Constructed");
                 GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
@@ -133,7 +134,8 @@ namespace UI
 
         public void RefreshPrice()
         {
-            if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
+            if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID) &&
+                GameData.Instance.ItemCount[ItemID] > 0)
             {
                 _costUI.gameObject.SetActive(false);
             }

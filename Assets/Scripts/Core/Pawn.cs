@@ -143,6 +143,8 @@ namespace Raccoon.Core
             {
                 pawnComponent.OnDespawn();
             }
+
+            GameData.Instance.TryRemovePawn(this);
         }
 
         public virtual void Tick(float deltaTime)

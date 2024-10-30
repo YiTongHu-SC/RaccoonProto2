@@ -277,6 +277,47 @@ namespace Raccoon.Core
             }
         }
 
+        /// <summary>
+        /// 切换场景
+        /// 加载
+        /// 游戏资源、地图、存档等
+        /// </summary>
+        private class LoadingState : FsmState<GameManager, GameState, GameTransition>
+        {
+            public LoadingState(GameState stateId) : base(stateId)
+            {
+            }
+
+            public override void Enter()
+            {
+                GameData.Instance.InitPlay();
+                Context.LoadPlayProgress = 0;
+                Context.LoadPlayTimer = 0;
+                Context.IsLoadOver = false;
+                Context.LoadPlayLevel();
+                Debug.Log("Enter Loading");
+                GameEvent.Instance.StartLoadingEvent.RaiseEvent();
+            }
+
+            public override void Exit()
+            {
+            }
+
+            public override void Reason(float deltaTime = 0)
+            {
+            }
+
+            public override void Act(float deltaTime = 0)
+            {
+                if (Context.IsLoadOver) return;
+                Context.LoadPlayTimer += deltaTime;
+                if (Context.LoadPlayTimer > GameConfig.Instance.GameLoadingMinTime)
+                {
+                    Context.IsLoadOver = Context.IsStartNewGame || GameData.Instance.SaveManager.IsLoadGameSucceed;
+                }
+            }
+        }
+
         private void LoadMainScene()
         {
             SceneManager.LoadScene("Scenes/Main");
@@ -323,45 +364,6 @@ namespace Raccoon.Core
             }
         }
 
-        /// <summary>
-        /// 切换场景
-        /// 加载
-        /// 游戏资源、地图、存档等
-        /// </summary>
-        private class LoadingState : FsmState<GameManager, GameState, GameTransition>
-        {
-            public LoadingState(GameState stateId) : base(stateId)
-            {
-            }
-
-            public override void Enter()
-            {
-                Context.LoadPlayProgress = 0;
-                Context.LoadPlayTimer = 0;
-                Context.IsLoadOver = false;
-                Context.LoadPlayLevel();
-                Debug.Log("Enter Loading");
-                GameEvent.Instance.StartLoadingEvent.RaiseEvent();
-            }
-
-            public override void Exit()
-            {
-            }
-
-            public override void Reason(float deltaTime = 0)
-            {
-            }
-
-            public override void Act(float deltaTime = 0)
-            {
-                if (Context.IsLoadOver) return;
-                Context.LoadPlayTimer += deltaTime;
-                if (Context.LoadPlayTimer > GameConfig.Instance.GameLoadingMinTime)
-                {
-                    Context.IsLoadOver = Context.IsStartNewGame || GameData.Instance.SaveManager.IsLoadGameSucceed;
-                }
-            }
-        }
 
         private IEnumerator DoDelayCoroutine(DoDelay doDelay, float delay)
         {

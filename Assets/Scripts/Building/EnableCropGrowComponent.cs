@@ -10,5 +10,11 @@ namespace Raccoon.Core
             base.OnPlace();
             GameData.Instance.IsActiveCropGrowAbility = true;
         }
+
+        public override void OnDespawn()
+        {
+            base.OnDespawn();
+            GameData.Instance.IsActiveCropGrowAbility = false;
+        }
     }
 }
