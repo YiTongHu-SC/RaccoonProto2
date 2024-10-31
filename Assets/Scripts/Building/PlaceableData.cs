@@ -14,6 +14,7 @@ namespace Raccoon.Core
         private Dictionary<Pawn, int> FoodNumAddons { get; set; } = new();
         private Dictionary<Pawn, float> GrowSpeedMultipliers { get; set; } = new();
         private Dictionary<Pawn, float> MoveSpeedUpMultipliers { get; set; } = new();
+        private Dictionary<Pawn, float> HeroRecoveryMultipliers { get; set; } = new();
         private Dictionary<Pawn, float> WorkSpeedUpMultipliers { get; set; } = new();
 
         private Dictionary<Pawn, int> ScopeAddons { get; set; } = new();
@@ -41,6 +42,11 @@ namespace Raccoon.Core
         public float TotalGrowSpeedMultiplier
         {
             get { return 1f + (GrowSpeedMultipliers.Values.Sum() + RainGrowBuff) * TotalBuildingBuffMultiplier; }
+        }
+
+        public float TotalHeroRecoveryMultiplier
+        {
+            get { return 1f + HeroRecoveryMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
         public float TotalMoveSpeedUpMultiplier
@@ -71,6 +77,19 @@ namespace Raccoon.Core
                     ? GameConfig.Instance.RainGrowBuff
                     : 0;
             }
+        }
+
+        public void AddHeroRecoveryMultipliers(Pawn owner, float val)
+        {
+            if (!HeroRecoveryMultipliers.TryAdd(owner, val))
+            {
+                HeroRecoveryMultipliers[owner] += val;
+            }
+        }
+
+        public void RemoveHeroRecoveryMultipliers(Pawn owner)
+        {
+            HeroRecoveryMultipliers.Remove(owner);
         }
 
         public void AddMoveSpeedUpMultipliers(Pawn owner, float val)

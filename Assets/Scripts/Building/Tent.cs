@@ -13,6 +13,7 @@ namespace Raccoon.Core
         private Character _character;
         public Character Hero => _character;
         private BuildingParameter _buildingParameter;
+        private float _placeableDataTotalHeroRecoveryMultiplier;
         public BuildingParameter BuildingParameter => _buildingParameter;
 
         protected override void Awake()
@@ -41,7 +42,8 @@ namespace Raccoon.Core
             base.FixedTick(deltaTime);
             if (!_character.IsOutHome && _character.IsOnRest)
             {
-                _character.AddStamina((int)(RaccoonMath.IntRate * StaminaRecoverSpeed * deltaTime));
+                _character.AddStamina((int)(RaccoonMath.IntRate * StaminaRecoverSpeed * deltaTime *
+                                            _placeableDataTotalHeroRecoveryMultiplier));
             }
         }
 
@@ -62,6 +64,8 @@ namespace Raccoon.Core
             {
                 StopSmoke();
             }
+
+            _placeableDataTotalHeroRecoveryMultiplier = CurrentCell.PlaceableData.TotalHeroRecoveryMultiplier;
         }
 
         private void PlaySmoke()
