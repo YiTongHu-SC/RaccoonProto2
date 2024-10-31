@@ -452,5 +452,10 @@ namespace Raccoon.Singletons
             loadGame.SetSavingData(savingFileData);
             return loadGame;
         }
+
+        public void AddRainProbability(float totalAddProbability)
+        {
+            WorldPropManager.RainProps.AddRainProbability(totalAddProbability);
+        }
     }
 }

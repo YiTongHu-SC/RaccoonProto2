@@ -108,5 +108,10 @@ namespace Raccoon.Core
             _currentRainVal = rainPropsData.CurrentRainVal;
             RainTimer = rainPropsData.RainTimer;
         }
+
+        public void AddRainProbability(float totalAddProbability)
+        {
+            _currentRainVal += totalAddProbability;
+        }
     }
 }

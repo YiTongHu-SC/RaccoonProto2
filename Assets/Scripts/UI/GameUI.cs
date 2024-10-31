@@ -498,17 +498,28 @@ namespace UI
                                 GameData.Instance.GameManager.WorkPermitted = false;
                                 if (cellHold.CurrentPlaceable.CanTriggerClick)
                                 {
-                                    var sta = cellHold.CurrentPlaceable.ClickCostStamina
-                                        ? GameConfig.Instance.ClickStamina * RaccoonMath.IntRate
+                                    var cost = cellHold.CurrentPlaceable.IsClickCostCoins
+                                        ? cellHold.CurrentPlaceable.ClickCostCoins
                                         : 0;
-                                    if (GameData.Instance.TryCostStamina(sta))
+                                    if (cost <= GameData.Instance.Coins)
                                     {
-                                        cellHold.CurrentPlaceable.OnTriggerClick();
-                                        GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                        var sta = cellHold.CurrentPlaceable.ClickCostStamina
+                                            ? GameConfig.Instance.ClickStamina * RaccoonMath.IntRate
+                                            : 0;
+                                        if (GameData.Instance.TryCostStamina(sta))
+                                        {
+                                            GameData.Instance.TryCostCoins(cost);
+                                            cellHold.CurrentPlaceable.OnTriggerClick();
+                                            GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                        }
+                                        else
+                                        {
+                                            _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                                        }
                                     }
                                     else
                                     {
-                                        _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                                        _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
                                     }
                                 }
 

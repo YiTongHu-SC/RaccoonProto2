@@ -144,6 +144,7 @@ GameObject:
   - component: {fileID: 5548643259439274677}
   - component: {fileID: 1388995320109412079}
   - component: {fileID: 3718270231925453284}
+  - component: {fileID: -5358220174015070796}
   m_Layer: 7
   m_Name: Building_200022
   m_TagString: Untagged
@@ -223,11 +224,27 @@ MonoBehaviour:
   InputMode: 0
   PosOffset: 0
   ShowTipOffset: 0
-  CanTriggerClick: 0
+  CanTriggerClick: 1
   ClickCostStamina: 1
+  IsClickCostCoins: 1
   InitWorkDone: 1
   WorkLoad: 100
   CurrentWorker: {fileID: 0}
+--- !u!114 &-5358220174015070796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7646505826448333097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5384135736f9496cb564b719deed3d58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Animator: {fileID: 0}
+  Cost: 100
+  AddProbability: 0.1
 --- !u!1 &7832742630959958649
 GameObject:
   m_ObjectHideFlags: 0
