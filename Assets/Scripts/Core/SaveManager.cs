@@ -94,6 +94,8 @@ namespace Raccoon.Core
             Debug.Log("SaveManager: Save Game Start");
 #endif
             yield return null;
+            ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
+            yield return null;
             // save unlock items
             _unlockItemData.Clear();
             foreach (var itemStatusData in GameData.Instance.GameProcessManager.ItemStatusData.Values)
