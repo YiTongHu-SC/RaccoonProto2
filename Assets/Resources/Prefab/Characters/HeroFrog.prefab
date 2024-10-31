@@ -187,7 +187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   IsWorkDone: 0
   Move: {x: 0, y: 0}
-  Work: 0
+  MainTrigger: 0
   IsArriveTarget: 0
   IsFindTarget: 0
   CanFindWork: 0
@@ -210,6 +210,7 @@ MonoBehaviour:
   ShowTipOffset: 0
   CanTriggerClick: 0
   ClickCostStamina: 1
+  IsClickCostCoins: 0
   MaxStamina: 6
 --- !u!114 &8781898819487099004
 MonoBehaviour:
@@ -224,6 +225,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
+  HasMoveSpeedUpMultiplier: 1
   RootMotion: 4
   MoveSpeed: 0.4
 --- !u!114 &5263534747770235860
@@ -375,7 +377,7 @@ SpriteRenderer:
   m_SortingLayerID: 2078880245
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 1907908419083717650, guid: ebd2d78bd883c40479fc26aa01357681, type: 3}
+  m_Sprite: {fileID: -4103414699316217624, guid: 87e724f88d5318243ba1b9858b3bcb2d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -396,7 +398,7 @@ Animator:
   m_GameObject: {fileID: 5502090176224740024}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: b17c88f0fc64e264dbefc0e7548776e6, type: 2}
+  m_Controller: {fileID: 22100000, guid: e5551f38756fb064fa7a900aee548107, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
