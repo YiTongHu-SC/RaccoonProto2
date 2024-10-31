@@ -69,6 +69,8 @@ namespace Raccoon.Singletons
         public SaveManager SaveManager { get; private set; }
         public LoadGameSocketUI LoadGameSocketUIPrefab { get; private set; }
         public Character EnemyPrefab { get; private set; }
+        public bool IsActiveRainBuffCropGrowAbility { get; set; }
+        public bool IsOnRain { get; set; }
 
         public GameData(int width)
         {
@@ -109,7 +111,6 @@ namespace Raccoon.Singletons
             GameCardRecord.Init();
             TaskDataManager = new TaskDataManager();
             TaskDataManager.Init();
-            IsActiveCropGrowAbility = false;
             ItemCount = new Dictionary<int, int>();
         }
 
@@ -159,6 +160,8 @@ namespace Raccoon.Singletons
         public void InitPlay()
         {
             IsActiveCropGrowAbility = false;
+            IsActiveRainBuffCropGrowAbility = false;
+            IsOnRain = false;
         }
 
         public Character SpawnCharacter(Character character, Transform socket)

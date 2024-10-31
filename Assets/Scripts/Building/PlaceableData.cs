@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -12,7 +13,6 @@ namespace Raccoon.Core
         private Dictionary<Pawn, int> PriceAddons { get; set; } = new();
         private Dictionary<Pawn, int> FoodNumAddons { get; set; } = new();
         private Dictionary<Pawn, float> GrowSpeedMultipliers { get; set; } = new();
-
         private Dictionary<Pawn, float> MoveSpeedUpMultipliers { get; set; } = new();
         private Dictionary<Pawn, float> WorkSpeedUpMultipliers { get; set; } = new();
 
@@ -40,7 +40,7 @@ namespace Raccoon.Core
 
         public float TotalGrowSpeedMultiplier
         {
-            get { return 1f + GrowSpeedMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
+            get { return 1f + (GrowSpeedMultipliers.Values.Sum() + RainGrowBuff) * TotalBuildingBuffMultiplier; }
         }
 
         public float TotalMoveSpeedUpMultiplier
@@ -61,6 +61,16 @@ namespace Raccoon.Core
         public int TotalScope
         {
             get { return ScopeAddons.Values.Sum(); }
+        }
+
+        private float RainGrowBuff
+        {
+            get
+            {
+                return GameData.Instance.IsOnRain && GameData.Instance.IsActiveRainBuffCropGrowAbility
+                    ? GameConfig.Instance.RainGrowBuff
+                    : 0;
+            }
         }
 
         public void AddMoveSpeedUpMultipliers(Pawn owner, float val)

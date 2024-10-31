@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   DayDuration: 0.2
   NightDuration: 0.1
-  RainProbabilityCVal: 0.0322
+  RainProbabilityCVal: 0.5
+  MaxEnemyNum: 12
+  MaxEnemyDate: 30
   CoordW: 20
   CoordH: 20
   CameraScaleSpeed: 1
@@ -53,6 +55,7 @@ MonoBehaviour:
   MapSize: 15
   InitBoundMin: {x: -20, y: -20}
   InitBoundMax: {x: 20, y: 20}
+  RainGrowBuff: 0.15
   GreenColor: {r: 0.5028941, g: 0.95699996, b: 0.42783526, a: 1}
   RedColor: {r: 0.8509804, g: 0.26666668, b: 0.13333334, a: 1}
   BlackColor: {r: 0.14899999, g: 0.14899999, b: 0.14899999, a: 1}

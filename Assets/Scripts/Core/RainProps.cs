@@ -22,13 +22,12 @@ namespace Raccoon.Core
         private float _currentRainVal;
         private float RainTimer { get; set; }
         private float RainDuration { get; set; }
-        private bool IsOnRain { get; set; }
 
 
         private void RainStart()
         {
             RainTimer = 0;
-            IsOnRain = true;
+            GameData.Instance.IsOnRain = true;
             _rainVfx = (RainVfx)LeanPool.Spawn(GameData.Instance.RainVFXPrefab, PropSocket, false);
             _rainVfx.transform.position = Vector3.zero;
             _rainVfx.SetSpawnRate(0);
@@ -36,7 +35,7 @@ namespace Raccoon.Core
 
         private void RainStop()
         {
-            IsOnRain = false;
+            GameData.Instance.IsOnRain = false;
             if (_rainVfx)
             {
                 _rainVfx.KillSelf();
@@ -70,14 +69,14 @@ namespace Raccoon.Core
         {
             RainProbabilityCVal = GameConfig.Instance.RainProbabilityCVal;
             _currentRainVal = RainProbabilityCVal;
-            IsOnRain = false;
+            GameData.Instance.IsOnRain = false;
             var totalDuration = GameConfig.Instance.DayDuration + GameConfig.Instance.NightDuration;
             RainDuration = 0.9f * totalDuration * 60;
         }
 
         public void Tick(float deltaTime)
         {
-            if (!IsOnRain) return;
+            if (!GameData.Instance.IsOnRain) return;
             RainTimer += deltaTime;
             var rainRate = (int)RainRateCurve.Evaluate(RainTimer / RainDuration);
             _rainVfx.SetSpawnRate(rainRate);
@@ -91,7 +90,7 @@ namespace Raccoon.Core
         {
             var savingData = new RainPropsData()
             {
-                IsOnRain = IsOnRain,
+                IsOnRain = GameData.Instance.IsOnRain,
                 CurrentRainVal = _currentRainVal,
                 RainTimer = RainTimer
             };
@@ -100,8 +99,8 @@ namespace Raccoon.Core
 
         public void LoadSavingData(RainPropsData rainPropsData)
         {
-            IsOnRain = rainPropsData.IsOnRain;
-            if (IsOnRain)
+            GameData.Instance.IsOnRain = rainPropsData.IsOnRain;
+            if (GameData.Instance.IsOnRain)
             {
                 RainStart();
             }
