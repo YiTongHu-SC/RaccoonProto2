@@ -19,6 +19,8 @@ namespace Raccoon.Singletons
 
         public int MaxEnemyNum = 12;
         public int MaxEnemyDate = 30;
+        public ulong ClickBirdAddCoins = 100;
+        public float RainGrowBuff = 0.15f;
 
         [Header("相机参数")]
         public int CoordW = 10;
@@ -61,10 +63,6 @@ namespace Raccoon.Singletons
 
         public Vector2Int InitBoundMin;
         public Vector2Int InitBoundMax;
-
-        [Header("Buffs")]
-        // 下雨Buff
-        public float RainGrowBuff = 0.15f;
 
         [Header("Settings")]
         // 其他设置

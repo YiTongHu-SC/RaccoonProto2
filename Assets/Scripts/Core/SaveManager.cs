@@ -274,6 +274,7 @@ namespace Raccoon.Core
                             int index = 0;
                             foreach (var placeAble in building.GetComponents<PlaceAbleComponent>())
                             {
+                                if (index >= hexCellData.HoldItem.PlaceableParameters.Count) break;
                                 placeAble.LoadPlaceableParameters(hexCellData.HoldItem.PlaceableParameters[index]);
                                 index++;
                             }

@@ -123,6 +123,13 @@ namespace Raccoon.Ability
             {
                 _cell.CellHold.RemoveEnemy(Owner);
             }
+
+            if (GameData.Instance.IsActiveBirdClickBuff)
+            {
+                GameData.Instance.AddCoins(GameConfig.Instance.ClickBirdAddCoins);
+                GameData.Instance.GameUI.ShowAddCoinsDelay(GameConfig.Instance.ClickBirdAddCoins,
+                    this.transform.position + CharacterOwner.ShowTipOffset * Vector3.up);
+            }
         }
 
         public void BirdSetUp()

@@ -71,6 +71,7 @@ namespace Raccoon.Singletons
         public Character EnemyPrefab { get; private set; }
         public bool IsActiveRainBuffCropGrowAbility { get; set; }
         public bool IsOnRain { get; set; }
+        public bool IsActiveBirdClickBuff { get; set; }
 
         public GameData(int width)
         {
@@ -159,9 +160,10 @@ namespace Raccoon.Singletons
 
         public void InitPlay()
         {
+            IsOnRain = false;
+            IsActiveBirdClickBuff = false;
             IsActiveCropGrowAbility = false;
             IsActiveRainBuffCropGrowAbility = false;
-            IsOnRain = false;
         }
 
         public Character SpawnCharacter(Character character, Transform socket)
