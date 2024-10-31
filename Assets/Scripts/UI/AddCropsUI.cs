@@ -4,7 +4,7 @@ namespace UI
 {
     public class AddCropsUI : AddPropsUI
     {
-        public override void SetItem(int itemId, int num)
+        public override void SetItem(int itemId, ulong num)
         {
             IconImage.sprite = GameData.Instance.ItemDataManager.GetIconSprite(itemId);
             Content.text = $"+{num}";

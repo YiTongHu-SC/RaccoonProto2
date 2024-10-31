@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace Raccoon.Core
@@ -11,8 +13,8 @@ namespace Raccoon.Core
         private Dictionary<Pawn, int> PriceAddons { get; set; } = new();
         private Dictionary<Pawn, int> FoodNumAddons { get; set; } = new();
         private Dictionary<Pawn, float> GrowSpeedMultipliers { get; set; } = new();
-
         private Dictionary<Pawn, float> MoveSpeedUpMultipliers { get; set; } = new();
+        private Dictionary<Pawn, float> HeroRecoveryMultipliers { get; set; } = new();
         private Dictionary<Pawn, float> WorkSpeedUpMultipliers { get; set; } = new();
 
         private Dictionary<Pawn, int> ScopeAddons { get; set; } = new();
@@ -27,19 +29,24 @@ namespace Raccoon.Core
             get { return 1f + PriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
-        public int TotalPriceAddon
+        public ulong TotalPriceAddon
         {
-            get { return Mathf.RoundToInt(PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+            get { return Convert.ToUInt64(PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
         }
 
-        public int TotalFoodNumAddon
+        public ulong TotalFoodNumAddon
         {
-            get { return Mathf.RoundToInt(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+            get { return Convert.ToUInt64(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
         }
 
         public float TotalGrowSpeedMultiplier
         {
-            get { return 1f + GrowSpeedMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
+            get { return 1f + (GrowSpeedMultipliers.Values.Sum() + RainGrowBuff) * TotalBuildingBuffMultiplier; }
+        }
+
+        public float TotalHeroRecoveryMultiplier
+        {
+            get { return 1f + HeroRecoveryMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
         public float TotalMoveSpeedUpMultiplier
@@ -60,6 +67,29 @@ namespace Raccoon.Core
         public int TotalScope
         {
             get { return ScopeAddons.Values.Sum(); }
+        }
+
+        private float RainGrowBuff
+        {
+            get
+            {
+                return GameData.Instance.IsOnRain && GameData.Instance.IsActiveRainBuffCropGrowAbility
+                    ? GameConfig.Instance.RainGrowBuff
+                    : 0;
+            }
+        }
+
+        public void AddHeroRecoveryMultipliers(Pawn owner, float val)
+        {
+            if (!HeroRecoveryMultipliers.TryAdd(owner, val))
+            {
+                HeroRecoveryMultipliers[owner] += val;
+            }
+        }
+
+        public void RemoveHeroRecoveryMultipliers(Pawn owner)
+        {
+            HeroRecoveryMultipliers.Remove(owner);
         }
 
         public void AddMoveSpeedUpMultipliers(Pawn owner, float val)

@@ -9,15 +9,20 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameConfig", menuName = "Singleton/GameConfig", order = 0)]
     public class GameConfig : SingletonScriptableObject<GameConfig>
     {
-        [Header("时间参数")] // Header
-        [Tooltip("白天时长（分钟）")]
-        //
-        public float DayDuration = 2f; // 白天时间
+        [Header("时间参数")]
+        [Tooltip("白天时长（分钟）")] public float DayDuration = 2f;
 
-        [Tooltip("夜晚时长（分钟）")] // 
-        public float NightDuration = 1f;
+        [Tooltip("夜晚时长（分钟）")] public float NightDuration = 1f;
 
-        [Header("相机参数")] // 相机移动、缩放
+        [Header("环境参数")]
+        public float RainProbabilityCVal = 0.3f;
+
+        public int MaxEnemyNum = 12;
+        public int MaxEnemyDate = 30;
+        public ulong ClickBirdAddCoins = 100;
+        public float RainGrowBuff = 0.15f;
+
+        [Header("相机参数")]
         public int CoordW = 10;
 
         public int CoordH = 10;
@@ -26,14 +31,15 @@ namespace Raccoon.Singletons
         public float CameraMaxScale = 10;
         public float CameraMinScale = 3;
         public float CameraMoveSpeed = 10;
+        public float CameraMoveSpeed1 = 10;
         public float CameraRestriction = 5;
         public Vector2 CameraRestrictionGlobal;
         public float PointerOffsetScale;
 
-        [Header("初始化参数")] // 游戏初始参数
+        [Header("初始化参数")]
         public int InitCellRange = 3;
 
-        public int InitCoins = 10;
+        public ulong InitCoins = 10;
         public int InitStamina = 10;
         public int MaxStamina = 10;
         public int StaminaRecovery = 10;
@@ -47,16 +53,19 @@ namespace Raccoon.Singletons
         public List<string> Tips;
         public float GameLoadingMinTime = 5f;
 
-        [Header("白天夜晚效果参数")] // 线性插值
+        [Header("白天夜晚效果参数")]
+        // 线性插值
         public List<Vector2> DayVignetteParameters;
 
-        [Header("地图参数")] // 动态地图扩展
+        [Header("地图参数")]
+        // 动态地图扩展
         public int MapSize = 30;
 
         public Vector2Int InitBoundMin;
         public Vector2Int InitBoundMax;
 
-        [Header("Settings")] // 其他设置
+        [Header("Settings")]
+        // 其他设置
         public Color GreenColor;
 
         public Color RedColor;

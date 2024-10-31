@@ -20,7 +20,7 @@ namespace UI
         public int ItemID => ItemData.ItemID;
         private ItemData ItemData => CardData.ItemData;
         private ItemType ItemType => ItemData.ItemType;
-        private int Cost => GameData.Instance.GameCardRecord.GetPrice(ItemData);
+        private ulong Cost => GameData.Instance.GameCardRecord.GetPrice(ItemData);
         private ItemUnlockStatus _unlockStatus;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
         private DetailUI _detailUI;
@@ -84,7 +84,8 @@ namespace UI
                 GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
                 return;
             }
-            else if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
+            else if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID) &&
+                     GameData.Instance.ItemCount[ItemID] > 0)
             {
                 GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_Constructed");
                 GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.Error);
@@ -133,7 +134,8 @@ namespace UI
 
         public void RefreshPrice()
         {
-            if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID))
+            if (ItemData.IsUnique && GameData.Instance.ItemCount.ContainsKey(ItemID) &&
+                GameData.Instance.ItemCount[ItemID] > 0)
             {
                 _costUI.gameObject.SetActive(false);
             }

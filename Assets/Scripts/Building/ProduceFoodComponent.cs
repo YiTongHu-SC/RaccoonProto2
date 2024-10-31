@@ -11,11 +11,11 @@ namespace Raccoon.Core
     [DisallowMultipleComponent]
     public class ProduceFoodComponent : PlaceAbleComponent
     {
-        [SerializeField] private int FullCoins;
+        [SerializeField] private ulong FullCoins;
         [SerializeField] private Transform Socket;
         [SerializeField] private int FoodID;
         private Tent _home;
-        private int _currentCoins;
+        private ulong _currentCoins;
         private bool _hasFood;
         private Food _food;
 
@@ -46,7 +46,7 @@ namespace Raccoon.Core
             }
         }
 
-        private void OnGotCoins(int addCoins)
+        private void OnGotCoins(ulong addCoins)
         {
             if (_hasFood) return;
             _currentCoins += addCoins;
@@ -90,7 +90,7 @@ namespace Raccoon.Core
         {
             base.LoadPlaceableParameters(output);
             _hasFood = Convert.ToBoolean(output[0]);
-            _currentCoins = Convert.ToInt32(output[1]);
+            _currentCoins = Convert.ToUInt64(output[1]);
             if (_hasFood)
             {
                 ProduceFood();

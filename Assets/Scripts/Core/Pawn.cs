@@ -23,6 +23,7 @@ namespace Raccoon.Core
         public float ShowTipOffset;
         public bool CanTriggerClick = false;
         public bool ClickCostStamina = true;
+        public bool IsClickCostCoins = false;
         private Transform _model;
         private List<MaterialAutoSetUp> ModelSetUps { get; set; }
         private Vector3 _modelScale;
@@ -38,6 +39,8 @@ namespace Raccoon.Core
         private static readonly Vector3 Left = new(-1, 1, 1);
         private static readonly Vector3 Right = new(1, 1, 1);
         public bool IsDead { get; private set; }
+
+        public ulong ClickCostCoins { get; private set; }
 
         protected virtual void Awake()
         {
@@ -143,6 +146,8 @@ namespace Raccoon.Core
             {
                 pawnComponent.OnDespawn();
             }
+
+            GameData.Instance.TryRemovePawn(this);
         }
 
         public virtual void Tick(float deltaTime)
@@ -252,6 +257,11 @@ namespace Raccoon.Core
         public bool HasComponent(Type t)
         {
             return PawnComponents.Any(pawnComponent => t == pawnComponent.GetType());
+        }
+
+        public void SetClickCoins(ulong cost)
+        {
+            ClickCostCoins = cost;
         }
     }
 }

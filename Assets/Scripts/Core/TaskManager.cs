@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using I2.Loc;
 using Matrix.Tools;
@@ -224,14 +225,16 @@ namespace Raccoon.Core
         private List<TaskDataStruct> GetRandomTask()
         {
             var res = new List<TaskDataStruct>();
-            List<int> unlockCrops = GameData.Instance.ItemDataManager.CropIDs.GetRange(0, _cropUnLockIndex).ToList();
+            int startIndex = Mathf.Clamp(_cropUnLockIndex - 5, 1, _cropUnLockIndex);
+            List<int> unlockCrops = GameData.Instance.ItemDataManager.CropIDs.GetRange(startIndex, 5)
+                .ToList();
             unlockCrops.Shuffle();
             for (int i = 0; i < TaskData.TaskDataStructs.Count; i++)
             {
                 var targetCrop = unlockCrops[i];
                 var targetFood = GameData.Instance.ItemDataManager.CropDataDict[targetCrop];
-                var targetNum = TaskData.TotalVal /
-                                GameData.Instance.ItemDataManager.GetItemPrice(targetFood.FoodItemID);
+                var targetNum = Convert.ToInt32(TaskData.TotalVal /
+                                                GameData.Instance.ItemDataManager.GetItemPrice(targetFood.FoodItemID));
                 res.Add(new TaskDataStruct()
                 {
                     CropID = targetCrop,

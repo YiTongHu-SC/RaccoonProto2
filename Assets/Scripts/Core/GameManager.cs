@@ -42,6 +42,7 @@ namespace Raccoon.Core
         private float LoadPlayTimer { get; set; }
         private bool IsLoadOver { get; set; }
         private bool IsStartNewGame { get; set; }
+        public float PlayDuration;
 
         private delegate void DoDelay();
 
@@ -83,6 +84,7 @@ namespace Raccoon.Core
             switch (CurrentState)
             {
                 case GameState.Play:
+                    PlayDuration += Time.fixedDeltaTime;
                     GameData.Instance.FixedTick(Time.fixedDeltaTime);
 
                     ClickTimer += Time.fixedDeltaTime;
@@ -132,6 +134,7 @@ namespace Raccoon.Core
                 GameEvent.Instance.Init();
                 Context.SoundManager.gameObject.SetActive(true);
                 Context.SoundManager.SetEnable(true);
+                GameData.Instance.LoadDataMain();
                 GameData.Instance.SoundManager = Context.SoundManager;
                 GameData.Instance.InputManager = Context.InputManager;
                 GameData.Instance.SaveManager.Init();
@@ -274,6 +277,47 @@ namespace Raccoon.Core
             }
         }
 
+        /// <summary>
+        /// 切换场景
+        /// 加载
+        /// 游戏资源、地图、存档等
+        /// </summary>
+        private class LoadingState : FsmState<GameManager, GameState, GameTransition>
+        {
+            public LoadingState(GameState stateId) : base(stateId)
+            {
+            }
+
+            public override void Enter()
+            {
+                GameData.Instance.InitPlay();
+                Context.LoadPlayProgress = 0;
+                Context.LoadPlayTimer = 0;
+                Context.IsLoadOver = false;
+                Context.LoadPlayLevel();
+                Debug.Log("Enter Loading");
+                GameEvent.Instance.StartLoadingEvent.RaiseEvent();
+            }
+
+            public override void Exit()
+            {
+            }
+
+            public override void Reason(float deltaTime = 0)
+            {
+            }
+
+            public override void Act(float deltaTime = 0)
+            {
+                if (Context.IsLoadOver) return;
+                Context.LoadPlayTimer += deltaTime;
+                if (Context.LoadPlayTimer > GameConfig.Instance.GameLoadingMinTime)
+                {
+                    Context.IsLoadOver = Context.IsStartNewGame || GameData.Instance.SaveManager.IsLoadGameSucceed;
+                }
+            }
+        }
+
         private void LoadMainScene()
         {
             SceneManager.LoadScene("Scenes/Main");
@@ -320,44 +364,6 @@ namespace Raccoon.Core
             }
         }
 
-        /// <summary>
-        /// 切换场景
-        /// 加载
-        /// 游戏资源、地图、存档等
-        /// </summary>
-        private class LoadingState : FsmState<GameManager, GameState, GameTransition>
-        {
-            public LoadingState(GameState stateId) : base(stateId)
-            {
-            }
-
-            public override void Enter()
-            {
-                Context.LoadPlayProgress = 0;
-                Context.LoadPlayTimer = 0;
-                Context.IsLoadOver = false;
-                Context.LoadPlayLevel();
-                Debug.Log("Enter Loading");
-            }
-
-            public override void Exit()
-            {
-            }
-
-            public override void Reason(float deltaTime = 0)
-            {
-            }
-
-            public override void Act(float deltaTime = 0)
-            {
-                if (Context.IsLoadOver) return;
-                Context.LoadPlayTimer += deltaTime;
-                if (Context.LoadPlayTimer > GameConfig.Instance.GameLoadingMinTime)
-                {
-                    Context.IsLoadOver = Context.IsStartNewGame || GameData.Instance.SaveManager.IsLoadGameSucceed;
-                }
-            }
-        }
 
         private IEnumerator DoDelayCoroutine(DoDelay doDelay, float delay)
         {
@@ -369,7 +375,7 @@ namespace Raccoon.Core
         {
             IsStartNewGame = true;
             SetPauseGame(false);
-            GameData.Instance.SaveManager.ClearGameSavingData();
+            GameData.Instance.SaveManager.StartNewSave();
             StateMachine.PerformTransition(GameTransition.Start);
         }
 

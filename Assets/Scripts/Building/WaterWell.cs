@@ -50,9 +50,14 @@ namespace Raccoon.Core
             if (GameData.Instance.IsStaminaFull) return;
             GameData.Instance.SetStaminaFull();
             TriggerBounce();
+            Debug.Log($"Refuse Water Well Under Rate : {RefuseRate}");
             if (Random.value > RefuseRate) // 有概率不消耗水井
             {
                 SetState(State.Idle);
+            }
+            else
+            {
+                SetState(State.Full);
             }
         }
 
@@ -106,6 +111,8 @@ namespace Raccoon.Core
                     HasRefuse = true;
                 }
             }
+
+            RefuseRate *= CurrentCell.PlaceableData.TotalBuildingBuffMultiplier;
         }
 
         public override void OnTriggerClick()
@@ -137,6 +144,7 @@ namespace Raccoon.Core
             switch (current)
             {
                 case State.Idle:
+                    Debug.Log("SetState : Idle");
                     PawnAnimator.SetBool(IsFull, false);
                     _timer = 0;
                     break;

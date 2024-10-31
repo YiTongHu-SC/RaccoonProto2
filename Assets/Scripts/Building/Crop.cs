@@ -24,8 +24,8 @@ namespace Raccoon.Core
         public PlantStatus PlantState { get; private set; }
         private CropData CropData { get; set; }
         private int Loop { get; set; }
-        public int FoodNum { get; private set; }
-        public int AddCoins { get; private set; }
+        public ulong FoodNum { get; private set; }
+        public ulong AddCoins { get; private set; }
 
         public override void OnSpawn()
         {
@@ -128,7 +128,7 @@ namespace Raccoon.Core
 
             GameData.Instance.GameUI.ShowAddCropsDelay(ItemID, FoodNum, transform.position,
                 GameConfig.Instance.ShowAddDelayFirst);
-            for (int i = 0; i < FoodNum; i++)
+            for (ulong i = 0; i < FoodNum; i++)
             {
                 GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);
             }
@@ -140,7 +140,7 @@ namespace Raccoon.Core
             }
         }
 
-        private int GetFoodNum()
+        private ulong GetFoodNum()
         {
             var foodNum = CropData.FoodNum;
             foodNum += CurrentCell.PlaceableData.TotalFoodNumAddon;
@@ -156,18 +156,26 @@ namespace Raccoon.Core
                 GameConfig.Instance.ShowAddDelaySecond);
         }
 
-        public int GetFoodValue()
+        public ulong GetFoodValue()
         {
-            int val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
+            var val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
             val += CurrentCell.PlaceableData.TotalPriceAddon;
             float mul = CurrentCell.PlaceableData.TotalPriceMultiplier;
-            return Mathf.RoundToInt(FoodNum * val * mul);
+            return Convert.ToUInt64(mul * FoodNum * val);
         }
 
         protected override void OverrideWork(int val)
         {
             if (IsDead) return;
             TriggerBounce();
+            if (PlantState != PlantStatus.Harvest)
+            {
+                if (CurrentProgress + val > HarvestVal)
+                {
+                    val = HarvestVal - CurrentProgress;
+                }
+            }
+
             base.OverrideWork(val);
         }
 

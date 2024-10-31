@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75af99d0ee5e4ab0994b45a6f792bc98, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
-  DayDuration: 2
-  NightDuration: 1
+  DayDuration: 0.2
+  NightDuration: 0.1
+  RainProbabilityCVal: 0
+  MaxEnemyNum: 12
+  MaxEnemyDate: 30
   CoordW: 20
   CoordH: 20
   CameraScaleSpeed: 1
@@ -21,6 +24,7 @@ MonoBehaviour:
   CameraMaxScale: 5
   CameraMinScale: 3
   CameraMoveSpeed: 10
+  CameraMoveSpeed1: 3
   CameraRestriction: 0
   CameraRestrictionGlobal: {x: 10, y: 6}
   PointerOffsetScale: 4
@@ -51,6 +55,7 @@ MonoBehaviour:
   MapSize: 15
   InitBoundMin: {x: -20, y: -20}
   InitBoundMax: {x: 20, y: 20}
+  RainGrowBuff: 0.15
   GreenColor: {r: 0.5028941, g: 0.95699996, b: 0.42783526, a: 1}
   RedColor: {r: 0.8509804, g: 0.26666668, b: 0.13333334, a: 1}
   BlackColor: {r: 0.14899999, g: 0.14899999, b: 0.14899999, a: 1}
@@ -63,7 +68,7 @@ MonoBehaviour:
   LandID: 200000
   EnterPlayDuration: 2
   ShowAddDelayFirst: 0
-  ShowAddDelaySecond: 0.35
+  ShowAddDelaySecond: 0.4
   MapSpriteData: {fileID: 11400000, guid: 0840dddece8001741b63c2ee195381e9, type: 2}
   CropImagePath: Sprites/Crops
   PreloadNum: 0

@@ -30,11 +30,10 @@ namespace UI
 
         private void Start()
         {
-            GameUI.RegisterController(this);
             InitSlots();
             RefreshItemIcons();
             CloseSlotHighlight();
-            RefreshSlotPrice();
+            RefreshSlotsPrice();
         }
 
         private void InitSlots()
@@ -102,7 +101,7 @@ namespace UI
             }
         }
 
-        public void RefreshSlotPrice()
+        public void RefreshSlotsPrice()
         {
             foreach (var itemIcon in ItemIcons)
             {
@@ -112,6 +111,7 @@ namespace UI
 
         public void TurnLeft()
         {
+            if (_indexLeft == 0) return;
             GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.UI);
             _indexLeft += _maxIndex;
             _indexLeft -= _indexDelta;
@@ -122,6 +122,14 @@ namespace UI
 
         public void TurnRight()
         {
+            var unlockedNum = ItemType switch
+            {
+                ItemType.Building => GameData.Instance.GameProcessManager.UnlockedBuildingNum,
+                ItemType.Crop => GameData.Instance.GameProcessManager.UnlockedCropNum,
+                _ => 0
+            };
+
+            if (_indexRight == _maxIndex || _indexRight >= unlockedNum) return;
             GameEvent.Instance.SoundEffectEvent.RaiseEvent(SoundType.UI);
             _indexLeft += _indexDelta;
             _indexLeft -= (_indexLeft / _maxIndex) * _maxIndex;
@@ -135,6 +143,14 @@ namespace UI
             _indexLeft = 0;
             _indexRight = _indexLeft + _indexDelta;
             RefreshItemIcons();
+        }
+
+        public void SelectItem(int index)
+        {
+            if (index < ItemIcons.Count)
+            {
+                ItemIcons[index].OnChooseItem();
+            }
         }
     }
 }

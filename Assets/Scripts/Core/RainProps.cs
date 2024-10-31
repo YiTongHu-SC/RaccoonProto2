@@ -6,6 +6,13 @@ using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
 {
+    public class RainPropsData
+    {
+        public bool IsOnRain;
+        public float CurrentRainVal;
+        public float RainTimer;
+    }
+
     public class RainProps : MonoBehaviour, IPropController
     {
         public Transform PropSocket;
@@ -15,12 +22,12 @@ namespace Raccoon.Core
         private float _currentRainVal;
         private float RainTimer { get; set; }
         private float RainDuration { get; set; }
-        private bool IsOnRain { get; set; }
+
 
         private void RainStart()
         {
             RainTimer = 0;
-            IsOnRain = true;
+            GameData.Instance.IsOnRain = true;
             _rainVfx = (RainVfx)LeanPool.Spawn(GameData.Instance.RainVFXPrefab, PropSocket, false);
             _rainVfx.transform.position = Vector3.zero;
             _rainVfx.SetSpawnRate(0);
@@ -28,7 +35,7 @@ namespace Raccoon.Core
 
         private void RainStop()
         {
-            IsOnRain = false;
+            GameData.Instance.IsOnRain = false;
             if (_rainVfx)
             {
                 _rainVfx.KillSelf();
@@ -60,15 +67,16 @@ namespace Raccoon.Core
 
         public void Init()
         {
+            RainProbabilityCVal = GameConfig.Instance.RainProbabilityCVal;
             _currentRainVal = RainProbabilityCVal;
-            IsOnRain = false;
+            GameData.Instance.IsOnRain = false;
             var totalDuration = GameConfig.Instance.DayDuration + GameConfig.Instance.NightDuration;
             RainDuration = 0.9f * totalDuration * 60;
         }
 
         public void Tick(float deltaTime)
         {
-            if (!IsOnRain) return;
+            if (!GameData.Instance.IsOnRain) return;
             RainTimer += deltaTime;
             var rainRate = (int)RainRateCurve.Evaluate(RainTimer / RainDuration);
             _rainVfx.SetSpawnRate(rainRate);
@@ -76,6 +84,34 @@ namespace Raccoon.Core
             {
                 RainStop();
             }
+        }
+
+        public RainPropsData GetSavingData()
+        {
+            var savingData = new RainPropsData()
+            {
+                IsOnRain = GameData.Instance.IsOnRain,
+                CurrentRainVal = _currentRainVal,
+                RainTimer = RainTimer
+            };
+            return savingData;
+        }
+
+        public void LoadSavingData(RainPropsData rainPropsData)
+        {
+            GameData.Instance.IsOnRain = rainPropsData.IsOnRain;
+            if (GameData.Instance.IsOnRain)
+            {
+                RainStart();
+            }
+
+            _currentRainVal = rainPropsData.CurrentRainVal;
+            RainTimer = rainPropsData.RainTimer;
+        }
+
+        public void AddRainProbability(float totalAddProbability)
+        {
+            _currentRainVal += totalAddProbability;
         }
     }
 }

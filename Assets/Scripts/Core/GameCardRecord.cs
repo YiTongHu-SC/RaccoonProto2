@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ namespace Raccoon.Core
     public class GameCardRecord
     {
         private CardPriceData _cardPriceData;
-        public Dictionary<int, int> ItemCounts = new();
+        public Dictionary<int, int> BuildingCounts = new();
 
         public GameCardRecord(CardPriceData data)
         {
@@ -18,25 +19,38 @@ namespace Raccoon.Core
         {
             foreach (var itemId in GameData.Instance.ItemDataManager.BuildingIDs)
             {
-                ItemCounts.Add(itemId, 0);
+                BuildingCounts.TryAdd(itemId, 0);
+                BuildingCounts[itemId] = 0;
             }
         }
 
-        public void UpdateCardNum(int itemId)
+        public void AddBuilding(int itemId)
         {
-            if (ItemCounts.ContainsKey(itemId))
+            if (BuildingCounts.ContainsKey(itemId))
             {
-                ItemCounts[itemId] += 1;
+                BuildingCounts[itemId] += 1;
             }
         }
 
-        public int GetPrice(int itemID)
+        public void RemoveBuilding(int itemId)
+        {
+            if (BuildingCounts.ContainsKey(itemId))
+            {
+                BuildingCounts[itemId] -= 1;
+                if (BuildingCounts[itemId] < 0)
+                {
+                    BuildingCounts[itemId] = 0;
+                }
+            }
+        }
+
+        public ulong GetPrice(int itemID)
         {
             var itemData = GameData.Instance.ItemDataManager.GetItemData(itemID);
             return GetPrice(itemData);
         }
 
-        public int GetPrice(ItemData itemData)
+        public ulong GetPrice(ItemData itemData)
         {
             var num = 0;
 
@@ -45,14 +59,14 @@ namespace Raccoon.Core
                 case ItemType.Building:
                     if (itemData.ItemID == GameConfig.Instance.LandID) // 地块单独处理
                     {
-                        num = ItemCounts[itemData.ItemID];
+                        num = BuildingCounts[itemData.ItemID];
                         var growLand = _cardPriceData.LandPriceGrow;
-                        return Mathf.FloorToInt(itemData.Value * Mathf.Pow(growLand, num));
+                        return Convert.ToUInt64(itemData.Value * Mathf.Pow(growLand, num));
                     }
                     else
                     {
                         var grow = 1;
-                        num = ItemCounts[itemData.ItemID] +
+                        num = BuildingCounts[itemData.ItemID] +
                               GameData.Instance.ItemDataManager.BuildingIndex[itemData.ItemID] /
                               _cardPriceData.BaseGrowNum;
                         switch (itemData.Quality)
@@ -68,7 +82,7 @@ namespace Raccoon.Core
                                 break;
                         }
 
-                        return itemData.Value + grow * num * (num + 1) / 2;
+                        return (itemData.Value) + Convert.ToUInt64(grow * num * (num + 1) / 2);
                     }
 
                     break;
@@ -81,6 +95,19 @@ namespace Raccoon.Core
             }
 
             return 99;
+        }
+
+        public int GetSavingData()
+        {
+            return BuildingCounts[GameConfig.Instance.LandID];
+        }
+
+        public void LoadSavingData(int num)
+        {
+            if (!BuildingCounts.TryAdd(GameConfig.Instance.LandID, num))
+            {
+                BuildingCounts[GameConfig.Instance.LandID] = num;
+            }
         }
     }
 }

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections;
+using System.Linq;
+using Matrix.Tools;
 using Raccoon.Ability;
 using Raccoon.Grid;
 using Raccoon.Singletons;
@@ -11,12 +13,13 @@ namespace Raccoon.Core
     {
         private Character _characterOwner;
         private FindPathComponent _findPathComponent;
-     
+
         public bool CanFindWork;
         private int PathIndex;
         private HexCell _currentCell;
         public bool IsTired => _characterOwner.IsTired;
         public bool IsOutHome => _characterOwner.IsOutHome;
+        private Pawn _currentCrop;
 
         public bool IsActive
         {
@@ -109,21 +112,33 @@ namespace Raccoon.Core
             IsArriveTarget = false;
             IsWorkDone = false;
             CanFindWork = true;
+            _currentCrop = null;
         }
 
         public bool TryFindCropGlobal()
         {
-            foreach (var pawn in GameData.Instance.Pawns)
+            if (TryFindCrop())
             {
-                if (pawn is Crop crop)
-                {
-                    if (!crop.IsDead)
-                    {
-                        // Debug.Log($"find crop {crop.OffsetPos}");
-                        SetTargetPos(crop.OffsetPos);
-                        return true;
-                    }
-                }
+                SetTargetPos(_currentCrop.OffsetPos);
+                return true;
+            }
+
+            return false;
+        }
+
+        private bool TryFindCrop()
+        {
+            if (_currentCrop && !_currentCrop.IsDead)
+            {
+                return true;
+            }
+
+            var crops = GameData.Instance.Pawns.Where((pawn => pawn is Crop && !pawn.IsDead)).ToList();
+            crops.Shuffle();
+            if (crops.Count > 0)
+            {
+                _currentCrop = crops[0];
+                return true;
             }
 
             return false;

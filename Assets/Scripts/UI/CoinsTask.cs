@@ -28,7 +28,7 @@ namespace UI
         private int TaskID { get; set; }
         private bool IsPanelOpen { get; set; }
         private CardPackDataStruct CurrentCardPack => GameData.Instance.TaskDataManager.AllCardPackTask[TaskID];
-        private int _currentCost;
+        private ulong _currentCost;
         private int _maxTaskID;
 
         private void Awake()
