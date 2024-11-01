@@ -210,7 +210,8 @@ MonoBehaviour:
   ShowTipOffset: 0
   CanTriggerClick: 0
   ClickCostStamina: 1
-  MaxStamina: 6
+  IsClickCostCoins: 0
+  MaxStamina: 12
 --- !u!114 &8781898819487099004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224,6 +225,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
+  SpeedUpEfficiency: 1
+  HasMoveSpeedUpMultiplier: 1
   RootMotion: 4
   MoveSpeed: 0.4
 --- !u!114 &3286608987364783697
