@@ -1,7 +1,5 @@
 ﻿using System.Collections.Generic;
-using Matrix;
 using Matrix.Tools;
-using Raccoon.Core;
 using UnityEngine;
 
 namespace Raccoon.Singletons
@@ -21,6 +19,7 @@ namespace Raccoon.Singletons
         public int MaxEnemyDate = 30;
         public ulong ClickBirdAddCoins = 100;
         public float RainGrowBuff = 0.15f;
+        public float RainDeBuff = 0.8f;
 
         [Header("相机参数")]
         public int CoordW = 10;
@@ -79,6 +78,7 @@ namespace Raccoon.Singletons
         public int LandID = 200000;
         public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
+
         public float ShowAddDelayFirst = 0.2f;
         public float ShowAddDelaySecond = 0.5f;
 

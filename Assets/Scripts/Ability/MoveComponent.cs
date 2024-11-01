@@ -14,6 +14,7 @@ namespace Raccoon.Ability
     {
         [Range(0, 1)] [SerializeField] private float SpeedUpEfficiency = 1;
         [SerializeField] private bool HasMoveSpeedUpMultiplier = true;
+        [SerializeField] private bool HasRainDeBuff = true;
         [SerializeField] private float RootMotion = 1;
         [SerializeField] private float MoveSpeed = 3;
         private Vector2 _moveVector;
@@ -38,7 +39,10 @@ namespace Raccoon.Ability
             var moveSpeed = MoveSpeed;
             if (currentCell && HasMoveSpeedUpMultiplier)
             {
-                var multiplier = Mathf.Lerp(1, currentCell.PlaceableData.TotalMoveSpeedUpMultiplier, SpeedUpEfficiency);
+                var totalMoveSpeedUp = HasRainDeBuff
+                    ? currentCell.PlaceableData.TotalMoveSpeedUpMultiplier * currentCell.PlaceableData.RainDeBuff
+                    : currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
+                var multiplier = Mathf.Lerp(1, totalMoveSpeedUp, SpeedUpEfficiency);
                 moveSpeed = MoveSpeed * multiplier;
             }
 
