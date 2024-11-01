@@ -226,8 +226,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
   SpeedUpEfficiency: 1
+  RainDeBuffMultiplier: 1.3
   HasMoveSpeedUpMultiplier: 1
-  HasRainDeBuff: 0
   RootMotion: 5
   MoveSpeed: 0.3
 --- !u!114 &5263534747770235860
@@ -243,7 +243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
-  HasRainDeBuff: 0
+  RainDeBuffMultiplier: 1.3
   Startup: 0.5
   Cooldown: 0.5
   WorkForce: 1
