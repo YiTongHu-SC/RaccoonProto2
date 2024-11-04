@@ -102,7 +102,9 @@ namespace Raccoon.Core
         private void Lighting()
         {
             LightingTimer = 0;
-            LeanPool.Spawn(GameData.Instance.LightingVfxPrefab, Vector3.zero, Quaternion.identity);
+            var cellNum = GameData.Instance.BuildingDataManager.DynamicCells.Count;
+            var pos = GameData.Instance.BuildingDataManager.DynamicCells[Random.Range(0, cellNum - 1)].Coord.Position;
+            LeanPool.Spawn(GameData.Instance.LightingVfxPrefab, pos, Quaternion.identity);
         }
 
         public RainPropsData GetSavingData()

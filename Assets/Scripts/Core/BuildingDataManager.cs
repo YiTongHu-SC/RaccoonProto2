@@ -8,7 +8,7 @@ namespace Raccoon.Core
     public class BuildingDataManager
     {
         public Dictionary<HexCell, CellHold> CellHolds { get; private set; } = new();
-
+        public List<HexCell> DynamicCells { get; private set; } = new();
         public HexCell OriginCell { get; private set; }
         public CellHold OriginCellHold { get; private set; }
 
@@ -108,6 +108,15 @@ namespace Raccoon.Core
                             neighbour.HexCellArea.SetHexState(HexCellState.UnLockAble);
                         }
                     }
+                }
+            }
+
+            DynamicCells.Clear();
+            foreach (var cell in GameData.Instance.Cells)
+            {
+                if (cell.HexCellArea.HexCellState != HexCellState.Static)
+                {
+                    DynamicCells.Add(cell);
                 }
             }
         }
