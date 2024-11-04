@@ -37,9 +37,9 @@ namespace Raccoon.Core
             CurrentPlaceable = null;
         }
 
-        public void DeleteCell()
+        public bool TryDeleteCell()
         {
-            if (Cell.HexCellArea.HexCellState != HexCellState.UnLocked) return;
+            if (Cell.HexCellArea.HexCellState != HexCellState.UnLocked) return false;
             Cell.HexCellArea.SetHexState(HexCellState.Locked);
             if (IsHolding)
             {
@@ -49,6 +49,7 @@ namespace Raccoon.Core
             GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
             GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
             GameData.Instance.BuildingDataManager.RefreshCellState(Cell);
+            return true;
         }
     }
 }

@@ -601,12 +601,14 @@ namespace UI
 
                     break;
                 case GameUIPlaceState.Delete:
-                    if (!cellHold.IsHolding)
+                    if (cellHold.TryDeleteCell())
                     {
-                        GameData.Instance.GameCardRecord.RemoveBuilding(GameConfig.Instance.LandID);
+                        if (!cellHold.IsHolding || cellHold.CurrentPlaceable is not Building)
+                        {
+                            GameData.Instance.GameCardRecord.RemoveBuilding(GameConfig.Instance.LandID);
+                        }
                     }
 
-                    cellHold.DeleteCell();
                     SetState(GameUIPlaceState.Idle);
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     SetItemSlot(true);
