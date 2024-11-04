@@ -114,6 +114,7 @@ namespace Raccoon.Core
         IEnumerator DeActiveCellDelay(HexCell cell, float delay)
         {
             yield return new WaitForSeconds(delay);
+            cell.CellHold.HardDeleteCell();
             cell.HexCellArea.SetHexState(HexCellState.DeActive);
         }
 

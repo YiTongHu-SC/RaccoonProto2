@@ -41,6 +41,11 @@ namespace Raccoon.Core
         {
             if (Cell.HexCellArea.HexCellState != HexCellState.UnLocked) return false;
             Cell.HexCellArea.SetHexState(HexCellState.Locked);
+            if (!IsHolding || CurrentPlaceable is not Building)
+            {
+                GameData.Instance.GameCardRecord.RemoveBuilding(GameConfig.Instance.LandID);
+            }
+
             if (IsHolding)
             {
                 CurrentPlaceable.KillSelfDelay(0.1f);
@@ -50,6 +55,16 @@ namespace Raccoon.Core
             GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
             GameData.Instance.BuildingDataManager.RefreshCellState(Cell);
             return true;
+        }
+
+        public void HardDeleteCell()
+        {
+            if (IsHolding)
+            {
+                CurrentPlaceable.KillSelfDelay(0.1f);
+            }
+
+            GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
         }
     }
 }
