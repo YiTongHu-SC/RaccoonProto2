@@ -65,13 +65,13 @@ namespace Raccoon.Core
             {
                 GameEvent.Instance.SoundEffectEvent.EventRaised += PlayUI;
                 GameEvent.Instance.OnPlayPlaceEvent.EventRaised += PlayPlace;
-                GameEvent.Instance.GameStartEvent.EventRaised += PlayAmbience;
+                GameEvent.Instance.OnPlayStartEvent.EventRaised += PlayAmbience;
             }
             else
             {
                 GameEvent.Instance.SoundEffectEvent.EventRaised -= PlayUI;
                 GameEvent.Instance.OnPlayPlaceEvent.EventRaised -= PlayPlace;
-                GameEvent.Instance.GameStartEvent.EventRaised -= PlayAmbience;
+                GameEvent.Instance.OnPlayStartEvent.EventRaised -= PlayAmbience;
             }
         }
 

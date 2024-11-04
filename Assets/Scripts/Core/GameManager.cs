@@ -220,6 +220,7 @@ namespace Raccoon.Core
             {
                 // 主界面
                 Context.LoadMainScene();
+                GameEvent.Instance.OnEnterMainEvent.RaiseEvent();
                 Context.SoundManager.PlayMain();
                 GameData.Instance.SaveManager.EnterMain();
             }
@@ -246,8 +247,8 @@ namespace Raccoon.Core
             public override void Enter()
             {
                 Context.InitGrid();
+                GameEvent.Instance.OnPlayStartEvent.RaiseEvent();
                 GameData.Instance.LevelDirector.InitStart();
-                GameEvent.Instance.GameStartEvent.RaiseEvent();
                 GameData.Instance.GameProcessManager.UnlockInitItems();
                 GameData.Instance.SaveManager.EnterPlay();
                 if (!Context.IsStartNewGame)
@@ -296,7 +297,7 @@ namespace Raccoon.Core
                 Context.IsLoadOver = false;
                 Context.LoadPlayLevel();
                 Debug.Log("Enter Loading");
-                GameEvent.Instance.StartLoadingEvent.RaiseEvent();
+                GameEvent.Instance.OnEnterLoadingEvent.RaiseEvent();
             }
 
             public override void Exit()
@@ -305,15 +306,23 @@ namespace Raccoon.Core
 
             public override void Reason(float deltaTime = 0)
             {
+                if (Context.IsLoadOver)
+                {
+                    Context.StateMachine.PerformTransition(GameTransition.Complete);
+                }
             }
 
             public override void Act(float deltaTime = 0)
             {
-                if (Context.IsLoadOver) return;
                 Context.LoadPlayTimer += deltaTime;
-                if (Context.LoadPlayTimer > GameConfig.Instance.GameLoadingMinTime)
+                if (!(Context.LoadPlayTimer > GameConfig.Instance.GameLoadingMinTime)) return;
+                if (Context.IsStartNewGame)
                 {
-                    Context.IsLoadOver = Context.IsStartNewGame || GameData.Instance.SaveManager.IsLoadGameSucceed;
+                    Context.IsLoadOver = GameData.Instance.IsGridInitComplete;
+                }
+                else
+                {
+                    Context.IsLoadOver = GameData.Instance.SaveManager.IsLoadGameSucceed;
                 }
             }
         }
@@ -335,7 +344,7 @@ namespace Raccoon.Core
 
         IEnumerator LoadPlayCoroutine()
         {
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(2f);
             SceneManager.LoadScene("Scenes/Loading");
             yield return null;
             GameConfig.Instance.Init();
@@ -346,12 +355,12 @@ namespace Raccoon.Core
             if (operation != null)
             {
                 operation.allowSceneActivation = false;
-                while (!operation.isDone || !IsLoadOver)
+                while (!operation.isDone)
                 {
                     LoadPlayProgress = Mathf.Min(LoadPlayTimer / GameConfig.Instance.GameLoadingMinTime,
                         operation.progress);
                     LoadPlayProgress = Mathf.Clamp01(LoadPlayProgress);
-                    if (operation.progress >= 0.9f && IsLoadOver)
+                    if (operation.progress >= 0.9f)
                     {
                         // 加载完毕
                         operation.allowSceneActivation = true;
@@ -359,11 +368,8 @@ namespace Raccoon.Core
 
                     yield return null;
                 }
-
-                StateMachine.PerformTransition(GameTransition.Complete);
             }
         }
-
 
         private IEnumerator DoDelayCoroutine(DoDelay doDelay, float delay)
         {

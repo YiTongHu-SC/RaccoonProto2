@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
 using Raccoon.Singletons;
@@ -38,54 +39,51 @@ namespace Raccoon.Grid
             _mapCellBound.Add(GameConfig.Instance.InitBoundMin);
             _mapCellBound.Add(GameConfig.Instance.InitBoundMax);
             _lastCellIndex = 0;
-            InitCells();
             _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
             _gridCanvas.gameObject.SetActive(ShowCellLabel);
-            GameData.Instance.SetGameGrid(this);
-            InitHexCellNeighbours();
-
+            GameData.Instance.RegisterGameGrid(this);
+            StartCoroutine(InitCellCoroutine());
 #if UNITY_EDITOR
             Debug.Log("Init hex cells complete.");
 #endif
         }
 
-        private void InitCells()
+        IEnumerator InitCellCoroutine()
         {
+            GameData.Instance.IsGridInitComplete = false;
             Cells.Clear();
+            var total = 0;
+            var count = 0;
             for (int y = _mapCellBound[0].y; y <= _mapCellBound[1].y; y++)
             {
                 for (int x = _mapCellBound[0].x; x <= _mapCellBound[1].x; x++)
                 {
                     AddCell(x, y);
+                    count += 1;
+                    total += 1;
+                    if (count > 10)
+                    {
+                        Debug.Log($"Init hex cells: {total}");
+                        yield return null;
+                        count = 0;
+                    }
                 }
             }
 
+            yield return null;
             _hexMesh.Triangulate(_mapCellBound);
+            Debug.Log($"HexMesh Triangulate");
+            yield return null;
+            InitHexCellNeighbours();
+            GameData.Instance.InitGameGrid();
+            Debug.Log($"InitHexCellNeighbours");
+            yield return null;
+            GameData.Instance.IsGridInitComplete = true;
         }
 
         private void InitHexCellNeighbours()
         {
-            var bound = new List<int>();
-            foreach (var bi in _boundCellIndex)
-            {
-                var current = Cells[bi];
-                current.ClearNeighbour();
-                foreach (var vec in GameData.Instance.NeighbourVec)
-                {
-                    var neighbour = GameData.Instance.BuildingDataManager.GetNeighbourCell(current, vec);
-                    if (neighbour)
-                    {
-                        current.AddNeighbour(neighbour);
-                    }
-                }
-
-                if (current.Neighbours.Count != 6)
-                {
-                    bound.Add(bi);
-                }
-            }
-
-            for (int i = _lastCellIndex; i < Cells.Count; i++)
+            for (int i = 0; i < Cells.Count; i++)
             {
                 var current = Cells[i];
                 current.ClearNeighbour();
@@ -97,16 +95,7 @@ namespace Raccoon.Grid
                         current.AddNeighbour(neighbour);
                     }
                 }
-
-                if (current.Neighbours.Count != 6)
-                {
-                    bound.Add(i);
-                }
             }
-
-            _lastCellIndex = Cells.Count;
-            _boundCellIndex.Clear();
-            _boundCellIndex.AddRange(bound);
         }
 
         private void Update()
@@ -133,7 +122,9 @@ namespace Raccoon.Grid
             // debug touch function
             position = transform.InverseTransformPoint(position);
             HexCoordinates coordinates = HexCoordinates.FromPosition(position);
+#if UNITY_EDITOR
             Debug.Log("touched at " + coordinates.ToString());
+#endif
         }
 
         private void AddCell(int x, int y)

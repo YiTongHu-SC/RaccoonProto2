@@ -34,12 +34,12 @@ namespace Raccoon.Core
 
         private void OnEnable()
         {
-            GameEvent.Instance.GameStartEvent.EventRaised += CloudInitStart;
+            GameEvent.Instance.OnPlayStartEvent.EventRaised += CloudInitStart;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.GameStartEvent.EventRaised -= CloudInitStart;
+            GameEvent.Instance.OnPlayStartEvent.EventRaised -= CloudInitStart;
         }
     }
 }

@@ -73,6 +73,7 @@ namespace Raccoon.Singletons
         public bool IsActiveRainBuffCropGrowAbility { get; set; }
         public bool IsOnRain { get; set; }
         public bool IsActiveBirdClickBuff { get; set; }
+        public bool IsGridInitComplete { get; set; }
 
         public GameData(int width)
         {
@@ -162,6 +163,7 @@ namespace Raccoon.Singletons
 
         public void InitPlay()
         {
+            IsGridInitComplete = false;
             IsOnRain = false;
             IsActiveBirdClickBuff = false;
             IsActiveCropGrowAbility = false;
@@ -209,12 +211,16 @@ namespace Raccoon.Singletons
             LevelDirector.FixedTick(deltaTime);
         }
 
-        public void SetGameGrid(HexGrid hexGrid)
+        public void RegisterGameGrid(HexGrid hexGrid)
         {
-            Width = hexGrid.Width;
-            Height = hexGrid.Height;
-            Cells = hexGrid.Cells;
             GameGrid = hexGrid;
+        }
+
+        public void InitGameGrid()
+        {
+            Width = GameGrid.Width;
+            Height = GameGrid.Height;
+            Cells = GameGrid.Cells;
             InitHexMapSuccess = true;
             BuildingDataManager.RefreshInitCell();
         }

@@ -9,8 +9,8 @@ namespace Raccoon.Singletons
     public class GameEvent : SingletonScriptableObject<GameEvent>
     {
         public VoidEventChannelSo CellUpdateEvent;
-        public VoidEventChannelSo GameStartEvent;
-        public VoidEventChannelSo StartLoadingEvent;
+        public VoidEventChannelSo OnPlayStartEvent;
+        public VoidEventChannelSo OnEnterLoadingEvent;
         public VoidEventChannelSo GameStartEnterEvent;
         public CellHoldEventChannelSo TouchCellEvent;
         public CellHoldEventChannelSo ClickCellEvent0;
@@ -30,13 +30,14 @@ namespace Raccoon.Singletons
         public CellHoldEventChannelSo OnPawnDespawn;
         public VoidEventChannelSo OnGameInit;
         public VoidEventChannelSo OnGameSaving;
+        public VoidEventChannelSo OnEnterMainEvent;
 
         public override void Init()
         {
             // Load In Assets
             CellUpdateEvent = Resources.Load<VoidEventChannelSo>("EventChannels/CellUpdateEvent");
-            GameStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameStartEvent");
-            StartLoadingEvent = Resources.Load<VoidEventChannelSo>("EventChannels/StartLoadingEvent");
+            OnPlayStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnPlayStartEvent");
+            OnEnterLoadingEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnEnterLoadingEvent");
             GameStartEnterEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameStartEnterEvent");
             TouchCellEvent = Resources.Load<CellHoldEventChannelSo>("EventChannels/TouchCellEvent");
             ClickCellEvent0 = Resources.Load<CellHoldEventChannelSo>("EventChannels/ClickCellEvent0");
@@ -56,6 +57,7 @@ namespace Raccoon.Singletons
             OnPawnDespawn = Resources.Load<CellHoldEventChannelSo>("EventChannels/OnPawnDespawn");
             OnGameInit = Resources.Load<VoidEventChannelSo>("EventChannels/OnGameInitEvent");
             OnGameSaving = Resources.Load<VoidEventChannelSo>("EventChannels/OnGameSavingEvent");
+            OnEnterMainEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnEnterMainEvent");
         }
     }
 }

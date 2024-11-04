@@ -15,12 +15,12 @@ namespace UI
 
         private void OnEnable()
         {
-            GameEvent.Instance.StartLoadingEvent.EventRaised += OnStartLoading;
+            GameEvent.Instance.OnEnterLoadingEvent.EventRaised += OnStartLoading;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.StartLoadingEvent.EventRaised -= OnStartLoading;
+            GameEvent.Instance.OnEnterLoadingEvent.EventRaised -= OnStartLoading;
         }
 
         private void OnStartLoading()

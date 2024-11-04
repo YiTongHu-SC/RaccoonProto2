@@ -70,13 +70,13 @@ namespace Raccoon.Core
         private void OnEnable()
         {
             GameEvent.Instance.CellUpdateEvent.EventRaised += UpdateGameViewScope;
-            GameEvent.Instance.GameStartEvent.EventRaised += CameraMainStart;
+            GameEvent.Instance.OnPlayStartEvent.EventRaised += CameraMainStart;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.CellUpdateEvent.EventRaised -= UpdateGameViewScope;
-            GameEvent.Instance.GameStartEvent.EventRaised -= CameraMainStart;
+            GameEvent.Instance.OnPlayStartEvent.EventRaised -= CameraMainStart;
         }
 
         private void Update()

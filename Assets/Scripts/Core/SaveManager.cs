@@ -190,6 +190,11 @@ namespace Raccoon.Core
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Load Game Data Start.");
 #endif
+            while (!GameData.Instance.IsGridInitComplete)
+            {
+                yield return null;
+            }
+
             // Load unlock items
             _unlockItemData =
                 ES3.Load<UnlockItemData>(RaccoonSaveData.UnlockItemData, new UnlockItemData(), _es3Settings);
