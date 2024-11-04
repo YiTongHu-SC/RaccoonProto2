@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75af99d0ee5e4ab0994b45a6f792bc98, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
-  DayDuration: 2
-  NightDuration: 1
-  RainProbabilityCVal: 0
+  DayDuration: 0.5
+  NightDuration: 0.5
+  LightingRate: 0.3
+  RainProbabilityCVal: 1
   MaxEnemyNum: 12
   MaxEnemyDate: 30
   ClickBirdAddCoins: 100
   RainGrowBuff: 0.15
+  RainDeBuff: 0.8
   CoordW: 20
   CoordH: 20
   CameraScaleSpeed: 1

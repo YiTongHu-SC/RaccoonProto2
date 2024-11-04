@@ -48,6 +48,7 @@ namespace Raccoon.Singletons
         public GameCardRecord GameCardRecord { get; private set; }
         public PlaceVFX FogVfxPrefab { get; private set; }
         public PlaceVFX CelebrateFireworkVfxPrefab { get; private set; }
+        public PlaceVFX LightingVfxPrefab { get; private set; }
         public Camera UICamera => CameraController.UICamera;
         public Camera MainCamera => CameraController.MainCamera;
         public CoinsTask CoinsTask { get; private set; }
@@ -148,6 +149,7 @@ namespace Raccoon.Singletons
             AddCoinsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCoinsTip");
             AddCropsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCropsTip");
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
+            LightingVfxPrefab = Resources.Load<PlaceVFX>("Prefab/LightingVfx");
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
             CropDetailPrefab = Resources.Load<DetailUI>("Prefab/CropDetailPrefab");
             BuildingDetailPrefab = Resources.Load<DetailUI>("Prefab/BuildingDetailPrefab");

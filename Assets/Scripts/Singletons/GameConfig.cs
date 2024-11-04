@@ -13,8 +13,9 @@ namespace Raccoon.Singletons
         [Tooltip("夜晚时长（分钟）")] public float NightDuration = 1f;
 
         [Header("环境参数")]
-        public float RainProbabilityCVal = 0.3f;
+        public float LightingRate = 1;
 
+        public float RainProbabilityCVal = 0.3f;
         public int MaxEnemyNum = 12;
         public int MaxEnemyDate = 30;
         public ulong ClickBirdAddCoins = 100;
@@ -78,6 +79,7 @@ namespace Raccoon.Singletons
         public int LandID = 200000;
         public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
+
 
         public float ShowAddDelayFirst = 0.2f;
         public float ShowAddDelaySecond = 0.5f;
