@@ -71,6 +71,7 @@ namespace Raccoon.Singletons
         public Color RedColor;
         public Color BlackColor;
         public Color WhiteColor;
+        public double HexCellDeActiveDuration = 3;
         public float TouchDuration = 0.8f;
         public Vector2 DetailPosLimit;
         public float StartDayDelay = 1.0f;

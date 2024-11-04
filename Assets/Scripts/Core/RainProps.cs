@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections;
 using Lean.Pool;
+using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -103,8 +105,16 @@ namespace Raccoon.Core
         {
             LightingTimer = 0;
             var cellNum = GameData.Instance.BuildingDataManager.DynamicCells.Count;
-            var pos = GameData.Instance.BuildingDataManager.DynamicCells[Random.Range(0, cellNum - 1)].Coord.Position;
+            var cell = GameData.Instance.BuildingDataManager.DynamicCells[Random.Range(0, cellNum - 1)];
+            var pos = cell.Coord.Position;
+            StartCoroutine(DeActiveCellDelay(cell, 0.3f));
             LeanPool.Spawn(GameData.Instance.LightingVfxPrefab, pos, Quaternion.identity);
+        }
+
+        IEnumerator DeActiveCellDelay(HexCell cell, float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            cell.HexCellArea.SetHexState(HexCellState.DeActive);
         }
 
         public RainPropsData GetSavingData()
