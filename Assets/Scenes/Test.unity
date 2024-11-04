@@ -135,7 +135,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &180976581
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -439,6 +439,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 6073027759042287116}
+  SpeedUpEfficiency: 1
+  RainBuffMultiplier: 1
+  HasMoveSpeedUpMultiplier: 1
   RootMotion: 4
   MoveSpeed: 0.4
 --- !u!114 &2294676664284962243
@@ -543,6 +546,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 6073027759042287116}
+  RainBuffMultiplier: 1
   Startup: 0.5
   Cooldown: 0.5
   WorkForce: 0.5
@@ -581,6 +585,7 @@ MonoBehaviour:
   ShowTipOffset: 0
   CanTriggerClick: 0
   ClickCostStamina: 1
+  IsClickCostCoins: 0
   MaxStamina: 6
 --- !u!114 &5263869566660008266
 MonoBehaviour:
@@ -667,7 +672,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!95 &6073027759042287116
 Animator:
   serializedVersion: 7
