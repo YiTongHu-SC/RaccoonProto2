@@ -223,7 +223,6 @@ namespace Raccoon.Core
             _worldPropData = ES3.Load<WorldPropData>(RaccoonSaveData.WorldPropData, new WorldPropData(), _es3Settings);
             yield return null;
 
-
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Load Game Data Succeed.");
 #endif
@@ -244,6 +243,11 @@ namespace Raccoon.Core
 #if UNITY_EDITOR
             Debug.Log("InitPlayScene");
 #endif
+            while (!GameData.Instance.GameGrid)
+            {
+                yield return null;
+            }
+
             // Unlock items
             foreach (var itemId in _unlockItemData.UnlockItems)
             {
