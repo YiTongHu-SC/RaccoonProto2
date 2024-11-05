@@ -82,7 +82,7 @@ namespace Raccoon.Core
             foreach (var cell in GameData.Instance.Cells)
             {
                 var dist = HexMath.Distance(cell.Coord, OriginCell.Coord);
-                if (dist > GameConfig.Instance.MapSize)
+                if (dist > GameData.Instance.GameGrid.MapSize)
                 {
                     cell.HexCellArea.SetHexState(HexCellState.Static);
                 }
@@ -156,6 +156,19 @@ namespace Raccoon.Core
             var coord = cell.Coord;
             var neighbourCoord = new HexCoordinates(coord.X + neighbourVec[0], coord.Y + neighbourVec[1]);
             return GameData.Instance.GetCell(neighbourCoord);
+        }
+
+        public void InitGrid()
+        {
+            foreach (var cell in OriginCell.GetNeighbours(GameConfig.Instance.InitCellRange + 1))
+            {
+                cell.HexCellArea.SetHexState(HexCellState.UnLockAble);
+            }
+
+            foreach (var cell in OriginCell.GetNeighbours(GameConfig.Instance.InitCellRange))
+            {
+                cell.HexCellArea.SetHexState(HexCellState.UnLocked);
+            }
         }
     }
 }

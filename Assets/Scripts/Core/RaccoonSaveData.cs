@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Raccoon.Grid;
+using UnityEngine;
 
 namespace Raccoon.Core
 {
@@ -28,10 +29,13 @@ namespace Raccoon.Core
     public class GameMapData
     {
         public List<HexCellData> HexCellDataList = new();
+        public List<Vector2Int> MapCellBound = new();
+        public int MapSize = 0;
 
         public void Clear()
         {
             HexCellDataList.Clear();
+            MapCellBound.Clear();
         }
     }
 

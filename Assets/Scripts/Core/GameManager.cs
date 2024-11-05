@@ -111,18 +111,6 @@ namespace Raccoon.Core
             IsPaused = pause;
         }
 
-        private void InitGrid()
-        {
-            foreach (var cell in GameData.Instance.BuildingDataManager.OriginCell.GetNeighbours(GameConfig.Instance
-                         .InitCellRange))
-            {
-                cell.HexCellArea.SetHexState(HexCellState.UnLocked);
-            }
-
-            GameData.Instance.BuildingDataManager.InitRefreshCellState();
-            GameEvent.Instance.CellUpdateEvent.RaiseEvent();
-        }
-
         private class InitState : FsmState<GameManager, GameState, GameTransition>
         {
             public InitState(GameState stateId) : base(stateId)
@@ -246,14 +234,13 @@ namespace Raccoon.Core
 
             public override void Enter()
             {
-                Context.InitGrid();
                 GameEvent.Instance.OnPlayStartEvent.RaiseEvent();
                 GameData.Instance.LevelDirector.InitStart();
                 GameData.Instance.GameProcessManager.UnlockInitItems();
                 GameData.Instance.SaveManager.EnterPlay();
-                if (!Context.IsStartNewGame)
+                if (Context.IsStartNewGame)
                 {
-                    GameData.Instance.SaveManager.InitPlayScene();
+                    GameData.Instance.BuildingDataManager.InitGrid();
                 }
 
                 Context.SetPauseGame(false);
@@ -367,6 +354,11 @@ namespace Raccoon.Core
                     }
 
                     yield return null;
+                }
+
+                if (IsStartNewGame)
+                {
+                    GameData.Instance.GameGrid.Init();
                 }
             }
         }

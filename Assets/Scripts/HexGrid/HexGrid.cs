@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Lean.Pool;
+using Raccoon.Core;
 using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
@@ -22,8 +23,9 @@ namespace Raccoon.Grid
         private Canvas _gridCanvas;
         public List<HexCell> Cells;
         private List<Vector2Int> _mapCellBound;
-        private int _lastCellIndex;
-        private List<int> _boundCellIndex;
+        private int _mapSize;
+        public int MapSize => _mapSize;
+        public List<Vector2Int> MapCellBound => _mapCellBound;
 
         private void Awake()
         {
@@ -31,21 +33,21 @@ namespace Raccoon.Grid
             _gridCanvas = GetComponentInChildren<Canvas>();
             _mapCellBound = new List<Vector2Int>();
             Cells = new List<HexCell>();
-            _boundCellIndex = new List<int>();
         }
 
         void Start()
         {
+            _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
+            GameData.Instance.RegisterGameGrid(this);
+        }
+
+        public void Init()
+        {
+            _mapCellBound.Clear();
             _mapCellBound.Add(GameConfig.Instance.InitBoundMin);
             _mapCellBound.Add(GameConfig.Instance.InitBoundMax);
-            _lastCellIndex = 0;
-            _backLayerMask = 2 << (_hexMesh.gameObject.layer - 1);
-            _gridCanvas.gameObject.SetActive(ShowCellLabel);
-            GameData.Instance.RegisterGameGrid(this);
+            _mapSize = GameConfig.Instance.MapSize;
             StartCoroutine(InitCellCoroutine());
-#if UNITY_EDITOR
-            Debug.Log("Init hex cells complete.");
-#endif
         }
 
         IEnumerator InitCellCoroutine()
@@ -77,6 +79,8 @@ namespace Raccoon.Grid
             yield return null;
             InitHexCellNeighbours();
             Debug.Log($"InitHexCellNeighbours");
+            yield return null;
+            GameData.Instance.BuildingDataManager.InitRefreshCellState();
             yield return null;
             GameData.Instance.IsGridInitComplete = true;
         }
@@ -143,6 +147,18 @@ namespace Raccoon.Grid
                     new Vector2(cell.Coord.Position.x, cell.Coord.Position.y);
                 label.text = cell.Coord.ToStringOnSeparateLines();
             }
+        }
+
+        /// <summary>
+        /// 从存档数据加载网格
+        /// </summary>
+        public void LoadFromSavingData(GameMapData gameMapData)
+        {
+            _mapCellBound.Clear();
+            _mapCellBound.Add(gameMapData.MapCellBound[0]);
+            _mapCellBound.Add(gameMapData.MapCellBound[1]);
+            _mapSize = gameMapData.MapSize;
+            StartCoroutine(InitCellCoroutine());
         }
     }
 }
