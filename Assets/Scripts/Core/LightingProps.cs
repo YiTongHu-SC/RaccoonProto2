@@ -60,7 +60,7 @@ namespace Raccoon.Core
             target = null;
             foreach (var placeable in cell.CellHold.Placeables)
             {
-                if (placeable.ItemID == 200000)
+                if (placeable.ItemID == 200024)
                 {
                     target = placeable;
                     return true;
