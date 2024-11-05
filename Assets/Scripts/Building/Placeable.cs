@@ -29,6 +29,7 @@ namespace Raccoon.Core
         protected Animator PawnAnimator;
 
         private static readonly int Bounce = Animator.StringToHash("Bounce");
+        public List<HexCell> Neighbours { get; private set; }
 
         protected override void Awake()
         {
@@ -74,6 +75,12 @@ namespace Raccoon.Core
         {
             base.OnDespawn();
             WorkEnabled = false;
+        }
+
+        public void RefreshBuildingNeighbour()
+        {
+            int addScope = ItemData.CanAddScope ? CurrentCell.PlaceableData.TotalScope : 0;
+            Neighbours = CurrentCell.GetNeighbours(ItemData.Scope + addScope);
         }
 
         public void DoWorkPercent(float percent)

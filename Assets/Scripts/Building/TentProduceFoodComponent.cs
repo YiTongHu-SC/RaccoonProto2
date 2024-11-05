@@ -9,15 +9,15 @@ namespace Raccoon.Core
     /// 根据收获价值产出食物
     /// </summary>
     [DisallowMultipleComponent]
-    public class ProduceFoodComponent : PlaceAbleComponent
+    public class TentProduceFoodComponent : PlaceAbleComponent
     {
-        [SerializeField] private ulong FullFoodNum;
+        [SerializeField] private ulong FullFoodNum = 30;
         [SerializeField] private Transform Socket;
         [SerializeField] private int FoodID;
         private Tent _home;
         private ulong _currentCoins;
         private ulong _currentFoodNum;
-        private bool _hasFood;
+        private bool HasFood;
         private Food _food;
 
         public override void OnPlace()
@@ -29,15 +29,17 @@ namespace Raccoon.Core
                 _home.Hero.OnGotCoins += OnGotCoins;
                 _home.CanTriggerClick = false;
             }
-        }
 
+            Owner.CanTriggerClick = false;
+            Owner.ClickCostStamina = true;
+        }
 
         public override void Init()
         {
             base.Init();
             _currentCoins = 0;
             _currentFoodNum = 0;
-            _hasFood = false;
+            HasFood = false;
             _food = null;
         }
 
@@ -53,13 +55,13 @@ namespace Raccoon.Core
 
         private void OnGotCoins(ulong addCoins)
         {
-            if (_hasFood) return;
+            if (HasFood) return;
             _currentCoins += addCoins;
         }
 
         private void OnGotFood(ulong addFoodNum)
         {
-            if (_hasFood) return;
+            if (HasFood) return;
             _currentFoodNum += addFoodNum;
             if (_currentFoodNum >= FullFoodNum)
             {
@@ -71,7 +73,7 @@ namespace Raccoon.Core
         {
             _currentCoins = 0;
             _currentFoodNum = 0;
-            _hasFood = true;
+            HasFood = true;
             _home.CanTriggerClick = true;
             _home.Hero.IsActive = false;
             _food = GameData.Instance.SpawnFood(FoodID, Socket);
@@ -80,7 +82,7 @@ namespace Raccoon.Core
         public override void OnTriggerClick()
         {
             base.OnTriggerClick();
-            _hasFood = false;
+            HasFood = false;
             _home.CanTriggerClick = false;
             _home.Hero.IsActive = true;
             if (_food)
@@ -94,7 +96,7 @@ namespace Raccoon.Core
         public override void GetPlaceableParameters(out List<string> output)
         {
             base.GetPlaceableParameters(out output);
-            output.Add(_hasFood.ToString());
+            output.Add(HasFood.ToString());
             output.Add(_currentCoins.ToString());
             output.Add(_currentFoodNum.ToString());
         }
@@ -102,10 +104,10 @@ namespace Raccoon.Core
         public override void LoadPlaceableParameters(List<string> output)
         {
             base.LoadPlaceableParameters(output);
-            _hasFood = Convert.ToBoolean(output[0]);
+            HasFood = Convert.ToBoolean(output[0]);
             _currentCoins = Convert.ToUInt64(output[1]);
             _currentFoodNum = Convert.ToUInt64(output[2]);
-            if (_hasFood)
+            if (HasFood)
             {
                 ProduceFood();
             }

@@ -1,4 +1,6 @@
-﻿using Raccoon.Singletons;
+﻿using System.Collections.Generic;
+using Raccoon.Grid;
+using Raccoon.Singletons;
 
 namespace Raccoon.Core
 {
@@ -24,6 +26,12 @@ namespace Raccoon.Core
             base.OnDespawn();
             GameData.Instance.GameCardRecord.RemoveBuilding(ItemData.ItemID);
             GameData.Instance.GameUI.RefreshSlotsPrice();
+        }
+
+        public override void OnPlacePawn()
+        {
+            RefreshBuildingNeighbour();
+            base.OnPlacePawn();
         }
     }
 }
