@@ -13639,6 +13639,7 @@ GameObject:
   - component: {fileID: 1211504120}
   - component: {fileID: 1211504118}
   - component: {fileID: 1211504119}
+  - component: {fileID: 1211504121}
   m_Layer: 0
   m_Name: WorldPropsSocket
   m_TagString: Untagged
@@ -13690,7 +13691,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef61183f3fbc45c4a4325c2091955064, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LightingRate: 1
   PropSocket: {fileID: 1211504117}
   RainProbabilityCVal: 0.038
   RainRateCurve:
@@ -13745,6 +13745,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8aa8f9a4867641368aca431723582e13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1211504121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211504116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b783ae7e3094c2d87b219494c8003ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1220816806

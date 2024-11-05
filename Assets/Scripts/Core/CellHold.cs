@@ -12,6 +12,17 @@ namespace Raccoon.Core
         public bool IsHolding { get; private set; }
         public List<Pawn> Enemies { get; private set; } = new();
         public bool HasEnemy => Enemies.Count != 0;
+        public List<Placeable> Placeables { get; private set; } = new();
+
+        public void AddPlaceable(Placeable pawn)
+        {
+            Placeables.Add(pawn);
+        }
+
+        public void RemovePlaceable(Placeable pawn)
+        {
+            Placeables.Remove(pawn);
+        }
 
         public void AddEnemy(Pawn pawn)
         {
