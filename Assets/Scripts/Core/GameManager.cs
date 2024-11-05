@@ -245,12 +245,15 @@ namespace Raccoon.Core
 
             public override void Enter()
             {
-                Context.InitGrid();
                 GameData.Instance.LevelDirector.InitStart();
                 GameEvent.Instance.GameStartEvent.RaiseEvent();
                 GameData.Instance.GameProcessManager.UnlockInitItems();
                 GameData.Instance.SaveManager.EnterPlay();
-                if (!Context.IsStartNewGame)
+                if (Context.IsStartNewGame)
+                {
+                    Context.InitGrid();
+                }
+                else
                 {
                     GameData.Instance.SaveManager.InitPlayScene();
                 }
