@@ -225,9 +225,9 @@ namespace Raccoon.Core
         private List<TaskDataStruct> GetRandomTask()
         {
             var res = new List<TaskDataStruct>();
-            int startIndex = Mathf.Clamp(_cropUnLockIndex - 5, 1, _cropUnLockIndex);
-            List<int> unlockCrops = GameData.Instance.ItemDataManager.CropIDs.GetRange(startIndex, 5)
-                .ToList();
+            int startIndex = Mathf.Clamp(_cropUnLockIndex - 5, 0, _cropUnLockIndex);
+            int count = _cropUnLockIndex - startIndex;
+            List<int> unlockCrops = GameData.Instance.ItemDataManager.CropIDs.GetRange(startIndex, count).ToList();
             unlockCrops.Shuffle();
             for (int i = 0; i < TaskData.TaskDataStructs.Count; i++)
             {
