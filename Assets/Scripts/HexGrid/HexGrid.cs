@@ -61,7 +61,7 @@ namespace Raccoon.Grid
                     AddCell(x, y);
                     count += 1;
                     total += 1;
-                    if (count > 10)
+                    if (count > 50)
                     {
                         Debug.Log($"Init hex cells: {total}");
                         yield return null;
@@ -72,10 +72,10 @@ namespace Raccoon.Grid
 
             yield return null;
             _hexMesh.Triangulate(_mapCellBound);
+            GameData.Instance.InitGameGrid();
             Debug.Log($"HexMesh Triangulate");
             yield return null;
             InitHexCellNeighbours();
-            GameData.Instance.InitGameGrid();
             Debug.Log($"InitHexCellNeighbours");
             yield return null;
             GameData.Instance.IsGridInitComplete = true;
