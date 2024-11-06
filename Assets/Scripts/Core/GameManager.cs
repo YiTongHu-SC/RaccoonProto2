@@ -192,10 +192,8 @@ namespace Raccoon.Core
                     LocalizationManager.CurrentLanguage = language;
                 }
             }
-            else
-            {
-                SoundManager.LoadSound();
-            }
+
+            SoundManager.LoadSound();
         }
 
         private class MainState : FsmState<GameManager, GameState, GameTransition>
