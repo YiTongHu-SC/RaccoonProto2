@@ -1,22 +1,22 @@
 fileFormatVersion: 2
-guid: e6e6ee433a8e2eb4e86178fd94ac98cb
+guid: a16fa7baf31c6074eb620971551fb3d1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1511274238359424614
-    second: "\u6805\u683C\u7EBF_0"
+      213: -569344977596540735
+    second: ShowLandUI_64_0
   - first:
-      213: 8252461836396088763
-    second: "\u6805\u683C\u7EBF_1"
+      213: 2190038612924413713
+    second: ShowLandUI_64_1
   - first:
-      213: 7669930725213198997
-    second: "\u6805\u683C\u7EBF_2"
+      213: -3883266584849110518
+    second: ShowLandUI_64_2
   - first:
-      213: 793403821144078357
-    second: "\u6805\u683C\u7EBF_3"
+      213: 1878986923319764887
+    second: ShowLandUI_64_3
   - first:
-      213: 5351470317636332523
-    second: "\u6805\u683C\u7EBF_4"
+      213: 7367595774410908872
+    second: ShowLandUI_64_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -63,7 +63,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 512
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -108,17 +108,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\u6805\u683C\u7EBF_0"
+      name: ShowLandUI_64_0
       rect:
         serializedVersion: 2
-        x: 33
-        y: 344
-        width: 258
-        height: 168
+        x: 3
+        y: 42
+        width: 34
+        height: 22
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -126,20 +139,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a9133685610e60be0800000000000000
-      internalID: -1511274238359424614
+      spriteID: 1c894b762c74918f0800000000000000
+      internalID: -569344977596540735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "\u6805\u683C\u7EBF_1"
+      name: ShowLandUI_64_1
       rect:
         serializedVersion: 2
-        x: 33
-        y: 217
-        width: 369
-        height: 249
+        x: 3
+        y: 26
+        width: 47
+        height: 33
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -147,20 +160,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bbd4bd81152a68270800000000000000
-      internalID: 8252461836396088763
+      spriteID: 117bfbfd384946e10800000000000000
+      internalID: 2190038612924413713
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "\u6805\u683C\u7EBF_2"
+      name: ShowLandUI_64_2
       rect:
         serializedVersion: 2
-        x: 33
-        y: 108
-        width: 445
-        height: 294
+        x: 3
+        y: 13
+        width: 57
+        height: 38
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -168,20 +181,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 59adf288b51117a60800000000000000
-      internalID: 7669930725213198997
+      spriteID: a0aace19d9ddb1ac0800000000000000
+      internalID: -3883266584849110518
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "\u6805\u683C\u7EBF_3"
+      name: ShowLandUI_64_3
       rect:
         serializedVersion: 2
-        x: 114
-        y: 44
-        width: 364
-        height: 246
+        x: 14
+        y: 5
+        width: 46
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -189,20 +202,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 518faba529cb20b00800000000000000
-      internalID: 793403821144078357
+      spriteID: 7972416c6a0831a10800000000000000
+      internalID: 1878986923319764887
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "\u6805\u683C\u7EBF_4"
+      name: ShowLandUI_64_4
       rect:
         serializedVersion: 2
-        x: 224
+        x: 27
         y: 0
-        width: 254
-        height: 163
+        width: 33
+        height: 21
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -210,8 +223,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: beba2cc86ed344a40800000000000000
-      internalID: 5351470317636332523
+      spriteID: 8c46e665255fe3660800000000000000
+      internalID: 7367595774410908872
       vertices: []
       indices: 
       edges: []
@@ -227,11 +240,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      "\u6805\u683C\u7EBF_0": -1511274238359424614
-      "\u6805\u683C\u7EBF_1": 8252461836396088763
-      "\u6805\u683C\u7EBF_2": 7669930725213198997
-      "\u6805\u683C\u7EBF_3": 793403821144078357
-      "\u6805\u683C\u7EBF_4": 5351470317636332523
+      ShowLandUI_64_0: -569344977596540735
+      ShowLandUI_64_1: 2190038612924413713
+      ShowLandUI_64_2: -3883266584849110518
+      ShowLandUI_64_3: 1878986923319764887
+      ShowLandUI_64_4: 7367595774410908872
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
