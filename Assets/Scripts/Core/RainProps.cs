@@ -29,6 +29,7 @@ namespace Raccoon.Core
             _rainVfx = (RainVfx)LeanPool.Spawn(GameData.Instance.RainVFXPrefab, PropSocket, false);
             _rainVfx.transform.position = Vector3.zero;
             _rainVfx.SetSpawnRate(0);
+            GameEvent.Instance.RainStartEvent.RaiseEvent();
         }
 
         private void RainStop()
@@ -38,6 +39,8 @@ namespace Raccoon.Core
             {
                 _rainVfx.KillSelf();
             }
+
+            GameEvent.Instance.RainStopEvent.RaiseEvent();
         }
 
         private void CheckRainLogic()

@@ -157,6 +157,8 @@ namespace Raccoon.Singletons
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_0"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_1"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_2"));
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_3"));
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_4"));
             RainVFXPrefab = Resources.Load<PlaceVFX>("Prefab/RainVfxPrefab");
             EnemyPrefab = Resources.Load<Character>("Prefab/Characters/EnemyBird");
         }
