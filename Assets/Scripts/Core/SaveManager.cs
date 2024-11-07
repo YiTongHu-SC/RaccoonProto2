@@ -37,7 +37,7 @@ namespace Raccoon.Core
         public void Init()
         {
             HasSavingData = false;
-            var autoSave = PlayerPrefs.GetInt(RaccoonSaveData.IsAutoSaving, 0);
+            var autoSave = PlayerPrefs.GetInt(RaccoonSaveData.IsAutoSaving, 1);
             switch (autoSave)
             {
                 case 0:
