@@ -48,12 +48,12 @@ namespace UI
 
         private void OnEnable()
         {
-            GameEvent.Instance.GameStartEvent.EventRaised += OpenMask;
+            GameEvent.Instance.OnPlayStartEvent.EventRaised += OpenMask;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.GameStartEvent.EventRaised -= OpenMask;
+            GameEvent.Instance.OnPlayStartEvent.EventRaised -= OpenMask;
         }
     }
 }

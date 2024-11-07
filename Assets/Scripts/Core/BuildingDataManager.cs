@@ -8,7 +8,7 @@ namespace Raccoon.Core
     public class BuildingDataManager
     {
         public Dictionary<HexCell, CellHold> CellHolds { get; private set; } = new();
-
+        public List<HexCell> DynamicCells { get; private set; } = new();
         public HexCell OriginCell { get; private set; }
         public CellHold OriginCellHold { get; private set; }
 
@@ -82,7 +82,7 @@ namespace Raccoon.Core
             foreach (var cell in GameData.Instance.Cells)
             {
                 var dist = HexMath.Distance(cell.Coord, OriginCell.Coord);
-                if (dist > GameConfig.Instance.MapSize)
+                if (dist > GameData.Instance.GameGrid.MapSize)
                 {
                     cell.HexCellArea.SetHexState(HexCellState.Static);
                 }
@@ -108,6 +108,15 @@ namespace Raccoon.Core
                             neighbour.HexCellArea.SetHexState(HexCellState.UnLockAble);
                         }
                     }
+                }
+            }
+
+            DynamicCells.Clear();
+            foreach (var cell in GameData.Instance.Cells)
+            {
+                if (cell.HexCellArea.HexCellState != HexCellState.Static)
+                {
+                    DynamicCells.Add(cell);
                 }
             }
         }
@@ -147,6 +156,19 @@ namespace Raccoon.Core
             var coord = cell.Coord;
             var neighbourCoord = new HexCoordinates(coord.X + neighbourVec[0], coord.Y + neighbourVec[1]);
             return GameData.Instance.GetCell(neighbourCoord);
+        }
+
+        public void InitGrid()
+        {
+            foreach (var cell in OriginCell.GetNeighbours(GameConfig.Instance.InitCellRange + 1))
+            {
+                cell.HexCellArea.SetHexState(HexCellState.UnLockAble);
+            }
+
+            foreach (var cell in OriginCell.GetNeighbours(GameConfig.Instance.InitCellRange))
+            {
+                cell.HexCellArea.SetHexState(HexCellState.UnLocked);
+            }
         }
     }
 }

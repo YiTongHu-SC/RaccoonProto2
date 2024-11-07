@@ -7,6 +7,7 @@ namespace Raccoon.Ability
 {
     public class WorkComponent : CharacterComponent
     {
+        [SerializeField] private float RainBuffMultiplier = 1;
         [SerializeField] private float Startup;
         [SerializeField] private float Cooldown;
         [SerializeField] private float WorkForce;
@@ -84,10 +85,11 @@ namespace Raccoon.Ability
             var coord = Owner.GetCurrentCoord();
             if (GameData.Instance.BuildingDataManager.TryGetWork(coord, out var work))
             {
-                var multiplier = GameData.Instance.GetCell(Owner.Position).PlaceableData
-                    .TotalWorkSpeedUpMultiplier;
+                var currentCell = GameData.Instance.GetCell(Owner.Position);
+                var multiplier = currentCell.PlaceableData.TotalWorkSpeedUpMultiplier;
                 var realWorkForce = Mathf.RoundToInt(RaccoonMath.IntRate * WorkForce * multiplier);
-                work.DoWork(realWorkForce);
+                var rainBuffMultiplier = GameData.Instance.IsOnRain ? RainBuffMultiplier : 1;
+                work.DoWork((int)(realWorkForce * rainBuffMultiplier));
                 CharacterOwner.AddStamina(-realWorkForce);
             }
 

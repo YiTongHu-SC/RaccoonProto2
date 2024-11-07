@@ -1,7 +1,5 @@
 ﻿using System.Collections.Generic;
-using Matrix;
 using Matrix.Tools;
-using Raccoon.Core;
 using UnityEngine;
 
 namespace Raccoon.Singletons
@@ -15,12 +13,14 @@ namespace Raccoon.Singletons
         [Tooltip("夜晚时长（分钟）")] public float NightDuration = 1f;
 
         [Header("环境参数")]
-        public float RainProbabilityCVal = 0.3f;
+        public float LightingRate = 1;
 
+        public float RainProbabilityCVal = 0.3f;
         public int MaxEnemyNum = 12;
         public int MaxEnemyDate = 30;
         public ulong ClickBirdAddCoins = 100;
         public float RainGrowBuff = 0.15f;
+        public float RainDeBuff = 0.8f;
 
         [Header("相机参数")]
         public int CoordW = 10;
@@ -71,6 +71,7 @@ namespace Raccoon.Singletons
         public Color RedColor;
         public Color BlackColor;
         public Color WhiteColor;
+        public double HexCellDeActiveDuration = 3;
         public float TouchDuration = 0.8f;
         public Vector2 DetailPosLimit;
         public float StartDayDelay = 1.0f;
@@ -79,6 +80,8 @@ namespace Raccoon.Singletons
         public int LandID = 200000;
         public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
+
+
         public float ShowAddDelayFirst = 0.2f;
         public float ShowAddDelaySecond = 0.5f;
 

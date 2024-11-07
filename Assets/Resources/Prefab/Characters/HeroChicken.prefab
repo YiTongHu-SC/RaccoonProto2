@@ -211,7 +211,7 @@ MonoBehaviour:
   CanTriggerClick: 0
   ClickCostStamina: 1
   IsClickCostCoins: 0
-  MaxStamina: 6
+  MaxStamina: 15
 --- !u!114 &8781898819487099004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,6 +225,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
+  SpeedUpEfficiency: 1
+  RainDeBuffMultiplier: 0.8
   HasMoveSpeedUpMultiplier: 1
   RootMotion: 4
   MoveSpeed: 0.4
@@ -241,9 +243,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
+  RainDeBuffMultiplier: 0.8
   Startup: 0.5
   Cooldown: 0.5
-  WorkForce: 0.5
+  WorkForce: 1.5
 --- !u!114 &3286608987364783697
 MonoBehaviour:
   m_ObjectHideFlags: 0

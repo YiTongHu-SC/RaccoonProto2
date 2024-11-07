@@ -37,7 +37,7 @@ namespace Raccoon.Core
         public void Init()
         {
             HasSavingData = false;
-            var autoSave = PlayerPrefs.GetInt(RaccoonSaveData.IsAutoSaving, 0);
+            var autoSave = PlayerPrefs.GetInt(RaccoonSaveData.IsAutoSaving, 1);
             switch (autoSave)
             {
                 case 0:
@@ -115,6 +115,9 @@ namespace Raccoon.Core
             yield return null;
             // save map data
             _gameMapData.Clear();
+            _gameMapData.MapSize = GameData.Instance.GameGrid.MapSize;
+            _gameMapData.MapCellBound.Add(GameData.Instance.GameGrid.MapCellBound[0]);
+            _gameMapData.MapCellBound.Add(GameData.Instance.GameGrid.MapCellBound[1]);
             int cellIndex = 0;
             foreach (var hexCell in GameData.Instance.Cells)
             {
@@ -219,13 +222,14 @@ namespace Raccoon.Core
             yield return null;
             _worldPropData = ES3.Load<WorldPropData>(RaccoonSaveData.WorldPropData, new WorldPropData(), _es3Settings);
             yield return null;
+
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Load Game Data Succeed.");
 #endif
-            IsLoadGameSucceed = true;
+            InitPlayScene();
         }
 
-        public void InitPlayScene()
+        private void InitPlayScene()
         {
             StartCoroutine(InitPlaySceneCoroutine());
         }
@@ -239,6 +243,11 @@ namespace Raccoon.Core
 #if UNITY_EDITOR
             Debug.Log("InitPlayScene");
 #endif
+            while (!GameData.Instance.GameGrid)
+            {
+                yield return null;
+            }
+
             // Unlock items
             foreach (var itemId in _unlockItemData.UnlockItems)
             {
@@ -250,6 +259,12 @@ namespace Raccoon.Core
             GameData.Instance.SetCoins(_coins);
             yield return null;
             // inti game map
+            GameData.Instance.GameGrid.LoadFromSavingData(_gameMapData);
+            while (!GameData.Instance.IsGridInitComplete)
+            {
+                yield return null;
+            }
+
             foreach (var hexCellData in _gameMapData.HexCellDataList)
             {
                 var i = hexCellData.CellID;
@@ -297,6 +312,7 @@ namespace Raccoon.Core
             GameData.Instance.WorldPropManager.LoadSavingData(_worldPropData);
             yield return null;
             // load game init
+            IsLoadGameSucceed = true;
             GameEvent.Instance.OnGameInit.RaiseEvent();
             GameEvent.Instance.CellUpdateEvent.RaiseEvent();
         }

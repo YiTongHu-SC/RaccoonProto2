@@ -79,6 +79,11 @@ namespace Raccoon.Core
             }
         }
 
+        public float RainDeBuff
+        {
+            get { return GameData.Instance.IsOnRain ? GameConfig.Instance.RainDeBuff : 1; }
+        }
+
         public void AddHeroRecoveryMultipliers(Pawn owner, float val)
         {
             if (!HeroRecoveryMultipliers.TryAdd(owner, val))

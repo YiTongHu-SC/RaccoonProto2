@@ -1,5 +1,4 @@
-﻿using System;
-using Lean.Pool;
+﻿using Lean.Pool;
 using Raccoon.Singletons;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -23,7 +22,6 @@ namespace Raccoon.Core
         private float RainTimer { get; set; }
         private float RainDuration { get; set; }
 
-
         private void RainStart()
         {
             RainTimer = 0;
@@ -31,6 +29,7 @@ namespace Raccoon.Core
             _rainVfx = (RainVfx)LeanPool.Spawn(GameData.Instance.RainVFXPrefab, PropSocket, false);
             _rainVfx.transform.position = Vector3.zero;
             _rainVfx.SetSpawnRate(0);
+            GameEvent.Instance.RainStartEvent.RaiseEvent();
         }
 
         private void RainStop()
@@ -40,6 +39,8 @@ namespace Raccoon.Core
             {
                 _rainVfx.KillSelf();
             }
+
+            GameEvent.Instance.RainStopEvent.RaiseEvent();
         }
 
         private void CheckRainLogic()
@@ -92,7 +93,7 @@ namespace Raccoon.Core
             {
                 IsOnRain = GameData.Instance.IsOnRain,
                 CurrentRainVal = _currentRainVal,
-                RainTimer = RainTimer
+                RainTimer = RainTimer,
             };
             return savingData;
         }

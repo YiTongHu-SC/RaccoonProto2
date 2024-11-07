@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
@@ -21,6 +22,11 @@ namespace Raccoon.Core
 
         private void CloudInitStart()
         {
+            StartCoroutine(DeleteCloudsDelay(GameConfig.Instance.EnterPlayDuration));
+        }
+
+        IEnumerator DeleteCloudsDelay(float delay)
+        {
             foreach (var cloud in Clouds)
             {
                 cloud.Alpha = 1f;
@@ -30,16 +36,24 @@ namespace Raccoon.Core
                     0,
                     GameConfig.Instance.EnterPlayDuration);
             }
+
+            yield return new WaitForSeconds(delay);
+            foreach (var cloud in Clouds)
+            {
+                Destroy(cloud.gameObject);
+            }
+
+            Clouds.Clear();
         }
 
         private void OnEnable()
         {
-            GameEvent.Instance.GameStartEvent.EventRaised += CloudInitStart;
+            GameEvent.Instance.OnPlayStartEvent.EventRaised += CloudInitStart;
         }
 
         private void OnDisable()
         {
-            GameEvent.Instance.GameStartEvent.EventRaised -= CloudInitStart;
+            GameEvent.Instance.OnPlayStartEvent.EventRaised -= CloudInitStart;
         }
     }
 }

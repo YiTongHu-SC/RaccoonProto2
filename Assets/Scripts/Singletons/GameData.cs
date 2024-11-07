@@ -48,6 +48,7 @@ namespace Raccoon.Singletons
         public GameCardRecord GameCardRecord { get; private set; }
         public PlaceVFX FogVfxPrefab { get; private set; }
         public PlaceVFX CelebrateFireworkVfxPrefab { get; private set; }
+        public PlaceVFX LightingVfxPrefab { get; private set; }
         public Camera UICamera => CameraController.UICamera;
         public Camera MainCamera => CameraController.MainCamera;
         public CoinsTask CoinsTask { get; private set; }
@@ -72,6 +73,7 @@ namespace Raccoon.Singletons
         public bool IsActiveRainBuffCropGrowAbility { get; set; }
         public bool IsOnRain { get; set; }
         public bool IsActiveBirdClickBuff { get; set; }
+        public bool IsGridInitComplete { get; set; }
 
         public GameData(int width)
         {
@@ -148,18 +150,22 @@ namespace Raccoon.Singletons
             AddCoinsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCoinsTip");
             AddCropsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCropsTip");
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
+            LightingVfxPrefab = Resources.Load<PlaceVFX>("Prefab/LightingVfx");
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
             CropDetailPrefab = Resources.Load<DetailUI>("Prefab/CropDetailPrefab");
             BuildingDetailPrefab = Resources.Load<DetailUI>("Prefab/BuildingDetailPrefab");
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_0"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_1"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_2"));
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_3"));
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_4"));
             RainVFXPrefab = Resources.Load<PlaceVFX>("Prefab/RainVfxPrefab");
             EnemyPrefab = Resources.Load<Character>("Prefab/Characters/EnemyBird");
         }
 
         public void InitPlay()
         {
+            IsGridInitComplete = false;
             IsOnRain = false;
             IsActiveBirdClickBuff = false;
             IsActiveCropGrowAbility = false;
@@ -207,12 +213,16 @@ namespace Raccoon.Singletons
             LevelDirector.FixedTick(deltaTime);
         }
 
-        public void SetGameGrid(HexGrid hexGrid)
+        public void RegisterGameGrid(HexGrid hexGrid)
         {
-            Width = hexGrid.Width;
-            Height = hexGrid.Height;
-            Cells = hexGrid.Cells;
             GameGrid = hexGrid;
+        }
+
+        public void InitGameGrid()
+        {
+            Width = GameGrid.Width;
+            Height = GameGrid.Height;
+            Cells = GameGrid.Cells;
             InitHexMapSuccess = true;
             BuildingDataManager.RefreshInitCell();
         }

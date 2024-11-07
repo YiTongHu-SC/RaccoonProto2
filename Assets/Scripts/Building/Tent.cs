@@ -8,7 +8,7 @@ namespace Raccoon.Core
     public class Tent : Building
     {
         [SerializeField] private Character HeroPrefab;
-        [Tooltip("每秒回复体力")] public int StaminaRecoverSpeed = 30;
+        [Tooltip("每秒回复体力")] public float StaminaRecoverSpeed = 1;
         private LoopVFX _loopVFX;
         private Character _character;
         public Character Hero => _character;

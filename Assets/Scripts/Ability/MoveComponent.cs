@@ -12,6 +12,8 @@ namespace Raccoon.Ability
 
     public class MoveComponent : PawnComponent
     {
+        [Range(0, 1)] [SerializeField] private float SpeedUpEfficiency = 1;
+        [SerializeField] private float RainBuffMultiplier = 1;
         [SerializeField] private bool HasMoveSpeedUpMultiplier = true;
         [SerializeField] private float RootMotion = 1;
         [SerializeField] private float MoveSpeed = 3;
@@ -37,7 +39,10 @@ namespace Raccoon.Ability
             var moveSpeed = MoveSpeed;
             if (currentCell && HasMoveSpeedUpMultiplier)
             {
-                moveSpeed = MoveSpeed * currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
+                var rainBuffMultiplier = GameData.Instance.IsOnRain ? RainBuffMultiplier : 1;
+                var totalMoveSpeedUp = rainBuffMultiplier * currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
+                var multiplier = Mathf.Lerp(1, totalMoveSpeedUp, SpeedUpEfficiency);
+                moveSpeed = MoveSpeed * multiplier;
             }
 
             _moveVector = moveSpeed * Owner.InputManager.Move.normalized;

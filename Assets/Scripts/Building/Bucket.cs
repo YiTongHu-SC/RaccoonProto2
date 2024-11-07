@@ -86,8 +86,7 @@ namespace Raccoon.Core
         private void GetCrop()
         {
             if (IsCoolDown) return;
-            var neighbours = CurrentCell.GetNeighbours(ItemData.Scope + CurrentCell.PlaceableData.TotalScope);
-            foreach (var cell in neighbours)
+            foreach (var cell in Neighbours)
             {
                 if (cell.CellHold.IsHolding && cell.CellHold.CurrentPlaceable is Crop
                     {

@@ -12,6 +12,17 @@ namespace Raccoon.Core
         public bool IsHolding { get; private set; }
         public List<Pawn> Enemies { get; private set; } = new();
         public bool HasEnemy => Enemies.Count != 0;
+        public List<Placeable> Placeables { get; private set; } = new();
+
+        public void AddPlaceable(Placeable pawn)
+        {
+            Placeables.Add(pawn);
+        }
+
+        public void RemovePlaceable(Placeable pawn)
+        {
+            Placeables.Remove(pawn);
+        }
 
         public void AddEnemy(Pawn pawn)
         {
@@ -37,10 +48,15 @@ namespace Raccoon.Core
             CurrentPlaceable = null;
         }
 
-        public void DeleteCell()
+        public bool TryDeleteCell()
         {
-            if (Cell.HexCellArea.HexCellState != HexCellState.UnLocked) return;
+            if (Cell.HexCellArea.HexCellState != HexCellState.UnLocked) return false;
             Cell.HexCellArea.SetHexState(HexCellState.Locked);
+            if (!IsHolding || CurrentPlaceable is not Building)
+            {
+                GameData.Instance.GameCardRecord.RemoveBuilding(GameConfig.Instance.LandID);
+            }
+
             if (IsHolding)
             {
                 CurrentPlaceable.KillSelfDelay(0.1f);
@@ -49,6 +65,17 @@ namespace Raccoon.Core
             GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
             GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
             GameData.Instance.BuildingDataManager.RefreshCellState(Cell);
+            return true;
+        }
+
+        public void HardDeleteCell()
+        {
+            if (IsHolding)
+            {
+                CurrentPlaceable.KillSelfDelay(0.1f);
+            }
+
+            GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
         }
     }
 }
