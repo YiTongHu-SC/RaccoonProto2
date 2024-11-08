@@ -111,8 +111,6 @@ namespace Raccoon.Core
 
         public void PlayPlace()
         {
-            var c = Random.Range(0, 4);
-            Work.SetParameter("Place", c);
             Work.Play();
             Work.EventInstance.setVolume(SfxVolume);
         }
