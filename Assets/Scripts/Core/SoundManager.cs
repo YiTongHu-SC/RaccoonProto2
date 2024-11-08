@@ -27,6 +27,7 @@ namespace Raccoon.Core
         public StudioEventEmitter ClickUIError;
         public StudioEventEmitter Work;
         public StudioEventEmitter Rain;
+        public StudioEventEmitter Thunder;
         public bool IsBgSoundOn { get; private set; }
         public bool IsSfxSoundOn { get; private set; }
         public float BgVolume { get; private set; }
@@ -70,6 +71,7 @@ namespace Raccoon.Core
                 GameEvent.Instance.OnPlayStartEvent.EventRaised += PlayAmbience;
                 GameEvent.Instance.RainStartEvent.EventRaised += OnRainStart;
                 GameEvent.Instance.RainStopEvent.EventRaised += OnRainStop;
+                GameEvent.Instance.ThunderEvent.EventRaised += PlayThunder;
             }
             else
             {
@@ -78,7 +80,20 @@ namespace Raccoon.Core
                 GameEvent.Instance.OnPlayStartEvent.EventRaised -= PlayAmbience;
                 GameEvent.Instance.RainStartEvent.EventRaised -= OnRainStart;
                 GameEvent.Instance.RainStopEvent.EventRaised -= OnRainStop;
+                GameEvent.Instance.ThunderEvent.EventRaised -= PlayThunder;
             }
+        }
+
+        private void PlayThunder()
+        {
+            if (!IsBgSoundOn) return;
+            Thunder.Play();
+            Thunder.EventInstance.setVolume(BgVolume);
+        }
+
+        private void Update()
+        {
+            // Ocean Sound
         }
 
         private void PlayUI(SoundType soundType)
@@ -107,7 +122,6 @@ namespace Raccoon.Core
 
         private void PlayAmbience()
         {
-            Debug.Log("Play Rain");
             Main.Stop();
             Play.Play();
             Rain.Play();
@@ -115,7 +129,6 @@ namespace Raccoon.Core
             SetSfxVolume(SfxVolume);
             EnableBgSound(IsBgSoundOn);
             EnableSfxSound(IsSfxSoundOn);
-            // SetRainSound(0);
         }
 
         public void PlayPlace()
@@ -169,7 +182,6 @@ namespace Raccoon.Core
 
         private void OnRainStart()
         {
-            Debug.Log("Rain Start");
             DOTween.To(() =>
                 {
                     Rain.EventInstance.getParameterByName("Rain", out float rainVal);
@@ -180,7 +192,6 @@ namespace Raccoon.Core
 
         private void OnRainStop()
         {
-            Debug.Log("Rain Stop");
             DOTween.To(() =>
                 {
                     Rain.EventInstance.getParameterByName("Rain", out float rainVal);

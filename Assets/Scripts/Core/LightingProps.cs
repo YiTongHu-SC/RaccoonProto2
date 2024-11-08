@@ -46,6 +46,7 @@ namespace Raccoon.Core
             }
 
             LeanPool.Spawn(GameData.Instance.LightingVfxPrefab, pos, Quaternion.identity);
+            GameEvent.Instance.ThunderEvent.RaiseEvent();
         }
 
         private IEnumerator DeActiveCellDelay(HexCell cell, float delay)
