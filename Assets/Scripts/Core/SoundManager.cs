@@ -19,6 +19,7 @@ namespace Raccoon.Core
 
     public class SoundManager : MonoBehaviour
     {
+        public float OceanInterval = 6;
         public StudioEventEmitter Main;
         public StudioEventEmitter Play;
         public StudioEventEmitter ClickUI;
@@ -28,11 +29,13 @@ namespace Raccoon.Core
         public StudioEventEmitter Work;
         public StudioEventEmitter Rain;
         public StudioEventEmitter Thunder;
+        public StudioEventEmitter Ocean;
+        public StudioEventEmitter OceanBg;
         public bool IsBgSoundOn { get; private set; }
         public bool IsSfxSoundOn { get; private set; }
         public float BgVolume { get; private set; }
         public float SfxVolume { get; private set; }
-
+        private float OceanTimer { get; set; }
 
         public void LoadSound()
         {
@@ -93,7 +96,14 @@ namespace Raccoon.Core
 
         private void Update()
         {
-            // Ocean Sound
+            if (!IsBgSoundOn) return;
+            OceanTimer += Time.deltaTime * Random.Range(0.8f, 1.2f);
+            if (OceanTimer > OceanInterval)
+            {
+                OceanTimer = 0;
+                Ocean.Play();
+                Ocean.EventInstance.setVolume(BgVolume);
+            }
         }
 
         private void PlayUI(SoundType soundType)
@@ -144,6 +154,7 @@ namespace Raccoon.Core
             Main.EventInstance.setVolume(s);
             Play.EventInstance.setVolume(s);
             Rain.EventInstance.setVolume(s);
+            OceanBg.EventInstance.setVolume(s);
         }
 
         public void SetBgVolume(float volume)
@@ -152,6 +163,7 @@ namespace Raccoon.Core
             Main.EventInstance.setVolume(volume);
             Play.EventInstance.setVolume(volume);
             Rain.EventInstance.setVolume(volume);
+            OceanBg.EventInstance.setVolume(volume);
         }
 
         public void EnableSfxSound(bool isSoundOn)
@@ -166,6 +178,7 @@ namespace Raccoon.Core
 
         public void PlayMain()
         {
+            OceanBg.Play();
             Main.Play();
             Play.Stop();
             Rain.Stop();
