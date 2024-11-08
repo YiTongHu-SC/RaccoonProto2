@@ -510,11 +510,13 @@ MonoBehaviour:
   Event: 
   PlayEvent: 0
   StopEvent: 0
-  AllowFadeout: 0
+  AllowFadeout: 1
   TriggerOnce: 0
   Preload: 1
   NonRigidbodyVelocity: 0
-  Params: []
+  Params:
+  - Name: Rain
+    Value: 0
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
@@ -951,6 +953,7 @@ MonoBehaviour:
   ClickUICrop: {fileID: 1505621545}
   ClickUIError: {fileID: 1288020543}
   Work: {fileID: 1116569395}
+  Rain: {fileID: 778710630}
 --- !u!4 &1652693532
 Transform:
   m_ObjectHideFlags: 0
@@ -1026,7 +1029,9 @@ MonoBehaviour:
   TriggerOnce: 0
   Preload: 1
   NonRigidbodyVelocity: 0
-  Params: []
+  Params:
+  - Name: PlayBackGroundParameter
+    Value: 3
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.Tracing;
+using DG.Tweening;
 using FMODUnity;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -25,6 +26,7 @@ namespace Raccoon.Core
         public StudioEventEmitter ClickUICrop;
         public StudioEventEmitter ClickUIError;
         public StudioEventEmitter Work;
+        public StudioEventEmitter Rain;
         public bool IsBgSoundOn { get; private set; }
         public bool IsSfxSoundOn { get; private set; }
         public float BgVolume { get; private set; }
@@ -66,12 +68,16 @@ namespace Raccoon.Core
                 GameEvent.Instance.SoundEffectEvent.EventRaised += PlayUI;
                 GameEvent.Instance.OnPlayPlaceEvent.EventRaised += PlayPlace;
                 GameEvent.Instance.OnPlayStartEvent.EventRaised += PlayAmbience;
+                GameEvent.Instance.RainStartEvent.EventRaised += OnRainStart;
+                GameEvent.Instance.RainStopEvent.EventRaised += OnRainStop;
             }
             else
             {
                 GameEvent.Instance.SoundEffectEvent.EventRaised -= PlayUI;
                 GameEvent.Instance.OnPlayPlaceEvent.EventRaised -= PlayPlace;
                 GameEvent.Instance.OnPlayStartEvent.EventRaised -= PlayAmbience;
+                GameEvent.Instance.RainStartEvent.EventRaised -= OnRainStart;
+                GameEvent.Instance.RainStopEvent.EventRaised -= OnRainStop;
             }
         }
 
@@ -101,12 +107,15 @@ namespace Raccoon.Core
 
         private void PlayAmbience()
         {
+            Debug.Log("Play Rain");
             Main.Stop();
             Play.Play();
+            Rain.Play();
             SetBgVolume(BgVolume);
             SetSfxVolume(SfxVolume);
             EnableBgSound(IsBgSoundOn);
             EnableSfxSound(IsSfxSoundOn);
+            // SetRainSound(0);
         }
 
         public void PlayPlace()
@@ -121,6 +130,7 @@ namespace Raccoon.Core
             IsBgSoundOn = isSoundOn;
             Main.EventInstance.setVolume(s);
             Play.EventInstance.setVolume(s);
+            Rain.EventInstance.setVolume(s);
         }
 
         public void SetBgVolume(float volume)
@@ -128,6 +138,7 @@ namespace Raccoon.Core
             BgVolume = volume;
             Main.EventInstance.setVolume(volume);
             Play.EventInstance.setVolume(volume);
+            Rain.EventInstance.setVolume(volume);
         }
 
         public void EnableSfxSound(bool isSoundOn)
@@ -144,10 +155,38 @@ namespace Raccoon.Core
         {
             Main.Play();
             Play.Stop();
+            Rain.Stop();
             SetBgVolume(BgVolume);
             SetSfxVolume(SfxVolume);
             EnableBgSound(IsBgSoundOn);
             EnableSfxSound(IsSfxSoundOn);
+        }
+
+        private void SetRainSound(float rainVal)
+        {
+            Rain.EventInstance.setParameterByName("Rain", rainVal);
+        }
+
+        private void OnRainStart()
+        {
+            Debug.Log("Rain Start");
+            DOTween.To(() =>
+                {
+                    Rain.EventInstance.getParameterByName("Rain", out float rainVal);
+                    return rainVal;
+                }
+                , SetRainSound, 1, 5);
+        }
+
+        private void OnRainStop()
+        {
+            Debug.Log("Rain Stop");
+            DOTween.To(() =>
+                {
+                    Rain.EventInstance.getParameterByName("Rain", out float rainVal);
+                    return rainVal;
+                }
+                , SetRainSound, 0, 2);
         }
     }
 }
