@@ -24,6 +24,7 @@ namespace Raccoon.Core
         private WorldPropData _worldPropData;
         public Dictionary<long, SavingFileData> SavingFileDataDict { get; private set; }
         public bool HasSavingData { get; set; }
+        private string _dataPath;
 
         private void Awake()
         {
@@ -47,6 +48,15 @@ namespace Raccoon.Core
                     IsAutoSaving = true;
                     break;
             }
+
+            _es3Settings.location = ES3.Location.File;
+#if UNITY_EDITOR
+            _es3Settings.directory = ES3.Directory.PersistentDataPath;
+            _dataPath = RaccoonSaveData.PersistentSavingPath;
+# else
+            _es3Settings.directory = ES3.Directory.DataPath;
+            _dataPath = RaccoonSaveData.SavingDataPath;
+#endif
         }
 
         public void EnterMain()
@@ -70,7 +80,7 @@ namespace Raccoon.Core
         {
             var fileId = RaccoonSaveData.GetCurrentTimestamp();
             _es3Settings.path =
-                $"{RaccoonSaveData.SavingPath}{fileId}{RaccoonSaveData.SavingFileTail}";
+                $"{_dataPath}{fileId}{RaccoonSaveData.SavingFileTail}";
             // ES3.Save(RaccoonSaveData.HasSaveData, false, _es3Settings);
             ES3.Save(RaccoonSaveData.GameVersion, "Application.version");
             ES3.Save(RaccoonSaveData.FileID, fileId, _es3Settings);
@@ -344,21 +354,28 @@ namespace Raccoon.Core
         private void LoadSavingFiles()
         {
             SavingFileDataDict.Clear();
-            _savingFiles = ES3.GetFiles(RaccoonSaveData.SavingPath);
-            foreach (var fileName in _savingFiles)
+            try
             {
-                _es3Settings.path = $"{RaccoonSaveData.SavingPath}{fileName}";
-                long fileId = ES3.Load<long>(RaccoonSaveData.FileID, _es3Settings);
-                SavingFileDataDict.Add(fileId, new SavingFileData()
+                _savingFiles = ES3.GetFiles(_dataPath);
+                foreach (var fileName in _savingFiles)
                 {
-                    FileID = fileId,
-                    FileName = ES3.Load<string>(RaccoonSaveData.FileName, _es3Settings),
-                    SavingFileTimeStamp = ES3.Load<long>(RaccoonSaveData.SavingFileTimeStamp, _es3Settings),
-                    CreateFileTime = ES3.Load<string>(RaccoonSaveData.CreateFileTime, _es3Settings),
-                    SavingFileTime = ES3.Load<string>(RaccoonSaveData.SavingFileTime, _es3Settings),
-                    PlayDuration = ES3.Load<float>(RaccoonSaveData.PlayDuration, 0f, _es3Settings),
-                    FilePath = _es3Settings.path
-                });
+                    _es3Settings.path = $"{_dataPath}{fileName}";
+                    long fileId = ES3.Load<long>(RaccoonSaveData.FileID, _es3Settings);
+                    SavingFileDataDict.Add(fileId, new SavingFileData()
+                    {
+                        FileID = fileId,
+                        FileName = ES3.Load<string>(RaccoonSaveData.FileName, _es3Settings),
+                        SavingFileTimeStamp = ES3.Load<long>(RaccoonSaveData.SavingFileTimeStamp, _es3Settings),
+                        CreateFileTime = ES3.Load<string>(RaccoonSaveData.CreateFileTime, _es3Settings),
+                        SavingFileTime = ES3.Load<string>(RaccoonSaveData.SavingFileTime, _es3Settings),
+                        PlayDuration = ES3.Load<float>(RaccoonSaveData.PlayDuration, 0f, _es3Settings),
+                        FilePath = _es3Settings.path
+                    });
+                }
+            }
+            catch (Exception e)
+            {
+                // ignored
             }
 
             HasSavingData = SavingFileDataDict.Count > 0;
