@@ -20,6 +20,7 @@ namespace Raccoon.Core
     public class SoundManager : MonoBehaviour
     {
         public float OceanInterval = 6;
+        public float PlayMusicInterval = 6;
         public StudioEventEmitter Main;
         public StudioEventEmitter Play;
         public StudioEventEmitter ClickUI;
@@ -36,6 +37,7 @@ namespace Raccoon.Core
         public float BgVolume { get; private set; }
         public float SfxVolume { get; private set; }
         private float OceanTimer { get; set; }
+        private float BgTimer { get; set; }
 
         public void LoadSound()
         {
@@ -55,6 +57,7 @@ namespace Raccoon.Core
             }
 
             PlayMain();
+            BgTimer = 0;
         }
 
         public void SaveSound()
@@ -103,6 +106,28 @@ namespace Raccoon.Core
                 OceanTimer = 0;
                 Ocean.Play();
                 Ocean.EventInstance.setVolume(BgVolume);
+            }
+
+            BgTimer += Time.deltaTime;
+            if (BgTimer > PlayMusicInterval)
+            {
+                BgTimer = 0;
+                Play.EventInstance.getParameterByName("PlayBackGroundParameter", out float playValue);
+                if (playValue is > 0.5f and < 1.5f)
+                {
+                    if (Random.value > 0.5f)
+                    {
+                        Play.EventInstance.setParameterByName("PlayBackGroundParameter", 2);
+                    }
+                    else
+                    {
+                        Play.EventInstance.setParameterByName("PlayBackGroundParameter", 0);
+                    }
+                }
+                else
+                {
+                    Play.EventInstance.setParameterByName("PlayBackGroundParameter", 1);
+                }
             }
         }
 
