@@ -69,11 +69,13 @@ namespace Raccoon.Core
         private void OnEnable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised += GetFood;
+            GameEvent.Instance.OnTaskOpenEvent.EventRaised += OpenTask;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised -= GetFood;
+            GameEvent.Instance.OnTaskOpenEvent.EventRaised -= OpenTask;
         }
 
         private void GetFood(int foodID)

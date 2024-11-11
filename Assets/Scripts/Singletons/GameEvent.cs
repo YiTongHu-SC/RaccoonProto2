@@ -33,6 +33,8 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo OnEnterMainEvent;
         public VoidEventChannelSo RainStartEvent;
         public VoidEventChannelSo RainStopEvent;
+        public VoidEventChannelSo ThunderEvent;
+        public VoidEventChannelSo OnTaskOpenEvent;
 
         public override void Init()
         {
@@ -62,6 +64,8 @@ namespace Raccoon.Singletons
             OnEnterMainEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnEnterMainEvent");
             RainStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/RainStartEvent");
             RainStopEvent = Resources.Load<VoidEventChannelSo>("EventChannels/RainStopEvent");
+            ThunderEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ThunderEvent");
+            OnTaskOpenEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnTaskOpenEvent");
         }
     }
 }

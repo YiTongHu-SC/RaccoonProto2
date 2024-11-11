@@ -1,11 +1,12 @@
-﻿using System.Collections.Generic;
-using Raccoon.Grid;
-using Raccoon.Singletons;
+﻿using Raccoon.Singletons;
+using UnityEngine;
 
 namespace Raccoon.Core
 {
     public class Building : Placeable
     {
+        public bool InitRandomAnimatorTimeStart = false;
+        public string IdleAnimatorName = "BuildingIdle";
         private IBuildingSetter _buildingSetter;
 
         protected override void Awake()
@@ -30,6 +31,12 @@ namespace Raccoon.Core
 
         public override void OnPlacePawn()
         {
+            if (InitRandomAnimatorTimeStart)
+            {
+                Debug.Log("PawnAnimator Play Random");
+                PawnAnimator.Play(IdleAnimatorName, -1, Random.value);
+            }
+
             RefreshBuildingNeighbour();
             base.OnPlacePawn();
         }

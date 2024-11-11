@@ -125,7 +125,7 @@ namespace UI
             _unlockCards.Clear();
             if (TaskID == 1)
             {
-                GameData.Instance.TaskManager.OpenTask();
+                GameEvent.Instance.OnTaskOpenEvent.RaiseEvent();
             }
 
             // 更新任务ID
