@@ -40,10 +40,9 @@ namespace SteamWork
                 _statsAndAchievements.OnGameStateChange(EClientGameState.UnlockBuilding);
             }
 
-
             if (GUILayout.Button("AddCoins"))
             {
-                _statsAndAchievements.AddCoins(1000);
+                _statsAndAchievements.UpdateCoins(1000);
             }
         }
     }

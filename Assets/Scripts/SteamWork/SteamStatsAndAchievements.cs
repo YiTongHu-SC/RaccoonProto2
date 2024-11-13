@@ -228,19 +228,6 @@ namespace SteamWork
         }
 
         //-----------------------------------------------------------------------------
-        // Purpose: Accumulate distance traveled
-        //-----------------------------------------------------------------------------
-        public void AddDistanceTraveled(float flDistance)
-        {
-            // m_flGameFeetTraveled += flDistance;
-        }
-
-        public void AddCoins(ulong coins)
-        {
-            // _coins += coins;
-        }
-
-        //-----------------------------------------------------------------------------
         // Purpose: Game state has changed
         //-----------------------------------------------------------------------------
         public void OnGameStateChange(EClientGameState clientGameState)
@@ -261,9 +248,27 @@ namespace SteamWork
                     case EClientGameState.UnlockBuilding:
                         // _unLockBuildings += 1;
                         break;
-                    // case EClientGameState.UnlockItem:
+                        // case EClientGameState.UnlockItem:
                         break;
                 }
+            }
+        }
+
+        public void UpdateBuildings(int num)
+        {
+            if (!_isStatsValid) return;
+            if (num > _unLockBuildings)
+            {
+                _unLockBuildings = num;
+            }
+        }
+
+        public void UpdateCoins(ulong coins)
+        {
+            if (!_isStatsValid) return;
+            if (coins > _mostCoins)
+            {
+                _mostCoins = coins;
             }
         }
 
