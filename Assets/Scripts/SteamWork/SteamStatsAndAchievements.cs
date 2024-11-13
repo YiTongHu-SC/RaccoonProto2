@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using Raccoon.Singletons;
 using Steamworks;
 using UnityEngine;
 
@@ -8,53 +11,59 @@ namespace SteamWork
     {
         private enum Achievement : int
         {
-            ACH_WIN_ONE_GAME,
-            ACH_WIN_100_GAMES,
-            ACH_HEAVY_FIRE,
-            ACH_TRAVEL_FAR_ACCUM,
-            ACH_TRAVEL_FAR_SINGLE,
-            FIRST_UNLOCK_LAND,
-            NEWB
+            UNLOCK_LAND,
+            UNLOCK_ALL,
+            TOTAL_COINS_0,
+            TOTAL_COINS_1,
+            TOTAL_COINS_2,
+            TOTAL_COINS_3,
+            GET_COINS_SINGLE_0,
+            GET_COINS_SINGLE_1,
+            GET_COINS_SINGLE_2,
+            TOUCH_ANIMALS,
+            COLLECT_ANIMALS,
+            DRIVE_AWAY_BIRDS
         };
 
-        private Achievement_t[] m_Achievements = new Achievement_t[]
-        {
-            new Achievement_t(Achievement.ACH_WIN_ONE_GAME, "Winner", ""),
-            new Achievement_t(Achievement.ACH_WIN_100_GAMES, "Champion", ""),
-            new Achievement_t(Achievement.ACH_TRAVEL_FAR_ACCUM, "Interstellar", ""),
-            new Achievement_t(Achievement.ACH_TRAVEL_FAR_SINGLE, "Orbiter", ""),
-            new Achievement_t(Achievement.FIRST_UNLOCK_LAND, "FIRST_UNLOCK_LAND", "FIRST_UNLOCK_LAND_DESC"),
-            new Achievement_t(Achievement.NEWB, "NEWB", "NEWB_DESC"),
-        };
+        public bool HasDebugGUI;
+
+        protected Callback<UserStatsReceived_t> UserStatsReceived;
+        protected Callback<UserStatsStored_t> UserStatsStored;
+        protected Callback<UserAchievementStored_t> UserAchievementStored;
+
+        private List<AchievementObject> _achievements;
 
         // Our GameID
-        private CGameID m_GameID;
+        private CGameID _gameID;
 
         // Did we get the stats from Steam?
-        private bool m_bRequestedStats;
-        private bool m_bStatsValid;
+        private bool _isRequestedStats;
+
+        private bool _isStatsValid;
 
         // Should we store stats this frame?
-        private bool m_bStoreStats;
+        private bool _isStoreStats;
 
         // Current Stat details
-        private float m_flGameFeetTraveled;
-        private float m_ulTickCountGameStart;
-        private double m_flGameDurationSeconds;
 
         // Persisted Stat details
-        private int m_nTotalGamesPlayed;
-        private int m_nTotalNumWins;
-        private int m_nTotalNumLosses;
-        private float m_flTotalFeetTraveled;
-        private float m_flMaxFeetTraveled;
-        private float m_flAverageSpeed;
-        private int _buildingUnlockNum;
-        private float _coins;
+        private int _unLockBuildings;
+        private int _mostUnLockItems;
+        private ulong _mostCoins;
+        private ulong _mostCoinsProduce;
+        private int _totalTouchAnimals;
+        private int _mostCollectAnimals;
+        private int _totalAttackBirds;
 
-        protected Callback<UserStatsReceived_t> m_UserStatsReceived;
-        protected Callback<UserStatsStored_t> m_UserStatsStored;
-        protected Callback<UserAchievementStored_t> m_UserAchievementStored;
+        private void Awake()
+        {
+            _achievements = new List<AchievementObject>();
+            foreach (var achievementName in Enum.GetNames(typeof(Achievement)))
+            {
+                var achievement = Enum.Parse<Achievement>(achievementName);
+                _achievements.Add(new AchievementObject(achievement, achievementName, achievementName + "_DESC"));
+            }
+        }
 
         void OnEnable()
         {
@@ -62,15 +71,15 @@ namespace SteamWork
                 return;
 
             // Cache the GameID for use in the Callbacks
-            m_GameID = new CGameID(SteamUtils.GetAppID());
+            _gameID = new CGameID(SteamUtils.GetAppID());
 
-            m_UserStatsReceived = Callback<UserStatsReceived_t>.Create(OnUserStatsReceived);
-            m_UserStatsStored = Callback<UserStatsStored_t>.Create(OnUserStatsStored);
-            m_UserAchievementStored = Callback<UserAchievementStored_t>.Create(OnAchievementStored);
+            UserStatsReceived = Callback<UserStatsReceived_t>.Create(OnUserStatsReceived);
+            UserStatsStored = Callback<UserStatsStored_t>.Create(OnUserStatsStored);
+            UserAchievementStored = Callback<UserAchievementStored_t>.Create(OnAchievementStored);
 
             // These need to be reset to get the stats upon an Assembly reload in the Editor.
-            m_bRequestedStats = false;
-            m_bStatsValid = false;
+            _isRequestedStats = false;
+            _isStatsValid = false;
         }
 
         private void Update()
@@ -78,12 +87,12 @@ namespace SteamWork
             if (!SteamManager.Initialized)
                 return;
 
-            if (!m_bRequestedStats)
+            if (!_isRequestedStats)
             {
                 // Is Steam Loaded? if no, can't get stats, done
                 if (!SteamManager.Initialized)
                 {
-                    m_bRequestedStats = true;
+                    _isRequestedStats = true;
                     return;
                 }
 
@@ -92,59 +101,101 @@ namespace SteamWork
 
                 // This function should only return false if we weren't logged in, and we already checked that.
                 // But handle it being false again anyway, just ask again later.
-                m_bRequestedStats = bSuccess;
+                _isRequestedStats = bSuccess;
             }
 
-            if (!m_bStatsValid)
+            if (!_isStatsValid)
                 return;
 
             // Get info from sources
 
             // Evaluate achievements
-            foreach (Achievement_t achievement in m_Achievements)
+            foreach (AchievementObject achievement in _achievements)
             {
-                if (achievement.m_bAchieved)
+                if (achievement.IsAchieved)
                     continue;
 
-                switch (achievement.m_eAchievementID)
+                switch (achievement.AchievementID)
                 {
-                    case Achievement.ACH_WIN_ONE_GAME:
-                        if (m_nTotalNumWins != 0)
+                    case Achievement.UNLOCK_LAND:
+                        if (_unLockBuildings >= GameConfig.Instance.AchUnLockIndex)
                         {
                             UnlockAchievement(achievement);
                         }
 
                         break;
-                    case Achievement.ACH_WIN_100_GAMES:
-                        if (m_nTotalNumWins >= 100)
+                    case Achievement.UNLOCK_ALL:
+                        if (_mostUnLockItems == GameData.Instance.TotalItems)
                         {
                             UnlockAchievement(achievement);
                         }
 
                         break;
-                    case Achievement.ACH_TRAVEL_FAR_ACCUM:
-                        if (m_flTotalFeetTraveled >= 5280)
+                    case Achievement.TOTAL_COINS_0:
+                        if (_mostCoins >= GameConfig.Instance.AchCoins0)
                         {
                             UnlockAchievement(achievement);
                         }
 
                         break;
-                    case Achievement.ACH_TRAVEL_FAR_SINGLE:
-                        if (m_flGameFeetTraveled >= 500)
+                    case Achievement.TOTAL_COINS_1:
+                        if (_mostCoins >= GameConfig.Instance.AchCoins1)
                         {
                             UnlockAchievement(achievement);
                         }
 
                         break;
-                    case Achievement.FIRST_UNLOCK_LAND:
-                        if (_buildingUnlockNum >= 2)
+                    case Achievement.TOTAL_COINS_2:
+                        if (_mostCoins >= GameConfig.Instance.AchCoins2)
                         {
                             UnlockAchievement(achievement);
                         }
 
                         break;
-                    case Achievement.NEWB:
-                        if (_coins > 1000)
+                    case Achievement.TOTAL_COINS_3:
+                        if (_mostCoins >= GameConfig.Instance.AchCoins3)
+                        {
+                            UnlockAchievement(achievement);
+                        }
+
+                        break;
+                    case Achievement.GET_COINS_SINGLE_0:
+                        if (_mostCoinsProduce >= GameConfig.Instance.AchCoinsProduce0)
+                        {
+                            UnlockAchievement(achievement);
+                        }
+
+                        break;
+                    case Achievement.GET_COINS_SINGLE_1:
+                        if (_mostCoinsProduce >= GameConfig.Instance.AchCoinsProduce1)
+                        {
+                            UnlockAchievement(achievement);
+                        }
+
+                        break;
+                    case Achievement.GET_COINS_SINGLE_2:
+                        if (_mostCoinsProduce >= GameConfig.Instance.AchCoinsProduce2)
+                        {
+                            UnlockAchievement(achievement);
+                        }
+
+                        break;
+                    case Achievement.TOUCH_ANIMALS:
+                        if (_totalTouchAnimals >= GameConfig.Instance.AchTouchAnimals)
+                        {
+                            UnlockAchievement(achievement);
+                        }
+
+                        break;
+                    case Achievement.COLLECT_ANIMALS:
+                        if (_mostCollectAnimals >= GameConfig.Instance.AchCollectAnimals)
+                        {
+                            UnlockAchievement(achievement);
+                        }
+
+                        break;
+                    case Achievement.DRIVE_AWAY_BIRDS:
+                        if (_totalAttackBirds >= GameConfig.Instance.AchAttackBirds)
                         {
                             UnlockAchievement(achievement);
                         }
@@ -153,28 +204,26 @@ namespace SteamWork
                 }
             }
 
-            //Store stats in the Steam database if necessary
-            if (m_bStoreStats)
+            // Store stats in the Steam database if necessary
+            if (_isStoreStats)
             {
-                // already set any achievements in UnlockAchievement
-
                 // set stats
-                SteamUserStats.SetStat("NumGames", m_nTotalGamesPlayed);
-                SteamUserStats.SetStat("NumWins", m_nTotalNumWins);
-                SteamUserStats.SetStat("NumLosses", m_nTotalNumLosses);
-                SteamUserStats.SetStat("FeetTraveled", m_flTotalFeetTraveled);
-                SteamUserStats.SetStat("MaxFeetTraveled", m_flMaxFeetTraveled);
-                SteamUserStats.SetStat("BuildingUnlockNum", _buildingUnlockNum);
-                SteamUserStats.SetStat("TotalCoinsTotalCoins", _coins);
+                SteamUserStats.SetStat("NumGames", _unLockBuildings);
+                SteamUserStats.SetStat("UnlockItems", _mostUnLockItems);
+                SteamUserStats.SetStat("MaxCoins", _mostCoins);
+                SteamUserStats.SetStat("SingleCoins", _mostCoinsProduce);
+                SteamUserStats.SetStat("TouchAnimalCount", _totalTouchAnimals);
+                SteamUserStats.SetStat("CollectAnimals", _mostCollectAnimals);
+                SteamUserStats.SetStat("AttackBirds", _totalAttackBirds);
                 // Update average feet / second stat
-                SteamUserStats.UpdateAvgRateStat("AverageSpeed", m_flGameFeetTraveled, m_flGameDurationSeconds);
+                // SteamUserStats.UpdateAvgRateStat("AverageSpeed", m_flGameFeetTraveled, m_flGameDurationSeconds);
                 // The averaged result is calculated for us
-                SteamUserStats.GetStat("AverageSpeed", out m_flAverageSpeed);
+                // SteamUserStats.GetStat("AverageSpeed", out m_flAverageSpeed);
 
                 bool bSuccess = SteamUserStats.StoreStats();
                 // If this failed, we never sent anything to the server, try
                 // again later.
-                m_bStoreStats = !bSuccess;
+                _isStoreStats = !bSuccess;
             }
         }
 
@@ -183,77 +232,56 @@ namespace SteamWork
         //-----------------------------------------------------------------------------
         public void AddDistanceTraveled(float flDistance)
         {
-            m_flGameFeetTraveled += flDistance;
+            // m_flGameFeetTraveled += flDistance;
         }
 
         public void AddCoins(ulong coins)
         {
-            _coins += coins;
+            // _coins += coins;
         }
 
         //-----------------------------------------------------------------------------
         // Purpose: Game state has changed
         //-----------------------------------------------------------------------------
-        public void OnGameStateChange(EClientGameState eNewState)
+        public void OnGameStateChange(EClientGameState clientGameState)
         {
-            if (!m_bStatsValid)
+            if (!_isStatsValid)
                 return;
 
-            if (eNewState == EClientGameState.k_EClientGameActive)
+            if (clientGameState == EClientGameState.EClientGameActive)
             {
                 // Reset per-game stats
-                m_flGameFeetTraveled = 0;
-                m_ulTickCountGameStart = Time.time;
+                // m_flGameFeetTraveled = 0;
+                // m_ulTickCountGameStart = Time.time;
             }
-            else if (eNewState == EClientGameState.k_EClientGameWinner ||
-                     eNewState == EClientGameState.k_EClientGameLoser)
+            else
             {
-                if (eNewState == EClientGameState.k_EClientGameWinner)
+                switch (clientGameState)
                 {
-                    m_nTotalNumWins++;
+                    case EClientGameState.UnlockBuilding:
+                        // _unLockBuildings += 1;
+                        break;
+                    // case EClientGameState.UnlockItem:
+                        break;
                 }
-                else
-                {
-                    m_nTotalNumLosses++;
-                }
-
-                // Tally games
-                m_nTotalGamesPlayed++;
-
-                // Accumulate distances
-                m_flTotalFeetTraveled += m_flGameFeetTraveled;
-
-                // New max?
-                if (m_flGameFeetTraveled > m_flMaxFeetTraveled)
-                    m_flMaxFeetTraveled = m_flGameFeetTraveled;
-
-                // Calc game duration
-                m_flGameDurationSeconds = Time.time - m_ulTickCountGameStart;
-
-                // We want to update stats the next frame.
-                m_bStoreStats = true;
-            }
-            else if (eNewState == EClientGameState.UnlockBuilding)
-            {
-                _buildingUnlockNum += 1;
             }
         }
 
         //-----------------------------------------------------------------------------
         // Purpose: Unlock this achievement
         //-----------------------------------------------------------------------------
-        private void UnlockAchievement(Achievement_t achievement)
+        private void UnlockAchievement(AchievementObject achievement)
         {
-            achievement.m_bAchieved = true;
+            achievement.IsAchieved = true;
 
             // the icon may change once it's unlocked
             //achievement.m_iIconImage = 0;
 
             // mark it down
-            SteamUserStats.SetAchievement(achievement.m_eAchievementID.ToString());
+            SteamUserStats.SetAchievement(achievement.AchievementID.ToString());
 
             // Store stats end of frame
-            m_bStoreStats = true;
+            _isStoreStats = true;
         }
 
         //-----------------------------------------------------------------------------
@@ -266,41 +294,41 @@ namespace SteamWork
                 return;
 
             // we may get callbacks for other games' stats arriving, ignore them
-            if ((ulong)m_GameID == pCallback.m_nGameID)
+            if ((ulong)_gameID == pCallback.m_nGameID)
             {
                 if (EResult.k_EResultOK == pCallback.m_eResult)
                 {
                     Debug.Log("Received stats and achievements from Steam\n");
 
-                    m_bStatsValid = true;
+                    _isStatsValid = true;
 
                     // load achievements
-                    foreach (Achievement_t ach in m_Achievements)
+                    foreach (AchievementObject ach in _achievements)
                     {
-                        bool ret = SteamUserStats.GetAchievement(ach.m_eAchievementID.ToString(), out ach.m_bAchieved);
+                        bool ret = SteamUserStats.GetAchievement(ach.AchievementID.ToString(), out ach.IsAchieved);
                         if (ret)
                         {
-                            ach.m_strName =
-                                SteamUserStats.GetAchievementDisplayAttribute(ach.m_eAchievementID.ToString(), "name");
-                            ach.m_strDescription =
-                                SteamUserStats.GetAchievementDisplayAttribute(ach.m_eAchievementID.ToString(), "desc");
+                            ach.AchievementName =
+                                SteamUserStats.GetAchievementDisplayAttribute(ach.AchievementID.ToString(), "name");
+                            ach.Description =
+                                SteamUserStats.GetAchievementDisplayAttribute(ach.AchievementID.ToString(), "desc");
                         }
                         else
                         {
                             Debug.LogWarning("SteamUserStats.GetAchievement failed for Achievement " +
-                                             ach.m_eAchievementID + "\nIs it registered in the Steam Partner site?");
+                                             ach.AchievementID + "\nIs it registered in the Steam Partner site?");
                         }
                     }
 
-                    // load stats
-                    SteamUserStats.GetStat("NumGames", out m_nTotalGamesPlayed);
-                    SteamUserStats.GetStat("NumWins", out m_nTotalNumWins);
-                    SteamUserStats.GetStat("NumLosses", out m_nTotalNumLosses);
-                    SteamUserStats.GetStat("FeetTraveled", out m_flTotalFeetTraveled);
-                    SteamUserStats.GetStat("MaxFeetTraveled", out m_flMaxFeetTraveled);
-                    SteamUserStats.GetStat("AverageSpeed", out m_flAverageSpeed);
-                    SteamUserStats.GetStat("BuildingUnlockNum", out _buildingUnlockNum);
-                    SteamUserStats.GetStat("TotalCoins", out _coins);
+                    // TODO: load stats
+                    SteamUserStats.GetStat("NumGames", out _unLockBuildings);
+                    SteamUserStats.GetStat("UnlockItems", out _mostUnLockItems);
+                    // TODO: GetStat ulong
+                    // SteamUserStats.GetStat("MaxCoins", out _mostCoins);
+                    // SteamUserStats.GetStat("SingleCoins", out _mostCoinsProduce);
+                    SteamUserStats.GetStat("TouchAnimalCount", out _totalTouchAnimals);
+                    SteamUserStats.GetStat("CollectAnimals", out _mostCollectAnimals);
+                    SteamUserStats.GetStat("AttackBirds", out _totalAttackBirds);
                 }
                 else
                 {
@@ -315,7 +343,7 @@ namespace SteamWork
         private void OnUserStatsStored(UserStatsStored_t pCallback)
         {
             // we may get callbacks for other games' stats arriving, ignore them
-            if ((ulong)m_GameID == pCallback.m_nGameID)
+            if ((ulong)_gameID == pCallback.m_nGameID)
             {
                 if (EResult.k_EResultOK == pCallback.m_eResult)
                 {
@@ -329,7 +357,7 @@ namespace SteamWork
                     // Fake up a callback here so that we re-load the values.
                     UserStatsReceived_t callback = new UserStatsReceived_t();
                     callback.m_eResult = EResult.k_EResultOK;
-                    callback.m_nGameID = (ulong)m_GameID;
+                    callback.m_nGameID = (ulong)_gameID;
                     OnUserStatsReceived(callback);
                 }
                 else
@@ -345,7 +373,7 @@ namespace SteamWork
         private void OnAchievementStored(UserAchievementStored_t pCallback)
         {
             // We may get callbacks for other games' stats arriving, ignore them
-            if ((ulong)m_GameID == pCallback.m_nGameID)
+            if ((ulong)_gameID == pCallback.m_nGameID)
             {
                 if (0 == pCallback.m_nMaxProgress)
                 {
@@ -364,64 +392,66 @@ namespace SteamWork
         //-----------------------------------------------------------------------------
         public void Render()
         {
+            if (!HasDebugGUI) return;
             if (!SteamManager.Initialized)
             {
                 GUILayout.Label("Steamworks not Initialized");
                 return;
             }
 
-            GUILayout.Label("m_ulTickCountGameStart: " + m_ulTickCountGameStart);
-            GUILayout.Label("m_flGameDurationSeconds: " + m_flGameDurationSeconds);
-            GUILayout.Label("m_flGameFeetTraveled: " + m_flGameFeetTraveled);
-            GUILayout.Space(10);
-            GUILayout.Label("NumGames: " + m_nTotalGamesPlayed);
-            GUILayout.Label("NumWins: " + m_nTotalNumWins);
-            GUILayout.Label("NumLosses: " + m_nTotalNumLosses);
-            GUILayout.Label("FeetTraveled: " + m_flTotalFeetTraveled);
-            GUILayout.Label("MaxFeetTraveled: " + m_flMaxFeetTraveled);
-            GUILayout.Label("AverageSpeed: " + m_flAverageSpeed);
-            GUILayout.Label("UnlockBuilding: " + _buildingUnlockNum);
-            GUILayout.Label("TotalCoins: " + _coins);
+            // TODO: Show Stats 
+            // GUILayout.Label("m_ulTickCountGameStart: " + m_ulTickCountGameStart);
+            // GUILayout.Label("m_flGameDurationSeconds: " + m_flGameDurationSeconds);
+            // GUILayout.Label("m_flGameFeetTraveled: " + m_flGameFeetTraveled);
+            // GUILayout.Space(10);
+            // GUILayout.Label("NumGames: " + m_nTotalGamesPlayed);
+            // GUILayout.Label("NumWins: " + m_nTotalNumWins);
+            // GUILayout.Label("NumLosses: " + m_nTotalNumLosses);
+            // GUILayout.Label("FeetTraveled: " + m_flTotalFeetTraveled);
+            // GUILayout.Label("MaxFeetTraveled: " + m_flMaxFeetTraveled);
+            // GUILayout.Label("AverageSpeed: " + m_flAverageSpeed);
+            // GUILayout.Label("UnlockBuilding: " + _buildingUnlockNum);
+            // GUILayout.Label("TotalCoins: " + _coins);
+            //
+            // GUILayout.BeginArea(new Rect(Screen.width - 300, 0, 300, 800));
+            // foreach (Achievement_t ach in _achievements)
+            // {
+            //     GUILayout.Label(ach.m_eAchievementID.ToString());
+            //     GUILayout.Label(ach.m_strName + " - " + ach.m_strDescription);
+            //     GUILayout.Label("Achieved: " + ach.m_bAchieved);
+            //     GUILayout.Space(20);
+            // }
 
-            GUILayout.BeginArea(new Rect(Screen.width - 300, 0, 300, 800));
-            foreach (Achievement_t ach in m_Achievements)
-            {
-                GUILayout.Label(ach.m_eAchievementID.ToString());
-                GUILayout.Label(ach.m_strName + " - " + ach.m_strDescription);
-                GUILayout.Label("Achieved: " + ach.m_bAchieved);
-                GUILayout.Space(20);
-            }
+            // TODO: FOR TESTING PURPOSES ONLY!
+            // if (GUILayout.Button("RESET STATS AND ACHIEVEMENTS"))
+            // {
+            //     SteamUserStats.ResetAllStats(true);
+            //     SteamUserStats.RequestCurrentStats();
+            //     OnGameStateChange(EClientGameState.k_EClientGameActive);
+            // }
 
-            // FOR TESTING PURPOSES ONLY!
-            if (GUILayout.Button("RESET STATS AND ACHIEVEMENTS"))
-            {
-                SteamUserStats.ResetAllStats(true);
-                SteamUserStats.RequestCurrentStats();
-                OnGameStateChange(EClientGameState.k_EClientGameActive);
-            }
-
-            GUILayout.EndArea();
+            // GUILayout.EndArea();
         }
 
-        private class Achievement_t
+        private class AchievementObject
         {
-            public Achievement m_eAchievementID;
-            public string m_strName;
-            public string m_strDescription;
-            public bool m_bAchieved;
+            public readonly Achievement AchievementID;
+            public string AchievementName;
+            public string Description;
+            public bool IsAchieved;
 
             /// <summary>
             /// Creates an Achievement. You must also mirror the data provided here in https://partner.steamgames.com/apps/achievements/yourappid
             /// </summary>
-            /// <param name="achievement">The "API Name Progress Stat" used to uniquely identify the achievement.</param>
-            /// <param name="name">The "Display Name" that will be shown to players in game and on the Steam Community.</param>
-            /// <param name="desc">The "Description" that will be shown to players in game and on the Steam Community.</param>
-            public Achievement_t(Achievement achievementID, string name, string desc)
+            /// <param name="achievementID">The "API Name Progress Stat" used to uniquely identify the achievement.</param>
+            /// <param name="achievementName">The "Display Name" that will be shown to players in game and on the Steam Community.</param>
+            /// <param name="achievementDesc">The "Description" that will be shown to players in game and on the Steam Community.</param>
+            public AchievementObject(Achievement achievementID, string achievementName, string achievementDesc)
             {
-                m_eAchievementID = achievementID;
-                m_strName = name;
-                m_strDescription = desc;
-                m_bAchieved = false;
+                AchievementID = achievementID;
+                AchievementName = achievementName;
+                Description = achievementDesc;
+                IsAchieved = false;
             }
         }
     }

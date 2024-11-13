@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace SteamWork
@@ -5,57 +6,44 @@ namespace SteamWork
     // Enum for possible game states on the client
     public enum EClientGameState
     {
-        k_EClientGameActive,
-        k_EClientGameWinner,
-        k_EClientGameLoser,
+        EClientGameActive,
         UnlockBuilding,
     };
 
+    [RequireComponent(typeof(SteamStatsAndAchievements))]
     public class SpaceWarClient : MonoBehaviour
     {
-        SteamStatsAndAchievements m_StatsAndAchievements;
+        private SteamStatsAndAchievements _statsAndAchievements;
 
-        private void OnEnable()
+        private void Awake()
         {
-            m_StatsAndAchievements = GameObject.FindObjectOfType<SteamStatsAndAchievements>();
+            _statsAndAchievements = GetComponent<SteamStatsAndAchievements>();
+        }
 
-            m_StatsAndAchievements.OnGameStateChange(EClientGameState.k_EClientGameActive);
+        private void Start()
+        {
+            _statsAndAchievements.OnGameStateChange(EClientGameState.EClientGameActive);
         }
 
         private void OnGUI()
         {
-            m_StatsAndAchievements.Render();
+            _statsAndAchievements.Render();
             GUILayout.Space(10);
 
             if (GUILayout.Button("Set State to Active"))
             {
-                m_StatsAndAchievements.OnGameStateChange(EClientGameState.k_EClientGameActive);
-            }
-
-            if (GUILayout.Button("Set State to Winner"))
-            {
-                m_StatsAndAchievements.OnGameStateChange(EClientGameState.k_EClientGameWinner);
-            }
-
-            if (GUILayout.Button("Set State to Loser"))
-            {
-                m_StatsAndAchievements.OnGameStateChange(EClientGameState.k_EClientGameLoser);
-            }
-
-            if (GUILayout.Button("Add Distance Traveled +100"))
-            {
-                m_StatsAndAchievements.AddDistanceTraveled(100.0f);
+                _statsAndAchievements.OnGameStateChange(EClientGameState.EClientGameActive);
             }
 
             if (GUILayout.Button("UnlockBuilding"))
             {
-                m_StatsAndAchievements.OnGameStateChange(EClientGameState.UnlockBuilding);
+                _statsAndAchievements.OnGameStateChange(EClientGameState.UnlockBuilding);
             }
-            
-            
+
+
             if (GUILayout.Button("AddCoins"))
             {
-                m_StatsAndAchievements.AddCoins(1000);
+                _statsAndAchievements.AddCoins(1000);
             }
         }
     }
