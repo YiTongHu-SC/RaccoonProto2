@@ -17,7 +17,7 @@ namespace Raccoon.Core
     public struct CompTaskDataStruct
     {
         public int UnLockCrop;
-        public ulong TotalVal;
+        public long TotalVal;
         public List<TaskDataStruct> TaskDataStructs;
     }
 
@@ -25,7 +25,7 @@ namespace Raccoon.Core
     public struct TaskDataStruct
     {
         public int CropID;
-        public int MaxCount;
+        public long MaxCount;
     }
 
     [Serializable]
@@ -34,12 +34,12 @@ namespace Raccoon.Core
         public int TaskID;
         public int UnLockID;
         public int Task0;
-        public int TaskCount0;
+        public long TaskCount0;
         public int Task1;
-        public int TaskCount1;
+        public long TaskCount1;
         public int Task2;
-        public int TaskCount2;
-        public ulong TotalVal;
+        public long TaskCount2;
+        public long TotalVal;
     }
 
     [Serializable]

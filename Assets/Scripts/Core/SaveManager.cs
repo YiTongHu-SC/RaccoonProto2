@@ -17,7 +17,7 @@ namespace Raccoon.Core
         private TaskSavingData _taskSavingData;
         private CoinsTaskData _coinsTaskData;
         private LevelData _levelData;
-        private ulong _coins;
+        private float _coins;
         private int _landNum;
         private ES3Settings _es3Settings;
         private string[] _savingFiles;
@@ -210,12 +210,12 @@ namespace Raccoon.Core
             // Load Coins
             try
             {
-                _coins = ES3.Load<ulong>(RaccoonSaveData.Coins, 0, _es3Settings);
+                _coins = ES3.Load<float>(RaccoonSaveData.Coins, 0, _es3Settings);
             }
             catch (Exception e)
             {
                 Console.WriteLine(e);
-                _coins = Convert.ToUInt64(ES3.Load<int>(RaccoonSaveData.Coins, 0, _es3Settings));
+                _coins = 0;
                 // throw;
             }
 
@@ -351,6 +351,7 @@ namespace Raccoon.Core
             GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
         }
 
+        // TODO: 验证存档合法性
         private void LoadSavingFiles()
         {
             SavingFileDataDict.Clear();

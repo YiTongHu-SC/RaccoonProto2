@@ -55,7 +55,6 @@ namespace Raccoon.Core
             transform.position = CurrentCell.Coord.Position;
         }
 
-
         public void SetCurrent(CellHold cell)
         {
             CellHold = cell;

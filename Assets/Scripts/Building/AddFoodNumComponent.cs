@@ -1,13 +1,9 @@
-﻿using System.Collections.Generic;
-using Raccoon.Ability;
-using Raccoon.Grid;
-using UnityEngine;
-
+﻿
 namespace Raccoon.Core
 {
     public class AddFoodNumComponent : PlaceAbleComponent
     {
-        public int Addon = 1;
+        public long Addon = 1;
 
         public override void OnPlace()
         {

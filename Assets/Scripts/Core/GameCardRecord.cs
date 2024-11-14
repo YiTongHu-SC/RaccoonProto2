@@ -44,13 +44,13 @@ namespace Raccoon.Core
             }
         }
 
-        public ulong GetPrice(int itemID)
+        public float GetPrice(int itemID)
         {
             var itemData = GameData.Instance.ItemDataManager.GetItemData(itemID);
             return GetPrice(itemData);
         }
 
-        public ulong GetPrice(ItemData itemData)
+        public float GetPrice(ItemData itemData)
         {
             var num = 0;
 
@@ -61,7 +61,7 @@ namespace Raccoon.Core
                     {
                         num = BuildingCounts[itemData.ItemID];
                         var growLand = _cardPriceData.LandPriceGrow;
-                        return Convert.ToUInt64(itemData.Value * Mathf.Pow(growLand, num));
+                        return itemData.Value * Mathf.Pow(growLand, num);
                     }
                     else
                     {
@@ -82,7 +82,7 @@ namespace Raccoon.Core
                                 break;
                         }
 
-                        return (itemData.Value) + Convert.ToUInt64(grow * num * (num + 1) / 2);
+                        return Mathf.Round((itemData.Value) + ((float)grow * num * (num + 1) / 2));
                     }
 
                     break;
@@ -94,7 +94,7 @@ namespace Raccoon.Core
                     break;
             }
 
-            return 99;
+            return 999;
         }
 
         public int GetSavingData()

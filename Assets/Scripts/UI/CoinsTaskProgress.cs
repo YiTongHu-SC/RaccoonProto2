@@ -9,7 +9,7 @@ namespace UI
         [SerializeField] private Image Image;
         private Material _material;
         private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
-        private ulong Cost { get; set; }
+        private float Cost { get; set; }
         private float Progress { get; set; }
         private bool _enableFlicker;
 
@@ -25,14 +25,14 @@ namespace UI
             _material.SetFloat(FlickerFreq, _enableFlicker ? 12 : 0);
         }
 
-        public void SetCoins(ulong val)
+        public void SetCoins(float val)
         {
             Cost = val;
         }
 
         private void Update()
         {
-            Progress = (float)GameData.Instance.Coins / Cost;
+            Progress = GameData.Instance.Coins / Cost;
             Progress = Mathf.Clamp01(Progress);
             Image.fillAmount = Progress;
             EnableFlicker(GameData.Instance.Coins >= Cost);

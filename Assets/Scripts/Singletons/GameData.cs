@@ -26,7 +26,7 @@ namespace Raccoon.Singletons
         public ItemDataManager ItemDataManager { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
         public List<Pawn> Pawns { get; private set; }
-        public ulong Coins { get; private set; }
+        public float Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
         public List<HexCell> Cells { get; private set; }
         private int Height { get; set; }
@@ -233,7 +233,7 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(ItemIconPrefab);
         }
 
-        public void AddCoins(ulong num)
+        public void AddCoins(float num)
         {
             Coins += num;
         }
@@ -293,7 +293,7 @@ namespace Raccoon.Singletons
             return pawn;
         }
 
-        public bool TryCostCoins(ulong cost)
+        public bool TryCostCoins(float cost)
         {
             if (cost > Coins) return false;
             Coins -= cost;
@@ -454,7 +454,7 @@ namespace Raccoon.Singletons
             return food;
         }
 
-        public void SetCoins(ulong coins)
+        public void SetCoins(float coins)
         {
             Coins = coins;
         }

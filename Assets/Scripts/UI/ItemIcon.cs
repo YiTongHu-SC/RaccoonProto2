@@ -20,7 +20,7 @@ namespace UI
         public int ItemID => ItemData.ItemID;
         private ItemData ItemData => CardData.ItemData;
         private ItemType ItemType => ItemData.ItemType;
-        private ulong Cost => GameData.Instance.GameCardRecord.GetPrice(ItemData);
+        private float Cost => GameData.Instance.GameCardRecord.GetPrice(ItemData);
         private ItemUnlockStatus _unlockStatus;
         private static readonly int Bounce = Animator.StringToHash("Bounce");
         private DetailUI _detailUI;

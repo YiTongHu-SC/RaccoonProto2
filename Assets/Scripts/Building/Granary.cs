@@ -10,10 +10,10 @@ namespace Raccoon.Core
     /// </summary>
     public class Granary : Building
     {
-        [SerializeField] private ulong MaxFoodNum = 10;
+        [SerializeField] private long MaxFoodNum = 10;
         [SerializeField] private float CoolDown = 0.3f;
-        private ulong FoodValue { get; set; }
-        private ulong CurrentFoodNum { get; set; }
+        private float FoodValue { get; set; }
+        private long CurrentFoodNum { get; set; }
         private bool IsCoolDown { get; set; }
         private float _timer;
 
@@ -79,7 +79,7 @@ namespace Raccoon.Core
         {
             base.GetSavingData(out output);
             output.Add(IsCoolDown.ToString());
-            output.Add(FoodValue.ToString());
+            output.Add(FoodValue.ToString("F0"));
             output.Add(CurrentFoodNum.ToString());
             output.Add(_timer.ToString("E"));
         }
@@ -88,8 +88,8 @@ namespace Raccoon.Core
         {
             base.CopyFromSavingData(output, workState, progress);
             IsCoolDown = Convert.ToBoolean(output[0]);
-            FoodValue = Convert.ToUInt64(output[1]);
-            CurrentFoodNum = Convert.ToUInt64(output[2]);
+            FoodValue = Convert.ToSingle(output[1]);
+            CurrentFoodNum = Convert.ToInt64(output[2]);
             _timer = Convert.ToSingle(output[3]);
         }
     }

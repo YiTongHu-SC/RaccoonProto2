@@ -8,7 +8,7 @@ namespace Raccoon.Core
 {
     public class AddCropValComponent : PlaceAbleComponent
     {
-        public int Addon = 1;
+        public float Addon = 1;
 
         public override void OnPlace()
         {

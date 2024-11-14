@@ -8,12 +8,12 @@ namespace UI
     {
         [SerializeField] private TextMeshProUGUI CoinsText;
 
-        private ulong Cost { get; set; }
+        private float Cost { get; set; }
 
-        public void SetCoins(ulong cost)
+        public void SetCoins(float cost)
         {
             Cost = cost;
-            CoinsText.text = Cost.ToString();
+            CoinsText.text = Cost.ToString("F0");
         }
 
         private void Update()

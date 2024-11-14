@@ -13,18 +13,13 @@ namespace Raccoon.Core
         public int FoodID;
         private float Timer { get; set; }
         private Food _food;
-        private ulong _currentCoins;
-
-        public override void Tick(float deltaTime)
-        {
-            base.Tick(deltaTime);
-        }
+        private float _currentCoins;
 
         public override void OnPlace()
         {
             base.OnPlace();
-            Timer = 0;
             _food = null;
+            Timer = 0;
             HasFood = false;
             Owner.CanTriggerClick = false;
             Owner.ClickCostStamina = true;

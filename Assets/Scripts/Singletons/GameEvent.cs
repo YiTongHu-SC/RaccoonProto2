@@ -15,8 +15,11 @@ namespace Raccoon.Singletons
         public CellHoldEventChannelSo TouchCellEvent;
         public CellHoldEventChannelSo ClickCellEvent0;
         public CellHoldEventChannelSo ClickCellEvent1;
+
         public StrEventChannelSo ShowTipEvent;
-        public IntEventChannelSo GetFoodEvent;
+
+        // TODO: Use ulong
+        public IntLongEventChannelSo GetFoodEvent;
         public IntEventChannelSo ItemUnlockEvent;
         public VoidEventChannelSo ChooseCardEvent;
         public VoidEventChannelSo PlaceDoneEvent;
@@ -47,7 +50,7 @@ namespace Raccoon.Singletons
             ClickCellEvent0 = Resources.Load<CellHoldEventChannelSo>("EventChannels/ClickCellEvent0");
             ClickCellEvent1 = Resources.Load<CellHoldEventChannelSo>("EventChannels/ClickCellEvent1");
             ShowTipEvent = Resources.Load<StrEventChannelSo>("EventChannels/ShowTipEvent");
-            GetFoodEvent = Resources.Load<IntEventChannelSo>("EventChannels/GetFoodEvent");
+            GetFoodEvent = Resources.Load<IntLongEventChannelSo>("EventChannels/GetFoodEvent");
             ItemUnlockEvent = Resources.Load<IntEventChannelSo>("EventChannels/ItemUnlockEvent");
             ChooseCardEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ChooseCardEvent");
             PlaceDoneEvent = Resources.Load<VoidEventChannelSo>("EventChannels/PlaceDoneEvent");
