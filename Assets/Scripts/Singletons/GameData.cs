@@ -74,7 +74,7 @@ namespace Raccoon.Singletons
         public bool IsOnRain { get; set; }
         public bool IsActiveBirdClickBuff { get; set; }
         public bool IsGridInitComplete { get; set; }
-        public int TotalItems { get; set; }
+        public int TotalItems => GameProcessManager.TotalUnLockNum;
 
         public GameData(int width)
         {

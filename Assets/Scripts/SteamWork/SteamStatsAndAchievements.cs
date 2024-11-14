@@ -65,6 +65,7 @@ namespace SteamWork
             }
         }
 
+        // TODO: 注册事件，数据更新时广播
         void OnEnable()
         {
             if (!SteamManager.Initialized)
@@ -80,6 +81,24 @@ namespace SteamWork
             // These need to be reset to get the stats upon an Assembly reload in the Editor.
             _isRequestedStats = false;
             _isStatsValid = false;
+            GameEvent.Instance.UpdateBuildingsEvent.EventRaised += UpdateBuildings;
+            GameEvent.Instance.UpdateUnLockItemsEvent.EventRaised += UpdateUnLockItems;
+            GameEvent.Instance.UpdateCollectAnimalsEvent.EventRaised += UpdateCollectAnimals;
+            GameEvent.Instance.UpdateTouchAnimalEvent.EventRaised += UpdateTouchAnimal;
+            GameEvent.Instance.UpdateAttackBirdEvent.EventRaised += UpdateAttackBird;
+            GameEvent.Instance.UpdateCoinsEvent.EventRaised += UpdateCoins;
+            GameEvent.Instance.UpdateProduceCoinsEvent.EventRaised += UpdateProduceCoins;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.UpdateBuildingsEvent.EventRaised -= UpdateBuildings;
+            GameEvent.Instance.UpdateUnLockItemsEvent.EventRaised -= UpdateUnLockItems;
+            GameEvent.Instance.UpdateCollectAnimalsEvent.EventRaised -= UpdateCollectAnimals;
+            GameEvent.Instance.UpdateTouchAnimalEvent.EventRaised -= UpdateTouchAnimal;
+            GameEvent.Instance.UpdateAttackBirdEvent.EventRaised -= UpdateAttackBird;
+            GameEvent.Instance.UpdateCoinsEvent.EventRaised -= UpdateCoins;
+            GameEvent.Instance.UpdateProduceCoinsEvent.EventRaised -= UpdateProduceCoins;
         }
 
         private void Update()
@@ -259,13 +278,24 @@ namespace SteamWork
             {
                 switch (clientGameState)
                 {
-                    case EClientGameState.UnlockBuilding:
-                        // _unLockBuildings += 1;
+                    case EClientGameState.TouchAnimal:
+                        _totalTouchAnimals += 1;
                         break;
-                        // case EClientGameState.UnlockItem:
+                    case EClientGameState.AttackBird:
+                        _totalAttackBirds += 1;
                         break;
                 }
             }
+        }
+
+        public void UpdateTouchAnimal()
+        {
+            OnGameStateChange(EClientGameState.TouchAnimal);
+        }
+
+        public void UpdateAttackBird()
+        {
+            OnGameStateChange(EClientGameState.AttackBird);
         }
 
         public void UpdateBuildings(int num)
@@ -274,6 +304,15 @@ namespace SteamWork
             if (num > _unLockBuildings)
             {
                 _unLockBuildings = num;
+            }
+        }
+
+        public void UpdateUnLockItems(int num)
+        {
+            if (!_isStatsValid) return;
+            if (num > _mostUnLockItems)
+            {
+                _mostUnLockItems = num;
             }
         }
 
@@ -292,6 +331,15 @@ namespace SteamWork
             if (coins > _mostCoinsProduce)
             {
                 _mostCoinsProduce = coins;
+            }
+        }
+
+        public void UpdateCollectAnimals(int num)
+        {
+            if (!_isStatsValid) return;
+            if (num > _mostCollectAnimals)
+            {
+                _mostCollectAnimals = num;
             }
         }
 
@@ -434,7 +482,7 @@ namespace SteamWork
                 return;
             }
 
-            // TODO: Show Stats 
+            // Show Stats 
             // GUILayout.Space(10);
             GUILayout.Label("_mostCoins: " + _mostCoins);
             GUILayout.Label("_mostCoinsProduce: " + _mostCoinsProduce);

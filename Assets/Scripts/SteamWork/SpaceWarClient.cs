@@ -7,7 +7,8 @@ namespace SteamWork
     public enum EClientGameState
     {
         EClientGameActive,
-        UnlockBuilding,
+        TouchAnimal,
+        AttackBird
     };
 
     [RequireComponent(typeof(SteamStatsAndAchievements))]
@@ -43,11 +44,6 @@ namespace SteamWork
                 _coins = 0;
                 _coinsProduce = 0;
                 _statsAndAchievements.OnGameStateChange(EClientGameState.EClientGameActive);
-            }
-
-            if (GUILayout.Button("UnlockBuilding"))
-            {
-                _statsAndAchievements.OnGameStateChange(EClientGameState.UnlockBuilding);
             }
 
             if (GUILayout.Button("AddCoins"))

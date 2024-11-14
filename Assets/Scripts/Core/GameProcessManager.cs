@@ -22,6 +22,7 @@ namespace Raccoon.Core
         public int UnlockedCropNum { get; private set; }
         public int UnlockedBuildingNum { get; private set; }
         public Dictionary<int, ItemStatusData> ItemStatusData { get; private set; }
+        public int TotalUnLockNum { get; private set; }
 
         public void Init()
         {
@@ -46,6 +47,7 @@ namespace Raccoon.Core
 
             UnlockedCropNum = 0;
             UnlockedBuildingNum = 0;
+            TotalUnLockNum = 0;
         }
 
         public void UnlockInitItems()
@@ -68,14 +70,18 @@ namespace Raccoon.Core
                 {
                     case ItemType.Building:
                         UnlockedBuildingNum += 1;
+                        TotalUnLockNum += 1;
                         GameData.Instance.RandomCardPoolCommon.RefreshBuildings();
+                        GameEvent.Instance.UpdateBuildingsEvent.RaiseEvent(UnlockedBuildingNum);
                         break;
                     case ItemType.Crop:
                         UnlockedCropNum += 1;
+                        TotalUnLockNum += 1;
                         break;
                 }
 
                 GameData.Instance.GameUI.RefreshItemSlot();
+                GameEvent.Instance.UpdateUnLockItemsEvent.RaiseEvent(TotalUnLockNum);
             }
         }
 
@@ -98,20 +104,6 @@ namespace Raccoon.Core
             {
                 UnlockItem(itemid);
             }
-        }
-
-        public int GetUnlockBuildingNum()
-        {
-            int count = 0;
-            foreach (var building in GameData.Instance.ItemDataManager.BuildingIDs)
-            {
-                if (ItemStatusData[building].UnlockStatus == ItemUnlockStatus.Unlocked)
-                {
-                    count += 1;
-                }
-            }
-
-            return count;
         }
     }
 }

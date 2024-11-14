@@ -36,6 +36,13 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo RainStopEvent;
         public VoidEventChannelSo ThunderEvent;
         public VoidEventChannelSo OnTaskOpenEvent;
+        public IntEventChannelSo UpdateBuildingsEvent;
+        public IntEventChannelSo UpdateUnLockItemsEvent;
+        public IntEventChannelSo UpdateCollectAnimalsEvent;
+        public VoidEventChannelSo UpdateTouchAnimalEvent;
+        public VoidEventChannelSo UpdateAttackBirdEvent;
+        public LongEventChannelSo UpdateCoinsEvent;
+        public LongEventChannelSo UpdateProduceCoinsEvent;
 
         public override void Init()
         {
@@ -71,6 +78,13 @@ namespace Raccoon.Singletons
             RainStopEvent = Resources.Load<VoidEventChannelSo>("EventChannels/RainStopEvent");
             ThunderEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ThunderEvent");
             OnTaskOpenEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnTaskOpenEvent");
+            UpdateBuildingsEvent = Resources.Load<IntEventChannelSo>("EventChannels/UpdateBuildingsEvent");
+            UpdateUnLockItemsEvent = Resources.Load<IntEventChannelSo>("EventChannels/UpdateUnLockItemsEvent");
+            UpdateCollectAnimalsEvent = Resources.Load<IntEventChannelSo>("EventChannels/UpdateCollectAnimalsEvent");
+            UpdateTouchAnimalEvent = Resources.Load<VoidEventChannelSo>("EventChannels/UpdateTouchAnimalEvent");
+            UpdateAttackBirdEvent = Resources.Load<VoidEventChannelSo>("EventChannels/UpdateAttackBirdEvent");
+            UpdateCoinsEvent = Resources.Load<LongEventChannelSo>("EventChannels/UpdateCoinsEvent");
+            UpdateProduceCoinsEvent = Resources.Load<LongEventChannelSo>("EventChannels/UpdateProduceCoinsEvent");
         }
 
         [ContextMenu("ManualInit")]
