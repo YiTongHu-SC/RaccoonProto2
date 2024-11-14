@@ -93,20 +93,19 @@ namespace Raccoon.Singletons
         public string CropImagePath;
         public int PreloadNum = 1000;
 
-        [Header("Achievement")]
-        public ulong AchCoins0 = 1000;
+        [Header("Achievements")]
+        public long AchCoins0 = 1000;
 
-        public ulong AchCoins1 = 50000;
-        public ulong AchCoins2 = 1000000;
-        public ulong AchCoins3 = 1000000000;
+        public long AchCoins1 = 50000;
+        public long AchCoins2 = 1000000;
+        public long AchCoins3 = 1000000000;
+        public long AchCoinsProduce0 = 100;
+        public long AchCoinsProduce1 = 10000;
+        public long AchCoinsProduce2 = 200000;
         public int AchUnLockIndex = 2;
-        public ulong AchCoinsProduce0 = 100;
-        public ulong AchCoinsProduce1 = 10000;
-        public ulong AchCoinsProduce2 = 200000;
         public int AchTouchAnimals = 100;
         public int AchCollectAnimals = 30;
         public int AchAttackBirds = 1000;
-
 
         public override void Init()
         {

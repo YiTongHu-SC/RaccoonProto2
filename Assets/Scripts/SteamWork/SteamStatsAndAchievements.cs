@@ -49,8 +49,8 @@ namespace SteamWork
         // Persisted Stat details
         private int _unLockBuildings;
         private int _mostUnLockItems;
-        private ulong _mostCoins;
-        private ulong _mostCoinsProduce;
+        private long _mostCoins;
+        private long _mostCoinsProduce;
         private int _totalTouchAnimals;
         private int _mostCollectAnimals;
         private int _totalAttackBirds;
@@ -93,6 +93,13 @@ namespace SteamWork
                 if (!SteamManager.Initialized)
                 {
                     _isRequestedStats = true;
+                    _unLockBuildings = 0;
+                    _mostUnLockItems = 0;
+                    _mostCoins = 0;
+                    _mostCoinsProduce = 0;
+                    _totalTouchAnimals = 0;
+                    _mostCollectAnimals = 0;
+                    _totalAttackBirds = 0;
                     return;
                 }
 
@@ -210,8 +217,8 @@ namespace SteamWork
                 // set stats
                 SteamUserStats.SetStat("NumGames", _unLockBuildings);
                 SteamUserStats.SetStat("UnlockItems", _mostUnLockItems);
-                SteamUserStats.SetStat("MaxCoins", _mostCoins);
-                SteamUserStats.SetStat("SingleCoins", _mostCoinsProduce);
+                SteamUserStats.SetStat("MaxCoins", Convert.ToSingle(_mostCoins));
+                SteamUserStats.SetStat("SingleCoins", Convert.ToSingle(_mostCoinsProduce));
                 SteamUserStats.SetStat("TouchAnimalCount", _totalTouchAnimals);
                 SteamUserStats.SetStat("CollectAnimals", _mostCollectAnimals);
                 SteamUserStats.SetStat("AttackBirds", _totalAttackBirds);
@@ -240,6 +247,13 @@ namespace SteamWork
                 // Reset per-game stats
                 // m_flGameFeetTraveled = 0;
                 // m_ulTickCountGameStart = Time.time;
+                _unLockBuildings = 0;
+                _mostUnLockItems = 0;
+                _mostCoins = 0;
+                _mostCoinsProduce = 0;
+                _totalTouchAnimals = 0;
+                _mostCollectAnimals = 0;
+                _totalAttackBirds = 0;
             }
             else
             {
@@ -263,12 +277,21 @@ namespace SteamWork
             }
         }
 
-        public void UpdateCoins(ulong coins)
+        public void UpdateCoins(long coins)
         {
             if (!_isStatsValid) return;
             if (coins > _mostCoins)
             {
                 _mostCoins = coins;
+            }
+        }
+
+        public void UpdateProduceCoins(long coins)
+        {
+            if (!_isStatsValid) return;
+            if (coins > _mostCoinsProduce)
+            {
+                _mostCoinsProduce = coins;
             }
         }
 
@@ -328,9 +351,16 @@ namespace SteamWork
                     // TODO: load stats
                     SteamUserStats.GetStat("NumGames", out _unLockBuildings);
                     SteamUserStats.GetStat("UnlockItems", out _mostUnLockItems);
-                    // TODO: GetStat ulong
-                    // SteamUserStats.GetStat("MaxCoins", out _mostCoins);
-                    // SteamUserStats.GetStat("SingleCoins", out _mostCoinsProduce);
+                    if (SteamUserStats.GetStat("MaxCoins", out float maxCoins))
+                    {
+                        _mostCoins = Convert.ToInt64(maxCoins);
+                    }
+
+                    if (SteamUserStats.GetStat("SingleCoins", out float singleCoins))
+                    {
+                        _mostCoinsProduce = Convert.ToInt64(singleCoins);
+                    }
+
                     SteamUserStats.GetStat("TouchAnimalCount", out _totalTouchAnimals);
                     SteamUserStats.GetStat("CollectAnimals", out _mostCollectAnimals);
                     SteamUserStats.GetStat("AttackBirds", out _totalAttackBirds);
@@ -405,37 +435,28 @@ namespace SteamWork
             }
 
             // TODO: Show Stats 
-            // GUILayout.Label("m_ulTickCountGameStart: " + m_ulTickCountGameStart);
-            // GUILayout.Label("m_flGameDurationSeconds: " + m_flGameDurationSeconds);
-            // GUILayout.Label("m_flGameFeetTraveled: " + m_flGameFeetTraveled);
             // GUILayout.Space(10);
-            // GUILayout.Label("NumGames: " + m_nTotalGamesPlayed);
-            // GUILayout.Label("NumWins: " + m_nTotalNumWins);
-            // GUILayout.Label("NumLosses: " + m_nTotalNumLosses);
-            // GUILayout.Label("FeetTraveled: " + m_flTotalFeetTraveled);
-            // GUILayout.Label("MaxFeetTraveled: " + m_flMaxFeetTraveled);
-            // GUILayout.Label("AverageSpeed: " + m_flAverageSpeed);
-            // GUILayout.Label("UnlockBuilding: " + _buildingUnlockNum);
-            // GUILayout.Label("TotalCoins: " + _coins);
-            //
-            // GUILayout.BeginArea(new Rect(Screen.width - 300, 0, 300, 800));
-            // foreach (Achievement_t ach in _achievements)
-            // {
-            //     GUILayout.Label(ach.m_eAchievementID.ToString());
-            //     GUILayout.Label(ach.m_strName + " - " + ach.m_strDescription);
-            //     GUILayout.Label("Achieved: " + ach.m_bAchieved);
-            //     GUILayout.Space(20);
-            // }
+            GUILayout.Label("_mostCoins: " + _mostCoins);
+            GUILayout.Label("_mostCoinsProduce: " + _mostCoinsProduce);
+
+            GUILayout.BeginArea(new Rect(Screen.width - 400, 0, 400, 1800));
+            foreach (var achievementObject in _achievements)
+            {
+                GUILayout.Label(achievementObject.AchievementID.ToString());
+                GUILayout.Label(achievementObject.AchievementName + " - " + achievementObject.Description);
+                GUILayout.Label("Achieved: " + achievementObject.IsAchieved);
+                GUILayout.Space(10);
+            }
 
             // TODO: FOR TESTING PURPOSES ONLY!
-            // if (GUILayout.Button("RESET STATS AND ACHIEVEMENTS"))
-            // {
-            //     SteamUserStats.ResetAllStats(true);
-            //     SteamUserStats.RequestCurrentStats();
-            //     OnGameStateChange(EClientGameState.k_EClientGameActive);
-            // }
+            if (GUILayout.Button("RESET STATS AND ACHIEVEMENTS"))
+            {
+                SteamUserStats.ResetAllStats(true);
+                SteamUserStats.RequestCurrentStats();
+                OnGameStateChange(EClientGameState.EClientGameActive);
+            }
 
-            // GUILayout.EndArea();
+            GUILayout.EndArea();
         }
 
         private class AchievementObject

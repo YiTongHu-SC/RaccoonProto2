@@ -13,7 +13,10 @@ namespace SteamWork
     [RequireComponent(typeof(SteamStatsAndAchievements))]
     public class SpaceWarClient : MonoBehaviour
     {
+        public long CoinsAdded = 200;
         private SteamStatsAndAchievements _statsAndAchievements;
+        private long _coins;
+        private long _coinsProduce;
 
         private void Awake()
         {
@@ -22,16 +25,23 @@ namespace SteamWork
 
         private void Start()
         {
+            Debug.Log("Achievement EClientGameActive");
+            _coins = 0;
+            _coinsProduce = 0;
             _statsAndAchievements.OnGameStateChange(EClientGameState.EClientGameActive);
         }
 
         private void OnGUI()
         {
+            GUILayout.Label("_currentCoins: " + _coins);
+            GUILayout.Label("_currentCoinsProduce: " + _coinsProduce);
             _statsAndAchievements.Render();
             GUILayout.Space(10);
 
             if (GUILayout.Button("Set State to Active"))
             {
+                _coins = 0;
+                _coinsProduce = 0;
                 _statsAndAchievements.OnGameStateChange(EClientGameState.EClientGameActive);
             }
 
@@ -42,7 +52,14 @@ namespace SteamWork
 
             if (GUILayout.Button("AddCoins"))
             {
-                _statsAndAchievements.UpdateCoins(1000);
+                _coins += CoinsAdded;
+                _statsAndAchievements.UpdateCoins(_coins);
+            }
+
+            if (GUILayout.Button("AddProduceCoins"))
+            {
+                _coinsProduce += CoinsAdded;
+                _statsAndAchievements.UpdateProduceCoins(_coinsProduce);
             }
         }
     }
