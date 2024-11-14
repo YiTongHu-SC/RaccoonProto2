@@ -65,7 +65,7 @@ namespace Raccoon.Singletons
         public bool IsActiveCropGrowAbility { get; set; }
         public Dictionary<int, int> ItemCount { get; private set; }
         public List<Cloud> CloudPrefabs { get; private set; }
-        public PlaceVFX RainVFXPrefab;
+        public PlaceVFX RainVFXPrefab { get; private set; }
         public WorldPropManager WorldPropManager { get; set; }
         public SaveManager SaveManager { get; private set; }
         public LoadGameSocketUI LoadGameSocketUIPrefab { get; private set; }

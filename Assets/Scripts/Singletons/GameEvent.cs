@@ -1,6 +1,7 @@
 ﻿using Matrix;
 using Matrix.Events;
 using Matrix.Tools;
+using UnityEditor;
 using UnityEngine;
 
 namespace Raccoon.Singletons
@@ -15,10 +16,7 @@ namespace Raccoon.Singletons
         public CellHoldEventChannelSo TouchCellEvent;
         public CellHoldEventChannelSo ClickCellEvent0;
         public CellHoldEventChannelSo ClickCellEvent1;
-
         public StrEventChannelSo ShowTipEvent;
-
-        // TODO: Use ulong
         public IntLongEventChannelSo GetFoodEvent;
         public IntEventChannelSo ItemUnlockEvent;
         public VoidEventChannelSo ChooseCardEvent;
@@ -40,6 +38,10 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo OnTaskOpenEvent;
 
         public override void Init()
+        {
+        }
+
+        private void SetResourceEvent()
         {
             // Load In Assets
             CellUpdateEvent = Resources.Load<VoidEventChannelSo>("EventChannels/CellUpdateEvent");
@@ -69,6 +71,14 @@ namespace Raccoon.Singletons
             RainStopEvent = Resources.Load<VoidEventChannelSo>("EventChannels/RainStopEvent");
             ThunderEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ThunderEvent");
             OnTaskOpenEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnTaskOpenEvent");
+        }
+
+        [ContextMenu("ManualInit")]
+        public void ManualInit()
+        {
+            SetResourceEvent();
+            EditorUtility.SetDirty(this);
+            AssetDatabase.SaveAssets();
         }
     }
 }
