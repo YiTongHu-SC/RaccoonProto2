@@ -41,7 +41,7 @@ namespace Raccoon.Core
         public float LoadPlayProgress { get; private set; }
         private float LoadPlayTimer { get; set; }
         private bool IsLoadOver { get; set; }
-        private bool IsStartNewGame { get; set; }
+        public bool IsStartNewGame { get; private set; }
         public float PlayDuration;
 
         private delegate void DoDelay();

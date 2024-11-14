@@ -76,22 +76,25 @@ namespace Raccoon.Core
             StartCoroutine(SaveGameCoroutine());
         }
 
-        // TODO: 自动保存或者主动退出时才保存文件，否则忽略存档
+        // 自动保存或者主动退出时才保存文件，否则忽略存档
         public void StartNewSave()
+        {
+            IsLoadGameSucceed = false;
+            IsSaveGameSucceed = false;
+        }
+
+        private void SaveFileHead()
         {
             var fileId = RaccoonSaveData.GetCurrentTimestamp();
             _es3Settings.path =
                 $"{_dataPath}{fileId}{RaccoonSaveData.SavingFileTail}";
             // ES3.Save(RaccoonSaveData.HasSaveData, false, _es3Settings);
-            ES3.Save(RaccoonSaveData.GameVersion, "Application.version");
+            ES3.Save(RaccoonSaveData.GameVersion, Application.version, _es3Settings);
             ES3.Save(RaccoonSaveData.FileID, fileId, _es3Settings);
             ES3.Save(RaccoonSaveData.FileValidation, GameConfig.Instance.SaveFileVersion, _es3Settings);
             ES3.Save(RaccoonSaveData.FileName, $"Save{fileId}", _es3Settings);
             ES3.Save(RaccoonSaveData.CreateFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
-            ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             ES3.Save(RaccoonSaveData.SavingFileTimeStamp, fileId, _es3Settings);
-            IsLoadGameSucceed = false;
-            IsSaveGameSucceed = false;
         }
 
         /// <summary>
@@ -105,6 +108,11 @@ namespace Raccoon.Core
 #if UNITY_EDITOR
             Debug.Log("SaveManager: Save Game Start");
 #endif
+            if (GameData.Instance.GameManager.IsStartNewGame)
+            {
+                SaveFileHead();
+            }
+
             yield return null;
             ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             yield return null;
