@@ -76,6 +76,7 @@ namespace Raccoon.Core
             StartCoroutine(SaveGameCoroutine());
         }
 
+        // TODO: 自动保存或者主动退出时才保存文件，否则忽略存档
         public void StartNewSave()
         {
             var fileId = RaccoonSaveData.GetCurrentTimestamp();
@@ -84,6 +85,7 @@ namespace Raccoon.Core
             // ES3.Save(RaccoonSaveData.HasSaveData, false, _es3Settings);
             ES3.Save(RaccoonSaveData.GameVersion, "Application.version");
             ES3.Save(RaccoonSaveData.FileID, fileId, _es3Settings);
+            ES3.Save(RaccoonSaveData.FileValidation, GameConfig.Instance.SaveFileVersion, _es3Settings);
             ES3.Save(RaccoonSaveData.FileName, $"Save{fileId}", _es3Settings);
             ES3.Save(RaccoonSaveData.CreateFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
@@ -351,7 +353,6 @@ namespace Raccoon.Core
             GameEvent.Instance.DayStartEvent.EventRaised -= OnDayStart;
         }
 
-        // TODO: 验证存档合法性
         private void LoadSavingFiles()
         {
             SavingFileDataDict.Clear();
@@ -361,7 +362,20 @@ namespace Raccoon.Core
                 foreach (var fileName in _savingFiles)
                 {
                     _es3Settings.path = $"{_dataPath}{fileName}";
-                    long fileId = ES3.Load<long>(RaccoonSaveData.FileID, _es3Settings);
+                    long fileId = ES3.Load<long>(RaccoonSaveData.FileID, -1, _es3Settings);
+                    long validation = ES3.Load<long>(RaccoonSaveData.FileValidation, -1, _es3Settings);
+                    if (validation == -1)
+                    {
+                        // remove invalidate file
+                        ES3.DeleteFile(_es3Settings.path, _es3Settings);
+                        continue;
+                    }
+                    else if (validation < GameConfig.Instance.ValidateSaveFileVersion)
+                    {
+                        // ignore out date file version
+                        continue;
+                    }
+
                     SavingFileDataDict.Add(fileId, new SavingFileData()
                     {
                         FileID = fileId,

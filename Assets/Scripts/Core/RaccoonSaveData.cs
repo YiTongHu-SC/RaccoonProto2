@@ -63,6 +63,7 @@ namespace Raccoon.Core
         public const string SavingDataPath = "../../SavesDir/";
         public const string SavingFileTail = ".sav";
         public const string FileID = "FileID";
+        public const string FileValidation = "FileValidation";
         public const string FileName = "FileName";
         public const string CreateFileTime = "CreateFileTime";
         public const string SavingFileTime = "SavingFileTime";

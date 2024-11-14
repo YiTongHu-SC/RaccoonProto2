@@ -65,6 +65,10 @@ namespace Raccoon.Singletons
         public Vector2Int InitBoundMax;
 
         [Header("Settings")]
+        public long SaveFileVersion = 2024111401;
+
+        public long ValidateSaveFileVersion = 2024111401;
+
         // 其他设置
         public Color GreenColor;
 
@@ -102,6 +106,7 @@ namespace Raccoon.Singletons
         public int AchTouchAnimals = 100;
         public int AchCollectAnimals = 30;
         public int AchAttackBirds = 1000;
+
 
         public override void Init()
         {
