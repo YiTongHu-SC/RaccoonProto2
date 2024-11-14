@@ -83,7 +83,7 @@ namespace UI
         public void AddCoins()
         {
             var itemNum = DebugInputData[0].GetParameter(0);
-            GameData.Instance.AddCoins(Convert.ToUInt64(itemNum));
+            GameData.Instance.AddCoins(Convert.ToInt64(itemNum));
         }
 
         public void UnlockAllBuildings()

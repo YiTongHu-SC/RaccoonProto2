@@ -44,13 +44,13 @@ namespace Raccoon.Core
             }
         }
 
-        public float GetPrice(int itemID)
+        public long GetPrice(int itemID)
         {
             var itemData = GameData.Instance.ItemDataManager.GetItemData(itemID);
             return GetPrice(itemData);
         }
 
-        public float GetPrice(ItemData itemData)
+        public long GetPrice(ItemData itemData)
         {
             var num = 0;
 
@@ -61,7 +61,7 @@ namespace Raccoon.Core
                     {
                         num = BuildingCounts[itemData.ItemID];
                         var growLand = _cardPriceData.LandPriceGrow;
-                        return itemData.Value * Mathf.Pow(growLand, num);
+                        return Convert.ToInt64(Mathf.Pow(growLand, num) * itemData.Value);
                     }
                     else
                     {
@@ -82,7 +82,7 @@ namespace Raccoon.Core
                                 break;
                         }
 
-                        return Mathf.Round((itemData.Value) + ((float)grow * num * (num + 1) / 2));
+                        return Convert.ToInt64(itemData.Value + ((float)grow * num * (num + 1) / 2));
                     }
 
                     break;

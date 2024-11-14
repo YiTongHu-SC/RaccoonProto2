@@ -14,12 +14,12 @@ namespace Raccoon.Core
     public class Piggy : Building
     {
         // public float GrowSpeed = 1;
+        public long FullCoins = 100;
         public float HarvestDuration = 100;
-        public float FullCoins = 100;
         private PiggyState PiggyState { get; set; }
         private float Progress { get; set; }
         private static readonly int IsFull = Animator.StringToHash("IsFull");
-        private float _totalCoins;
+        private long _totalCoins;
 
         public override void OnSpawn()
         {
@@ -77,7 +77,7 @@ namespace Raccoon.Core
 
         private void AddCoins()
         {
-            _totalCoins = Mathf.Round(FullCoins * CurrentCell.PlaceableData.TotalBuildingBuffMultiplier);
+            _totalCoins = Convert.ToInt64(FullCoins * CurrentCell.PlaceableData.TotalBuildingBuffMultiplier);
             GameData.Instance.AddCoins(_totalCoins);
             GameData.Instance.GameUI.ShowAddCoinsDelay(_totalCoins, this.transform.position,
                 GameConfig.Instance.ShowAddDelayFirst);

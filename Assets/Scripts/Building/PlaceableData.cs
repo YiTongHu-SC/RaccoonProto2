@@ -10,7 +10,7 @@ namespace Raccoon.Core
     {
         // 金币提升百分比，求和叠加
         private Dictionary<Pawn, float> PriceMultipliers { get; set; } = new();
-        private Dictionary<Pawn, float> PriceAddons { get; set; } = new();
+        private Dictionary<Pawn, long> PriceAddons { get; set; } = new();
         private Dictionary<Pawn, long> FoodNumAddons { get; set; } = new();
         private Dictionary<Pawn, float> GrowSpeedMultipliers { get; set; } = new();
         private Dictionary<Pawn, float> MoveSpeedUpMultipliers { get; set; } = new();
@@ -29,14 +29,14 @@ namespace Raccoon.Core
             get { return 1f + PriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
-        public float TotalPriceAddon
+        public long TotalPriceAddon
         {
-            get { return (PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+            get { return Convert.ToInt64(PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
         }
 
         public long TotalFoodNumAddon
         {
-            get { return (long)(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+            get { return Convert.ToInt64(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
         }
 
         public float TotalGrowSpeedMultiplier
@@ -149,7 +149,7 @@ namespace Raccoon.Core
             PriceMultipliers.Remove(owner);
         }
 
-        public void AddPriceAddon(Pawn owner, float addon)
+        public void AddPriceAddon(Pawn owner, long addon)
         {
             if (!PriceAddons.TryAdd(owner, addon))
             {

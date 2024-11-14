@@ -78,13 +78,11 @@ namespace Raccoon.Core
             GameEvent.Instance.OnTaskOpenEvent.EventRaised -= OpenTask;
         }
 
-        // TODO: 每次新增多个Food，多余的截断
         private void GetFood(int foodID, long foodNum)
         {
             if (CurrentStatus != TaskStatus.Idle) return;
             foreach (var taskProgress in TaskProgressList)
             {
-                // TODO: FoodNum
                 taskProgress.UpdateProgress(foodID, foodNum);
             }
 

@@ -15,7 +15,7 @@ namespace Raccoon.Core
         private int RealMaxStamina { get; set; }
 
         public UnityAction<long> OnGotFood;
-        public UnityAction<float> OnGotCoins;
+        public UnityAction<long> OnGotCoins;
 
         public override void OnSpawn()
         {

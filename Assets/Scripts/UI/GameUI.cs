@@ -27,7 +27,7 @@ namespace UI
         public bool IsPermitted;
         public PlaceMode PlaceMode;
         public PlaceStatus PlaceStatus = PlaceStatus.None;
-        public float Cost;
+        public long Cost;
         public int Scope = 0;
         public ItemData ItemData => CardData.ItemData;
         public ItemType ItemType => CardData.ItemType;
@@ -52,7 +52,7 @@ namespace UI
         [SerializeField] public Transform DetailSocket;
         [SerializeField] private List<GameObject> MainSockets;
         [SerializeField] public List<ItemControllerUI> ItemControllerUIList;
-        public GameUIPlaceState CurrentState { get; private set; }
+        private GameUIPlaceState CurrentState { get; set; }
         private List<HexCell> _activeCells;
         private BuildingShow _buildingShow;
         private PlaceData _current;
@@ -636,7 +636,7 @@ namespace UI
             }
         }
 
-        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, float cost = 0)
+        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, long cost = 0)
         {
             _current.CardData = cardData;
             _current.IsPermitted = false;
@@ -738,13 +738,13 @@ namespace UI
             tip.SetContent(content);
         }
 
-        public void ShowAddCoinsDelay(float coins, Vector3 pos, float delay = 0)
+        public void ShowAddCoinsDelay(long coins, Vector3 pos, float delay = 0)
         {
             if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
             StartCoroutine(ShowCoinsDelay(coins, pos, delay));
         }
 
-        private void ShowAddCoins(float coins, Vector3 pos)
+        private void ShowAddCoins(long coins, Vector3 pos)
         {
             var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
             addCoins.SetItem(0, coins);
@@ -759,7 +759,7 @@ namespace UI
             StartCoroutine(ShowCropsDelay(itemId, num, pos, delay));
         }
 
-        private void ShowAddCrops(int itemId, float num, Vector3 pos)
+        private void ShowAddCrops(int itemId, long num, Vector3 pos)
         {
             var addCrops = LeanPool.Spawn(GameData.Instance.AddCropsPrefab, this.transform, false);
             addCrops.SetItem(itemId, num);
@@ -795,13 +795,13 @@ namespace UI
             SetItemSlot(false);
         }
 
-        IEnumerator ShowCropsDelay(int itemId, float num, Vector3 pos, float delay)
+        IEnumerator ShowCropsDelay(int itemId, long num, Vector3 pos, float delay)
         {
             yield return new WaitForSeconds(delay);
             ShowAddCrops(itemId, num, pos);
         }
 
-        IEnumerator ShowCoinsDelay(float num, Vector3 pos, float delay)
+        IEnumerator ShowCoinsDelay(long num, Vector3 pos, float delay)
         {
             yield return new WaitForSeconds(delay);
             ShowAddCoins(num, pos);

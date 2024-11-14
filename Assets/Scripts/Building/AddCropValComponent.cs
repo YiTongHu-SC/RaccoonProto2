@@ -1,14 +1,9 @@
-﻿using System.Collections.Generic;
-using Raccoon.Ability;
-using Raccoon.Grid;
-using Raccoon.Singletons;
-using UnityEngine;
-
+﻿
 namespace Raccoon.Core
 {
     public class AddCropValComponent : PlaceAbleComponent
     {
-        public float Addon = 1;
+        public long Addon = 1;
 
         public override void OnPlace()
         {

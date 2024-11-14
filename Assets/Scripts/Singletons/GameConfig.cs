@@ -18,7 +18,7 @@ namespace Raccoon.Singletons
         public float RainProbabilityCVal = 0.3f;
         public int MaxEnemyNum = 12;
         public int MaxEnemyDate = 30;
-        public float ClickBirdAddCoins = 100;
+        public long ClickBirdAddCoins = 100;
         public float RainGrowBuff = 0.15f;
         public float RainDeBuff = 0.8f;
 
@@ -39,7 +39,7 @@ namespace Raccoon.Singletons
         [Header("初始化参数")]
         public int InitCellRange = 3;
 
-        public ulong InitCoins = 10;
+        public long InitCoins = 10;
         public int InitStamina = 10;
         public int MaxStamina = 10;
         public int StaminaRecovery = 10;

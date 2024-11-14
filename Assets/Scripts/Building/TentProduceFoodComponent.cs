@@ -16,7 +16,7 @@ namespace Raccoon.Core
         [SerializeField] private int FoodID;
         private Tent _home;
         private Food _food;
-        private float _currentCoins;
+        private long _currentCoins;
         private long _currentFoodNum;
         private bool HasFood { get; set; }
 
@@ -53,7 +53,7 @@ namespace Raccoon.Core
             }
         }
 
-        private void OnGotCoins(float addCoins)
+        private void OnGotCoins(long addCoins)
         {
             if (HasFood) return;
             _currentCoins += addCoins;
@@ -97,7 +97,7 @@ namespace Raccoon.Core
         {
             base.GetPlaceableParameters(out output);
             output.Add(HasFood.ToString());
-            output.Add(_currentCoins.ToString("F0"));
+            output.Add(_currentCoins.ToString());
             output.Add(_currentFoodNum.ToString());
         }
 
@@ -105,7 +105,7 @@ namespace Raccoon.Core
         {
             base.LoadPlaceableParameters(output);
             HasFood = Convert.ToBoolean(output[0]);
-            _currentCoins = Convert.ToSingle(output[1]);
+            _currentCoins = Convert.ToInt64(output[1]);
             _currentFoodNum = Convert.ToInt64(output[2]);
             if (HasFood)
             {

@@ -17,7 +17,7 @@ namespace Raccoon.Core
         private TaskSavingData _taskSavingData;
         private CoinsTaskData _coinsTaskData;
         private LevelData _levelData;
-        private float _coins;
+        private long _coins;
         private int _landNum;
         private ES3Settings _es3Settings;
         private string[] _savingFiles;
@@ -210,7 +210,7 @@ namespace Raccoon.Core
             // Load Coins
             try
             {
-                _coins = ES3.Load<float>(RaccoonSaveData.Coins, 0, _es3Settings);
+                _coins = ES3.Load<long>(RaccoonSaveData.Coins, 0, _es3Settings);
             }
             catch (Exception e)
             {

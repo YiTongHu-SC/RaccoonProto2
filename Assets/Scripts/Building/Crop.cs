@@ -25,7 +25,7 @@ namespace Raccoon.Core
         private CropData CropData { get; set; }
         private int Loop { get; set; }
         public long FoodNum { get; private set; }
-        public float AddCoins { get; private set; }
+        public long AddCoins { get; private set; }
 
         public override void OnSpawn()
         {
@@ -152,12 +152,12 @@ namespace Raccoon.Core
                 GameConfig.Instance.ShowAddDelaySecond);
         }
 
-        public float GetFoodValue()
+        public long GetFoodValue()
         {
             var val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
             val += CurrentCell.PlaceableData.TotalPriceAddon;
-            float mul = CurrentCell.PlaceableData.TotalPriceMultiplier;
-            return Mathf.Round(mul * FoodNum * val);
+            var mul = CurrentCell.PlaceableData.TotalPriceMultiplier;
+            return Convert.ToInt64(mul * FoodNum * val);
         }
 
         protected override void OverrideWork(int val)

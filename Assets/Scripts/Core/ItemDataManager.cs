@@ -41,7 +41,7 @@ namespace Raccoon.Core
         public string GameObjectPath;
         public string Description;
         public ItemQuality Quality;
-        public float Value;
+        public long Value;
         public int Scope;
         public bool CanAddScope;
         public bool IsUnique;
@@ -269,7 +269,7 @@ namespace Raccoon.Core
             return BuildingShowPrefabs[itemID];
         }
 
-        public float GetItemPrice(int selectItemId)
+        public long GetItemPrice(int selectItemId)
         {
             return ItemDataDict.TryGetValue(selectItemId, out var res) ? res.Value : 0;
         }

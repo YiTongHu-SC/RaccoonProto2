@@ -40,7 +40,7 @@ namespace Raccoon.Core
         private static readonly Vector3 Right = new(1, 1, 1);
         public bool IsDead { get; private set; }
 
-        public float ClickCostCoins { get; private set; }
+        public long ClickCostCoins { get; private set; }
 
         protected virtual void Awake()
         {
@@ -259,7 +259,7 @@ namespace Raccoon.Core
             return PawnComponents.Any(pawnComponent => t == pawnComponent.GetType());
         }
 
-        public void SetClickCoins(float cost)
+        public void SetClickCoins(long cost)
         {
             ClickCostCoins = cost;
         }

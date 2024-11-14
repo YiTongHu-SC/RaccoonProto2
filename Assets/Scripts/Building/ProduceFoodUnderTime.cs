@@ -13,7 +13,7 @@ namespace Raccoon.Core
         public int FoodID;
         private float Timer { get; set; }
         private Food _food;
-        private float _currentCoins;
+        private long _currentCoins;
 
         public override void OnPlace()
         {
@@ -70,7 +70,7 @@ namespace Raccoon.Core
         {
             base.LoadPlaceableParameters(output);
             HasFood = Convert.ToBoolean(output[0]);
-            _currentCoins = Convert.ToUInt64(output[1]);
+            _currentCoins = Convert.ToInt64(output[1]);
             Timer = Convert.ToSingle(output[2]);
             if (HasFood)
             {

@@ -8,9 +8,9 @@ namespace UI
     {
         [SerializeField] private TextMeshProUGUI CoinsText;
 
-        private float Cost { get; set; }
+        private long Cost { get; set; }
 
-        public void SetCoins(float cost)
+        public void SetCoins(long cost)
         {
             Cost = cost;
             CoinsText.text = Cost.ToString("F0");

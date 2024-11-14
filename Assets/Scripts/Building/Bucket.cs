@@ -12,7 +12,7 @@ namespace Raccoon.Core
     /// </summary>
     public class Bucket : Building
     {
-        [SerializeField] private ulong MaxFoodNum = 10;
+        [SerializeField] private long MaxFoodNum = 10;
 
         [Tooltip("发酵时长")] //
         [SerializeField]
@@ -25,9 +25,9 @@ namespace Raccoon.Core
         private LoopVFX _loopVFX;
         private float WorkTimer { get; set; }
         private bool IsWorking { get; set; }
-        private float FoodValue { get; set; }
+        private long FoodValue { get; set; }
         private bool IsCoolDown { get; set; }
-        private float CurrentFoodNum { get; set; }
+        private long CurrentFoodNum { get; set; }
         private float CoolDownTimer { get; set; }
 
         protected override void Awake()
@@ -100,7 +100,7 @@ namespace Raccoon.Core
                     CurrentFoodNum += crop.FoodNum;
                     var value = BaseValueMultiplier * crop.GetFoodValue() *
                                 CurrentCell.PlaceableData.TotalBuildingBuffMultiplier;
-                    FoodValue += Convert.ToUInt64(value);
+                    FoodValue += Convert.ToInt64(value);
                     if (CurrentFoodNum >= MaxFoodNum)
                     {
                         IsWorking = true;
@@ -117,7 +117,7 @@ namespace Raccoon.Core
             base.GetSavingData(out output);
             output.Add(IsWorking.ToString());
             output.Add(IsCoolDown.ToString());
-            output.Add(FoodValue.ToString("F0"));
+            output.Add(FoodValue.ToString());
             output.Add(WorkTimer.ToString("E"));
             output.Add(CoolDownTimer.ToString("E"));
         }
@@ -127,7 +127,7 @@ namespace Raccoon.Core
             base.CopyFromSavingData(output, workState, progress);
             IsWorking = Convert.ToBoolean(output[0]);
             IsCoolDown = Convert.ToBoolean(output[1]);
-            FoodValue = Convert.ToSingle(output[2]);
+            FoodValue = Convert.ToInt64(output[2]);
             WorkTimer = Convert.ToSingle(output[3]);
             CoolDownTimer = Convert.ToSingle(output[4]);
             if (IsWorking)
