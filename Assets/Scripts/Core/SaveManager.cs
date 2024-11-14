@@ -357,7 +357,7 @@ namespace Raccoon.Core
             SavingFileDataDict.Clear();
             try
             {
-                _savingFiles = ES3.GetFiles(_dataPath);
+                _savingFiles = ES3.GetFiles(_dataPath, _es3Settings);
                 foreach (var fileName in _savingFiles)
                 {
                     _es3Settings.path = $"{_dataPath}{fileName}";
