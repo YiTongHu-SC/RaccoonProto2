@@ -43,6 +43,7 @@ namespace Raccoon.Singletons
         public VoidEventChannelSo UpdateAttackBirdEvent;
         public LongEventChannelSo UpdateCoinsEvent;
         public LongEventChannelSo UpdateProduceCoinsEvent;
+        public VoidEventChannelSo ResetAchievementStatEvent;
 
         public override void Init()
         {
@@ -85,6 +86,7 @@ namespace Raccoon.Singletons
             UpdateAttackBirdEvent = Resources.Load<VoidEventChannelSo>("EventChannels/UpdateAttackBirdEvent");
             UpdateCoinsEvent = Resources.Load<LongEventChannelSo>("EventChannels/UpdateCoinsEvent");
             UpdateProduceCoinsEvent = Resources.Load<LongEventChannelSo>("EventChannels/UpdateProduceCoinsEvent");
+            ResetAchievementStatEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ResetAchievementStatEvent");
         }
 
         [ContextMenu("ManualInit")]

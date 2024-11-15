@@ -100,6 +100,7 @@ namespace SteamWork
             GameEvent.Instance.UpdateAttackBirdEvent.EventRaised += UpdateAttackBird;
             GameEvent.Instance.UpdateCoinsEvent.EventRaised += UpdateCoins;
             GameEvent.Instance.UpdateProduceCoinsEvent.EventRaised += UpdateProduceCoins;
+            GameEvent.Instance.ResetAchievementStatEvent.EventRaised += ResetAchievements;
         }
 
         private void OnDisable()
@@ -111,6 +112,7 @@ namespace SteamWork
             GameEvent.Instance.UpdateAttackBirdEvent.EventRaised -= UpdateAttackBird;
             GameEvent.Instance.UpdateCoinsEvent.EventRaised -= UpdateCoins;
             GameEvent.Instance.UpdateProduceCoinsEvent.EventRaised -= UpdateProduceCoins;
+            GameEvent.Instance.ResetAchievementStatEvent.EventRaised -= ResetAchievements;
         }
 
         private void Update()
@@ -362,6 +364,13 @@ namespace SteamWork
             }
         }
 
+        private void ResetAchievements()
+        {
+            SteamUserStats.ResetAllStats(true);
+            SteamUserStats.RequestCurrentStats();
+            OnGameStateChange(EClientGameState.EClientGameActive);
+        }
+
         //-----------------------------------------------------------------------------
         // Purpose: Unlock this achievement
         //-----------------------------------------------------------------------------
@@ -515,12 +524,10 @@ namespace SteamWork
                 GUILayout.Space(10);
             }
 
-            // TODO: FOR TESTING PURPOSES ONLY!
+            // FOR TESTING PURPOSES ONLY!
             if (GUILayout.Button("RESET STATS AND ACHIEVEMENTS"))
             {
-                SteamUserStats.ResetAllStats(true);
-                SteamUserStats.RequestCurrentStats();
-                OnGameStateChange(EClientGameState.EClientGameActive);
+                ResetAchievements();
             }
 
             GUILayout.EndArea();

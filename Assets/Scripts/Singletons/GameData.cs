@@ -236,6 +236,8 @@ namespace Raccoon.Singletons
         public void AddCoins(long num)
         {
             Coins += num;
+            GameEvent.Instance.UpdateCoinsEvent.RaiseEvent(Coins);
+            GameEvent.Instance.UpdateProduceCoinsEvent.RaiseEvent(num);
         }
 
         /// <summary>
