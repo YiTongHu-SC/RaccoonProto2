@@ -28,10 +28,12 @@ namespace Raccoon.Core
         public float NightTimeProgress => Mathf.Clamp01(NightTimer / MaxNightTime);
         public int Date { get; private set; }
         public bool IsOnDayTime { get; private set; }
+        private bool _isLoadData;
 
         private void Awake()
         {
             EnemyManager = GetComponentInChildren<EnemyManager>();
+            _isLoadData = false;
         }
 
         private void Start()
@@ -50,8 +52,9 @@ namespace Raccoon.Core
             IsOnDayTime = true;
         }
 
-        public void InitStart()
+        public void PlayStart()
         {
+            if (_isLoadData) return;
             DayTimer = 0;
             Date = 1;
             GameEvent.Instance.DayStartEvent.RaiseEvent();
@@ -119,6 +122,7 @@ namespace Raccoon.Core
 
         public void LoadLevelData(LevelData levelData)
         {
+            _isLoadData = true;
             IsOnDayTime = levelData.IsOnDayTime;
             Date = levelData.Date;
             DayTimer = levelData.DayTimer;

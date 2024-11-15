@@ -233,7 +233,7 @@ namespace Raccoon.Core
             public override void Enter()
             {
                 GameEvent.Instance.OnPlayStartEvent.RaiseEvent();
-                GameData.Instance.LevelDirector.InitStart();
+                GameData.Instance.LevelDirector.PlayStart();
                 GameData.Instance.GameProcessManager.UnlockInitItems();
                 GameData.Instance.SaveManager.EnterPlay();
                 if (Context.IsStartNewGame)
