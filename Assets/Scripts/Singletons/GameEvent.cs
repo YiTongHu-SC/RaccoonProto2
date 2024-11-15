@@ -89,6 +89,7 @@ namespace Raccoon.Singletons
             ResetAchievementStatEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ResetAchievementStatEvent");
         }
 
+#if UNITY_EDITOR
         [ContextMenu("ManualInit")]
         public void ManualInit()
         {
@@ -96,5 +97,6 @@ namespace Raccoon.Singletons
             EditorUtility.SetDirty(this);
             AssetDatabase.SaveAssets();
         }
+#endif
     }
 }
