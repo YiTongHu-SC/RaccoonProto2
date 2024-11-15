@@ -511,6 +511,8 @@ namespace SteamWork
 
             // Show Stats 
             // GUILayout.Space(10);
+            GUILayout.Label("_unLockBuildings: " + _unLockBuildings);
+            GUILayout.Label("_mostUnLockItems: " + _mostUnLockItems);
             GUILayout.Label("CollectAnimals: " + _mostCollectAnimals);
             GUILayout.Label("TotalAttackBirds: " + _totalAttackBirds);
             GUILayout.Label("MostCoins: " + _mostCoins);
