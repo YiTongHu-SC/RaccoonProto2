@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75af99d0ee5e4ab0994b45a6f792bc98, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: 
-  DayDuration: 2
-  NightDuration: 1
+  DayDuration: 0.5
+  NightDuration: 0.5
   LightingRate: 0.1
   RainProbabilityCVal: 0.05
   MaxEnemyNum: 12
@@ -59,7 +59,7 @@ MonoBehaviour:
   MapSize: 15
   InitBoundMin: {x: -25, y: -25}
   InitBoundMax: {x: 25, y: 25}
-  SaveFileVersion: 2024111401
+  SaveFileVersion: 2024111501
   ValidateSaveFileVersion: 2024111401
   GreenColor: {r: 0.5028941, g: 0.95699996, b: 0.42783526, a: 1}
   RedColor: {r: 0.8509804, g: 0.26666668, b: 0.13333334, a: 1}
@@ -82,10 +82,10 @@ MonoBehaviour:
   AchCoins1: 50000
   AchCoins2: 1000000
   AchCoins3: 1000000000
-  AchUnLockIndex: 2
   AchCoinsProduce0: 100
   AchCoinsProduce1: 10000
   AchCoinsProduce2: 200000
+  AchUnLockIndex: 2
   AchTouchAnimals: 100
   AchCollectAnimals: 30
   AchAttackBirds: 1000

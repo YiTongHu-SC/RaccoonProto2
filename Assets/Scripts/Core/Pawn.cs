@@ -39,8 +39,9 @@ namespace Raccoon.Core
         private static readonly Vector3 Left = new(-1, 1, 1);
         private static readonly Vector3 Right = new(1, 1, 1);
         public bool IsDead { get; private set; }
-
+        private static readonly int Bounce = Animator.StringToHash("Bounce");
         public long ClickCostCoins { get; private set; }
+        protected Animator PawnAnimator;
 
         protected virtual void Awake()
         {
@@ -53,6 +54,8 @@ namespace Raccoon.Core
             {
                 ModelSetUps.Add(materialAutoSetUp);
             }
+
+            PawnAnimator = GetComponentInChildren<Animator>();
         }
 
         protected virtual void Start()
@@ -262,6 +265,16 @@ namespace Raccoon.Core
         public void SetClickCoins(long cost)
         {
             ClickCostCoins = cost;
+        }
+
+        public void TriggerBounce()
+        {
+            if (!PawnAnimator)
+            {
+                PawnAnimator = GetComponentInChildren<Animator>();
+            }
+
+            PawnAnimator?.SetTrigger(Bounce);
         }
     }
 }

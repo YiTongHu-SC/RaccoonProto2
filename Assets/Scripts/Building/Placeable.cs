@@ -15,6 +15,7 @@ namespace Raccoon.Core
     {
         [SerializeField] private bool InitWorkDone;
         public int WorkLoad = 100;
+        public Character CurrentWorker;
         public int RealWorkLoad { get; private set; }
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
@@ -24,18 +25,7 @@ namespace Raccoon.Core
         public ItemData ItemData { get; private set; }
         public ItemType ItemType => ItemData.ItemType;
         public int ItemID => ItemData.ItemID;
-        public Character CurrentWorker;
-
-        protected Animator PawnAnimator;
-
-        private static readonly int Bounce = Animator.StringToHash("Bounce");
         public List<HexCell> Neighbours { get; private set; }
-
-        protected override void Awake()
-        {
-            base.Awake();
-            PawnAnimator = GetComponentInChildren<Animator>();
-        }
 
         protected override void Start()
         {
@@ -129,16 +119,6 @@ namespace Raccoon.Core
             GameEvent.Instance.OnPawnDespawn.RaiseEvent(this.CellHold);
             CellHold.DetachBuilding();
             base.DespawnSelf();
-        }
-
-        public void TriggerBounce()
-        {
-            if (!PawnAnimator)
-            {
-                PawnAnimator = GetComponentInChildren<Animator>();
-            }
-
-            PawnAnimator?.SetTrigger(Bounce);
         }
 
         public override void OnPlacePawn()
