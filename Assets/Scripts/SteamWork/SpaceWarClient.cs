@@ -1,15 +1,9 @@
-using System;
 using UnityEngine;
 
 namespace SteamWork
 {
     // Enum for possible game states on the client
-    public enum EClientGameState
-    {
-        EClientGameActive,
-        TouchAnimal,
-        AttackBird
-    };
+
 
     [RequireComponent(typeof(SteamStatsAndAchievements))]
     public class SpaceWarClient : MonoBehaviour

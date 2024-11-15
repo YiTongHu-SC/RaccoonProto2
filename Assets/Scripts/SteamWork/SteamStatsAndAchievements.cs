@@ -7,6 +7,13 @@ using UnityEngine;
 // This is a port of StatsAndAchievements.cpp from SpaceWar, the official Steamworks Example.
 namespace SteamWork
 {
+    public enum EClientGameState
+    {
+        EClientGameActive,
+        TouchAnimal,
+        AttackBird
+    }
+
     public class SteamStatsAndAchievements : MonoBehaviour
     {
         private enum Achievement : int
@@ -63,6 +70,11 @@ namespace SteamWork
                 var achievement = Enum.Parse<Achievement>(achievementName);
                 _achievements.Add(new AchievementObject(achievement, achievementName, achievementName + "_DESC"));
             }
+        }
+
+        private void Start()
+        {
+            OnGameStateChange(EClientGameState.EClientGameActive);
         }
 
         // TODO: 注册事件，数据更新时广播
@@ -279,9 +291,11 @@ namespace SteamWork
                 switch (clientGameState)
                 {
                     case EClientGameState.TouchAnimal:
+                        _isStoreStats = true;
                         _totalTouchAnimals += 1;
                         break;
                     case EClientGameState.AttackBird:
+                        _isStoreStats = true;
                         _totalAttackBirds += 1;
                         break;
                 }
@@ -304,6 +318,7 @@ namespace SteamWork
             if (num > _unLockBuildings)
             {
                 _unLockBuildings = num;
+                _isStoreStats = true;
             }
         }
 
@@ -313,6 +328,7 @@ namespace SteamWork
             if (num > _mostUnLockItems)
             {
                 _mostUnLockItems = num;
+                _isStoreStats = true;
             }
         }
 
@@ -322,6 +338,7 @@ namespace SteamWork
             if (coins > _mostCoins)
             {
                 _mostCoins = coins;
+                _isStoreStats = true;
             }
         }
 
@@ -331,6 +348,7 @@ namespace SteamWork
             if (coins > _mostCoinsProduce)
             {
                 _mostCoinsProduce = coins;
+                _isStoreStats = true;
             }
         }
 
@@ -340,6 +358,7 @@ namespace SteamWork
             if (num > _mostCollectAnimals)
             {
                 _mostCollectAnimals = num;
+                _isStoreStats = true;
             }
         }
 

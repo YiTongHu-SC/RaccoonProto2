@@ -130,6 +130,8 @@ namespace Raccoon.Ability
                 GameData.Instance.GameUI.ShowAddCoinsDelay(GameConfig.Instance.ClickBirdAddCoins,
                     this.transform.position + CharacterOwner.ShowTipOffset * Vector3.up);
             }
+
+            GameEvent.Instance.UpdateAttackBirdEvent.RaiseEvent();
         }
 
         public void BirdSetUp()
