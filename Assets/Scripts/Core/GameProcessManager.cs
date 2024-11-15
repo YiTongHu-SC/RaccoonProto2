@@ -23,6 +23,7 @@ namespace Raccoon.Core
         public int UnlockedBuildingNum { get; private set; }
         public Dictionary<int, ItemStatusData> ItemStatusData { get; private set; }
         public int TotalUnLockNum { get; private set; }
+        public int TotalAnimals { get; private set; }
 
         public void Init()
         {
@@ -48,6 +49,7 @@ namespace Raccoon.Core
             UnlockedCropNum = 0;
             UnlockedBuildingNum = 0;
             TotalUnLockNum = 0;
+            TotalAnimals = 0;
         }
 
         public void UnlockInitItems()
@@ -104,6 +106,17 @@ namespace Raccoon.Core
             {
                 UnlockItem(itemid);
             }
+        }
+
+        public void AddAnimalCount()
+        {
+            TotalAnimals += 1;
+            GameEvent.Instance.UpdateCollectAnimalsEvent.RaiseEvent(TotalAnimals);
+        }
+
+        public void RemoveAnimalCount()
+        {
+            TotalAnimals -= 1;
         }
     }
 }

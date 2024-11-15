@@ -424,7 +424,6 @@ namespace SteamWork
                         }
                     }
 
-                    // TODO: load stats
                     SteamUserStats.GetStat("NumGames", out _unLockBuildings);
                     SteamUserStats.GetStat("UnlockItems", out _mostUnLockItems);
                     if (SteamUserStats.GetStat("MaxCoins", out float maxCoins))
@@ -501,7 +500,7 @@ namespace SteamWork
         //-----------------------------------------------------------------------------
         // Purpose: Display the user's stats and achievements
         //-----------------------------------------------------------------------------
-        public void Render()
+        private void Render()
         {
             if (!HasDebugGUI) return;
             if (!SteamManager.Initialized)
@@ -512,8 +511,10 @@ namespace SteamWork
 
             // Show Stats 
             // GUILayout.Space(10);
-            GUILayout.Label("_mostCoins: " + _mostCoins);
-            GUILayout.Label("_mostCoinsProduce: " + _mostCoinsProduce);
+            GUILayout.Label("CollectAnimals: " + _mostCollectAnimals);
+            GUILayout.Label("TotalAttackBirds: " + _totalAttackBirds);
+            GUILayout.Label("MostCoins: " + _mostCoins);
+            GUILayout.Label("MostCoinsProduce: " + _mostCoinsProduce);
 
             GUILayout.BeginArea(new Rect(Screen.width - 400, 0, 400, 1800));
             foreach (var achievementObject in _achievements)
@@ -531,6 +532,11 @@ namespace SteamWork
             }
 
             GUILayout.EndArea();
+        }
+
+        private void OnGUI()
+        {
+            Render();
         }
 
         private class AchievementObject

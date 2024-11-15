@@ -30,7 +30,6 @@ namespace SteamWork
         {
             GUILayout.Label("_currentCoins: " + _coins);
             GUILayout.Label("_currentCoinsProduce: " + _coinsProduce);
-            _statsAndAchievements.Render();
             GUILayout.Space(10);
 
             if (GUILayout.Button("Set State to Active"))
