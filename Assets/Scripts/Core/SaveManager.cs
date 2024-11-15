@@ -408,7 +408,8 @@ namespace Raccoon.Core
         {
             if (SavingFileDataDict.ContainsKey(savingID))
             {
-                ES3.DeleteFile(SavingFileDataDict[savingID].FilePath);
+                SetSavingID(savingID);
+                ES3.DeleteFile(_es3Settings);
                 SavingFileDataDict.Remove(savingID);
             }
 
