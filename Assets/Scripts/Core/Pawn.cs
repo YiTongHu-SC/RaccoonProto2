@@ -190,7 +190,7 @@ namespace Raccoon.Core
             }
         }
 
-        public void SetVisibility(bool visible)
+        public virtual void SetVisibility(bool visible)
         {
             IsVisible = visible;
             foreach (var setUp in ModelSetUps)

@@ -16,6 +16,13 @@ namespace Raccoon.Core
 
         public UnityAction<long> OnGotFood;
         public UnityAction<long> OnGotCoins;
+        private HitBox _hitBox;
+
+        protected override void Init()
+        {
+            base.Init();
+            _hitBox = GetComponentInChildren<HitBox>();
+        }
 
         public override void OnSpawn()
         {
@@ -80,6 +87,20 @@ namespace Raccoon.Core
             IsOutHome = true;
             SetVisibility(true);
             TriggerTent();
+        }
+
+        public override void SetVisibility(bool visible)
+        {
+            base.SetVisibility(visible);
+            switch (visible)
+            {
+                case true when _hitBox:
+                    _hitBox.OpenHitBox();
+                    break;
+                case false when _hitBox:
+                    _hitBox.CLoseHitBox();
+                    break;
+            }
         }
     }
 }
