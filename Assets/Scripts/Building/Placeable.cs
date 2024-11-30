@@ -15,7 +15,6 @@ namespace Raccoon.Core
     {
         [SerializeField] private bool InitWorkDone;
         public int WorkLoad = 100;
-        public Character CurrentWorker;
         public int RealWorkLoad { get; private set; }
         public WorkState WorkState { get; private set; }
         public bool WorkEnabled { get; set; }
@@ -54,7 +53,6 @@ namespace Raccoon.Core
         public override void OnSpawn()
         {
             base.OnSpawn();
-            SetWorker(null);
             WorkEnabled = true;
             CurrentProgress = 0;
             SetWorkState(InitWorkDone ? WorkState.Done : WorkState.Idle);
@@ -139,10 +137,10 @@ namespace Raccoon.Core
             RealWorkLoad = WorkLoad * RaccoonMath.IntRate;
         }
 
-        public void SetWorker(Character pawn)
-        {
-            CurrentWorker = pawn;
-        }
+        // public void SetWorker(Character pawn)
+        // {
+        //     CurrentWorker = pawn;
+        // }
 
         public virtual void GetSavingData(out List<string> output)
         {

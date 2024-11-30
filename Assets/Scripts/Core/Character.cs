@@ -13,9 +13,6 @@ namespace Raccoon.Core
         public Tent Home { get; private set; }
         public int CurrentStamina { get; set; }
         private int RealMaxStamina { get; set; }
-
-        public UnityAction<long> OnGotFood;
-        public UnityAction<long> OnGotCoins;
         private HitBox _hitBox;
 
         protected override void Init()

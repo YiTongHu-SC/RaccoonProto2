@@ -8,6 +8,7 @@ using Raccoon.Ability;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
@@ -42,6 +43,10 @@ namespace Raccoon.Core
         private static readonly int Bounce = Animator.StringToHash("Bounce");
         public long ClickCostCoins { get; private set; }
         protected Animator PawnAnimator;
+        public UnityAction<long> OnGotFood;
+        public UnityAction<long> OnGotCoins;
+        public Pawn CurrentWorker;
+        public bool IsInteractable { get; set; }
 
         protected virtual void Awake()
         {
@@ -119,6 +124,11 @@ namespace Raccoon.Core
             InputManager = inputManager;
         }
 
+        public void SetWorker(Character pawn)
+        {
+            CurrentWorker = pawn;
+        }
+
         protected virtual void Update()
         {
             if (FlipWhenMove)
@@ -141,6 +151,8 @@ namespace Raccoon.Core
             IsDead = false;
             Init();
             SetOutline(false);
+            SetWorker(null);
+            IsInteractable = true;
         }
 
         public virtual void OnDespawn()
@@ -151,6 +163,7 @@ namespace Raccoon.Core
             }
 
             GameData.Instance.TryRemovePawn(this);
+            IsInteractable = false;
         }
 
         public virtual void Tick(float deltaTime)

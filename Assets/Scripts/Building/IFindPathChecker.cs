@@ -6,6 +6,6 @@ namespace Raccoon.Core
     public interface IFindPathChecker
     {
         public void SetOwner(FindPathComponent owner);
-        public bool CheckIsTarget(HexCell cell);
+        public bool TryRegisterTarget(HexCell cell);
     }
 }

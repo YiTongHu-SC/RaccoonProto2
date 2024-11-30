@@ -124,6 +124,8 @@ namespace Raccoon.Ability
                 _cell.CellHold.RemoveEnemy(Owner);
             }
 
+            Owner.IsInteractable = false;
+
             if (GameData.Instance.IsActiveBirdClickBuff)
             {
                 GameData.Instance.AddCoins(GameConfig.Instance.ClickBirdAddCoins);

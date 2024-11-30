@@ -105,7 +105,7 @@ namespace Raccoon.Core
             ResetBehaviours();
         }
 
-        public void ResetBehaviours()
+        public override void ResetBehaviours()
         {
             MainTrigger = false;
             IsFindTarget = false;
