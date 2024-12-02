@@ -24,9 +24,9 @@ namespace Raccoon.Core
             CLoseHitBox();
         }
 
-        public void OnTriggerHitBox()
+        public void OnTriggerHitBox(Pawn origin)
         {
-            Owner.OnTriggerPawn();
+            Owner.OnTriggerPawn(origin);
         }
 
         public void CLoseHitBox()

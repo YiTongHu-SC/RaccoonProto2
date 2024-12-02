@@ -245,11 +245,11 @@ namespace Raccoon.Core
             LeanPool.Despawn(this);
         }
 
-        public virtual void OnTriggerPawn()
+        public virtual void OnTriggerPawn(Pawn origin)
         {
             foreach (var component in PawnComponents)
             {
-                component.OnTriggerPawn();
+                component.OnTriggerPawn(origin);
             }
         }
 

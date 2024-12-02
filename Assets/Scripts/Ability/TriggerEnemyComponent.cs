@@ -71,14 +71,9 @@ namespace Raccoon.Ability
         private void TryWork()
         {
             IsCooldown = true;
-            // var coord = Owner.GetCurrentCoord();
-            // var cell = GameData.Instance.GetCell(coord);
             if (_findPathComponent.CurrentTarget && _findPathComponent.CurrentTarget.IsInteractable)
             {
-                // var multiplier = GameData.Instance.GetCell(Owner.Position).PlaceableData
-                //     .TotalWorkSpeedUpMultiplier;
-                // var realWorkForce = Mathf.RoundToInt(_realWorkForce * multiplier);
-                _findPathComponent.CurrentTarget.OnTriggerPawn();
+                _findPathComponent.CurrentTarget.OnTriggerPawn(Owner);
                 CharacterOwner.AddStamina(-_realWorkForce);
             }
 
