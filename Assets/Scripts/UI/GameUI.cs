@@ -701,6 +701,12 @@ namespace UI
             }
         }
 
+        public void CancelShopSelect()
+        {
+            SetState(GameUIPlaceState.Idle);
+            GameCursor.SetStatus(PointerStatus.Pointer);
+        }
+
         public void ClosePlaceable()
         {
             // SetState(GameUIPlaceState.Idle);
