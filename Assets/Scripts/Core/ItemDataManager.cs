@@ -23,7 +23,61 @@ namespace Raccoon.Core
     }
 
     [Serializable]
-    public struct BuildingParameter
+    public class ItemData : ISerializationCallbackReceiver
+    {
+        public int ItemID;
+        public string Name;
+        public string SpritePath;
+        public string GameObjectPath;
+        public string Description;
+        public long Value;
+        public int Scope;
+        public bool CanAddScope;
+        public bool IsUnique;
+        public int ItemTypeInt;
+        public int QualityInt;
+        public ItemType ItemType;
+        public ItemQuality Quality;
+
+        public void OnBeforeSerialize()
+        {
+            QualityInt = (int)Quality;
+            ItemTypeInt = (int)ItemType;
+        }
+
+        public void OnAfterDeserialize()
+        {
+            Quality = (ItemQuality)QualityInt;
+            ItemType = (ItemType)ItemTypeInt;
+        }
+    }
+
+    [Serializable]
+    public class ItemBuildingArray
+    {
+        public ItemData[] ItemBuildings;
+    }
+
+    [Serializable]
+    public class ItemCardPackArray
+    {
+        public ItemData[] ItemCardPacks;
+    }
+
+    [Serializable]
+    public class ItemCropArray
+    {
+        public ItemData[] ItemCrops;
+    }
+
+    [Serializable]
+    public class ItemFoodArray
+    {
+        public ItemData[] ItemFoods;
+    }
+
+    [Serializable]
+    public class BuildingParameter
     {
         public int ItemID;
         public int Parameter0;
@@ -32,32 +86,28 @@ namespace Raccoon.Core
     }
 
     [Serializable]
-    public struct ItemData
+    public class BuildingParameterArray
     {
-        public int ItemID;
-        public ItemType ItemType;
-        public string Name;
-        public string SpritePath;
-        public string GameObjectPath;
-        public string Description;
-        public ItemQuality Quality;
-        public ulong Value;
-        public int Scope;
-        public bool CanAddScope;
-        public bool IsUnique;
+        public BuildingParameter[] BuildingParameters;
     }
 
     [Serializable]
-    public struct CropData
+    public class CropData
     {
         public int CropItemID;
         public int FoodItemID;
         public int LoopNum;
-        public ulong FoodNum;
+        public long FoodNum;
         public int Grow1;
         public int Grow2;
         public int Grow3;
         public int Grow4;
+    }
+
+    [Serializable]
+    public class CropDataArray
+    {
+        public CropData[] CropDatas;
     }
 
     public class CardData
@@ -90,23 +140,10 @@ namespace Raccoon.Core
         public void Init()
         {
             // 加载卡包数据
-            var cardPackTable = Resources.Load<TextAsset>("Data/GameSheets/ItemData_CardPack");
-            var cardPackDataList = CSVSerializer.Deserialize<ItemData>(cardPackTable.text);
-            foreach (var readItemData in cardPackDataList)
+            var itemCardPacksTextAsset = Resources.Load<TextAsset>("Data/GameSheets/ItemCardPacks");
+            var itemCardPackArray = JsonUtility.FromJson<ItemCardPackArray>(itemCardPacksTextAsset.text);
+            foreach (var itemData in itemCardPackArray.ItemCardPacks)
             {
-                var itemData = new ItemData()
-                {
-                    ItemID = readItemData.ItemID,
-                    ItemType = ItemType.CardPack,
-                    Name = readItemData.Name,
-                    SpritePath = readItemData.SpritePath,
-                    GameObjectPath = readItemData.GameObjectPath,
-                    Description = readItemData.Description,
-                    Quality = readItemData.Quality,
-                    Value = readItemData.Value,
-                    Scope = 0,
-                    IsUnique = false
-                };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CardPackIDs.Add(itemData.ItemID);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
@@ -117,24 +154,11 @@ namespace Raccoon.Core
 
             // 加载建筑表
             // 加载建筑表,道具对应sprite
-            var itemTableData = Resources.Load<TextAsset>("Data/GameSheets/ItemData_Building");
-            var itemDataList = CSVSerializer.Deserialize<ItemData>(itemTableData.text);
-            foreach (var readItemData in itemDataList)
+            var itemBuildingsTextAsset = Resources.Load<TextAsset>("Data/GameSheets/ItemBuildings");
+            var itemBuildingArray = JsonUtility.FromJson<ItemBuildingArray>(itemBuildingsTextAsset.text);
+
+            foreach (var itemData in itemBuildingArray.ItemBuildings)
             {
-                var itemData = new ItemData()
-                {
-                    ItemID = readItemData.ItemID,
-                    ItemType = ItemType.Building,
-                    Name = readItemData.Name,
-                    SpritePath = readItemData.SpritePath,
-                    GameObjectPath = readItemData.GameObjectPath,
-                    Description = readItemData.Description,
-                    Quality = readItemData.Quality,
-                    Value = readItemData.Value,
-                    Scope = readItemData.Scope,
-                    CanAddScope = readItemData.CanAddScope,
-                    IsUnique = readItemData.IsUnique
-                };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 BuildingIDs.Add(itemData.ItemID);
                 switch (itemData.Quality)
@@ -164,37 +188,25 @@ namespace Raccoon.Core
             RareBuildingIDs.Sort();
 
             // 加载建筑参数
-            var buildingParTableData = Resources.Load<TextAsset>("Data/GameSheets/BuildingParameters");
-            var buildingParDataList = CSVSerializer.Deserialize<BuildingParameter>(buildingParTableData.text);
-            foreach (var readItemData in buildingParDataList)
+            var buildingParametersTextAsset = Resources.Load<TextAsset>("Data/GameSheets/BuildingParameters");
+            var buildingParameterArray = JsonUtility.FromJson<BuildingParameterArray>(buildingParametersTextAsset.text);
+            foreach (var itemData in buildingParameterArray.BuildingParameters)
             {
-                BuildingParameters.Add(readItemData.ItemID, readItemData);
+                BuildingParameters.Add(itemData.ItemID, itemData);
             }
 
             // 加载作物表
-            var resTableData = Resources.Load<TextAsset>("Data/GameSheets/ItemData_Crop");
-            var resDataList = CSVSerializer.Deserialize<ItemData>(resTableData.text);
-            foreach (var readItemData in resDataList)
+            var itemCropsTextAsset = Resources.Load<TextAsset>("Data/GameSheets/ItemCrops");
+            var itemCropArray = JsonUtility.FromJson<ItemCropArray>(itemCropsTextAsset.text);
+            foreach (var itemData in itemCropArray.ItemCrops)
             {
-                var itemData = new ItemData()
-                {
-                    ItemID = readItemData.ItemID,
-                    ItemType = ItemType.Crop,
-                    Name = readItemData.Name,
-                    SpritePath = readItemData.SpritePath,
-                    GameObjectPath = readItemData.GameObjectPath,
-                    Description = readItemData.Description,
-                    Value = readItemData.Value,
-                    Scope = 0,
-                    IsUnique = false
-                };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 CropIDs.Add(itemData.ItemID);
                 var spIcon = Resources.Load<Sprite>(itemData.SpritePath);
                 ItemIconSpriteDict.Add(itemData.ItemID, spIcon);
                 var itemGo = Resources.Load<GameObject>(itemData.GameObjectPath);
                 ItemPrefabs.Add(itemData.ItemID, itemGo);
-                var spId = $"{readItemData.ItemID}";
+                var spId = $"{itemData.ItemID}";
                 for (int i = 0; i < 4; i++)
                 {
                     var spPath = $"{GameConfig.Instance.CropImagePath}/Crop_{spId}_{i}";
@@ -206,20 +218,10 @@ namespace Raccoon.Core
             CropIDs.Sort();
 
             // 加载食物表
-            var foodTableData = Resources.Load<TextAsset>("Data/GameSheets/ItemData_Food");
-            var foodDataList = CSVSerializer.Deserialize<ItemData>(foodTableData.text);
-            foreach (var readItemData in foodDataList)
+            var itemFoodsTextAsset = Resources.Load<TextAsset>("Data/GameSheets/ItemFoods");
+            var itemFoodArray = JsonUtility.FromJson<ItemFoodArray>(itemFoodsTextAsset.text);
+            foreach (var itemData in itemFoodArray.ItemFoods)
             {
-                var itemData = new ItemData()
-                {
-                    ItemID = readItemData.ItemID,
-                    ItemType = ItemType.Food,
-                    Name = readItemData.Name,
-                    SpritePath = readItemData.SpritePath,
-                    GameObjectPath = readItemData.GameObjectPath,
-                    Description = readItemData.Description,
-                    Value = readItemData.Value
-                };
                 ItemDataDict.Add(itemData.ItemID, itemData);
                 FoodIDs.Add(itemData.ItemID);
                 var sp = Resources.Load<Sprite>(itemData.SpritePath);
@@ -231,9 +233,9 @@ namespace Raccoon.Core
             FoodIDs.Sort();
 
             // 加载作物配置
-            var cropTable = Resources.Load<TextAsset>("Data/GameSheets/CropFoodData");
-            var cropDataList = CSVSerializer.Deserialize<CropData>(cropTable.text);
-            foreach (var cropData in cropDataList)
+            var cropDatasTextAsset = Resources.Load<TextAsset>("Data/GameSheets/CropDatas");
+            var cropDataArray = JsonUtility.FromJson<CropDataArray>(cropDatasTextAsset.text);
+            foreach (var cropData in cropDataArray.CropDatas)
             {
                 CropDataDict.Add(cropData.CropItemID, cropData);
             }
@@ -269,7 +271,7 @@ namespace Raccoon.Core
             return BuildingShowPrefabs[itemID];
         }
 
-        public ulong GetItemPrice(int selectItemId)
+        public long GetItemPrice(int selectItemId)
         {
             return ItemDataDict.TryGetValue(selectItemId, out var res) ? res.Value : 0;
         }

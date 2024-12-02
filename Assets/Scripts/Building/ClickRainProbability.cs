@@ -5,7 +5,7 @@ namespace Raccoon.Core
 {
     public class ClickRainProbability : PlaceAbleComponent
     {
-        public ulong Cost;
+        public long Cost;
         public float AddProbability;
         private float _totalAddProbability;
 

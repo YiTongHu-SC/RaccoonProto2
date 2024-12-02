@@ -11,14 +11,14 @@ namespace Raccoon.Core
     [DisallowMultipleComponent]
     public class TentProduceFoodComponent : PlaceAbleComponent
     {
-        [SerializeField] private ulong FullFoodNum = 30;
+        [SerializeField] private long FullFoodNum = 30;
         [SerializeField] private Transform Socket;
         [SerializeField] private int FoodID;
         private Tent _home;
-        private ulong _currentCoins;
-        private ulong _currentFoodNum;
-        private bool HasFood;
         private Food _food;
+        private long _currentCoins;
+        private long _currentFoodNum;
+        private bool HasFood { get; set; }
 
         public override void OnPlace()
         {
@@ -53,13 +53,13 @@ namespace Raccoon.Core
             }
         }
 
-        private void OnGotCoins(ulong addCoins)
+        private void OnGotCoins(long addCoins)
         {
             if (HasFood) return;
             _currentCoins += addCoins;
         }
 
-        private void OnGotFood(ulong addFoodNum)
+        private void OnGotFood(long addFoodNum)
         {
             if (HasFood) return;
             _currentFoodNum += addFoodNum;
@@ -105,8 +105,8 @@ namespace Raccoon.Core
         {
             base.LoadPlaceableParameters(output);
             HasFood = Convert.ToBoolean(output[0]);
-            _currentCoins = Convert.ToUInt64(output[1]);
-            _currentFoodNum = Convert.ToUInt64(output[2]);
+            _currentCoins = Convert.ToInt64(output[1]);
+            _currentFoodNum = Convert.ToInt64(output[2]);
             if (HasFood)
             {
                 ProduceFood();

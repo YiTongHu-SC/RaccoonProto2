@@ -13,20 +13,37 @@ MonoBehaviour:
   m_Name: GameEvent
   m_EditorClassIdentifier: 
   CellUpdateEvent: {fileID: 11400000, guid: e8da8fb7692498543b3d4434e2f5dbea, type: 2}
-  GameSettleEvent: {fileID: 11400000, guid: 82a31d592afb2d24b8f9dd3aae9df833, type: 2}
-  GameContinueEvent: {fileID: 11400000, guid: b865c618f561c844abb2241991ac1b60, type: 2}
-  GameStartEvent: {fileID: 11400000, guid: 9fd11b82d467e3c49a414e61955978a9, type: 2}
-  TouchGroundEvent: {fileID: 11400000, guid: 4ccf026e62f527143a3bad2852ede15b, type: 2}
-  ClickGroundEvent0: {fileID: 11400000, guid: 86493fb6d4960e942b2d01670afd9e8a, type: 2}
-  ClickGroundEvent1: {fileID: 11400000, guid: 2b2f62120e9bc334b8d762b458e56996, type: 2}
+  OnPlayStartEvent: {fileID: 11400000, guid: 9fd11b82d467e3c49a414e61955978a9, type: 2}
+  OnEnterLoadingEvent: {fileID: 11400000, guid: a00b633c4caff8a45aa5db8f8e1e1b79, type: 2}
+  GameStartEnterEvent: {fileID: 11400000, guid: 2eaf3db69965a4348862350083401588, type: 2}
   TouchCellEvent: {fileID: 11400000, guid: c493643ad4cf29742b1c9c7935552bea, type: 2}
   ClickCellEvent0: {fileID: 11400000, guid: 410856f2b996ae24c9e54538902cd1ba, type: 2}
   ClickCellEvent1: {fileID: 11400000, guid: 8252332e74262bd4f8a432da3cce3a76, type: 2}
   ShowTipEvent: {fileID: 11400000, guid: 8ad02feb6ed0a6044a8c3ae7e481f7c5, type: 2}
   GetFoodEvent: {fileID: 11400000, guid: 9bebaa0b46330ee48897c95b9ce5f535, type: 2}
+  ItemUnlockEvent: {fileID: 11400000, guid: 52cfadf0d02c13a4d904f0f5777e18cc, type: 2}
   ChooseCardEvent: {fileID: 11400000, guid: 137fb446a34f9dd4496d1ca4b533fec8, type: 2}
   PlaceDoneEvent: {fileID: 11400000, guid: e8c8caa6a27b3394e95db1a2d0900620, type: 2}
-  ItemUnlockEvent: {fileID: 11400000, guid: 52cfadf0d02c13a4d904f0f5777e18cc, type: 2}
   DayStartEvent: {fileID: 11400000, guid: 77b12bfc39d26a14dacdbaf28ac6928c, type: 2}
-  DayEndEvent: {fileID: 11400000, guid: f7ae6b80b60540d4085a399e4488f799, type: 2}
+  NightStartEvent: {fileID: 11400000, guid: f7ae6b80b60540d4085a399e4488f799, type: 2}
   OnPurchaseCardPack: {fileID: 11400000, guid: 344feb4fefeddda439d53cefdb785ddc, type: 2}
+  OnPlayPlaceEvent: {fileID: 11400000, guid: 5945515a505b9b44bb5b78c59aa7aa0d, type: 2}
+  SoundEffectEvent: {fileID: 11400000, guid: 841bf30de35add1409418fe0575e3fd2, type: 2}
+  OnStaminaRunOut: {fileID: 11400000, guid: 1b950ba14d348be45aaa31911ba358ef, type: 2}
+  OnStaminaFull: {fileID: 11400000, guid: 98741acc2dde7ba42beab1a78099209e, type: 2}
+  OnPawnDespawn: {fileID: 11400000, guid: fdf1184e104fc5942be3eabb2a700d8b, type: 2}
+  OnGameInit: {fileID: 11400000, guid: bae78807566ae7749936683c05dcae75, type: 2}
+  OnGameSaving: {fileID: 11400000, guid: 04ab9d8a2483fe14c857b3e74a000416, type: 2}
+  OnEnterMainEvent: {fileID: 11400000, guid: 2409993fb6d1b6043bfff9a247691995, type: 2}
+  RainStartEvent: {fileID: 11400000, guid: a65ba2ee9a3edd34f96b504463ff557c, type: 2}
+  RainStopEvent: {fileID: 11400000, guid: ae841825c8c1ccb4999c48205c14e610, type: 2}
+  ThunderEvent: {fileID: 11400000, guid: a168003024335aa4c97ca8b85ccbbe3d, type: 2}
+  OnTaskOpenEvent: {fileID: 11400000, guid: 46bd4d36aa365d548a305207c154f220, type: 2}
+  UpdateBuildingsEvent: {fileID: 11400000, guid: dbe57a97680b4fb408daedd64c5a1db3, type: 2}
+  UpdateUnLockItemsEvent: {fileID: 11400000, guid: b45e375ff8b714143affbaca47531b05, type: 2}
+  UpdateCollectAnimalsEvent: {fileID: 11400000, guid: 5492da27cab93e1428eb58e8e4cfe16f, type: 2}
+  UpdateTouchAnimalEvent: {fileID: 11400000, guid: a2019ecb5c6813e4f81c68e716c12dad, type: 2}
+  UpdateAttackBirdEvent: {fileID: 11400000, guid: 71985fbb8d43f564ca437814a9372fd3, type: 2}
+  UpdateCoinsEvent: {fileID: 11400000, guid: d13b34593368f6c4697e0c61f4134226, type: 2}
+  UpdateProduceCoinsEvent: {fileID: 11400000, guid: 130d9583802b3e342b5b756b6ab4bcaa, type: 2}
+  ResetAchievementStatEvent: {fileID: 11400000, guid: 6f31e61bf8d7b214490bdedc80cc6598, type: 2}

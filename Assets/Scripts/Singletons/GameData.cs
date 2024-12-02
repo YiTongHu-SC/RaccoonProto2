@@ -26,7 +26,7 @@ namespace Raccoon.Singletons
         public ItemDataManager ItemDataManager { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
         public List<Pawn> Pawns { get; private set; }
-        public ulong Coins { get; private set; }
+        public long Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
         public List<HexCell> Cells { get; private set; }
         private int Height { get; set; }
@@ -65,7 +65,7 @@ namespace Raccoon.Singletons
         public bool IsActiveCropGrowAbility { get; set; }
         public Dictionary<int, int> ItemCount { get; private set; }
         public List<Cloud> CloudPrefabs { get; private set; }
-        public PlaceVFX RainVFXPrefab;
+        public PlaceVFX RainVFXPrefab { get; private set; }
         public WorldPropManager WorldPropManager { get; set; }
         public SaveManager SaveManager { get; private set; }
         public LoadGameSocketUI LoadGameSocketUIPrefab { get; private set; }
@@ -74,6 +74,7 @@ namespace Raccoon.Singletons
         public bool IsOnRain { get; set; }
         public bool IsActiveBirdClickBuff { get; set; }
         public bool IsGridInitComplete { get; set; }
+        public int TotalItems => GameProcessManager.TotalItemNum;
 
         public GameData(int width)
         {
@@ -232,9 +233,11 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(ItemIconPrefab);
         }
 
-        public void AddCoins(ulong num)
+        public void AddCoins(long num)
         {
             Coins += num;
+            GameEvent.Instance.UpdateCoinsEvent.RaiseEvent(Coins);
+            GameEvent.Instance.UpdateProduceCoinsEvent.RaiseEvent(num);
         }
 
         /// <summary>
@@ -292,7 +295,7 @@ namespace Raccoon.Singletons
             return pawn;
         }
 
-        public bool TryCostCoins(ulong cost)
+        public bool TryCostCoins(long cost)
         {
             if (cost > Coins) return false;
             Coins -= cost;
@@ -453,7 +456,7 @@ namespace Raccoon.Singletons
             return food;
         }
 
-        public void SetCoins(ulong coins)
+        public void SetCoins(long coins)
         {
             Coins = coins;
         }

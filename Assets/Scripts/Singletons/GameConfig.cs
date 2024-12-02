@@ -18,7 +18,7 @@ namespace Raccoon.Singletons
         public float RainProbabilityCVal = 0.3f;
         public int MaxEnemyNum = 12;
         public int MaxEnemyDate = 30;
-        public ulong ClickBirdAddCoins = 100;
+        public long ClickBirdAddCoins = 100;
         public float RainGrowBuff = 0.15f;
         public float RainDeBuff = 0.8f;
 
@@ -39,7 +39,7 @@ namespace Raccoon.Singletons
         [Header("初始化参数")]
         public int InitCellRange = 3;
 
-        public ulong InitCoins = 10;
+        public long InitCoins = 10;
         public int InitStamina = 10;
         public int MaxStamina = 10;
         public int StaminaRecovery = 10;
@@ -65,6 +65,10 @@ namespace Raccoon.Singletons
         public Vector2Int InitBoundMax;
 
         [Header("Settings")]
+        public long SaveFileVersion = 2024111401;
+
+        public long ValidateSaveFileVersion = 2024111401;
+
         // 其他设置
         public Color GreenColor;
 
@@ -89,6 +93,19 @@ namespace Raccoon.Singletons
         public string CropImagePath;
         public int PreloadNum = 1000;
 
+        [Header("Achievements")]
+        public long AchCoins0 = 1000;
+
+        public long AchCoins1 = 50000;
+        public long AchCoins2 = 1000000;
+        public long AchCoins3 = 1000000000;
+        public long AchCoinsProduce0 = 100;
+        public long AchCoinsProduce1 = 10000;
+        public long AchCoinsProduce2 = 200000;
+        public int AchUnLockIndex = 2;
+        public int AchTouchAnimals = 100;
+        public int AchCollectAnimals = 30;
+        public int AchAttackBirds = 1000;
 
         public override void Init()
         {

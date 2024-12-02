@@ -45,7 +45,7 @@ namespace Raccoon.Ability
         {
         }
 
-        public virtual void OnTriggerPawn()
+        public virtual void OnTriggerPawn(Pawn origin)
         {
         }
 

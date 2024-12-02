@@ -10,7 +10,7 @@ namespace Raccoon.Core
         {
             GameData.Instance.GameUI.PlaceItem(Owner.CardData, PlaceMode.Once, 0);
             GameEvent.Instance.ChooseCardEvent.RaiseEvent();
-            Owner.KillSelf();
+            // Owner.KillSelf();
         }
     }
 }

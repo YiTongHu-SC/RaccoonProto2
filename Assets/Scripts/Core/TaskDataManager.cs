@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -17,33 +16,39 @@ namespace Raccoon.Core
     public struct CompTaskDataStruct
     {
         public int UnLockCrop;
-        public ulong TotalVal;
+        public long TotalVal;
         public List<TaskDataStruct> TaskDataStructs;
     }
 
     [Serializable]
-    public struct TaskDataStruct
+    public class TaskDataStruct
     {
         public int CropID;
-        public int MaxCount;
+        public long MaxCount;
     }
 
     [Serializable]
-    public struct RawTaskData
+    public class RawTaskData
     {
         public int TaskID;
         public int UnLockID;
         public int Task0;
-        public int TaskCount0;
+        public long TaskCount0;
         public int Task1;
-        public int TaskCount1;
+        public long TaskCount1;
         public int Task2;
-        public int TaskCount2;
-        public ulong TotalVal;
+        public long TaskCount2;
+        public long TotalVal;
     }
 
     [Serializable]
-    public struct RawCardPackData
+    public class TaskDataArray
+    {
+        public List<RawTaskData> TaskDatas;
+    }
+
+    [Serializable]
+    public class TaskDataCardPack
     {
         public int CardPackID;
         public int UnLockCard0;
@@ -51,20 +56,26 @@ namespace Raccoon.Core
         public int UnLockCard2;
     }
 
+    [Serializable]
+    public class TaskDataCardPackArray
+    {
+        public List<TaskDataCardPack> TaskDataCardPacks;
+    }
+
     public class TaskDataManager
     {
         public Dictionary<int, CompTaskDataStruct> AllTask { get; private set; } = new();
         public List<CardPackDataStruct> AllCardPackTask { get; private set; } = new();
-        private List<RawTaskData> _rawTaskDataList = new();
-        private List<RawCardPackData> _rawCardPackDataList = new();
+        private TaskDataArray _taskDataArray = new();
+        private TaskDataCardPackArray _taskDataCardPackArray = new();
 
         public void Init()
         {
             // 加载任务数据
-            var dataTable = Resources.Load<TextAsset>("Data/GameSheets/TaskData");
-            _rawTaskDataList = CSVSerializer.Deserialize<RawTaskData>(dataTable.text).ToList();
+            var taskDataTextAsset = Resources.Load<TextAsset>("Data/GameSheets/TaskDatas");
+            _taskDataArray = JsonUtility.FromJson<TaskDataArray>(taskDataTextAsset.text);
             // 组装任务数据
-            foreach (var rawTaskData in _rawTaskDataList)
+            foreach (var rawTaskData in _taskDataArray.TaskDatas)
             {
                 AllTask.Add(rawTaskData.UnLockID, new CompTaskDataStruct()
                 {
@@ -102,31 +113,31 @@ namespace Raccoon.Core
             }
 
             // 加载卡包数据
-            var cardPackTable = Resources.Load<TextAsset>("Data/GameSheets/CardPackTaskData");
-            _rawCardPackDataList = CSVSerializer.Deserialize<RawCardPackData>(cardPackTable.text).ToList();
+            var taskDataCardPacksTextArray = Resources.Load<TextAsset>("Data/GameSheets/TaskDataCardPacks");
+            _taskDataCardPackArray = JsonUtility.FromJson<TaskDataCardPackArray>(taskDataCardPacksTextArray.text);
             // 组装任务数据
             int count = 0;
-            foreach (var rawCardPackData in _rawCardPackDataList)
+            foreach (var taskDataCardPack in _taskDataCardPackArray.TaskDataCardPacks)
             {
                 AllCardPackTask.Add(new CardPackDataStruct()
                 {
-                    CardPackID = rawCardPackData.CardPackID,
+                    CardPackID = taskDataCardPack.CardPackID,
                     UnLockCards = new List<int>()
                 });
 
-                if (rawCardPackData.UnLockCard0 != 0)
+                if (taskDataCardPack.UnLockCard0 != 0)
                 {
-                    AllCardPackTask[count].UnLockCards.Add(rawCardPackData.UnLockCard0);
+                    AllCardPackTask[count].UnLockCards.Add(taskDataCardPack.UnLockCard0);
                 }
 
-                if (rawCardPackData.UnLockCard1 != 0)
+                if (taskDataCardPack.UnLockCard1 != 0)
                 {
-                    AllCardPackTask[count].UnLockCards.Add(rawCardPackData.UnLockCard1);
+                    AllCardPackTask[count].UnLockCards.Add(taskDataCardPack.UnLockCard1);
                 }
 
-                if (rawCardPackData.UnLockCard2 != 0)
+                if (taskDataCardPack.UnLockCard2 != 0)
                 {
-                    AllCardPackTask[count].UnLockCards.Add(rawCardPackData.UnLockCard2);
+                    AllCardPackTask[count].UnLockCards.Add(taskDataCardPack.UnLockCard2);
                 }
 
                 count++;

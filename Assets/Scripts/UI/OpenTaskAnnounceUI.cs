@@ -33,8 +33,8 @@ namespace UI
 
         public void Close()
         {
-            _panelSettingUI.Close();
             _vfx.KillSelf();
+            _panelSettingUI.Close();
         }
     }
 }

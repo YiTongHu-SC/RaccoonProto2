@@ -11,7 +11,7 @@ namespace UI
     public class TaskProgressData
     {
         public bool IsActive;
-        public int ProgressCount;
+        public long ProgressCount;
         public TaskDataStruct TaskDataStruct;
     }
 
@@ -22,8 +22,8 @@ namespace UI
         [SerializeField] private Image TaskNeedImage;
         [SerializeField] private GameObject TaskCompleteImage;
         public bool IsComplete { get; private set; }
-        private int MaxCount { get; set; }
-        private int CurrentCount { get; set; }
+        private long MaxCount { get; set; }
+        private long CurrentCount { get; set; }
         private int CropID { get; set; }
         private bool IsActive { get; set; }
 
@@ -52,11 +52,15 @@ namespace UI
             IsComplete = false;
         }
 
-        public void UpdateProgress(int crop)
+        public void UpdateProgress(int cropId, long foodNum)
         {
-            if (crop != CropID) return;
-            CurrentCount++;
-            CurrentCount = Mathf.Clamp(CurrentCount, 0, MaxCount);
+            if (cropId != CropID) return;
+            CurrentCount += foodNum;
+            if (CurrentCount > MaxCount)
+            {
+                CurrentCount = MaxCount;
+            }
+
             RefreshTask();
         }
 

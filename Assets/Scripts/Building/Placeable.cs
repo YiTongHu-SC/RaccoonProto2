@@ -24,18 +24,7 @@ namespace Raccoon.Core
         public ItemData ItemData { get; private set; }
         public ItemType ItemType => ItemData.ItemType;
         public int ItemID => ItemData.ItemID;
-        public Character CurrentWorker;
-
-        protected Animator PawnAnimator;
-
-        private static readonly int Bounce = Animator.StringToHash("Bounce");
         public List<HexCell> Neighbours { get; private set; }
-
-        protected override void Awake()
-        {
-            base.Awake();
-            PawnAnimator = GetComponentInChildren<Animator>();
-        }
 
         protected override void Start()
         {
@@ -55,7 +44,6 @@ namespace Raccoon.Core
             transform.position = CurrentCell.Coord.Position;
         }
 
-
         public void SetCurrent(CellHold cell)
         {
             CellHold = cell;
@@ -65,7 +53,6 @@ namespace Raccoon.Core
         public override void OnSpawn()
         {
             base.OnSpawn();
-            SetWorker(null);
             WorkEnabled = true;
             CurrentProgress = 0;
             SetWorkState(InitWorkDone ? WorkState.Done : WorkState.Idle);
@@ -132,16 +119,6 @@ namespace Raccoon.Core
             base.DespawnSelf();
         }
 
-        public void TriggerBounce()
-        {
-            if (!PawnAnimator)
-            {
-                PawnAnimator = GetComponentInChildren<Animator>();
-            }
-
-            PawnAnimator?.SetTrigger(Bounce);
-        }
-
         public override void OnPlacePawn()
         {
             TriggerBounce();
@@ -160,10 +137,10 @@ namespace Raccoon.Core
             RealWorkLoad = WorkLoad * RaccoonMath.IntRate;
         }
 
-        public void SetWorker(Character pawn)
-        {
-            CurrentWorker = pawn;
-        }
+        // public void SetWorker(Character pawn)
+        // {
+        //     CurrentWorker = pawn;
+        // }
 
         public virtual void GetSavingData(out List<string> output)
         {

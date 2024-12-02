@@ -13,9 +13,25 @@ namespace Raccoon.Core
             _owner = owner;
         }
 
-        public bool CheckIsTarget(HexCell cell)
+        /// <summary>
+        /// 遍历每一个Enemy, 检查是否被标记
+        /// </summary>
+        /// <param name="cell"></param>
+        /// <returns></returns>
+        public bool TryRegisterTarget(HexCell cell)
         {
-            return cell.CellHold.HasEnemy;
+            if (!cell.CellHold.HasEnemy) return false;
+            foreach (var enemy in cell.CellHold.Enemies)
+            {
+                if (enemy.IsInteractable && !enemy.CurrentWorker)
+                {
+                    enemy.SetWorker(_owner.Owner);
+                    _owner.ResetTarget(enemy);
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

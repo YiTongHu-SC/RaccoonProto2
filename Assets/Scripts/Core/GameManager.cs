@@ -41,7 +41,7 @@ namespace Raccoon.Core
         public float LoadPlayProgress { get; private set; }
         private float LoadPlayTimer { get; set; }
         private bool IsLoadOver { get; set; }
-        private bool IsStartNewGame { get; set; }
+        public bool IsStartNewGame { get; private set; }
         public float PlayDuration;
 
         private delegate void DoDelay();
@@ -233,7 +233,7 @@ namespace Raccoon.Core
             public override void Enter()
             {
                 GameEvent.Instance.OnPlayStartEvent.RaiseEvent();
-                GameData.Instance.LevelDirector.InitStart();
+                GameData.Instance.LevelDirector.PlayStart();
                 GameData.Instance.GameProcessManager.UnlockInitItems();
                 GameData.Instance.SaveManager.EnterPlay();
                 if (Context.IsStartNewGame)

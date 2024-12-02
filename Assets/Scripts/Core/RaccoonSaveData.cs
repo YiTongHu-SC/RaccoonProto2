@@ -59,9 +59,11 @@ namespace Raccoon.Core
 
     public static class RaccoonSaveData
     {
-        public const string SavingPath = "SaveFiles/";
-        public const string SavingFileTail = ".es3";
+        public const string PersistentSavingPath = "SavesDir/";
+        public const string SavingDataPath = "../../SavesDir/";
+        public const string SavingFileTail = ".sav";
         public const string FileID = "FileID";
+        public const string FileValidation = "FileValidation";
         public const string FileName = "FileName";
         public const string CreateFileTime = "CreateFileTime";
         public const string SavingFileTime = "SavingFileTime";

@@ -8,6 +8,7 @@ using Raccoon.Ability;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
+using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
 namespace Raccoon.Core
@@ -39,8 +40,13 @@ namespace Raccoon.Core
         private static readonly Vector3 Left = new(-1, 1, 1);
         private static readonly Vector3 Right = new(1, 1, 1);
         public bool IsDead { get; private set; }
-
-        public ulong ClickCostCoins { get; private set; }
+        private static readonly int Bounce = Animator.StringToHash("Bounce");
+        public long ClickCostCoins { get; private set; }
+        protected Animator PawnAnimator;
+        public UnityAction<long> OnGotFood;
+        public UnityAction<long> OnGotCoins;
+        public Pawn CurrentWorker;
+        public bool IsInteractable { get; set; }
 
         protected virtual void Awake()
         {
@@ -53,6 +59,8 @@ namespace Raccoon.Core
             {
                 ModelSetUps.Add(materialAutoSetUp);
             }
+
+            PawnAnimator = GetComponentInChildren<Animator>();
         }
 
         protected virtual void Start()
@@ -116,6 +124,11 @@ namespace Raccoon.Core
             InputManager = inputManager;
         }
 
+        public void SetWorker(Character pawn)
+        {
+            CurrentWorker = pawn;
+        }
+
         protected virtual void Update()
         {
             if (FlipWhenMove)
@@ -138,6 +151,8 @@ namespace Raccoon.Core
             IsDead = false;
             Init();
             SetOutline(false);
+            SetWorker(null);
+            IsInteractable = true;
         }
 
         public virtual void OnDespawn()
@@ -148,6 +163,7 @@ namespace Raccoon.Core
             }
 
             GameData.Instance.TryRemovePawn(this);
+            IsInteractable = false;
         }
 
         public virtual void Tick(float deltaTime)
@@ -187,7 +203,7 @@ namespace Raccoon.Core
             }
         }
 
-        public void SetVisibility(bool visible)
+        public virtual void SetVisibility(bool visible)
         {
             IsVisible = visible;
             foreach (var setUp in ModelSetUps)
@@ -229,11 +245,11 @@ namespace Raccoon.Core
             LeanPool.Despawn(this);
         }
 
-        public virtual void OnTriggerPawn()
+        public virtual void OnTriggerPawn(Pawn origin)
         {
             foreach (var component in PawnComponents)
             {
-                component.OnTriggerPawn();
+                component.OnTriggerPawn(origin);
             }
         }
 
@@ -259,9 +275,19 @@ namespace Raccoon.Core
             return PawnComponents.Any(pawnComponent => t == pawnComponent.GetType());
         }
 
-        public void SetClickCoins(ulong cost)
+        public void SetClickCoins(long cost)
         {
             ClickCostCoins = cost;
+        }
+
+        public void TriggerBounce()
+        {
+            if (!PawnAnimator)
+            {
+                PawnAnimator = GetComponentInChildren<Animator>();
+            }
+
+            PawnAnimator?.SetTrigger(Bounce);
         }
     }
 }

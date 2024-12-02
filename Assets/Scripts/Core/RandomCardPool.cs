@@ -95,7 +95,7 @@ namespace Raccoon.Core
             {
                 LandWeight += CardPoolData.CValLand; // PRD-Algorithm
                 // cardType = ItemType.Building;
-                // TODO: 随机建筑品质
+                // 随机建筑品质
                 var rndQuality = Random.value;
                 if (rndQuality < UnitCommonWeight && BuildingCommonCount > 0)
                 {

@@ -14,7 +14,7 @@ namespace Raccoon.Core
             _owner = owner;
         }
 
-        public bool CheckIsTarget(HexCell cell)
+        public bool TryRegisterTarget(HexCell cell)
         {
             if (!GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork)) return false;
             if (findWork.WorkState == WorkState.Done ||

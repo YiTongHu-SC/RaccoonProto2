@@ -10,8 +10,8 @@ namespace Raccoon.Core
     {
         // 金币提升百分比，求和叠加
         private Dictionary<Pawn, float> PriceMultipliers { get; set; } = new();
-        private Dictionary<Pawn, int> PriceAddons { get; set; } = new();
-        private Dictionary<Pawn, int> FoodNumAddons { get; set; } = new();
+        private Dictionary<Pawn, long> PriceAddons { get; set; } = new();
+        private Dictionary<Pawn, long> FoodNumAddons { get; set; } = new();
         private Dictionary<Pawn, float> GrowSpeedMultipliers { get; set; } = new();
         private Dictionary<Pawn, float> MoveSpeedUpMultipliers { get; set; } = new();
         private Dictionary<Pawn, float> HeroRecoveryMultipliers { get; set; } = new();
@@ -29,14 +29,14 @@ namespace Raccoon.Core
             get { return 1f + PriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
-        public ulong TotalPriceAddon
+        public long TotalPriceAddon
         {
-            get { return Convert.ToUInt64(PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+            get { return Convert.ToInt64(PriceAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
         }
 
-        public ulong TotalFoodNumAddon
+        public long TotalFoodNumAddon
         {
-            get { return Convert.ToUInt64(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
+            get { return Convert.ToInt64(FoodNumAddons.Values.Sum() * TotalBuildingBuffMultiplier); }
         }
 
         public float TotalGrowSpeedMultiplier
@@ -149,7 +149,7 @@ namespace Raccoon.Core
             PriceMultipliers.Remove(owner);
         }
 
-        public void AddPriceAddon(Pawn owner, int addon)
+        public void AddPriceAddon(Pawn owner, long addon)
         {
             if (!PriceAddons.TryAdd(owner, addon))
             {
@@ -162,7 +162,7 @@ namespace Raccoon.Core
             PriceAddons.Remove(owner);
         }
 
-        public void AddFoodNumAddon(Pawn owner, int addon)
+        public void AddFoodNumAddon(Pawn owner, long addon)
         {
             if (!FoodNumAddons.TryAdd(owner, addon))
             {

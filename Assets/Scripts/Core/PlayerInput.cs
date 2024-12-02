@@ -213,7 +213,7 @@ namespace Raccoon.Core
                         _touchedPawns.Add(hitBox.Owner);
                         if (Input.GetMouseButtonDown(0))
                         {
-                            hitBox.OnTriggerHitBox();
+                            hitBox.OnTriggerHitBox(null);
                             GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // TODO: 点击音效，点鸭子
                             return;
                         }

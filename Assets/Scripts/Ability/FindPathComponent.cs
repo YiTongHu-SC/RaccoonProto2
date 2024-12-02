@@ -43,7 +43,8 @@ namespace Raccoon.Ability
         private List<HexCell> CloseCells { get; set; }
         public Character Owner => _owner;
         public FindType FindType { get; set; }
-        private Placeable _currentPlaceableTarget;
+        private Pawn _currentTarget;
+        public Pawn CurrentTarget => _currentTarget;
 
         // 计算搜索范围
         private int Distance => _owner.Home.ItemData.Scope + _owner.Home.CurrentCell.PlaceableData.TotalScope + 1;
@@ -146,10 +147,10 @@ namespace Raccoon.Ability
                     {
                         if (findTent == _owner.Home)
                         {
-                            if (_currentPlaceableTarget)
+                            if (_currentTarget)
                             {
-                                _currentPlaceableTarget.SetWorker(null);
-                                _currentPlaceableTarget = findTent;
+                                _currentTarget.SetWorker(null);
+                                _currentTarget = findTent;
                             }
 
                             return true;
@@ -160,7 +161,7 @@ namespace Raccoon.Ability
                 case FindType.FindWork:
                     if (_pathChecker is not null)
                     {
-                        return _pathChecker.CheckIsTarget(cell);
+                        return _pathChecker.TryRegisterTarget(cell);
                     }
 
                     break;
@@ -169,13 +170,10 @@ namespace Raccoon.Ability
             return false;
         }
 
-        public void ResetTarget(Placeable newTarget)
+        public void ResetTarget(Pawn newTarget)
         {
-            if (_currentPlaceableTarget)
-            {
-                _currentPlaceableTarget.SetWorker(null);
-                _currentPlaceableTarget = newTarget;
-            }
+            _currentTarget?.SetWorker(null);
+            _currentTarget = newTarget;
         }
     }
 }

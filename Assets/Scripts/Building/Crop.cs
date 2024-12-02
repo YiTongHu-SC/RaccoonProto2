@@ -24,8 +24,8 @@ namespace Raccoon.Core
         public PlantStatus PlantState { get; private set; }
         private CropData CropData { get; set; }
         private int Loop { get; set; }
-        public ulong FoodNum { get; private set; }
-        public ulong AddCoins { get; private set; }
+        public long FoodNum { get; private set; }
+        public long AddCoins { get; private set; }
 
         public override void OnSpawn()
         {
@@ -128,11 +128,7 @@ namespace Raccoon.Core
 
             GameData.Instance.GameUI.ShowAddCropsDelay(ItemID, FoodNum, transform.position,
                 GameConfig.Instance.ShowAddDelayFirst);
-            for (ulong i = 0; i < FoodNum; i++)
-            {
-                GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID);
-            }
-
+            GameEvent.Instance.GetFoodEvent.RaiseEvent(CropData.CropItemID, FoodNum);
             Loop += 1;
             if (Loop == CropData.LoopNum)
             {
@@ -140,7 +136,7 @@ namespace Raccoon.Core
             }
         }
 
-        private ulong GetFoodNum()
+        private long GetFoodNum()
         {
             var foodNum = CropData.FoodNum;
             foodNum += CurrentCell.PlaceableData.TotalFoodNumAddon;
@@ -156,12 +152,12 @@ namespace Raccoon.Core
                 GameConfig.Instance.ShowAddDelaySecond);
         }
 
-        public ulong GetFoodValue()
+        public long GetFoodValue()
         {
             var val = GameData.Instance.ItemDataManager.GetItemPrice(CropData.FoodItemID);
             val += CurrentCell.PlaceableData.TotalPriceAddon;
-            float mul = CurrentCell.PlaceableData.TotalPriceMultiplier;
-            return Convert.ToUInt64(mul * FoodNum * val);
+            var mul = CurrentCell.PlaceableData.TotalPriceMultiplier;
+            return Convert.ToInt64(mul * FoodNum * val);
         }
 
         protected override void OverrideWork(int val)
