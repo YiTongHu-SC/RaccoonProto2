@@ -466,7 +466,7 @@ namespace UI
                                                         RaccoonMath.IntRate))
                                                 {
                                                     GameData.Instance.GameManager.WorkPermitted = false;
-                                                    crop.DoWorkPercent(GameConfig.Instance.ClickWorkPercent);
+                                                    crop.DoWorkPercent();
                                                     ClosePlaceable();
                                                     GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
                                                 }

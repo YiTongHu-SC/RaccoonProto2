@@ -102,6 +102,7 @@ namespace Raccoon.Core
         public int Grow2;
         public int Grow3;
         public int Grow4;
+        public float ClickPercent;
     }
 
     [Serializable]
