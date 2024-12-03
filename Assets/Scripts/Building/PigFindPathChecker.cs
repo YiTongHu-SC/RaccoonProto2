@@ -25,5 +25,18 @@ namespace Raccoon.Core
             _owner.ResetTarget(findWork);
             return true;
         }
+
+        public bool UpdateTargetState()
+        {
+            if (_owner.CurrentTarget == null) return false;
+            if (_owner.CurrentTarget is Crop crop)
+            {
+                if (crop.WorkState == WorkState.Done ||
+                    (crop.CurrentWorker && crop.CurrentWorker != _owner.Owner)) return false;
+                return crop.PlantState == PlantStatus.Harvest;
+            }
+
+            return false;
+        }
     }
 }
