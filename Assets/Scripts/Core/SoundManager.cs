@@ -23,6 +23,7 @@ namespace Raccoon.Core
         public float PlayMusicInterval = 6;
         public StudioEventEmitter Main;
         public StudioEventEmitter Play;
+        public StudioEventEmitter ClickAnimal;
         public StudioEventEmitter ClickUI;
         public StudioEventEmitter ClickUIBuilding;
         public StudioEventEmitter ClickUICrop;
@@ -78,6 +79,7 @@ namespace Raccoon.Core
                 GameEvent.Instance.RainStartEvent.EventRaised += OnRainStart;
                 GameEvent.Instance.RainStopEvent.EventRaised += OnRainStop;
                 GameEvent.Instance.ThunderEvent.EventRaised += PlayThunder;
+                GameEvent.Instance.OnClickAnimalEvent.EventRaised += PlayClickAnimal;
             }
             else
             {
@@ -87,6 +89,7 @@ namespace Raccoon.Core
                 GameEvent.Instance.RainStartEvent.EventRaised -= OnRainStart;
                 GameEvent.Instance.RainStopEvent.EventRaised -= OnRainStop;
                 GameEvent.Instance.ThunderEvent.EventRaised -= PlayThunder;
+                GameEvent.Instance.OnClickAnimalEvent.EventRaised -= PlayClickAnimal;
             }
         }
 
@@ -166,7 +169,13 @@ namespace Raccoon.Core
             EnableSfxSound(IsSfxSoundOn);
         }
 
-        public void PlayPlace()
+        private void PlayClickAnimal()
+        {
+            ClickAnimal.Play();
+            ClickAnimal.EventInstance.setVolume(SfxVolume);
+        }
+
+        private void PlayPlace()
         {
             Work.Play();
             Work.EventInstance.setVolume(SfxVolume);
