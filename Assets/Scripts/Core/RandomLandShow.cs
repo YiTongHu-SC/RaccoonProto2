@@ -50,6 +50,7 @@ namespace Raccoon.Core
 
                     _spriteRenderer.sprite = GameConfig.Instance.MapSpriteData.SeaLandStatic[0].Image;
                     break;
+                case HexCellState.DeActive:
                 case HexCellState.UnLocked:
                     _seedVal = Random.value * GameConfig.Instance.MapSpriteData.TotalWeightGrass;
                     _weight = 0f;

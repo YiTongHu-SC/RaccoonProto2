@@ -14,7 +14,7 @@ namespace Raccoon.Core
             _owner = owner;
         }
 
-        public bool CheckIsTarget(HexCell cell)
+        public bool TryRegisterTarget(HexCell cell)
         {
             if (!GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork)) return false;
             if (findWork.WorkState == WorkState.Done ||
@@ -24,6 +24,19 @@ namespace Raccoon.Core
             findWork.SetWorker(_owner.Owner);
             _owner.ResetTarget(findWork);
             return true;
+        }
+
+        public bool UpdateTargetState()
+        {
+            if (_owner.CurrentTarget == null) return false;
+            if (_owner.CurrentTarget is Crop crop)
+            {
+                if (crop.WorkState == WorkState.Done ||
+                    (crop.CurrentWorker && crop.CurrentWorker != _owner.Owner)) return false;
+                return crop.PlantState == PlantStatus.Harvest;
+            }
+
+            return false;
         }
     }
 }

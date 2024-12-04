@@ -27,7 +27,7 @@ namespace UI
         public bool IsPermitted;
         public PlaceMode PlaceMode;
         public PlaceStatus PlaceStatus = PlaceStatus.None;
-        public ulong Cost;
+        public long Cost;
         public int Scope = 0;
         public ItemData ItemData => CardData.ItemData;
         public ItemType ItemType => CardData.ItemType;
@@ -52,7 +52,7 @@ namespace UI
         [SerializeField] public Transform DetailSocket;
         [SerializeField] private List<GameObject> MainSockets;
         [SerializeField] public List<ItemControllerUI> ItemControllerUIList;
-        public GameUIPlaceState CurrentState { get; private set; }
+        private GameUIPlaceState CurrentState { get; set; }
         private List<HexCell> _activeCells;
         private BuildingShow _buildingShow;
         private PlaceData _current;
@@ -466,7 +466,7 @@ namespace UI
                                                         RaccoonMath.IntRate))
                                                 {
                                                     GameData.Instance.GameManager.WorkPermitted = false;
-                                                    crop.DoWorkPercent(GameConfig.Instance.ClickWorkPercent);
+                                                    crop.DoWorkPercent();
                                                     ClosePlaceable();
                                                     GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
                                                 }
@@ -498,17 +498,28 @@ namespace UI
                                 GameData.Instance.GameManager.WorkPermitted = false;
                                 if (cellHold.CurrentPlaceable.CanTriggerClick)
                                 {
-                                    var sta = cellHold.CurrentPlaceable.ClickCostStamina
-                                        ? GameConfig.Instance.ClickStamina * RaccoonMath.IntRate
+                                    var cost = cellHold.CurrentPlaceable.IsClickCostCoins
+                                        ? cellHold.CurrentPlaceable.ClickCostCoins
                                         : 0;
-                                    if (GameData.Instance.TryCostStamina(sta))
+                                    if (cost <= GameData.Instance.Coins)
                                     {
-                                        cellHold.CurrentPlaceable.OnTriggerClick();
-                                        GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                        var sta = cellHold.CurrentPlaceable.ClickCostStamina
+                                            ? GameConfig.Instance.ClickStamina * RaccoonMath.IntRate
+                                            : 0;
+                                        if (GameData.Instance.TryCostStamina(sta))
+                                        {
+                                            GameData.Instance.TryCostCoins(cost);
+                                            cellHold.CurrentPlaceable.OnTriggerClick();
+                                            GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                        }
+                                        else
+                                        {
+                                            _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                                        }
                                     }
                                     else
                                     {
-                                        _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                                        _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
                                     }
                                 }
 
@@ -590,12 +601,7 @@ namespace UI
 
                     break;
                 case GameUIPlaceState.Delete:
-                    if (!cellHold.IsHolding)
-                    {
-                        GameData.Instance.GameCardRecord.RemoveBuilding(GameConfig.Instance.LandID);
-                    }
-
-                    cellHold.DeleteCell();
+                    cellHold.TryDeleteCell();
                     SetState(GameUIPlaceState.Idle);
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     SetItemSlot(true);
@@ -613,7 +619,7 @@ namespace UI
                         SetState(GameUIPlaceState.Idle);
                     }
 
-                    GameData.Instance.SoundManager.PlayPlace();
+                    GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
                     break;
                 case PlaceStatus.CoinsInsufficient:
                     GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientCoins");
@@ -630,7 +636,7 @@ namespace UI
             }
         }
 
-        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, ulong cost = 0)
+        public void PlaceItem(CardData cardData, PlaceMode placeMode = PlaceMode.Once, long cost = 0)
         {
             _current.CardData = cardData;
             _current.IsPermitted = false;
@@ -695,6 +701,12 @@ namespace UI
             }
         }
 
+        public void CancelShopSelect()
+        {
+            SetState(GameUIPlaceState.Idle);
+            GameCursor.SetStatus(PointerStatus.Pointer);
+        }
+
         public void ClosePlaceable()
         {
             // SetState(GameUIPlaceState.Idle);
@@ -732,13 +744,13 @@ namespace UI
             tip.SetContent(content);
         }
 
-        public void ShowAddCoinsDelay(ulong coins, Vector3 pos, float delay = 0)
+        public void ShowAddCoinsDelay(long coins, Vector3 pos, float delay = 0)
         {
             if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
             StartCoroutine(ShowCoinsDelay(coins, pos, delay));
         }
 
-        private void ShowAddCoins(ulong coins, Vector3 pos)
+        private void ShowAddCoins(long coins, Vector3 pos)
         {
             var addCoins = LeanPool.Spawn(GameData.Instance.AddCoinsPrefab, this.transform, false);
             addCoins.SetItem(0, coins);
@@ -747,13 +759,13 @@ namespace UI
             addCoins.SetPos(uiPos);
         }
 
-        public void ShowAddCropsDelay(int itemId, ulong num, Vector3 pos, float delay = 0)
+        public void ShowAddCropsDelay(int itemId, long num, Vector3 pos, float delay = 0)
         {
             if (delay < 0) throw new ArgumentOutOfRangeException(nameof(delay));
             StartCoroutine(ShowCropsDelay(itemId, num, pos, delay));
         }
 
-        private void ShowAddCrops(int itemId, ulong num, Vector3 pos)
+        private void ShowAddCrops(int itemId, long num, Vector3 pos)
         {
             var addCrops = LeanPool.Spawn(GameData.Instance.AddCropsPrefab, this.transform, false);
             addCrops.SetItem(itemId, num);
@@ -789,13 +801,13 @@ namespace UI
             SetItemSlot(false);
         }
 
-        IEnumerator ShowCropsDelay(int itemId, ulong num, Vector3 pos, float delay)
+        IEnumerator ShowCropsDelay(int itemId, long num, Vector3 pos, float delay)
         {
             yield return new WaitForSeconds(delay);
             ShowAddCrops(itemId, num, pos);
         }
 
-        IEnumerator ShowCoinsDelay(ulong num, Vector3 pos, float delay)
+        IEnumerator ShowCoinsDelay(long num, Vector3 pos, float delay)
         {
             yield return new WaitForSeconds(delay);
             ShowAddCoins(num, pos);

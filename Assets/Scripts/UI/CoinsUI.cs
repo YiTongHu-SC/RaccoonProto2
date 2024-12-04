@@ -16,7 +16,7 @@ namespace UI
 
         private void Update()
         {
-            _textMeshProUGUI.text = GameData.Instance.Coins.ToString();
+            _textMeshProUGUI.text = GameData.Instance.Coins.ToString("F0");
         }
     }
 }

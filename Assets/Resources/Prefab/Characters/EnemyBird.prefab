@@ -286,10 +286,11 @@ MonoBehaviour:
   FlipWhenMove: 1
   InitRandomFlip: 0
   InputMode: 2
-  PosOffset: 0
+  PosOffset: 10
   ShowTipOffset: 0
   CanTriggerClick: 0
   ClickCostStamina: 1
+  IsClickCostCoins: 0
   MaxStamina: 6
 --- !u!114 &8781898819487099004
 MonoBehaviour:
@@ -320,6 +321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
+  ClickAddCoins: 100
   MinMoveSpeed: 1.5
   MaxMoveSpeed: 2.5
   BirdWaitOnGround: 5

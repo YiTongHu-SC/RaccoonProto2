@@ -22,6 +22,8 @@ namespace Raccoon.Core
         public int UnlockedCropNum { get; private set; }
         public int UnlockedBuildingNum { get; private set; }
         public Dictionary<int, ItemStatusData> ItemStatusData { get; private set; }
+        public int TotalItemNum { get; private set; }
+        public int TotalAnimals { get; private set; }
 
         public void Init()
         {
@@ -44,8 +46,11 @@ namespace Raccoon.Core
                 });
             }
 
+            TotalItemNum = GameData.Instance.ItemDataManager.CropIDs.Count +
+                           GameData.Instance.ItemDataManager.BuildingIDs.Count;
             UnlockedCropNum = 0;
             UnlockedBuildingNum = 0;
+            TotalAnimals = 0;
         }
 
         public void UnlockInitItems()
@@ -69,6 +74,7 @@ namespace Raccoon.Core
                     case ItemType.Building:
                         UnlockedBuildingNum += 1;
                         GameData.Instance.RandomCardPoolCommon.RefreshBuildings();
+                        GameEvent.Instance.UpdateBuildingsEvent.RaiseEvent(UnlockedBuildingNum);
                         break;
                     case ItemType.Crop:
                         UnlockedCropNum += 1;
@@ -76,6 +82,7 @@ namespace Raccoon.Core
                 }
 
                 GameData.Instance.GameUI.RefreshItemSlot();
+                GameEvent.Instance.UpdateUnLockItemsEvent.RaiseEvent(UnlockedBuildingNum + UnlockedCropNum);
             }
         }
 
@@ -100,18 +107,15 @@ namespace Raccoon.Core
             }
         }
 
-        public int GetUnlockBuildingNum()
+        public void AddAnimalCount()
         {
-            int count = 0;
-            foreach (var building in GameData.Instance.ItemDataManager.BuildingIDs)
-            {
-                if (ItemStatusData[building].UnlockStatus == ItemUnlockStatus.Unlocked)
-                {
-                    count += 1;
-                }
-            }
+            TotalAnimals += 1;
+            GameEvent.Instance.UpdateCollectAnimalsEvent.RaiseEvent(TotalAnimals);
+        }
 
-            return count;
+        public void RemoveAnimalCount()
+        {
+            TotalAnimals -= 1;
         }
     }
 }

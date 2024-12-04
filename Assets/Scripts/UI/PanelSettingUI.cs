@@ -30,7 +30,7 @@ namespace UI
             SetEnable(false);
         }
 
-        private void SetEnable(bool enable)
+        public void SetEnable(bool enable)
         {
             _isEnable = enable;
             Socket.SetActive(enable);

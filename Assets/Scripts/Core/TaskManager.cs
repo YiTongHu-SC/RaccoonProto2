@@ -69,19 +69,21 @@ namespace Raccoon.Core
         private void OnEnable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised += GetFood;
+            GameEvent.Instance.OnTaskOpenEvent.EventRaised += OpenTask;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.GetFoodEvent.EventRaised -= GetFood;
+            GameEvent.Instance.OnTaskOpenEvent.EventRaised -= OpenTask;
         }
 
-        private void GetFood(int foodID)
+        private void GetFood(int foodID, long foodNum)
         {
             if (CurrentStatus != TaskStatus.Idle) return;
             foreach (var taskProgress in TaskProgressList)
             {
-                taskProgress.UpdateProgress(foodID);
+                taskProgress.UpdateProgress(foodID, foodNum);
             }
 
             if (TaskProgressList.All(x => x.IsComplete))
@@ -233,7 +235,7 @@ namespace Raccoon.Core
             {
                 var targetCrop = unlockCrops[i];
                 var targetFood = GameData.Instance.ItemDataManager.CropDataDict[targetCrop];
-                var targetNum = Convert.ToInt32(TaskData.TotalVal /
+                var targetNum = Convert.ToInt64(TaskData.TotalVal /
                                                 GameData.Instance.ItemDataManager.GetItemPrice(targetFood.FoodItemID));
                 res.Add(new TaskDataStruct()
                 {

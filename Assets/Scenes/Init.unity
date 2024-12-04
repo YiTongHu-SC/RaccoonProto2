@@ -170,7 +170,7 @@ MonoBehaviour:
       Data2: 1083908610
       Data3: 2066888852
       Data4: 1623072856
-    Path: event:/ClickUI
+    Path: event:/UI/ClickUI
   Event: 
   PlayEvent: 0
   StopEvent: 0
@@ -382,11 +382,16 @@ Transform:
   m_Children:
   - {fileID: 1439673285}
   - {fileID: 1668638020}
+  - {fileID: 1847017444}
   - {fileID: 46201709}
   - {fileID: 723350995}
   - {fileID: 1505621544}
   - {fileID: 1288020542}
   - {fileID: 1116569396}
+  - {fileID: 857138599}
+  - {fileID: 778710629}
+  - {fileID: 1328127419}
+  - {fileID: 1670405612}
   m_Father: {fileID: 1652693532}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &723350994
@@ -436,11 +441,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 1468412991
-      Data2: 1083908610
-      Data3: 2066888852
-      Data4: 1623072856
-    Path: event:/ClickUI
+      Data1: -673424621
+      Data2: 1215149507
+      Data3: -1896337763
+      Data4: -2018825557
+    Path: event:/UI/ClickBuilding
   Event: 
   PlayEvent: 0
   StopEvent: 0
@@ -448,9 +453,135 @@ MonoBehaviour:
   TriggerOnce: 0
   Preload: 1
   NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!1 &778710628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 778710629}
+  - component: {fileID: 778710630}
+  m_Layer: 0
+  m_Name: EnvRain
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &778710629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 778710628}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 356312907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &778710630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 778710628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -996954920
+      Data2: 1284348326
+      Data3: -1963882598
+      Data4: -577769318
+    Path: event:/Enviroument/Rain
+  Event: 
+  PlayEvent: 0
+  StopEvent: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 1
+  NonRigidbodyVelocity: 0
   Params:
-  - Name: Click
-    Value: 1
+  - Name: Rain
+    Value: 0
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!1 &857138598
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 857138599}
+  - component: {fileID: 857138600}
+  m_Layer: 0
+  m_Name: EnvThunder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &857138599
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857138598}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 356312907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &857138600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857138598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1458908338
+      Data2: 1212757232
+      Data3: -1690909791
+      Data4: -983784045
+    Path: event:/Enviroument/Thunder
+  Event: 
+  PlayEvent: 0
+  StopEvent: 0
+  AllowFadeout: 0
+  TriggerOnce: 0
+  Preload: 1
+  NonRigidbodyVelocity: 0
+  Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
@@ -490,7 +621,7 @@ MonoBehaviour:
       Data2: 1280435859
       Data3: -1679921990
       Data4: -321003599
-    Path: event:/Work
+    Path: event:/GamePlay/Work
   Event: 
   PlayEvent: 0
   StopEvent: 0
@@ -498,9 +629,7 @@ MonoBehaviour:
   TriggerOnce: 0
   Preload: 1
   NonRigidbodyVelocity: 0
-  Params:
-  - Name: Place
-    Value: 3
+  Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
@@ -566,11 +695,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 1468412991
-      Data2: 1083908610
-      Data3: 2066888852
-      Data4: 1623072856
-    Path: event:/ClickUI
+      Data1: 797635694
+      Data2: 1171833474
+      Data3: 1258617791
+      Data4: 874831146
+    Path: event:/UI/ClickError
   Event: 
   PlayEvent: 0
   StopEvent: 0
@@ -578,9 +707,70 @@ MonoBehaviour:
   TriggerOnce: 0
   Preload: 1
   NonRigidbodyVelocity: 0
-  Params:
-  - Name: Click
-    Value: 3
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!1 &1328127418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1328127419}
+  - component: {fileID: 1328127420}
+  m_Layer: 0
+  m_Name: EnvOcean
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1328127419
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328127418}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 356312907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1328127420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1328127418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -407571660
+      Data2: 1120457847
+      Data3: 1368521118
+      Data4: -2087180392
+    Path: event:/Enviroument/Ocean
+  Event: 
+  PlayEvent: 0
+  StopEvent: 0
+  AllowFadeout: 0
+  TriggerOnce: 0
+  Preload: 1
+  NonRigidbodyVelocity: 0
+  Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
@@ -635,7 +825,7 @@ MonoBehaviour:
       Data2: 1267582730
       Data3: 718315927
       Data4: 1058704621
-    Path: event:/MainBGM
+    Path: event:/Music/MainBGM
   Event: 
   PlayEvent: 0
   StopEvent: 0
@@ -694,11 +884,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 1468412991
-      Data2: 1083908610
-      Data3: 2066888852
-      Data4: 1623072856
-    Path: event:/ClickUI
+      Data1: -1480688732
+      Data2: 1320310166
+      Data3: -1814982777
+      Data4: -1265824572
+    Path: event:/UI/ClickCrop
   Event: 
   PlayEvent: 0
   StopEvent: 0
@@ -706,9 +896,7 @@ MonoBehaviour:
   TriggerOnce: 0
   Preload: 1
   NonRigidbodyVelocity: 0
-  Params:
-  - Name: Click
-    Value: 2
+  Params: []
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
@@ -760,13 +948,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a74e090b7c65443c8799cd2f41d47d60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OceanInterval: 6
+  PlayMusicInterval: 240
   Main: {fileID: 1439673286}
   Play: {fileID: 1668638021}
+  ClickAnimal: {fileID: 1847017445}
   ClickUI: {fileID: 46201710}
   ClickUIBuilding: {fileID: 723350996}
   ClickUICrop: {fileID: 1505621545}
   ClickUIError: {fileID: 1288020543}
   Work: {fileID: 1116569395}
+  Rain: {fileID: 778710630}
+  Thunder: {fileID: 857138600}
+  Ocean: {fileID: 1328127420}
+  OceanBg: {fileID: 1670405613}
 --- !u!4 &1652693532
 Transform:
   m_ObjectHideFlags: 0
@@ -834,11 +1029,139 @@ MonoBehaviour:
       Data2: 1126764881
       Data3: -932537957
       Data4: -2086604316
-    Path: event:/Play
+    Path: event:/Music/Play
   Event: 
   PlayEvent: 0
   StopEvent: 0
   AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 1
+  NonRigidbodyVelocity: 0
+  Params:
+  - Name: PlayBackGroundParameter
+    Value: 2
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!1 &1670405611
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1670405612}
+  - component: {fileID: 1670405613}
+  m_Layer: 0
+  m_Name: EnvOceanBG
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1670405612
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670405611}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 356312907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1670405613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1670405611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -1747295321
+      Data2: 1173786801
+      Data3: -1738753663
+      Data4: -974583168
+    Path: event:/Enviroument/OceanBG
+  Event: 
+  PlayEvent: 0
+  StopEvent: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 1
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!1 &1847017443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1847017444}
+  - component: {fileID: 1847017445}
+  m_Layer: 0
+  m_Name: ClickAnimal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1847017444
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847017443}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 356312907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1847017445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847017443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -440556067
+      Data2: 1333715400
+      Data3: -17186370
+      Data4: 2097758429
+    Path: event:/GamePlay/Character
+  Event: 
+  PlayEvent: 0
+  StopEvent: 0
+  AllowFadeout: 0
   TriggerOnce: 0
   Preload: 1
   NonRigidbodyVelocity: 0

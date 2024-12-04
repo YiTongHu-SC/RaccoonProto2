@@ -300,14 +300,14 @@ MonoBehaviour:
       TermType: 0
       Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
       Languages:
-      - "\u4F53\u529B\u4E0D\u8DB3\u65F6\uFF0C\u81EA\u52A8\u4ECE\u9644\u8FD1\u6C34\u4E95\u53D6\u6C34\uFF0C{[Par_0]}%\u6982\u7387\u4E0D\u6D88\u8017\u4E95\u6C34"
-      - "\u9AD4\u529B\u4E0D\u8DB3\u6642\uFF0C\u81EA\u52D5\u5F9E\u9644\u8FD1\u6C34\u4E95\u53D6\u6C34\uFF0C{[Par_0]}%
+      - "\u4F53\u529B\u4E0D\u8DB3\u65F6\uFF0C\u81EA\u52A8\u4ECE\u9644\u8FD1\u6C34\u4E95\u53D6\u6C34\uFF0C5%\u6982\u7387\u4E0D\u6D88\u8017\u4E95\u6C34"
+      - "\u9AD4\u529B\u4E0D\u8DB3\u6642\uFF0C\u81EA\u52D5\u5F9E\u9644\u8FD1\u6C34\u4E95\u53D6\u6C34\uFF0C5%
         \u6982\u7387\u4E0D\u6D88\u8017\u4E95\u6C34"
       - When stamina is insufficient, it automatically fetches water from nearby
-        wells, with a {[Par_0]}% chance of not consuming well water
-      - "\u4F53\u529B\u304C\u4E0D\u8DB3\u3059\u308B\u3068\u3001\u81EA\u52D5\u7684\u306B\u8FD1\u304F\u306E\u4E95\u6238\u304B\u3089\u6C34\u3092\u6C72\u307F\u53D6\u308A\u3001{[Par_0]}%\u306E\u78BA\u7387\u3067\u4E95\u6238\u6C34\u3092\u6D88\u8CBB\u3057\u307E\u305B\u3093"
+        wells, with a 5% chance of not consuming well water
+      - "\u4F53\u529B\u304C\u4E0D\u8DB3\u3059\u308B\u3068\u3001\u81EA\u52D5\u7684\u306B\u8FD1\u304F\u306E\u4E95\u6238\u304B\u3089\u6C34\u3092\u6C72\u307F\u53D6\u308A\u30015\uFF05\u306E\u78BA\u7387\u3067\u4E95\u6238\u6C34\u3092\u6D88\u8CBB\u3057\u307E\u305B\u3093"
       - "\uCCB4\uB825\uC774 \uBD80\uC871\uD560 \uB54C, \uC790\uB3D9\uC73C\uB85C \uBD80\uADFC
-        \uC6B0\uBB3C\uC5D0\uC11C \uBB3C\uC744 \uBF51\uC73C\uBA70, {[Par_0]}% \uD655\uB960\uB85C
+        \uC6B0\uBB3C\uC5D0\uC11C \uBB3C\uC744 \uBF51\uC73C\uBA70, 5% \uD655\uB960\uB85C
         \uC6B0\uBB3C\uBB3C\uC744 \uC18C\uBE44\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
@@ -555,7 +555,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500000
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u606D\u559C\u901A\u5173\uFF08\u6D4B\u8BD5\u7248\u672C\uFF09"
       - "\u606D\u559C\u901A\u95DC\uFF08\u6E2C\u8A66\u7248\u672C\uFF09"
@@ -567,7 +567,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500001
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u4F53\u529B\u4E0D\u591F\u7528\u4E48"
       - "\u9AD4\u529B\u4E0D\u5920\u7528\u9EBC"
@@ -578,7 +578,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500002
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u6269\u5927\u4F60\u7684\u519C\u573A\u5427\uFF01"
       - "\u64F4\u5927\u4F60\u7684\u8FB2\u5834\u5427\uFF01"
@@ -589,7 +589,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500003
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u52B3\u52A8\u5149\u8363"
       - "\u52DE\u52D5\u5149\u69AE"
@@ -600,7 +600,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500004
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u89E3\u9501\u4E00\u4E2A\u65B0\u6751\u6C11"
       - "\u89E3\u9396\u4E00\u500B\u65B0\u6751\u6C11"
@@ -611,7 +611,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500005
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u78E8\u5200\u4E0D\u8BEF\u780D\u67F4\u5DE5"
       - "\u78E8\u5200\u4E0D\u8AA4\u780D\u67F4\u5DE5"
@@ -623,7 +623,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500006
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u89E3\u9501\u4E00\u4E2A\u65B0\u6751\u6C11"
       - "\u89E3\u9396\u4E00\u500B\u65B0\u6751\u6C11"
@@ -634,7 +634,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500007
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u662F\u65F6\u5019\u63D0\u5347\u552E\u4EF7\u4E86"
       - "\u662F\u6642\u5019\u63D0\u5347\u552E\u50F9\u4E86"
@@ -645,7 +645,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500008
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u89E3\u9501\u4E00\u4E2A\u65B0\u6751\u6C11"
       - "\u89E3\u9396\u4E00\u500B\u65B0\u6751\u6C11"
@@ -656,7 +656,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500009
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u6269\u5927\u751F\u4EA7\u5427\uFF01"
       - "\u64F4\u5927\u751F\u7522\u5427\uFF01"
@@ -667,7 +667,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500010
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u89E3\u9501\u4E00\u4E2A\u65B0\u6751\u6C11"
       - "\u89E3\u9396\u4E00\u500B\u65B0\u6751\u6C11"
@@ -678,7 +678,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500011
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u94B1\u751F\u94B1"
       - "\u9322\u751F\u9322"
@@ -689,7 +689,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500012
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u8FBE\u6210\u4E00\u4E2A\u5C0F\u76EE\u6807"
       - "\u9054\u6210\u4E00\u500B\u5C0F\u76EE\u6A19"
@@ -700,7 +700,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Desc_500013
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u5185\u5BB9\u63CF\u8FF0"
       Languages:
       - "\u89E3\u653E\u5DE6\u952E"
       - "\u89E3\u653E\u5DE6\u9375"
@@ -722,7 +722,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500000
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u901A\u5173\u6E38\u620F\uFF01"
       - "\u901A\u95DC\u904A\u6232\uFF01"
@@ -733,7 +733,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500001
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u8865\u5145\u4F53\u529B"
       - "\u88DC\u5145\u9AD4\u529B"
@@ -744,7 +744,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500002
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u65B0\u7684\u5F00\u59CB"
       - "\u65B0\u7684\u958B\u59CB"
@@ -755,7 +755,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500003
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u4E30\u7891"
       - "\u8C50\u7891"
@@ -766,7 +766,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500004
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u65B0\u6210\u5458"
       - "\u65B0\u6210\u54E1"
@@ -777,7 +777,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500005
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u52A0\u901F\u52A0\u901F"
       - "\u52A0\u901F\u52A0\u901F"
@@ -788,7 +788,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500006
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u65B0\u6210\u5458"
       - "\u65B0\u6210\u54E1"
@@ -799,7 +799,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500007
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u8425\u9500"
       - "\u71DF\u92B7"
@@ -810,7 +810,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500008
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u65B0\u6210\u5458"
       - "\u65B0\u6210\u54E1"
@@ -821,7 +821,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500009
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u6269\u5F20"
       - "\u64F4\u5F35"
@@ -832,7 +832,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500010
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u65B0\u6210\u5458"
       - "\u65B0\u6210\u54E1"
@@ -843,7 +843,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500011
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u53D8\u6709\u94B1"
       - "\u8B8A\u6709\u9322"
@@ -854,7 +854,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500012
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u91CC\u7A0B\u7891"
       - "\u91CC\u7A0B\u7891"
@@ -865,7 +865,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: CardPack_Name_500013
       TermType: 0
-      Description: 
+      Description: "\u5361\u5305\u540D\u79F0"
       Languages:
       - "\u81EA\u52A8\u5316"
       - "\u81EA\u52D5\u5316"
@@ -1052,7 +1052,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: Font_Num
       TermType: 9
-      Description: 
+      Description: "TMP\u5B57\u4F53\u6587\u4EF6"
       Languages:
       - AlimamaFangYuanTiVF-Thin SDF Outline
       - DingTalkJinBuTi-Regular SDF Outline
@@ -1195,7 +1195,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_Connect_Content
       TermType: 0
-      Description: 
+      Description: "\u73A9\u5BB6\u516C\u793A"
       Languages:
       - "\u6B22\u8FCE\u5927\u5BB6\u7ED9\u51FA\u5B9D\u8D35\u610F\u89C1\u53CD\u9988\uFF01"
       - "\u6B61\u8FCE\u5927\u5BB6\u7D66\u51FA\u5BF6\u8CB4\u610F\u898B\u53CD\u994B\uFF01"
@@ -1207,7 +1207,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_Connect_Title
       TermType: 0
-      Description: 
+      Description: "\u6807\u9898"
       Languages:
       - "\u611F\u8C22\u8BD5\u73A9\u300A\u52A8\u7269\u519C\u573A\u300BDemo\u7248\u672C"
       - "\u611F\u8B1D\u8A66\u73A9\u300A\u52D5\u7269\u8FB2\u5834\u300BDemo\u7248\u672C"
@@ -1230,7 +1230,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_FullScreen
       TermType: 0
-      Description: 
+      Description: "\u5168\u5C4F"
       Languages:
       - "\u5168\u5C4F"
       - "\u5168\u5C4F"
@@ -1352,7 +1352,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_Res1k
       TermType: 0
-      Description: 
+      Description: "\u5206\u8FA8\u7387"
       Languages:
       - 1920, 1080
       - 1920, 1080
@@ -1363,7 +1363,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_Res2k
       TermType: 0
-      Description: 
+      Description: "\u5206\u8FA8\u7387"
       Languages:
       - 2560, 1440
       - 2560, 1440
@@ -1374,7 +1374,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_Res4k
       TermType: 0
-      Description: 
+      Description: "\u5206\u8FA8\u7387"
       Languages:
       - 3840, 2160
       - 3840, 2160
@@ -1385,7 +1385,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_ResAuto
       TermType: 0
-      Description: 
+      Description: "\u5206\u8FA8\u7387"
       Languages:
       - "\u81EA\u52A8\u5206\u8FA8\u7387"
       - "\u81EA\u52D5\u89E3\u6790\u5EA6"
@@ -1484,7 +1484,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_Title_ContinueGame
       TermType: 0
-      Description: 
+      Description: "\u7EE7\u7EED\u6309\u94AE"
       Languages:
       - "\u7EE7\u7EED"
       - "\u7E7C\u7E8C"
@@ -1495,7 +1495,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_AutoSave
       TermType: 0
-      Description: 
+      Description: "\u81EA\u52A8\u5B58\u6863"
       Languages:
       - "\u81EA\u52A8\u5B58\u6863"
       - "\u81EA\u52D5\u5B58\u6A94"
@@ -1506,7 +1506,7 @@ MonoBehaviour:
       Languages_Touch: []
     - Term: UI_SavingData
       TermType: 0
-      Description: 
+      Description: "\u4FDD\u5B58"
       Languages:
       - "\u6B63\u5728\u4FDD\u5B58 ..."
       - "\u6B63\u5728\u4FDD\u5B58 ..."
@@ -1579,6 +1579,336 @@ MonoBehaviour:
       - Keyboard
       - "\u30AD\u30FC\u30DC\u30FC\u30C9"
       - "\uD0A4\uBCF4\uB4DC"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100009
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u767D\u83DC"
+      - "\u767D\u83DC"
+      - Cabbage
+      - "\u30AD\u30E3\u30D9\u30C4"
+      - "\uBC30\uCD94"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100010
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u8349\u8393"
+      - "\u8349\u8393"
+      - Strawberry
+      - "\u30A4\u30C1\u30B4"
+      - "\uB538\uAE30"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100011
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u82B1\u6930\u83DC"
+      - "\u82B1\u6930\u83DC"
+      - Cauliflower
+      - "\u30AB\u30EA\u30D5\u30E9\u30EF\u30FC"
+      - "\uBE0C\uB85C\uCF5C\uB9AC"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100012
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u5927\u849C"
+      - "\u5927\u849C"
+      - Garlic
+      - "\u30CB\u30F3\u30CB\u30AF"
+      - "\uB9C8\uB298"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100013
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u5411\u65E5\u8475"
+      - "\u5411\u65E5\u8475"
+      - Sunflower
+      - "\u3072\u307E\u308F\u308A"
+      - "\uD574\uBC14\uB77C\uAE30"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100014
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u897F\u5170\u82B1"
+      - "\u897F\u5170\u82B1"
+      - Broccoli
+      - "\u30D6\u30ED\u30C3\u30B3\u30EA\u30FC"
+      - "\uBE0C\uB85C\uCF5C\uB9AC"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100015
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u5357\u74DC"
+      - "\u5357\u74DC"
+      - Pumpkin
+      - "\u30AB\u30DC\u30C1\u30E3"
+      - "\uD638\uBC15"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100016
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u84DD\u8393"
+      - "\u84DD\u8393"
+      - Blueberry
+      - "\u30D6\u30EB\u30FC\u30D9\u30EA\u30FC"
+      - "\uBE14\uB8E8\uBCA0\uB9AC"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Crop_Name_100017
+      TermType: 0
+      Description: "\u4F5C\u7269\u540D\u79F0"
+      Languages:
+      - "\u751C\u74DC"
+      - "\u751C\u74DC"
+      - Melon
+      - "\u30E1\u30ED\u30F3"
+      - "\uCC38\uC678"
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200021
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u96E8\u5929\u4F5C\u7269\u751F\u957F\u901F\u5EA6+10%\uFF0C\u552F\u4E00\uFF0C\u53EA\u80FD\u5EFA\u9020\u4E00\u4E2A"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200022
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u70B9\u51FB\u6D88\u80171000\u91D1\u5E01\uFF0C\u4E0B\u96E8\u6982\u7387\u63D0\u53471%\uFF0C\u552F\u4E00\uFF0C\u53EA\u80FD\u5EFA\u9020\u4E00\u4E2A"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200023
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u9A71\u8D76\u4E4C\u9E26\u65F6\u6389\u843D\u91D1\u5E01\uFF0C\u552F\u4E00\uFF0C\u53EA\u80FD\u5EFA\u9020\u4E00\u4E2A"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200024
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u4FDD\u62A4\u9644\u8FD1\u5730\u5757\u4E0D\u4F1A\u88AB\u96F7\u51FB"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200025
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u9644\u8FD1\u5E10\u7BF7\u5185\u7684\u6751\u6C11\u4F53\u529B\u6062\u590D\u901F\u5EA6+10%"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200026
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u9644\u8FD1\u4F5C\u7269\u751F\u957F\u901F\u5EA6+10%\uFF0C\u5468\u671F\u6027\u4EA7\u51FA\u8702\u871C"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200027
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u5DE5\u4F5C\u6548\u7387\u6BD4\u8F83\u9AD8\uFF0C\u4F46\u53EA\u5728\u767D\u5929\u5DE5\u4F5C"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200028
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u4E0D\u9700\u8981\u4F11\u606F\uFF0C\u4F46\u79FB\u52A8\u548C\u5DE5\u4F5C\u901F\u5EA6\u5F88\u6162"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Desc_200029
+      TermType: 0
+      Description: "\u5EFA\u7B51\u6548\u679C\u63CF\u8FF0"
+      Languages:
+      - "\u96E8\u5929\u5DE5\u4F5C\u6548\u7387+30%"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200021
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u6C34\u6EF4\u4E30\u7891"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200022
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u6C42\u96E8\u4E30\u7891"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200023
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u4E4C\u9E26\u4E30\u7891"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200024
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u907F\u96F7\u9488"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200025
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u6E29\u6CC9"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200026
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u8702\u7BB1"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200027
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u594B\u6597\u9E21"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200028
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u5927\u8C61"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: Building_Name_200029
+      TermType: 0
+      Description: "\u5EFA\u7B51\u540D\u79F0"
+      Languages:
+      - "\u9752\u86D9"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_TaskAnnounce
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u53EF\u4EE5\u89E3\u9501\u65B0\u4F5C\u7269\u5566"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_TaskAnnounceContent
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u6536\u96C6\u679C\u5B9E\uFF0C\u89E3\u9501\u66F4\u591A\u4F5C\u7269\u5427"
+      - 
+      - 
+      - 
+      - 
+      Flags: 0000000000
+      Languages_Touch: []
+    - Term: UI_Skip
+      TermType: 0
+      Description: 
+      Languages:
+      - "\u8DF3\u8FC7"
+      - "\u8DF3\u904E"
+      - Skip
+      - "\u30B9\u30AD\u30C3\u30D7\u3059\u308B"
+      - "\uAC74\uB108\uB6F0\uB2E4"
       Flags: 0000000000
       Languages_Touch: []
     CaseInsensitiveTerms: 0

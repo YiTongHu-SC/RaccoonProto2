@@ -28,5 +28,9 @@ namespace Raccoon.Core
             TargetPos = targetPos;
             IsArriveTarget = TargetDistance < RaccoonMath.MoveEpsilon;
         }
+
+        public virtual void ResetBehaviours()
+        {
+        }
     }
 }

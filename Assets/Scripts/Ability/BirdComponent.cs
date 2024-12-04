@@ -98,17 +98,24 @@ namespace Raccoon.Ability
             }
         }
 
-        public override void OnTriggerPawn()
+        public override void OnTriggerPawn(Pawn origin)
         {
-            base.OnTriggerPawn();
-            if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                 RaccoonMath.IntRate))
+            base.OnTriggerPawn(origin);
+            if (origin)
             {
                 WorkDone();
             }
             else
             {
-                GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientStamina");
+                if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                     RaccoonMath.IntRate))
+                {
+                    WorkDone();
+                }
+                else
+                {
+                    GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientStamina");
+                }
             }
         }
 
@@ -123,6 +130,17 @@ namespace Raccoon.Ability
             {
                 _cell.CellHold.RemoveEnemy(Owner);
             }
+
+            Owner.IsInteractable = false;
+
+            if (GameData.Instance.IsActiveBirdClickBuff)
+            {
+                GameData.Instance.AddCoins(GameConfig.Instance.ClickBirdAddCoins);
+                GameData.Instance.GameUI.ShowAddCoinsDelay(GameConfig.Instance.ClickBirdAddCoins,
+                    this.transform.position + CharacterOwner.ShowTipOffset * Vector3.up);
+            }
+
+            GameEvent.Instance.UpdateAttackBirdEvent.RaiseEvent();
         }
 
         public void BirdSetUp()

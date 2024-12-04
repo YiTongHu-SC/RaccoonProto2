@@ -13,7 +13,7 @@ namespace Raccoon.Core
     {
         private Character _characterOwner;
         private FindPathComponent _findPathComponent;
-
+        private IFindPathChecker _pathChecker;
         public bool CanFindWork;
         private int PathIndex;
         private HexCell _currentCell;
@@ -33,6 +33,7 @@ namespace Raccoon.Core
         {
             TryGetComponent(out _characterOwner);
             TryGetComponent(out _findPathComponent);
+            _pathChecker = GetComponent<IFindPathChecker>();
         }
 
         private void Start()
@@ -105,7 +106,7 @@ namespace Raccoon.Core
             ResetBehaviours();
         }
 
-        public void ResetBehaviours()
+        public override void ResetBehaviours()
         {
             MainTrigger = false;
             IsFindTarget = false;
@@ -159,6 +160,11 @@ namespace Raccoon.Core
                 IsArriveTarget = false;
                 UpdateMoveVec();
             }
+        }
+
+        public void UpdateTargetState()
+        {
+            IsFindTarget = _pathChecker.UpdateTargetState();
         }
     }
 }

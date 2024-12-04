@@ -28,7 +28,7 @@ namespace UI
         private int TaskID { get; set; }
         private bool IsPanelOpen { get; set; }
         private CardPackDataStruct CurrentCardPack => GameData.Instance.TaskDataManager.AllCardPackTask[TaskID];
-        private ulong _currentCost;
+        private long _currentCost;
         private int _maxTaskID;
 
         private void Awake()
@@ -125,7 +125,7 @@ namespace UI
             _unlockCards.Clear();
             if (TaskID == 1)
             {
-                GameData.Instance.TaskManager.OpenTask();
+                GameEvent.Instance.OnTaskOpenEvent.RaiseEvent();
             }
 
             // 更新任务ID

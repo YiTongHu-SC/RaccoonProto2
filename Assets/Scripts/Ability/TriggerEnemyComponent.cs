@@ -13,19 +13,22 @@ namespace Raccoon.Ability
         private static readonly int Work = Animator.StringToHash("Work");
         public bool OnWork { get; set; }
         private bool IsWork { get; set; }
-        private bool IsTriggered { get; set; }
+        private bool IsCooldown { get; set; }
+        private int _realWorkForce;
+        private FindPathComponent _findPathComponent;
 
         public override void Init()
         {
             base.Init();
-            _timer = 0;
-            IsTriggered = false;
-            OnWork = false;
+            IsWork = false;
+            ResetComponent();
+            _realWorkForce = Mathf.RoundToInt(RaccoonMath.IntRate * WorkForce);
+            _findPathComponent = GetComponent<FindPathComponent>();
         }
 
         public override void HandleInput()
         {
-            if (!IsEnabled)
+            if (!IsEnabled || IsCooldown)
             {
                 return;
             }
@@ -38,17 +41,28 @@ namespace Raccoon.Ability
             }
         }
 
-        public override void Tick(float deltaTime)
+        public override void FixedTick(float deltaTime)
         {
-            base.Tick(deltaTime);
-            if (!OnWork) return;
-            _timer += deltaTime;
-            if (_timer > Startup && !IsTriggered)
+            if (!IsEnabled)
             {
-                TryWork();
+                return;
             }
 
-            if (_timer > Cooldown)
+            if (!OnWork)
+            {
+                return;
+            }
+
+            _timer += deltaTime;
+            if (!IsCooldown)
+            {
+                if (_timer > Startup)
+                {
+                    TryWork();
+                }
+            }
+
+            if (_timer > Startup + Cooldown)
             {
                 ResetComponent();
             }
@@ -56,26 +70,21 @@ namespace Raccoon.Ability
 
         private void TryWork()
         {
-            IsTriggered = true;
-            var coord = Owner.GetCurrentCoord();
-            var cell = GameData.Instance.GetCell(coord);
-            if (cell.CellHold.HasEnemy)
+            IsCooldown = true;
+            if (_findPathComponent.CurrentTarget && _findPathComponent.CurrentTarget.IsInteractable)
             {
-                var multiplier = GameData.Instance.GetCell(Owner.Position).PlaceableData
-                    .TotalWorkSpeedUpMultiplier;
-                var realWorkForce = Mathf.RoundToInt(RaccoonMath.IntRate * WorkForce * multiplier);
-                cell.CellHold.Enemies[0].OnTriggerPawn();
-                CharacterOwner.AddStamina(-realWorkForce);
+                _findPathComponent.CurrentTarget.OnTriggerPawn(Owner);
+                CharacterOwner.AddStamina(-_realWorkForce);
             }
 
-            CharacterOwner.InputManager.IsFindTarget = false;
+            CharacterOwner.InputManager.ResetBehaviours();
         }
 
         protected override void ResetComponent()
         {
             base.ResetComponent();
             _timer = 0;
-            IsTriggered = false;
+            IsCooldown = false;
             OnWork = false;
         }
     }

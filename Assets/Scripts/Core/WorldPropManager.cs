@@ -13,6 +13,7 @@ namespace Raccoon.Core
 
     public class WorldPropManager : MonoBehaviour
     {
+        public RainProps RainProps => _rainProps;
         private RainProps _rainProps;
         private List<IPropController> _propControllers;
 

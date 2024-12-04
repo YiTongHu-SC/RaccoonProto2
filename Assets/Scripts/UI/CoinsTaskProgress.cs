@@ -9,7 +9,7 @@ namespace UI
         [SerializeField] private Image Image;
         private Material _material;
         private static readonly int FlickerFreq = Shader.PropertyToID("_FlickerFreq");
-        private ulong Cost { get; set; }
+        private long Cost { get; set; }
         private float Progress { get; set; }
         private bool _enableFlicker;
 
@@ -25,7 +25,7 @@ namespace UI
             _material.SetFloat(FlickerFreq, _enableFlicker ? 12 : 0);
         }
 
-        public void SetCoins(ulong val)
+        public void SetCoins(long val)
         {
             Cost = val;
         }

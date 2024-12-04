@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using Raccoon.Tool;
+using SteamWork;
+using Steamworks;
 using UnityEngine;
 
 namespace UI
@@ -83,7 +85,7 @@ namespace UI
         public void AddCoins()
         {
             var itemNum = DebugInputData[0].GetParameter(0);
-            GameData.Instance.AddCoins(Convert.ToUInt64(itemNum));
+            GameData.Instance.AddCoins(Convert.ToInt64(itemNum));
         }
 
         public void UnlockAllBuildings()
@@ -100,6 +102,11 @@ namespace UI
         {
             var itemID = DebugInputData[1].GetParameter(0);
             GameData.Instance.GameProcessManager.UnlockItem(Convert.ToInt32(itemID));
+        }
+
+        public void ClearSteamAchievement()
+        {
+            GameEvent.Instance.ResetAchievementStatEvent.RaiseEvent();
         }
     }
 }

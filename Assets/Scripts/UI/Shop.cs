@@ -90,8 +90,9 @@ namespace UI
     public class Shop : MonoBehaviour
     {
         [SerializeField] private List<Transform> CardSockets;
-        [SerializeField] private GameObject ShopPanel;
-        [SerializeField] private GameObject ShopMask;
+        [SerializeField] private PanelSettingUI PanelSettingUI;
+        [SerializeField] private GameObject CancelButton;
+
         private ShopCardPool _cardPoolCommon;
 
         private bool IsOpen { get; set; }
@@ -109,6 +110,8 @@ namespace UI
             SetPanelOpen(true);
             SetActive(false);
             SetPanelOpen(false);
+            CancelButton.SetActive(false);
+            GameData.Instance.GameUI.SetMainSocketsEnable(true);
         }
 
         private void Init()
@@ -127,8 +130,7 @@ namespace UI
         private void SetPanelOpen(bool enable)
         {
             IsOpen = enable;
-            ShopPanel.SetActive(enable);
-            ShopMask.SetActive(enable);
+            PanelSettingUI.SetEnable(enable);
             GameData.Instance.CoinsTask.EnableTrigger(!enable);
             GameData.Instance.GameManager.SetPauseGame(enable);
         }
@@ -143,8 +145,8 @@ namespace UI
             }
 
             GameData.Instance.GameUI.SetItemSlot(false);
-            GameData.Instance.GameUI.SetMainSocketsEnable(false);
             SetPanelOpen(true);
+            GameData.Instance.GameUI.SetMainSocketsEnable(false);
         }
 
         private void OnEnable()
@@ -159,7 +161,6 @@ namespace UI
             HasChooseCard = false;
             GameData.Instance.TaskManager.ConfirmReward();
             GameData.Instance.GameUI.SetItemSlot(true);
-            GameData.Instance.GameUI.SetMainSocketsEnable(true);
             CloseShop();
         }
 
@@ -167,8 +168,9 @@ namespace UI
         {
             IsOpen = false;
             SetActive(false);
-            ShopPanel.SetActive(false);
-            ShopMask.SetActive(false);
+            PanelSettingUI.SetEnable(false);
+            CancelButton.SetActive(false);
+            GameData.Instance.GameUI.SetMainSocketsEnable(true);
         }
 
         private void OnDisable()
@@ -182,6 +184,8 @@ namespace UI
             if (!IsOpen) return;
             HasChooseCard = true;
             SetPanelOpen(false);
+            GameData.Instance.GameUI.SetMainSocketsEnable(false);
+            CancelButton.SetActive(true);
         }
 
         /// <summary>
@@ -195,9 +199,28 @@ namespace UI
             SetActive(true);
         }
 
+        /// <summary>
+        /// 跳过
+        /// </summary>
+        public void Skip()
+        {
+            HasChooseCard = false;
+            GameData.Instance.TaskManager.ConfirmReward();
+            GameData.Instance.GameUI.SetItemSlot(true);
+            CloseShop();
+        }
+
         private void SetActive(bool active)
         {
             IsActive = active;
+        }
+
+        public void CancelChoose()
+        {
+            HasChooseCard = false;
+            SetPanelOpen(true);
+            CancelButton.SetActive(false);
+            GameData.Instance.GameUI.CancelShopSelect();
         }
     }
 }

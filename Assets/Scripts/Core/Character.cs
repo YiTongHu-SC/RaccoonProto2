@@ -13,9 +13,13 @@ namespace Raccoon.Core
         public Tent Home { get; private set; }
         public int CurrentStamina { get; set; }
         private int RealMaxStamina { get; set; }
+        private HitBox _hitBox;
 
-        public UnityAction<ulong> OnGotFood;
-        public UnityAction<ulong> OnGotCoins;
+        protected override void Init()
+        {
+            base.Init();
+            _hitBox = GetComponentInChildren<HitBox>();
+        }
 
         public override void OnSpawn()
         {
@@ -80,6 +84,20 @@ namespace Raccoon.Core
             IsOutHome = true;
             SetVisibility(true);
             TriggerTent();
+        }
+
+        public override void SetVisibility(bool visible)
+        {
+            base.SetVisibility(visible);
+            switch (visible)
+            {
+                case true when _hitBox:
+                    _hitBox.OpenHitBox();
+                    break;
+                case false when _hitBox:
+                    _hitBox.CLoseHitBox();
+                    break;
+            }
         }
     }
 }

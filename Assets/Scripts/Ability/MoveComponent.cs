@@ -12,6 +12,8 @@ namespace Raccoon.Ability
 
     public class MoveComponent : PawnComponent
     {
+        [Range(0, 1)] [SerializeField] private float SpeedUpEfficiency = 1;
+        [SerializeField] private float RainBuffMultiplier = 1;
         [SerializeField] private bool HasMoveSpeedUpMultiplier = true;
         [SerializeField] private float RootMotion = 1;
         [SerializeField] private float MoveSpeed = 3;
@@ -19,10 +21,12 @@ namespace Raccoon.Ability
         public MoveState CurrentMoveState { get; private set; }
         private static readonly int Idle = Animator.StringToHash("Idle");
         private static readonly int Move = Animator.StringToHash("Move");
+        private float _moveSpeed;
 
         public override void Init()
         {
             CurrentMoveState = MoveState.Idle;
+            _moveSpeed = MoveSpeed;
         }
 
         public void SetMoveSpeed(float moveSpeed)
@@ -34,13 +38,16 @@ namespace Raccoon.Ability
         {
             // MoveBuff
             var currentCell = GameData.Instance.GetCell(Owner.Position);
-            var moveSpeed = MoveSpeed;
+            _moveSpeed = MoveSpeed;
             if (currentCell && HasMoveSpeedUpMultiplier)
             {
-                moveSpeed = MoveSpeed * currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
+                var rainBuffMultiplier = GameData.Instance.IsOnRain ? RainBuffMultiplier : 1;
+                var totalMoveSpeedUp = rainBuffMultiplier * currentCell.PlaceableData.TotalMoveSpeedUpMultiplier;
+                var multiplier = Mathf.Lerp(1, totalMoveSpeedUp, SpeedUpEfficiency);
+                _moveSpeed = MoveSpeed * multiplier;
             }
 
-            _moveVector = moveSpeed * Owner.InputManager.Move.normalized;
+            _moveVector = _moveSpeed * Owner.InputManager.Move.normalized;
             if (CurrentMoveState == MoveState.Idle && _moveVector.magnitude > RaccoonMath.Epsilon)
             {
                 SetMoveState(MoveState.Move);
@@ -54,14 +61,13 @@ namespace Raccoon.Ability
 
         public override void Tick(float deltaTime)
         {
+            Animator.speed = _moveSpeed * RootMotion;
             switch (CurrentMoveState)
             {
                 case MoveState.Idle:
-                    Animator.speed = MoveSpeed;
                     break;
                 case MoveState.Move:
                     Owner.Controller.Movement = _moveVector;
-                    Animator.speed = _moveVector.magnitude * RootMotion;
                     break;
             }
 

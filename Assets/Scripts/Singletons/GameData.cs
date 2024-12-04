@@ -5,6 +5,7 @@ using Raccoon.Core;
 using Raccoon.Grid;
 using UnityEngine;
 using UI;
+using Unity.Mathematics;
 
 namespace Raccoon.Singletons
 {
@@ -26,11 +27,12 @@ namespace Raccoon.Singletons
         public ItemDataManager ItemDataManager { get; private set; }
         public Dictionary<int, int> AllItemNum { get; private set; }
         public List<Pawn> Pawns { get; private set; }
-        public ulong Coins { get; private set; }
+        public long Coins { get; private set; }
         public bool InitHexMapSuccess { get; set; }
         public List<HexCell> Cells { get; private set; }
         private int Height { get; set; }
         private int Width { get; set; }
+        public AnimalBark AnimalBarkPrefab { get; private set; }
         public CardUI CardUIPrefab { get; private set; }
         public CardUI CardPackPrefab { get; private set; }
         public List<Vector2Int> NeighbourVec { get; private set; }
@@ -48,6 +50,7 @@ namespace Raccoon.Singletons
         public GameCardRecord GameCardRecord { get; private set; }
         public PlaceVFX FogVfxPrefab { get; private set; }
         public PlaceVFX CelebrateFireworkVfxPrefab { get; private set; }
+        public PlaceVFX LightingVfxPrefab { get; private set; }
         public Camera UICamera => CameraController.UICamera;
         public Camera MainCamera => CameraController.MainCamera;
         public CoinsTask CoinsTask { get; private set; }
@@ -64,11 +67,16 @@ namespace Raccoon.Singletons
         public bool IsActiveCropGrowAbility { get; set; }
         public Dictionary<int, int> ItemCount { get; private set; }
         public List<Cloud> CloudPrefabs { get; private set; }
-        public PlaceVFX RainVFXPrefab;
+        public PlaceVFX RainVFXPrefab { get; private set; }
         public WorldPropManager WorldPropManager { get; set; }
         public SaveManager SaveManager { get; private set; }
         public LoadGameSocketUI LoadGameSocketUIPrefab { get; private set; }
         public Character EnemyPrefab { get; private set; }
+        public bool IsActiveRainBuffCropGrowAbility { get; set; }
+        public bool IsOnRain { get; set; }
+        public bool IsActiveBirdClickBuff { get; set; }
+        public bool IsGridInitComplete { get; set; }
+        public int TotalItems => GameProcessManager.TotalItemNum;
 
         public GameData(int width)
         {
@@ -109,7 +117,6 @@ namespace Raccoon.Singletons
             GameCardRecord.Init();
             TaskDataManager = new TaskDataManager();
             TaskDataManager.Init();
-            IsActiveCropGrowAbility = false;
             ItemCount = new Dictionary<int, int>();
         }
 
@@ -146,16 +153,28 @@ namespace Raccoon.Singletons
             AddCoinsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCoinsTip");
             AddCropsPrefab = Resources.Load<AddPropsUI>("Prefab/AddCropsTip");
             FogVfxPrefab = Resources.Load<PlaceVFX>("Prefab/FogEffectPrefab");
+            LightingVfxPrefab = Resources.Load<PlaceVFX>("Prefab/LightingVfx");
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
             CropDetailPrefab = Resources.Load<DetailUI>("Prefab/CropDetailPrefab");
             BuildingDetailPrefab = Resources.Load<DetailUI>("Prefab/BuildingDetailPrefab");
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_0"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_1"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_2"));
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_3"));
+            CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_4"));
             RainVFXPrefab = Resources.Load<PlaceVFX>("Prefab/RainVfxPrefab");
             EnemyPrefab = Resources.Load<Character>("Prefab/Characters/EnemyBird");
+            AnimalBarkPrefab = Resources.Load<AnimalBark>("Prefab/AnimalBark");
         }
 
+        public void InitPlay()
+        {
+            IsGridInitComplete = false;
+            IsOnRain = false;
+            IsActiveBirdClickBuff = false;
+            IsActiveCropGrowAbility = false;
+            IsActiveRainBuffCropGrowAbility = false;
+        }
 
         public Character SpawnCharacter(Character character, Transform socket)
         {
@@ -198,12 +217,16 @@ namespace Raccoon.Singletons
             LevelDirector.FixedTick(deltaTime);
         }
 
-        public void SetGameGrid(HexGrid hexGrid)
+        public void RegisterGameGrid(HexGrid hexGrid)
         {
-            Width = hexGrid.Width;
-            Height = hexGrid.Height;
-            Cells = hexGrid.Cells;
             GameGrid = hexGrid;
+        }
+
+        public void InitGameGrid()
+        {
+            Width = GameGrid.Width;
+            Height = GameGrid.Height;
+            Cells = GameGrid.Cells;
             InitHexMapSuccess = true;
             BuildingDataManager.RefreshInitCell();
         }
@@ -213,9 +236,11 @@ namespace Raccoon.Singletons
             return LeanPool.Spawn(ItemIconPrefab);
         }
 
-        public void AddCoins(ulong num)
+        public void AddCoins(long num)
         {
             Coins += num;
+            GameEvent.Instance.UpdateCoinsEvent.RaiseEvent(Coins);
+            GameEvent.Instance.UpdateProduceCoinsEvent.RaiseEvent(num);
         }
 
         /// <summary>
@@ -273,7 +298,7 @@ namespace Raccoon.Singletons
             return pawn;
         }
 
-        public bool TryCostCoins(ulong cost)
+        public bool TryCostCoins(long cost)
         {
             if (cost > Coins) return false;
             Coins -= cost;
@@ -397,6 +422,21 @@ namespace Raccoon.Singletons
             return true;
         }
 
+        public bool TryRemovePawn(Pawn pawn)
+        {
+            if (!Pawns.Contains(pawn)) return false;
+            Pawns.Remove(pawn);
+            if (pawn is Placeable placeable)
+            {
+                if (ItemCount.ContainsKey(placeable.ItemID) && ItemCount[placeable.ItemID] > 0)
+                {
+                    ItemCount[placeable.ItemID] -= 1;
+                }
+            }
+
+            return true;
+        }
+
         private void PreloadSpawnCells()
         {
             int count = GameConfig.Instance.PreloadNum;
@@ -419,7 +459,7 @@ namespace Raccoon.Singletons
             return food;
         }
 
-        public void SetCoins(ulong coins)
+        public void SetCoins(long coins)
         {
             Coins = coins;
         }
@@ -429,6 +469,16 @@ namespace Raccoon.Singletons
             var loadGame = LeanPool.Spawn(LoadGameSocketUIPrefab, socket);
             loadGame.SetSavingData(savingFileData);
             return loadGame;
+        }
+
+        public void AddRainProbability(float totalAddProbability)
+        {
+            WorldPropManager.RainProps.AddRainProbability(totalAddProbability);
+        }
+
+        public void SpawnAnimalBark(Vector2 position)
+        {
+            LeanPool.Spawn(AnimalBarkPrefab, position, Quaternion.identity);
         }
     }
 }

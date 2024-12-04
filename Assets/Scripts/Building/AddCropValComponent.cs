@@ -1,15 +1,9 @@
-﻿using System.Collections.Generic;
-using Raccoon.Ability;
-using Raccoon.Grid;
-using Raccoon.Singletons;
-using UnityEngine;
-
+﻿
 namespace Raccoon.Core
 {
     public class AddCropValComponent : PlaceAbleComponent
     {
-        public int Addon = 1;
-        private List<HexCell> Neighbours { get; set; }
+        public long Addon = 1;
 
         public override void OnPlace()
         {
@@ -20,9 +14,7 @@ namespace Raccoon.Core
         protected override void OnAddBuff()
         {
             base.OnAddBuff();
-            int addScope = PlaceOwner.ItemData.CanAddScope ? PlaceOwner.CurrentCell.PlaceableData.TotalScope : 0;
-            Neighbours = PlaceOwner.CurrentCell.GetNeighbours(PlaceOwner.ItemData.Scope + addScope);
-            foreach (var cell in Neighbours)
+            foreach (var cell in PlaceOwner.Neighbours)
             {
                 cell.PlaceableData.AddPriceAddon(Owner, Addon);
             }
@@ -31,7 +23,7 @@ namespace Raccoon.Core
         protected override void OnRemoveBuff()
         {
             base.OnRemoveBuff();
-            foreach (var cell in Neighbours)
+            foreach (var cell in PlaceOwner.Neighbours)
             {
                 cell.PlaceableData.RemovePriceAddon(Owner);
             }

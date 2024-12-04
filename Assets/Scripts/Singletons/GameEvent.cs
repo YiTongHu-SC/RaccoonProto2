@@ -1,6 +1,7 @@
 ﻿using Matrix;
 using Matrix.Events;
 using Matrix.Tools;
+using UnityEditor;
 using UnityEngine;
 
 namespace Raccoon.Singletons
@@ -9,14 +10,14 @@ namespace Raccoon.Singletons
     public class GameEvent : SingletonScriptableObject<GameEvent>
     {
         public VoidEventChannelSo CellUpdateEvent;
-        public VoidEventChannelSo GameStartEvent;
-        public VoidEventChannelSo StartLoadingEvent;
+        public VoidEventChannelSo OnPlayStartEvent;
+        public VoidEventChannelSo OnEnterLoadingEvent;
         public VoidEventChannelSo GameStartEnterEvent;
         public CellHoldEventChannelSo TouchCellEvent;
         public CellHoldEventChannelSo ClickCellEvent0;
         public CellHoldEventChannelSo ClickCellEvent1;
         public StrEventChannelSo ShowTipEvent;
-        public IntEventChannelSo GetFoodEvent;
+        public IntLongEventChannelSo GetFoodEvent;
         public IntEventChannelSo ItemUnlockEvent;
         public VoidEventChannelSo ChooseCardEvent;
         public VoidEventChannelSo PlaceDoneEvent;
@@ -30,19 +31,37 @@ namespace Raccoon.Singletons
         public CellHoldEventChannelSo OnPawnDespawn;
         public VoidEventChannelSo OnGameInit;
         public VoidEventChannelSo OnGameSaving;
+        public VoidEventChannelSo OnEnterMainEvent;
+        public VoidEventChannelSo RainStartEvent;
+        public VoidEventChannelSo RainStopEvent;
+        public VoidEventChannelSo ThunderEvent;
+        public VoidEventChannelSo OnTaskOpenEvent;
+        public IntEventChannelSo UpdateBuildingsEvent;
+        public IntEventChannelSo UpdateUnLockItemsEvent;
+        public IntEventChannelSo UpdateCollectAnimalsEvent;
+        public VoidEventChannelSo UpdateTouchAnimalEvent;
+        public VoidEventChannelSo UpdateAttackBirdEvent;
+        public LongEventChannelSo UpdateCoinsEvent;
+        public LongEventChannelSo UpdateProduceCoinsEvent;
+        public VoidEventChannelSo ResetAchievementStatEvent;
+        public VoidEventChannelSo OnClickAnimalEvent;
 
         public override void Init()
         {
+        }
+
+        private void SetResourceEvent()
+        {
             // Load In Assets
             CellUpdateEvent = Resources.Load<VoidEventChannelSo>("EventChannels/CellUpdateEvent");
-            GameStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameStartEvent");
-            StartLoadingEvent = Resources.Load<VoidEventChannelSo>("EventChannels/StartLoadingEvent");
+            OnPlayStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnPlayStartEvent");
+            OnEnterLoadingEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnEnterLoadingEvent");
             GameStartEnterEvent = Resources.Load<VoidEventChannelSo>("EventChannels/GameStartEnterEvent");
             TouchCellEvent = Resources.Load<CellHoldEventChannelSo>("EventChannels/TouchCellEvent");
             ClickCellEvent0 = Resources.Load<CellHoldEventChannelSo>("EventChannels/ClickCellEvent0");
             ClickCellEvent1 = Resources.Load<CellHoldEventChannelSo>("EventChannels/ClickCellEvent1");
             ShowTipEvent = Resources.Load<StrEventChannelSo>("EventChannels/ShowTipEvent");
-            GetFoodEvent = Resources.Load<IntEventChannelSo>("EventChannels/GetFoodEvent");
+            GetFoodEvent = Resources.Load<IntLongEventChannelSo>("EventChannels/GetFoodEvent");
             ItemUnlockEvent = Resources.Load<IntEventChannelSo>("EventChannels/ItemUnlockEvent");
             ChooseCardEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ChooseCardEvent");
             PlaceDoneEvent = Resources.Load<VoidEventChannelSo>("EventChannels/PlaceDoneEvent");
@@ -56,6 +75,30 @@ namespace Raccoon.Singletons
             OnPawnDespawn = Resources.Load<CellHoldEventChannelSo>("EventChannels/OnPawnDespawn");
             OnGameInit = Resources.Load<VoidEventChannelSo>("EventChannels/OnGameInitEvent");
             OnGameSaving = Resources.Load<VoidEventChannelSo>("EventChannels/OnGameSavingEvent");
+            OnEnterMainEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnEnterMainEvent");
+            RainStartEvent = Resources.Load<VoidEventChannelSo>("EventChannels/RainStartEvent");
+            RainStopEvent = Resources.Load<VoidEventChannelSo>("EventChannels/RainStopEvent");
+            ThunderEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ThunderEvent");
+            OnTaskOpenEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnTaskOpenEvent");
+            UpdateBuildingsEvent = Resources.Load<IntEventChannelSo>("EventChannels/UpdateBuildingsEvent");
+            UpdateUnLockItemsEvent = Resources.Load<IntEventChannelSo>("EventChannels/UpdateUnLockItemsEvent");
+            UpdateCollectAnimalsEvent = Resources.Load<IntEventChannelSo>("EventChannels/UpdateCollectAnimalsEvent");
+            UpdateTouchAnimalEvent = Resources.Load<VoidEventChannelSo>("EventChannels/UpdateTouchAnimalEvent");
+            UpdateAttackBirdEvent = Resources.Load<VoidEventChannelSo>("EventChannels/UpdateAttackBirdEvent");
+            UpdateCoinsEvent = Resources.Load<LongEventChannelSo>("EventChannels/UpdateCoinsEvent");
+            UpdateProduceCoinsEvent = Resources.Load<LongEventChannelSo>("EventChannels/UpdateProduceCoinsEvent");
+            ResetAchievementStatEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ResetAchievementStatEvent");
+            OnClickAnimalEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnClickAnimalEvent");
         }
+
+#if UNITY_EDITOR
+        [ContextMenu("ManualInit")]
+        public void ManualInit()
+        {
+            SetResourceEvent();
+            EditorUtility.SetDirty(this);
+            AssetDatabase.SaveAssets();
+        }
+#endif
     }
 }
