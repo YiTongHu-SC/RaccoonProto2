@@ -12,6 +12,7 @@ namespace Raccoon.Ability
             GameEvent.Instance.UpdateTouchAnimalEvent.RaiseEvent();
             CharacterOwner.TriggerBounce();
             GameEvent.Instance.OnClickAnimalEvent.RaiseEvent();
+            GameData.Instance.SpawnAnimalBark(Owner.Position);
         }
     }
 }

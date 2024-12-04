@@ -114,7 +114,7 @@ namespace Raccoon.Core
         public void SetOutline(bool enable)
         {
             SetUpUVScale();
-            _material.SetFloat(OutlineThickness, enable ? 0.03f : 0);
+            _material.SetFloat(OutlineThickness, enable ? 0.03125f : 0);
         }
     }
 }
