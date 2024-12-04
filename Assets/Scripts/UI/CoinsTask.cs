@@ -9,6 +9,7 @@ namespace UI
     public class CoinsTaskData
     {
         public int TaskID;
+        public bool IsCompleted;
     }
 
     public class CoinsTask : MonoBehaviour
@@ -29,7 +30,8 @@ namespace UI
         private bool IsPanelOpen { get; set; }
         private CardPackDataStruct CurrentCardPack => GameData.Instance.TaskDataManager.AllCardPackTask[TaskID];
         private long _currentCost;
-        private int _maxTaskID;
+        private int _maxTaskNum;
+        private bool IsCompleted { get; set; }
 
         private void Awake()
         {
@@ -39,8 +41,9 @@ namespace UI
         private void Start()
         {
             TaskID = 0;
+            IsCompleted = false;
             IsUnlockCardOpen = false;
-            _maxTaskID = GameData.Instance.TaskDataManager.AllCardPackTask.Count - 1;
+            _maxTaskNum = GameData.Instance.TaskDataManager.AllCardPackTask.Count - 1;
             RefreshTask();
             ConfirmButton.gameObject.SetActive(false);
             GameCompleteTest.gameObject.SetActive(false);
@@ -92,9 +95,10 @@ namespace UI
             IsUnlockCardOpen = true;
             UnlockCards();
             ConfirmButton.gameObject.SetActive(true);
-            if (TaskID == _maxTaskID)
+            if (TaskID == _maxTaskNum)
             {
                 GameCompleteTest.gameObject.SetActive(true);
+                CloseCoinsTask();
             }
 
             _placeVfx = GameData.Instance.SpawnVfxCelebrate(Vector2.zero);
@@ -130,7 +134,7 @@ namespace UI
 
             // 更新任务ID
             TaskID++;
-            TaskID = Mathf.Clamp(TaskID, 0, _maxTaskID);
+            TaskID = Mathf.Clamp(TaskID, 0, _maxTaskNum);
             RefreshTask();
             CloseCardPackPanel();
         }
@@ -154,7 +158,8 @@ namespace UI
         {
             var coinsTaskData = new CoinsTaskData()
             {
-                TaskID = TaskID
+                TaskID = TaskID,
+                IsCompleted = IsCompleted
             };
             return coinsTaskData;
         }
@@ -162,12 +167,25 @@ namespace UI
         public void LoadCoinsTaskData(CoinsTaskData coinsTaskData)
         {
             TaskID = coinsTaskData.TaskID;
+            IsCompleted = coinsTaskData.IsCompleted;
+            if (IsCompleted)
+            {
+                CloseCoinsTask();
+                return;
+            }
+
             if (_cardPack && _cardPack.IsAlive)
             {
                 _cardPack.ForceKillSelf();
             }
 
             RefreshTask();
+        }
+
+        private void CloseCoinsTask()
+        {
+            CoinsTaskProgress.gameObject.SetActive(false);
+            IsCompleted = true;
         }
     }
 }
