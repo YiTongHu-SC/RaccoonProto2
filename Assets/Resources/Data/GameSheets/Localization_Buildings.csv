@@ -1,43 +1,63 @@
-﻿Key,Type,Desc,Chinese (Simplified),English
-Building_Name_200000,Text,,地块,Land
-Building_Name_200001,Text,,打工喵,Working Cat
-Building_Name_200002,Text,,喷泉,Fountain
-Building_Name_200003,Text,,存钱罐,Money Box
-Building_Name_200004,Text,,风车,Windmill
-Building_Name_200005,Text,,广告牌,Billboard
-Building_Name_200006,Text,,星星,Star
-Building_Name_200007,Text,,火堆,Bonfire
-Building_Name_200008,Text,,锤子,Hammer
-Building_Name_200009,Text,,高塔,High Tower
-Building_Name_200010,Text,,酒桶,Wine Barrel
-Building_Name_200011,Text,,粮仓,Granary
-Building_Name_200012,Text,,水井,Well
-Building_Name_200013,Text,,牛牛,Cow
-Building_Name_200014,Text,,闪电,Lightning
-Building_Name_200015,Text,,硬币,Coin
-Building_Name_200016,Text,,望远镜,Telescope
-Building_Name_200017,Text,,狗子,Dog
-Building_Name_200018,Text,,猪猪,Pig
-Building_Name_200019,Text,,钻井,Drilling Rig
-Building_Name_200020,Text,,辘轳,Windlass
-Building_Desc_200000,Text,,一块空地，可以在上面种植作物,A vacant plot where crops can be grown
-Building_Desc_200001,Text,,自律的喵喵，工作累了后就会回家休息,A self-disciplined cat that will go home to rest after working hard
-Building_Desc_200002,Text,,附近作物生长速度 + {[Par_0]}%,Growth speed of nearby crops + {[Par_0]}%
-Building_Desc_200003,Text,,每秒存储{[Par_0]}金币，容量{[Par_1]}，存满后村民来收取,"Stores {[Par_0]} coin per second, with a capacity of {[Par_1]}. Villagers will collect when it is full"
-Building_Desc_200004,Text,,附近作物价值 + {[Par_0]}%,Value of nearby crops + {[Par_0]}%
-Building_Desc_200005,Text,,附近作物价值 + {[Par_0]},Value of nearby crops + {[Par_0]}
-Building_Desc_200006,Text,,附近作物每次生产 + {[Par_0]} 果实,Each production of nearby crops + {[Par_0]} fruit
-Building_Desc_200007,Text,,附近地块上村民的移动速度 + {[Par_0]}%,Movement speed of villagers on nearby plots + {[Par_0]}%
-Building_Desc_200008,Text,,附近地块上村民的工作速度 + {[Par_0]}%,Working speed of villagers on nearby plots + {[Par_0]}%
-Building_Desc_200009,Text,,附近地块的建筑效果 + {[Par_0]}%,Building effect of nearby plots + {[Par_0]}%
-Building_Desc_200010,Text,,附近作物成熟后自动进入酿酒桶，{[Par_0]} 秒后价值翻倍,"Nearby crops will automatically enter the wine barrel after ripening, and their value will double after {[Par_0]} sec"
-Building_Desc_200011,Text,,自动存储附近的作物，需要村民取出,"Automatically stores nearby crops, and villagers need to take them out"
-Building_Desc_200012,Text,,点击回满体力，需要 {[Par_0]}分钟 蓄满井水,"Click to restore full stamina, and it takes {[Par_0]} min to fill the well water"
-Building_Desc_200013,Text,,勤奋的牛牛，收集作物后产出牛奶,A diligent cow that produces milk after collecting crops
-Building_Desc_200014,Text,,点击可以让作物加速生长，唯一，只能建造一个,"Click to accelerate the growth of crops. Unique, only one can be built"
-Building_Desc_200015,Text,,点击 + {[Par_0]} 金币，唯一，只能建造一个,"Click to add {[Par_0]} coin. Unique, only one can be built"
-Building_Desc_200016,Text,,附近建筑作用范围 + {[Par_0]}，自身不可提升,"Range of nearby buildings + {[Par_0]}, cannot be upgraded itself"
-Building_Desc_200017,Text,,驱赶附近敌人,Drives away nearby enemies
-Building_Desc_200018,Text,,只能进行收获工作，收获价值 + {[Par_0]}%,"Can only perform harvesting work, and the harvest value + {[Par_0]}%"
-Building_Desc_200019,Text,,附近水井恢复速度 + {[Par_0]}%,Recovery speed of nearby wells + {[Par_0]}%
-Building_Desc_200020,Text,,体力不足时，自动从附近水井取水，5%概率不消耗井水,"When stamina is insufficient, it automatically fetches water from nearby wells, with a 5% chance of not consuming well water"
+﻿Key,Type,Desc,Chinese (Simplified),Chinese (Traditional),English,Japanese,Korean
+Building_Desc,Text,建筑效果标题,建筑效果：,建築效果：,Description:,建築の効果：,건물 효과:
+Building_Scope,Text,建筑作用范围,作用范围：{[Scope]},作用範圍：{[Scope]},Scope:{[Scope]},作用範囲：{[Scope]},작용 범위: {[Scope]}
+Building_Desc_200000,Text,建筑效果描述,一块空地，可以在上面种植作物,一塊空地，可以在上面種植作物,A vacant plot where crops can be grown,一つの空き地で、その上で作物を植えることができます,"한 공터로, 그 위에 작물을 심을 수 있습니다"
+Building_Desc_200001,Text,建筑效果描述,自律的喵喵，工作累了后就会回家休息,自律的喵喵，工作累了後就會回家休息,A self-disciplined cat that will go home to rest after working hard,自律的なニャンニャンで、仕事で疲れたら家に帰って休みます,"자율적인 냐옹이로, 일을 하다 피곤하면 집으로 돌아가 쉰다"
+Building_Desc_200002,Text,建筑效果描述,附近作物生长速度 + {[Par_0]}%,附近作物生長速度 + {[Par_0]}%,Growth speed of nearby crops + {[Par_0]}%,近くの作物の成長速度 + {[Par_0]}％,부근 작물의 성장 속도 + {[Par_0]}%
+Building_Desc_200003,Text,建筑效果描述,每秒存储{[Par_0]}金币，容量{[Par_1]}，存满后村民来收取,每秒存儲 {[Par_0]} 金幣，容量 {[Par_1]}，存滿後村民來收取,"Stores {[Par_0]} coin per second, with a capacity of {[Par_1]}. Villagers will collect when it is full",毎秒 {[Par_0]} コインを貯蔵し、容量は {[Par_1]} で、満杯になると村人が取りに来ます,"매초 {[Par_0]}골드를 저장하며, 용량은 {[Par_1]}이며, 가득 차면 마을 사람이 수거해 갑니다"
+Building_Desc_200004,Text,建筑效果描述,附近作物价值 + {[Par_0]}%,附近作物價值 + {[Par_0]}%,Value of nearby crops + {[Par_0]}%,近くの作物の価値 + {[Par_0]}％,부근 작물의 가치 + {[Par_0]}%
+Building_Desc_200005,Text,建筑效果描述,附近作物价值 + {[Par_0]},附近作物價值 + {[Par_0]},Value of nearby crops + {[Par_0]},近くの作物の価値 + {[Par_0]},부근 작물의 가치 + {[Par_0]}
+Building_Desc_200006,Text,建筑效果描述,附近作物每次生产 + {[Par_0]} 果实,附近作物每次生產 + {[Par_0]} 果實,Each production of nearby crops + {[Par_0]} fruit,近くの作物の毎回の生産で + {[Par_0]} の果実,부근 작물의 매번 생산에서 + {[Par_0]}의 열매
+Building_Desc_200007,Text,建筑效果描述,附近地块上村民的移动速度 + {[Par_0]}%,附近地塊上村民的移動速度 + {[Par_0]}%,Movement speed of villagers on nearby plots + {[Par_0]}%,近くの区画で村人の移動速度 + {[Par_0]}％,부근 땅에서 마을 사람의 이동 속도 + {[Par_0]}%
+Building_Desc_200008,Text,建筑效果描述,附近地块上村民的工作速度 + {[Par_0]}%,附近地塊上村民的工作速度 + {[Par_0]}%,Working speed of villagers on nearby plots + {[Par_0]}%,近くの区画で村人の作業速度 + {[Par_0]}％,부근 땅에서 마을 사람의 작업 속도 + {[Par_0]}%
+Building_Desc_200009,Text,建筑效果描述,附近地块的建筑效果 + {[Par_0]}%,附近地塊的建築效果 + {[Par_0]}%,Building effect of nearby plots + {[Par_0]}%,近くの区画の建築効果 + {[Par_0]}％,부근 땅의 건물 효과 + {[Par_0]}%
+Building_Desc_200010,Text,建筑效果描述,附近作物成熟后自动进入酿酒桶，{[Par_0]} 秒后价值翻倍,附近作物成熟後自動進入釀酒桶，{[Par_0]} 秒後價值翻倍,"Nearby crops will automatically enter the wine barrel after ripening, and their value will double after {[Par_0]} sec",近くの作物が成熟後、自動的に酒桶に入り、{[Par_0]} 秒後に価値が倍になります,"부근 작물이 성숙한 후 자동으로 양조통에 들어가며, {[Par_0]}초 후에 가치가 두 배로 됩니다"
+Building_Desc_200011,Text,建筑效果描述,自动存储附近的作物，需要村民取出,自動存儲附近的作物，需要村民取出,"Automatically stores nearby crops, and villagers need to take them out",近くの作物を自動的に貯蔵し、村人が取り出す必要があります,"부근의 작물을 자동으로 저장하며, 마을 사람이 꺼내야 합니다"
+Building_Desc_200012,Text,建筑效果描述,点击回满体力，需要 {[Par_0]}分钟 蓄满井水,點擊回滿體力，需要 {[Par_0]} 分鐘 蓄滿井水,"Click to restore full stamina, and it takes {[Par_0]} min to fill the well water",クリックすると体力が完全に回復し、井戸水が満タンになるのに {[Par_0]} 分かかります,"클릭하면 체력이 완전히 회복되고, 우물물이 가득 차는데 {[Par_0]}분이 필요합니다"
+Building_Desc_200013,Text,建筑效果描述,收集作物后产出牛奶，只能进行收获工作,收集作物後產出牛奶，只能進行收穫工作。,Produce milk after collecting crops. Only perform harvesting work.,作物を収集した後、牛乳を生産します。収穫作業のみを行うことができます。,작물을 수집한 후 우유를 생산합니다. 수확 작업만 진행할 수 있습니다.
+Building_Desc_200014,Text,建筑效果描述,点击可以让作物加速生长，唯一，只能建造一个,點擊可以讓作物加速生長，唯一，只能建造一個,"Click to accelerate the growth of crops. Unique, only one can be built",クリックすると作物の成長を加速できます。ユニークで、ただ一つしか建設できません,"클릭하면 작물의 성장을 가속시킬 수 있습니다. 유일하며, 단 하나만 건설할 수 있습니다"
+Building_Desc_200015,Text,建筑效果描述,点击 + {[Par_0]} 金币，唯一，只能建造一个,點擊 + {[Par_0]} 金幣，唯一，只能建造一個,"Click to add {[Par_0]} coin. Unique, only one can be built",クリックすると {[Par_0]} コインが加算されます。ユニークで、ただ一つしか建設できません,"클릭하면 {[Par_0]}골드가 추가됩니다. 유일하며, 단 하나만 건설할 수 있습니다"
+Building_Desc_200016,Text,建筑效果描述,附近建筑作用范围 + {[Par_0]}，自身不可提升,附近建築作用範圍 + {[Par_0]}，自身不可提升,"Range of nearby buildings + {[Par_0]}, cannot be upgraded itself",近くの建物の作用範囲 + {[Par_0]} で、自身はアップグレードできません,"부근 건물의 작용 범위 + {[Par_0]}, 자체적으로 향상할 수 없습니다"
+Building_Desc_200017,Text,建筑效果描述,驱赶附近敌人,驅趕附近敵人,Drives away nearby enemies,近くの敵を追い払います,부근의 적을 쫓아냅니다
+Building_Desc_200018,Text,建筑效果描述,收获价值 + {[Par_0]}%，只能进行收获工作,收穫價值 + {[Par_0]}%，只進行收穫工作。,"Harvest value + {[Par_0]}%, only perform harvesting work.",収穫価値 + {[Par_0]}%、収穫作業のみを行う。,"수확 가치 + {[Par_0]}%, 수확 작업만 진행합니다."
+Building_Desc_200019,Text,建筑效果描述,附近水井恢复速度 + {[Par_0]}%,附近水井恢復速度 + {[Par_0]}%,Recovery speed of nearby wells + {[Par_0]}%,近くの井戸の回復速度 + {[Par_0]}％,부근 우물의 회복 속도 + {[Par_0]}%
+Building_Desc_200020,Text,建筑效果描述,体力不足时，自动从附近水井取水，{[Par_0]}%概率不消耗井水,體力不足時，自動從附近水井取水，{[Par_0]}% 概率不消耗井水,"When stamina is insufficient, it automatically fetches water from nearby wells, with a {[Par_0]}% chance of not consuming well water",体力が不足すると、自動的に近くの井戸から水を汲み取り、{[Par_0]}％の確率で井戸水を消費しません,"체력이 부족할 때, 자동으로 부근 우물에서 물을 뽑으며, {[Par_0]}% 확률로 우물물을 소비하지 않습니다"
+Building_Desc_200021,Text,建筑效果描述,雨天作物生长速度 +{[Par_0]}%，唯一，只能建造一个,雨天作物生長速度 +{[Par_0]}%，唯一，只能建造一個,The growth rate of crops in rainy days increases by {[Par_0]}%. It's unique and only one can be built.,雨の日の作物の成長速度が {[Par_0]}% 増加します。ユニークで、1 つしか建設できません。,"비오는 날 작물 성장 속도가 {[Par_0]}% 증가합니다. 유일하며, 하나만 건설할 수 있습니다."
+Building_Desc_200022,Text,建筑效果描述,点击消耗{[Par_0]}金币，下雨概率提升 {[Par_1]}%，唯一，只能建造一个,點擊消耗{[Par_0]} 金幣，下雨機率提升{[Par_1]}%，唯一，只能建造一個,"Click to consume {[Par_0]} gold coins, and the probability of rain increases by {[Par_1]}%. It's unique and only one can be built.",クリックすると {[Par_0]} ゴールドを消費し、雨が降る確率が {[Par_1]}% 上がります。ユニークで、1 つしか建設できません。,"클릭하면 {[Par_0]} 골드를 소모하고 비가 오는 확률이 {[Par_1]}% 증가합니다. 유일하며, 하나만 건설할 수 있습니다."
+Building_Desc_200023,Text,建筑效果描述,驱赶乌鸦时掉落金币，唯一，只能建造一个,驅趕烏鴉時掉落金幣，唯一，只能建造一個,Gold coins will drop when driving away crows. It's unique and only one can be built.,カラスを追い払うときに金貨が落ちます。ユニークで、1 つしか建設できません。,"까마귀를 쫓을 때 금화가 떨어집니다. 유일하며, 하나만 건설할 수 있습니다."
+Building_Desc_200024,Text,建筑效果描述,保护附近地块不会被雷击,保護附近地塊不會被雷擊,Protect the nearby plots from being struck by lightning.,近くの区画が雷に打たれないように保護します。,주변의 토지를 번개에 맞지 않도록 보호합니다.
+Building_Desc_200025,Text,建筑效果描述,附近帐篷内的村民体力恢复速度 +{[Par_0]}%,附近帳篷內的村民體力恢復速度 +{[Par_0]}%,The stamina recovery speed of villagers in nearby tents increases by {[Par_0]}%.,近くのテントの中の村人のスタミナ回復速度が {[Par_0]}% 増加します。,근처 텐트 안에 있는 주민들의 체력 회복 속도가 {[Par_0]}% 증가합니다.
+Building_Desc_200026,Text,建筑效果描述,附近作物生长速度 +{[Par_0]}%，周期性产出蜂蜜,附近作物生長速度 +{[Par_0]}%，周期性產出蜂蜜,"The growth rate of nearby crops increases by {[Par_0]}%, and honey is produced periodically.",近くの作物の成長速度が {[Par_0]}% 増加し、定期的に蜂蜜が生産されます。,주변 작물의 성장 속도가 {[Par_0]}% 증가하고 주기적으로 꿀을 생산합니다.
+Building_Desc_200027,Text,建筑效果描述,工作效率比较高，但只在白天工作,工作效率比較高，但只在白天工作,"The work efficiency is relatively high, but it only works during the day.",作業効率は比較的高いですが、日中のみ作業します。,업무 효율은 상대적으로 높지만 낮 동안에만 일합니다.
+Building_Desc_200028,Text,建筑效果描述,不需要休息，但移动和工作速度很慢,不需要休息，但移動和工作速度很慢,"There's no need to take a break, but the moving and working speeds are very slow.",休憩する必要はありませんが、移動速度と作業速度はとても遅いです。,휴식이 필요하지 않지만 움직임과 작업 속도가 매우 느립니다.
+Building_Desc_200029,Text,建筑效果描述,雨天工作效率 +{[Par_0]}%,雨天工作效率 +{[Par_0]}%,The work efficiency in rainy days increases by {[Par_0]}%.,雨の日の作業効率が {[Par_0]}% 増加します。,비오는 날 업무 효율이 {[Par_0]}% 증가합니다.
+Building_Name_200000,Text,建筑名称,地块,地塊,Land,土地,땅
+Building_Name_200001,Text,建筑名称,打工喵,打工喵,Working Cat,アルバイト猫,일하는 고양이
+Building_Name_200002,Text,建筑名称,喷泉,噴泉,Fountain,噴水,분수
+Building_Name_200003,Text,建筑名称,存钱罐,存錢罐,Money Box,貯金箱,저금통
+Building_Name_200004,Text,建筑名称,风车,風車,Windmill,風車,풍차
+Building_Name_200005,Text,建筑名称,广告牌,廣告牌,Billboard,広告看板,광고판
+Building_Name_200006,Text,建筑名称,星星,星星,Star,星,별
+Building_Name_200007,Text,建筑名称,火堆,火堆,Bonfire,たき火,화덕
+Building_Name_200008,Text,建筑名称,锤子,錘子,Hammer,ハンマー,망치
+Building_Name_200009,Text,建筑名称,高塔,高塔,High Tower,高い塔,높은 탑
+Building_Name_200010,Text,建筑名称,酒桶,酒桶,Wine Barrel,ワイン樽,술통
+Building_Name_200011,Text,建筑名称,粮仓,糧倉,Granary,穀物倉庫,곡물창고
+Building_Name_200012,Text,建筑名称,水井,水井,Well,井戸,우물
+Building_Name_200013,Text,建筑名称,牛牛,牛牛,Cow,牛,소
+Building_Name_200014,Text,建筑名称,闪电,閃電,Lightning,稲妻,번개
+Building_Name_200015,Text,建筑名称,硬币,硬幣,Coin,コイン,동전
+Building_Name_200016,Text,建筑名称,望远镜,望遠鏡,Telescope,望遠鏡,망원경
+Building_Name_200017,Text,建筑名称,狗子,狗子,Dog,犬,개
+Building_Name_200018,Text,建筑名称,猪猪,猪猪,Pig,豚,돼지
+Building_Name_200019,Text,建筑名称,钻井,鑽井,Drilling Rig,掘削装置,시추 장비
+Building_Name_200020,Text,建筑名称,辘轳,轆轤,Windlass,ウィンドラス,두레
+Building_Name_200021,Text,建筑名称,水滴丰碑,水滴豐碑,Monument of Water Drop,水滴の記念碑,물방울 기념비
+Building_Name_200022,Text,建筑名称,求雨丰碑,求雨豐碑,Monument for Praying for Rain,雨乞いの記念碑,비를 빌리는 기념비
+Building_Name_200023,Text,建筑名称,乌鸦丰碑,烏鴉豐碑,Monument of Crows,カラスの記念碑,까마귀 기념비
+Building_Name_200024,Text,建筑名称,避雷针,避雷針,Lightning Rod,避雷針,피뢰침
+Building_Name_200025,Text,建筑名称,温泉,溫泉,Hot Spring,温泉,온천
+Building_Name_200026,Text,建筑名称,蜂箱,蜂箱,Beehive,ミツバチの巣箱,벌통
+Building_Name_200027,Text,建筑名称,奋斗鸡,奮鬥雞,Struggling Chicken,奮闘するニワトリ,분투하는 닭
+Building_Name_200028,Text,建筑名称,大象,大象,Elephant,象,코끼리
+Building_Name_200029,Text,建筑名称,青蛙,青蛙,Frog,カエル,개구리
