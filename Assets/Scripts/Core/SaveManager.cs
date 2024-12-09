@@ -53,6 +53,7 @@ namespace Raccoon.Core
 #endif
             DefaultSettings.path = $"{_dataPath}{RaccoonSaveData.DefaultSaveFileName}{RaccoonSaveData.SavingFileTail}";
             IsAutoSaving = Load<bool>(RaccoonSaveData.IsAutoSaving, false);
+            Save(RaccoonSaveData.FileValidation, GameConfig.Instance.SaveFileVersion);
         }
 
         public void EnterMain()
