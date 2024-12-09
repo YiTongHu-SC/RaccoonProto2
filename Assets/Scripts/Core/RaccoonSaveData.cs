@@ -59,6 +59,7 @@ namespace Raccoon.Core
 
     public static class RaccoonSaveData
     {
+        public const string DefaultSaveFileName = "SaveData";
         public const string PersistentSavingPath = "SavesDir/";
         public const string SavingDataPath = "../../SavesDir/";
         public const string SavingFileTail = ".sav";
@@ -79,6 +80,16 @@ namespace Raccoon.Core
         public const string LandNum = "LandNum";
         public const string GameVersion = "GameVersion";
         public const string WorldPropData = "WorldPropData";
+        public const string FirstLoadGame = "FirstLoadGame";
+        public const string FullScreen = "FullScreen";
+        public const string ResolutionOption = "ResolutionOption";
+        public const string ScreenWidth = "ScreenWidth";
+        public const string ScreenHeight = "ScreenHeight";
+        public const string IsBgSoundOn = "IsBgSoundOn";
+        public const string IsSfxSoundOn = "IsSfxSoundOn";
+        public const string BgVolume = "BgVolume";
+        public const string SfxVolume = "SfxVolume";
+        public const string IsAutoOpenConnect = "IsAutoOpenConnect";
 
         public static long GetCurrentTimestamp()
         {

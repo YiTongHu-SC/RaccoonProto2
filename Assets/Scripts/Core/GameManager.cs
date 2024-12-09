@@ -145,7 +145,8 @@ namespace Raccoon.Core
 
         private void GameInit()
         {
-            if (!PlayerPrefs.HasKey("HasLoadGame"))
+            var firstLoadGame = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.FirstLoadGame, true);
+            if (!firstLoadGame)
             {
 #if UNITY_EDITOR
                 Debug.Log("First Load Game");
@@ -153,14 +154,14 @@ namespace Raccoon.Core
                 {
                     Debug.Log($"check game lang: {SteamApps.GetCurrentGameLanguage()}");
                 }
-#endif
-                // Save PlayerPrefs
+
+                // Save Game Settings
                 Debug.Log("Set ResolutionOption Parameters");
-                PlayerPrefs.SetInt("HasLoadGame", 1);
-                PlayerPrefs.SetInt("FullScreen", 1);
-                PlayerPrefs.SetInt("ResolutionOption", 0);
+#endif
+                GameData.Instance.SaveManager.Save(RaccoonSaveData.FirstLoadGame, false);
+                GameData.Instance.SaveManager.Save(RaccoonSaveData.FullScreen, true);
+                GameData.Instance.SaveManager.Save(RaccoonSaveData.ResolutionOption, 0);
                 // Set Language
-                Debug.Log("Set Language");
                 string language = "English";
                 if (SteamManager.Initialized)
                 {
@@ -247,8 +248,8 @@ namespace Raccoon.Core
 
             public override void Exit()
             {
-                PlayerPrefs.SetInt("ScreenWidth", Screen.width);
-                PlayerPrefs.SetInt("ScreenHeight", Screen.height);
+                GameData.Instance.SaveManager.Save(RaccoonSaveData.ScreenWidth, Screen.width);
+                GameData.Instance.SaveManager.Save(RaccoonSaveData.ScreenHeight, Screen.height);
                 Context.LoadMainScene();
             }
 
@@ -400,8 +401,8 @@ namespace Raccoon.Core
 
         public void ExitGame()
         {
-            PlayerPrefs.SetInt("ScreenWidth", Screen.width);
-            PlayerPrefs.SetInt("ScreenHeight", Screen.height);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.ScreenWidth, Screen.width);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.ScreenHeight, Screen.height);
             SoundManager.SaveSound();
             Destroy(SteamWorkGo);
 #if UNITY_EDITOR

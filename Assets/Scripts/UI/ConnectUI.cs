@@ -1,4 +1,6 @@
-﻿using Raccoon.Core;
+﻿using System;
+using Raccoon.Core;
+using Raccoon.Singletons;
 using UnityEngine;
 
 namespace UI
@@ -12,13 +14,29 @@ namespace UI
         private void Awake()
         {
             _mainGameUI = GetComponentInParent<MainGameUI>();
-            IsOpen = false;
-            Content.SetActive(IsOpen);
+        }
+
+        private void Start()
+        {
+            switch (GameConfig.Instance.GameVersion)
+            {
+                case GameVersion.Demo:
+                    SetEnable(true);
+                    break;
+                case GameVersion.Release:
+                    SetEnable(false);
+                    break;
+            }
         }
 
         public void OnTriggerButton()
         {
-            IsOpen = !IsOpen;
+            SetEnable(!IsOpen);
+        }
+
+        private void SetEnable(bool enable)
+        {
+            IsOpen = enable;
             Content.SetActive(IsOpen);
             _mainGameUI.SetMainSocketsEnable(!IsOpen);
         }
