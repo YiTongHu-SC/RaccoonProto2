@@ -1,4 +1,6 @@
 ﻿using System;
+using Raccoon.Core;
+using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,22 +23,17 @@ namespace UI
 
         private void Init()
         {
-            _resolutionOption = 0;
-            _isFullScreen = true;
-            if (PlayerPrefs.HasKey("HasLoadGame"))
+            _isFullScreen = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.FullScreen, true);
+            _resolutionOption = GameData.Instance.SaveManager.Load<int>(RaccoonSaveData.ResolutionOption, 0);
+            if (_resolutionOption == 0)
             {
-                _isFullScreen = PlayerPrefs.GetInt("FullScreen") == 1;
-                _resolutionOption = PlayerPrefs.GetInt("ResolutionOption");
-                if (_resolutionOption == 0)
-                {
-                    _width = Screen.width;
-                    _height = Screen.height;
-                }
-                else
-                {
-                    _width = PlayerPrefs.GetInt("ScreenWidth");
-                    _height = PlayerPrefs.GetInt("ScreenHeight");
-                }
+                _width = Screen.width;
+                _height = Screen.height;
+            }
+            else
+            {
+                _width = GameData.Instance.SaveManager.Load<int>(RaccoonSaveData.ScreenWidth);
+                _height = GameData.Instance.SaveManager.Load<int>(RaccoonSaveData.ScreenHeight);
             }
 
             ToggleUI.SetIsOnWithoutNotify(_isFullScreen);
@@ -86,10 +83,10 @@ namespace UI
 
         private void PerformSetResolution()
         {
-            PlayerPrefs.SetInt("FullScreen", _isFullScreen ? 1 : 0);
-            PlayerPrefs.SetInt("ResolutionOption", _resolutionOption);
-            PlayerPrefs.SetInt("ScreenWidth", _width);
-            PlayerPrefs.SetInt("ScreenHeight", _height);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.FullScreen, _isFullScreen);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.ResolutionOption, _resolutionOption);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.ScreenWidth, _width);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.ScreenHeight, _height);
             if (_isFullScreen)
             {
                 Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
