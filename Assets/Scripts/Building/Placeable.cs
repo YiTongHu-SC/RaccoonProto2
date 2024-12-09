@@ -70,16 +70,16 @@ namespace Raccoon.Core
             Neighbours = CurrentCell.GetNeighbours(ItemData.Scope + addScope);
         }
 
-        public void DoWorkPercent(float percent)
-        {
-            if (WorkState == WorkState.Done)
-            {
-                return;
-            }
-
-            var val = (int)(RealWorkLoad * percent);
-            OverrideWork(val);
-        }
+        // public void DoWorkPercent(float percent)
+        // {
+        //     if (WorkState == WorkState.Done)
+        //     {
+        //         return;
+        //     }
+        //
+        //     var val = (int)(RealWorkLoad * percent);
+        //     OverrideWork(val);
+        // }
 
         public void DoWork(int val)
         {

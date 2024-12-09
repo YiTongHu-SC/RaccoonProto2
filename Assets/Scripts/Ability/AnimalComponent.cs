@@ -11,7 +11,8 @@ namespace Raccoon.Ability
             base.OnTriggerPawn(origin);
             GameEvent.Instance.UpdateTouchAnimalEvent.RaiseEvent();
             CharacterOwner.TriggerBounce();
-            // TODO: 动物叫声
+            GameEvent.Instance.OnClickAnimalEvent.RaiseEvent();
+            GameData.Instance.SpawnAnimalBark(Owner.Position);
         }
     }
 }

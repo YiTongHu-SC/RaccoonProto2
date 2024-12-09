@@ -466,7 +466,7 @@ namespace UI
                                                         RaccoonMath.IntRate))
                                                 {
                                                     GameData.Instance.GameManager.WorkPermitted = false;
-                                                    crop.DoWorkPercent(GameConfig.Instance.ClickWorkPercent);
+                                                    crop.DoWorkPercent();
                                                     ClosePlaceable();
                                                     GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
                                                 }
@@ -619,7 +619,7 @@ namespace UI
                         SetState(GameUIPlaceState.Idle);
                     }
 
-                    GameData.Instance.SoundManager.PlayPlace();
+                    GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
                     break;
                 case PlaceStatus.CoinsInsufficient:
                     GameEvent.Instance.ShowTipEvent.RaiseEvent("Tip_InsufficientCoins");

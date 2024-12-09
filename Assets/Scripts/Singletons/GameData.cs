@@ -5,6 +5,7 @@ using Raccoon.Core;
 using Raccoon.Grid;
 using UnityEngine;
 using UI;
+using Unity.Mathematics;
 
 namespace Raccoon.Singletons
 {
@@ -31,6 +32,7 @@ namespace Raccoon.Singletons
         public List<HexCell> Cells { get; private set; }
         private int Height { get; set; }
         private int Width { get; set; }
+        public AnimalBark AnimalBarkPrefab { get; private set; }
         public CardUI CardUIPrefab { get; private set; }
         public CardUI CardPackPrefab { get; private set; }
         public List<Vector2Int> NeighbourVec { get; private set; }
@@ -162,6 +164,7 @@ namespace Raccoon.Singletons
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_4"));
             RainVFXPrefab = Resources.Load<PlaceVFX>("Prefab/RainVfxPrefab");
             EnemyPrefab = Resources.Load<Character>("Prefab/Characters/EnemyBird");
+            AnimalBarkPrefab = Resources.Load<AnimalBark>("Prefab/AnimalBark");
         }
 
         public void InitPlay()
@@ -471,6 +474,11 @@ namespace Raccoon.Singletons
         public void AddRainProbability(float totalAddProbability)
         {
             WorldPropManager.RainProps.AddRainProbability(totalAddProbability);
+        }
+
+        public void SpawnAnimalBark(Vector2 position)
+        {
+            LeanPool.Spawn(AnimalBarkPrefab, position, Quaternion.identity);
         }
     }
 }

@@ -4,9 +4,17 @@ using UnityEngine;
 
 namespace Raccoon.Singletons
 {
+    public enum GameVersion
+    {
+        Demo,
+        Release
+    }
+
     [CreateAssetMenu(fileName = "GameConfig", menuName = "Singleton/GameConfig", order = 0)]
     public class GameConfig : SingletonScriptableObject<GameConfig>
     {
+        public GameVersion GameVersion;
+
         [Header("时间参数")]
         [Tooltip("白天时长（分钟）")] public float DayDuration = 2f;
 

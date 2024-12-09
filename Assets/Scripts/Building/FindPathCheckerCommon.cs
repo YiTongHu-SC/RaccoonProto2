@@ -23,5 +23,18 @@ namespace Raccoon.Core
             _owner.ResetTarget(findWork);
             return true;
         }
+
+        public bool UpdateTargetState()
+        {
+            if (_owner.CurrentTarget == null) return false;
+            if (_owner.CurrentTarget is Placeable findWork)
+            {
+                if (findWork.IsDead) return false;
+                return findWork.WorkState != WorkState.Done &&
+                       (!findWork.CurrentWorker || findWork.CurrentWorker == _owner.Owner);
+            }
+
+            return false;
+        }
     }
 }

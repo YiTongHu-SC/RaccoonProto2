@@ -20,6 +20,7 @@ namespace Raccoon.Core
         private long _coins;
         private int _landNum;
         private ES3Settings _es3Settings;
+        public ES3Settings DefaultSettings;
         private string[] _savingFiles;
         private WorldPropData _worldPropData;
         public Dictionary<long, SavingFileData> SavingFileDataDict { get; private set; }
@@ -32,31 +33,27 @@ namespace Raccoon.Core
             _unlockItemData = new UnlockItemData();
             _gameMapData = new GameMapData();
             _es3Settings = new ES3Settings();
+            DefaultSettings = new ES3Settings();
             SavingFileDataDict = new Dictionary<long, SavingFileData>();
         }
 
         public void Init()
         {
             HasSavingData = false;
-            var autoSave = PlayerPrefs.GetInt(RaccoonSaveData.IsAutoSaving, 1);
-            switch (autoSave)
-            {
-                case 0:
-                    IsAutoSaving = false;
-                    break;
-                case 1:
-                    IsAutoSaving = true;
-                    break;
-            }
-
             _es3Settings.location = ES3.Location.File;
+            DefaultSettings.location = ES3.Location.File;
 #if UNITY_EDITOR
+            DefaultSettings.directory = ES3.Directory.PersistentDataPath;
             _es3Settings.directory = ES3.Directory.PersistentDataPath;
             _dataPath = RaccoonSaveData.PersistentSavingPath;
 # else
+            _defaultSettings.directory = ES3.Directory.DataPath;
             _es3Settings.directory = ES3.Directory.DataPath;
             _dataPath = RaccoonSaveData.SavingDataPath;
 #endif
+            DefaultSettings.path = $"{_dataPath}{RaccoonSaveData.DefaultSaveFileName}{RaccoonSaveData.SavingFileTail}";
+            IsAutoSaving = Load<bool>(RaccoonSaveData.IsAutoSaving, false);
+            Save(RaccoonSaveData.FileValidation, GameConfig.Instance.SaveFileVersion);
         }
 
         public void EnterMain()
@@ -113,6 +110,8 @@ namespace Raccoon.Core
                 SaveFileHead();
             }
 
+            yield return null;
+            ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             yield return null;
             ES3.Save(RaccoonSaveData.SavingFileTime, RaccoonSaveData.GetCurrentFileTime(), _es3Settings);
             yield return null;
@@ -340,7 +339,7 @@ namespace Raccoon.Core
         public void SetAutoSaving(bool toggleAutoSaving)
         {
             IsAutoSaving = toggleAutoSaving;
-            PlayerPrefs.SetInt(RaccoonSaveData.IsAutoSaving, toggleAutoSaving ? 1 : 0);
+            Save(RaccoonSaveData.IsAutoSaving, IsAutoSaving);
         }
 
         private void OnEnable()
@@ -414,6 +413,21 @@ namespace Raccoon.Core
             }
 
             HasSavingData = SavingFileDataDict.Count > 0;
+        }
+
+        public void Save<T>(string key, T value)
+        {
+            ES3.Save(key, value, DefaultSettings);
+        }
+
+        public T Load<T>(string key, T defaultValue)
+        {
+            return ES3.Load<T>(key, defaultValue, DefaultSettings);
+        }
+
+        public T Load<T>(string key)
+        {
+            return ES3.Load<T>(key, DefaultSettings);
         }
     }
 }

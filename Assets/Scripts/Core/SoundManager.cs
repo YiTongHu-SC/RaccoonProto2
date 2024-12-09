@@ -23,6 +23,7 @@ namespace Raccoon.Core
         public float PlayMusicInterval = 6;
         public StudioEventEmitter Main;
         public StudioEventEmitter Play;
+        public StudioEventEmitter ClickAnimal;
         public StudioEventEmitter ClickUI;
         public StudioEventEmitter ClickUIBuilding;
         public StudioEventEmitter ClickUICrop;
@@ -41,31 +42,20 @@ namespace Raccoon.Core
 
         public void LoadSound()
         {
-            if (PlayerPrefs.HasKey("HasLoadGame"))
-            {
-                IsBgSoundOn = PlayerPrefs.GetInt("IsBgSoundOn", 1) == 1;
-                IsSfxSoundOn = PlayerPrefs.GetInt("IsSfxSoundOn", 1) == 1;
-                BgVolume = PlayerPrefs.GetFloat("BgVolume", 0.5f);
-                SfxVolume = PlayerPrefs.GetFloat("SfxVolume", 0.5f);
-            }
-            else
-            {
-                IsBgSoundOn = true;
-                IsSfxSoundOn = true;
-                BgVolume = 0.5f;
-                SfxVolume = 0.5f;
-            }
-
+            IsBgSoundOn = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.IsBgSoundOn, true);
+            IsSfxSoundOn = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.IsSfxSoundOn, true);
+            BgVolume = GameData.Instance.SaveManager.Load<float>(RaccoonSaveData.BgVolume, .5f);
+            SfxVolume = GameData.Instance.SaveManager.Load<float>(RaccoonSaveData.SfxVolume, .5f);
             PlayMain();
             BgTimer = 0;
         }
 
         public void SaveSound()
         {
-            PlayerPrefs.SetInt("IsBgSoundOn", IsBgSoundOn ? 1 : 0);
-            PlayerPrefs.SetInt("IsSfxSoundOn", IsSfxSoundOn ? 1 : 0);
-            PlayerPrefs.SetFloat("BgVolume", BgVolume);
-            PlayerPrefs.SetFloat("SfxVolume", SfxVolume);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.IsBgSoundOn, IsBgSoundOn);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.IsSfxSoundOn, IsSfxSoundOn);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.BgVolume, BgVolume);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.SfxVolume, SfxVolume);
         }
 
         public void SetEnable(bool enable)
@@ -78,6 +68,7 @@ namespace Raccoon.Core
                 GameEvent.Instance.RainStartEvent.EventRaised += OnRainStart;
                 GameEvent.Instance.RainStopEvent.EventRaised += OnRainStop;
                 GameEvent.Instance.ThunderEvent.EventRaised += PlayThunder;
+                GameEvent.Instance.OnClickAnimalEvent.EventRaised += PlayClickAnimal;
             }
             else
             {
@@ -87,6 +78,7 @@ namespace Raccoon.Core
                 GameEvent.Instance.RainStartEvent.EventRaised -= OnRainStart;
                 GameEvent.Instance.RainStopEvent.EventRaised -= OnRainStop;
                 GameEvent.Instance.ThunderEvent.EventRaised -= PlayThunder;
+                GameEvent.Instance.OnClickAnimalEvent.EventRaised -= PlayClickAnimal;
             }
         }
 
@@ -166,7 +158,13 @@ namespace Raccoon.Core
             EnableSfxSound(IsSfxSoundOn);
         }
 
-        public void PlayPlace()
+        private void PlayClickAnimal()
+        {
+            ClickAnimal.Play();
+            ClickAnimal.EventInstance.setVolume(SfxVolume);
+        }
+
+        private void PlayPlace()
         {
             Work.Play();
             Work.EventInstance.setVolume(SfxVolume);

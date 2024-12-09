@@ -33,5 +33,11 @@ namespace Raccoon.Core
 
             return false;
         }
+
+        public bool UpdateTargetState()
+        {
+            if (_owner.CurrentTarget == null) return false;
+            return _owner.CurrentTarget.IsInteractable;
+        }
     }
 }

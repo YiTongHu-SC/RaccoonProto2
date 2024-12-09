@@ -7,5 +7,6 @@ namespace Raccoon.Core
     {
         public void SetOwner(FindPathComponent owner);
         public bool TryRegisterTarget(HexCell cell);
+        bool UpdateTargetState();
     }
 }

@@ -211,5 +211,16 @@ namespace Raccoon.Core
                 SetCropState(plantStatus);
             }
         }
+
+        public void DoWorkPercent()
+        {
+            if (WorkState == WorkState.Done)
+            {
+                return;
+            }
+
+            var val = (int)(RealWorkLoad * CropData.ClickPercent);
+            OverrideWork(val);
+        }
     }
 }
