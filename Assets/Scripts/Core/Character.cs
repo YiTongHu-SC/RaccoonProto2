@@ -6,6 +6,7 @@ namespace Raccoon.Core
 {
     public class Character : Pawn
     {
+        public bool IgnoreRain = false;
         public int MaxStamina = 100;
         public bool IsBaseActive { get; set; }
         public bool IsRainActive { get; set; }
@@ -113,17 +114,8 @@ namespace Raccoon.Core
             _checkTimer += deltaTime;
             if (_checkTimer < RaccoonMath.CHECK_INTERVAL) return;
             _checkTimer = 0;
-            if (Home)
-            {
-                if (GameData.Instance.IsOnRain && !Home.HasUmbrella)
-                {
-                    IsRainActive = false;
-                }
-                else
-                {
-                    IsRainActive = true;
-                }
-            }
+            if (!Home) return;
+            IsRainActive = IgnoreRain || !GameData.Instance.IsOnRain || Home.HasUmbrella;
         }
     }
 }
