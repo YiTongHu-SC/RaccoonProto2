@@ -17,6 +17,7 @@ namespace Raccoon.Core
         public int CurrentStamina { get; set; }
         private int RealMaxStamina { get; set; }
         private HitBox _hitBox;
+        private float _checkTimer;
 
         protected override void Init()
         {
@@ -108,9 +109,13 @@ namespace Raccoon.Core
         public override void Tick(float deltaTime)
         {
             base.Tick(deltaTime);
+            // 每秒检查，减小计算量
+            _checkTimer += deltaTime;
+            if (_checkTimer < RaccoonMath.CHECK_INTERVAL) return;
+            _checkTimer = 0;
             if (Home)
             {
-                if (GameData.Instance.IsOnRain)
+                if (GameData.Instance.IsOnRain && !Home.HasUmbrella)
                 {
                     IsRainActive = false;
                 }
