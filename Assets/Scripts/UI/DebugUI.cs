@@ -80,7 +80,7 @@ namespace UI
             var commandParameters = command.Split(" ");
             switch (commandParameters[0])
             {
-                case "SetRain":
+                case "set_rain":
                     switch (commandParameters[1])
                     {
                         case "true":
