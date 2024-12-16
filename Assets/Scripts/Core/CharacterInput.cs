@@ -23,8 +23,8 @@ namespace Raccoon.Core
 
         public bool IsActive
         {
-            get => _characterOwner.IsActive;
-            set => _characterOwner.IsActive = value;
+            get => _characterOwner.IsBaseActive & _characterOwner.IsDayActive & _characterOwner.IsRainActive;
+            set => _characterOwner.IsBaseActive = value;
         }
 
         public bool IsOnRest => _characterOwner.IsOnRest;

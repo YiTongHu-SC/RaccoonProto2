@@ -13,6 +13,7 @@ namespace UI
     {
         [SerializeField] private GameObject MainSocket;
         [SerializeField] private List<GameDebugInputData> DebugInputData;
+        [SerializeField] private GameDebugInputData DebugInputCommand;
         private bool _isOnGm;
 
         private static readonly int IsOpen = Animator.StringToHash("IsOpen");
@@ -29,6 +30,7 @@ namespace UI
         {
             _isOnGm = false;
             // IsOpenDebugItem = false;
+            DebugInputCommand.Clear();
             CloseGm();
         }
 
@@ -63,7 +65,36 @@ namespace UI
                 var open = !GameData.Instance.GameUI.IsMainSocketOn;
                 GameData.Instance.GameUI.SetMainSocketsEnable(open);
             }
+
+            if (Input.GetKeyDown(KeyCode.Return))
+            {
+                RunCommand();
+                DebugInputCommand.Clear();
+            }
 #endif
+        }
+
+        private void RunCommand()
+        {
+            var command = DebugInputCommand.GetParameter(0);
+            var commandParameters = command.Split(" ");
+            switch (commandParameters[0])
+            {
+                case "SetRain":
+                    switch (commandParameters[1])
+                    {
+                        case "true":
+                            Debug.Log("Rain start");
+                            GameData.Instance.WorldPropManager.RainProps.RainStart();
+                            break;
+                        case "false":
+                            Debug.Log("Rain stop");
+                            GameData.Instance.WorldPropManager.RainProps.RainStop();
+                            break;
+                    }
+
+                    break;
+            }
         }
 
         private void OpenGm()

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5548643259439274677}
   - component: {fileID: 1388995320109412079}
   - component: {fileID: 3639520720355920943}
+  - component: {fileID: 7875910944923946584}
   m_Layer: 7
   m_Name: Building_200030
   m_TagString: Untagged
@@ -99,6 +100,19 @@ MonoBehaviour:
   WorkLoad: 100
   InitRandomAnimatorTimeStart: 0
   IdleAnimatorName: BuildingIdle
+--- !u!114 &7875910944923946584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7646505826448333097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6a3e246a5af48078c4c38b63cfee58e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Animator: {fileID: 0}
 --- !u!1 &8739646500560543306
 GameObject:
   m_ObjectHideFlags: 0

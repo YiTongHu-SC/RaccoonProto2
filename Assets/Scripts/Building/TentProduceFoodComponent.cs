@@ -75,7 +75,7 @@ namespace Raccoon.Core
             _currentFoodNum = 0;
             HasFood = true;
             _home.CanTriggerClick = true;
-            _home.Hero.IsActive = false;
+            _home.Hero.IsBaseActive = false;
             _food = GameData.Instance.SpawnFood(FoodID, Socket);
         }
 
@@ -84,7 +84,7 @@ namespace Raccoon.Core
             base.OnTriggerClick();
             HasFood = false;
             _home.CanTriggerClick = false;
-            _home.Hero.IsActive = true;
+            _home.Hero.IsBaseActive = true;
             if (_food)
             {
                 _food.DespawnSelf();

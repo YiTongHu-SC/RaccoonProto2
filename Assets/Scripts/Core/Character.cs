@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Raccoon.Singletons;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace Raccoon.Core
@@ -6,7 +7,9 @@ namespace Raccoon.Core
     public class Character : Pawn
     {
         public int MaxStamina = 100;
-        public bool IsActive { get; set; }
+        public bool IsBaseActive { get; set; }
+        public bool IsRainActive { get; set; }
+        public bool IsDayActive { get; set; }
         public bool IsTired { get; private set; }
         public bool IsOutHome { get; private set; }
         public bool IsOnRest { get; private set; }
@@ -24,7 +27,9 @@ namespace Raccoon.Core
         public override void OnSpawn()
         {
             base.OnSpawn();
-            IsActive = true;
+            IsBaseActive = true;
+            IsRainActive = true;
+            IsDayActive = true;
             IsTired = false;
             IsOutHome = false;
             IsOnRest = false;
@@ -97,6 +102,22 @@ namespace Raccoon.Core
                 case false when _hitBox:
                     _hitBox.CLoseHitBox();
                     break;
+            }
+        }
+
+        public override void Tick(float deltaTime)
+        {
+            base.Tick(deltaTime);
+            if (Home)
+            {
+                if (GameData.Instance.IsOnRain)
+                {
+                    IsRainActive = false;
+                }
+                else
+                {
+                    IsRainActive = true;
+                }
             }
         }
     }
