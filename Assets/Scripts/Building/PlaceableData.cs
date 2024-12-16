@@ -9,6 +9,7 @@ namespace Raccoon.Core
     public class PlaceableData
     {
         // 金币提升百分比，求和叠加
+        private Dictionary<Pawn, float> AnimalFoodPriceMultipliers { get; set; } = new();
         private Dictionary<Pawn, float> PriceMultipliers { get; set; } = new();
         private Dictionary<Pawn, long> PriceAddons { get; set; } = new();
         private Dictionary<Pawn, long> FoodNumAddons { get; set; } = new();
@@ -27,6 +28,11 @@ namespace Raccoon.Core
         public float TotalPriceMultiplier
         {
             get { return 1f + PriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
+        }
+
+        public float TotalAnimalFoodPriceMultiplier
+        {
+            get { return 1f + AnimalFoodPriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
         public long TotalPriceAddon
@@ -134,6 +140,19 @@ namespace Raccoon.Core
         public void RemoveGrowSpeedMultipliers(Pawn owner)
         {
             GrowSpeedMultipliers.Remove(owner);
+        }
+
+        public void AddAnimalFoodPriceMultiplier(Pawn owner, float val)
+        {
+            if (!AnimalFoodPriceMultipliers.TryAdd(owner, val))
+            {
+                AnimalFoodPriceMultipliers[owner] += val;
+            }
+        }
+
+        public void RemoveAnimalFoodPriceMultiplier(Pawn owner)
+        {
+            AnimalFoodPriceMultipliers.Remove(owner);
         }
 
         public void AddPriceMultiplier(Pawn owner, float val)
