@@ -23,8 +23,8 @@ namespace Raccoon.Core
 
         public bool IsActive
         {
-            get => _characterOwner.IsActive;
-            set => _characterOwner.IsActive = value;
+            get => _characterOwner.IsBaseActive & _characterOwner.IsDayActive & _characterOwner.IsRainActive;
+            set => _characterOwner.IsBaseActive = value;
         }
 
         public bool IsOnRest => _characterOwner.IsOnRest;
@@ -94,9 +94,9 @@ namespace Raccoon.Core
 
         public void DoWork()
         {
-            if (GameData.Instance.BuildingDataManager.TryGetWork(_currentCell, out Placeable placeable))
+            if (_findPathComponent.CurrentTarget is Placeable work)
             {
-                if (placeable.WorkState != WorkState.Done)
+                if (!work.IsDead && work.WorkState != WorkState.Done)
                 {
                     MainTrigger = true;
                     return;

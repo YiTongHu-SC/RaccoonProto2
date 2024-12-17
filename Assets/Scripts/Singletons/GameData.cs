@@ -77,6 +77,7 @@ namespace Raccoon.Singletons
         public bool IsActiveBirdClickBuff { get; set; }
         public bool IsGridInitComplete { get; set; }
         public int TotalItems => GameProcessManager.TotalItemNum;
+        public PlantCropTool PlantCropToolPrefab { get; private set; }
 
         public GameData(int width)
         {
@@ -165,6 +166,7 @@ namespace Raccoon.Singletons
             RainVFXPrefab = Resources.Load<PlaceVFX>("Prefab/RainVfxPrefab");
             EnemyPrefab = Resources.Load<Character>("Prefab/Characters/EnemyBird");
             AnimalBarkPrefab = Resources.Load<AnimalBark>("Prefab/AnimalBark");
+            PlantCropToolPrefab = Resources.Load<PlantCropTool>("Prefab/PlantCropToolPrefab");
         }
 
         public void InitPlay()
@@ -174,6 +176,14 @@ namespace Raccoon.Singletons
             IsActiveBirdClickBuff = false;
             IsActiveCropGrowAbility = false;
             IsActiveRainBuffCropGrowAbility = false;
+        }
+
+        public Placeable SpawnPlantCropTool(HexCell cell)
+        {
+            var plantCropTool = LeanPool.Spawn(PlantCropToolPrefab);
+            plantCropTool.SetItemData(0);
+            cell.CellHold.SetPlantTool(plantCropTool);
+            return plantCropTool;
         }
 
         public Character SpawnCharacter(Character character, Transform socket)

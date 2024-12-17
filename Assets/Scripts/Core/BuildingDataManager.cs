@@ -33,25 +33,23 @@ namespace Raccoon.Core
         public bool TryGetWork(HexCoordinates coord, out Placeable current)
         {
             var cell = GameData.Instance.GetCell(coord);
-            if (CellHolds.ContainsKey(cell) && CellHolds[cell].IsHolding)
-            {
-                if (!CellHolds[cell].CurrentPlaceable.IsDead)
-                {
-                    current = CellHolds[cell].CurrentPlaceable;
-                    return true;
-                }
-            }
-
-            current = null;
-            return false;
+            return TryGetWork(cell, out current);
         }
 
         public bool TryGetWork(HexCell cell, out Placeable current)
         {
-            if (CellHolds.ContainsKey(cell) && CellHolds[cell].IsHolding)
+            if (CellHolds[cell].IsHolding)
             {
                 current = CellHolds[cell].CurrentPlaceable;
                 return true;
+            }
+            else
+            {
+                if (CellHolds[cell].HasPlantTool)
+                {
+                    current = CellHolds[cell].PlantTool;
+                    return true;
+                }
             }
 
             current = null;

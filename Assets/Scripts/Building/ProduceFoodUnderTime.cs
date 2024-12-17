@@ -43,6 +43,7 @@ namespace Raccoon.Core
             Owner.CanTriggerClick = true;
             _food = GameData.Instance.SpawnFood(FoodID, Socket);
             _currentCoins = GameData.Instance.ItemDataManager.GetItemPrice(FoodID);
+            PlaceOwner.ResetWork();
         }
 
         public override void OnTriggerClick()
@@ -50,12 +51,13 @@ namespace Raccoon.Core
             base.OnTriggerClick();
             HasFood = false;
             Owner.CanTriggerClick = false;
-            if (_food)
-            {
-                _food.DespawnSelf();
-                GameData.Instance.AddCoins(_currentCoins);
-                GameData.Instance.GameUI.ShowAddCoinsDelay(_currentCoins, this.transform.position);
-            }
+            _food.DespawnSelf();
+            _currentCoins = (long)(PlaceOwner.CurrentCell.PlaceableData.TotalAnimalFoodPriceMultiplier *
+                                   _currentCoins);
+            GameData.Instance.AddCoins(_currentCoins);
+            GameData.Instance.GameUI.ShowAddCoinsDelay(_currentCoins, this.transform.position);
+            PlaceOwner.SetWorkState(WorkState.Done);
+            _currentCoins = 0;
         }
 
         public override void GetPlaceableParameters(out List<string> output)

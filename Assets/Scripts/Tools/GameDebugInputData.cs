@@ -24,5 +24,13 @@ namespace Raccoon.Tool
         {
             return InputList[index].text;
         }
+
+        public void Clear()
+        {
+            foreach (var input in InputList)
+            {
+                input.text = "";
+            }
+        }
     }
 }

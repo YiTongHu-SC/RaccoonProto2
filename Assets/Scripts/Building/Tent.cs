@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Raccoon.Singletons;
 using UnityEngine;
 
@@ -15,6 +16,14 @@ namespace Raccoon.Core
         private BuildingParameter _buildingParameter;
         private float _placeableDataTotalHeroRecoveryMultiplier;
         public BuildingParameter BuildingParameter => _buildingParameter;
+
+        public bool HasUmbrella
+        {
+            get
+            {
+                return CellHold.Placeables.Any(placeable => placeable.ItemID == 200030);
+            }
+        }
 
         protected override void Awake()
         {

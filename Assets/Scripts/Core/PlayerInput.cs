@@ -38,6 +38,39 @@ namespace Raccoon.Core
         public void Update()
         {
             Cursor.visible = false;
+            // 检查触控操作
+            if (Application.isMobilePlatform)
+            {
+                switch (Input.touchCount)
+                {
+                    case 0:
+                        break;
+                    case 1:
+                        var touch = Input.GetTouch(0);
+                        if (touch.phase == TouchPhase.Began)
+                        {
+                            InputPos = touch.position;
+                        }
+
+                        break;
+                }
+            }
+            else
+            {
+                InputPos = Input.mousePosition;
+            }
+
+            switch (GameData.Instance.GameManager.CurrentState)
+            {
+                case GameState.Main:
+                    UpdateMainInteractive();
+                    break;
+                case GameState.Play:
+                    UpdateGameInteractive();
+                    break;
+            }
+
+            UpdatePlayerInteractive();
 #if UNITY_EDITOR
             Move = Vector2.zero;
 
@@ -67,6 +100,19 @@ namespace Raccoon.Core
                 MainTrigger = true;
             }
 #endif
+
+            // Play交互
+        }
+
+        public void SetGameCursor(GameCursor gameCursor)
+        {
+            GameCursor = gameCursor;
+        }
+
+        private void UpdatePlayerInteractive()
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            if (GameData.Instance.GameManager.IsOnDeleteMode) return;
             // SelectItem
             if (Input.GetKeyDown(KeyCode.Alpha0))
             {
@@ -136,53 +182,13 @@ namespace Raccoon.Core
             {
                 GameData.Instance.GameUI.MainUISocketTurn();
             }
+        }
 
-            // 检查触控操作
-            if (Application.isMobilePlatform)
+        private void UpdateMainInteractive()
+        {
+            if (Camera.main != null)
             {
-                switch (Input.touchCount)
-                {
-                    case 0:
-                        break;
-                    case 1:
-                        var touch = Input.GetTouch(0);
-                        if (touch.phase == TouchPhase.Began)
-                        {
-                            InputPos = touch.position;
-                        }
-
-                        break;
-                }
-            }
-            else
-            {
-                InputPos = Input.mousePosition;
-            }
-
-            // 主界面交互
-            if (GameData.Instance.GameManager.CurrentState == GameState.Main)
-            {
-                if (Camera.main != null)
-                {
-                    var mousePos = Camera.main.ScreenToWorldPoint(InputPos + PointerOffset);
-                    GameCursor.UpdatePosition(mousePos);
-                    if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
-                    {
-                        GameCursor.SetPress(true);
-                    }
-
-                    if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
-                    {
-                        GameCursor.SetPress(false);
-                    }
-                }
-            }
-
-            // Play交互
-            if (GameData.Instance.GameManager.CurrentState == GameState.Play)
-            {
-                // 更新鼠标状态
-                var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(InputPos + PointerOffset);
+                var mousePos = Camera.main.ScreenToWorldPoint(InputPos + PointerOffset);
                 GameCursor.UpdatePosition(mousePos);
                 if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
                 {
@@ -193,63 +199,75 @@ namespace Raccoon.Core
                 {
                     GameCursor.SetPress(false);
                 }
+            }
+        }
 
-                // 检查 World Obj
-                foreach (var pawn in _touchedPawns)
+        private void UpdateGameInteractive()
+        {
+            // 更新鼠标状态
+            var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(InputPos + PointerOffset);
+            GameCursor.UpdatePosition(mousePos);
+            if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1))
+            {
+                GameCursor.SetPress(true);
+            }
+
+            if (Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1))
+            {
+                GameCursor.SetPress(false);
+            }
+
+            if (GameData.Instance.GameManager.IsPaused) return;
+            // 检查 World Obj
+            foreach (var pawn in _touchedPawns)
+            {
+                pawn.SetOutline(false);
+            }
+
+            _touchedPawns.Clear();
+
+            var worldPos = GameData.Instance.MainCamera.ScreenToWorldPoint(InputPos);
+            worldPos.z = 0;
+            var findCol = Physics2D.OverlapCircle(worldPos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
+            if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
+            {
+                if (!EventSystem.current.IsPointerOverGameObject())
                 {
-                    pawn.SetOutline(false);
-                }
-
-                _touchedPawns.Clear();
-
-                var worldPos = GameData.Instance.MainCamera.ScreenToWorldPoint(InputPos);
-                worldPos.z = 0;
-                var findCol = Physics2D.OverlapCircle(worldPos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
-                if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
-                {
-                    if (!EventSystem.current.IsPointerOverGameObject())
+                    hitBox.Owner.SetOutline(true);
+                    _touchedPawns.Add(hitBox.Owner);
+                    if (Input.GetMouseButtonDown(0))
                     {
-                        hitBox.Owner.SetOutline(true);
-                        _touchedPawns.Add(hitBox.Owner);
-                        if (Input.GetMouseButtonDown(0))
-                        {
-                            hitBox.OnTriggerHitBox(null);
-                            GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // TODO: 点击音效，点鸭子
-                            return;
-                        }
+                        hitBox.OnTriggerHitBox(null);
+                        GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // TODO: 点击音效，点鸭子
+                        return;
                     }
                 }
+            }
 
-                // 鼠标地块交互
-                Ray inputRay = GameData.Instance.MainCamera.ScreenPointToRay(InputPos);
-                if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
+            // 鼠标地块交互
+            Ray inputRay = GameData.Instance.MainCamera.ScreenPointToRay(InputPos);
+            if (Physics.Raycast(inputRay, out var hit, RaccoonMath.RayMaxDistance, BackLayerMask.value))
+            {
+                CurrentCoord = HexCoordinates.FromPosition(hit.point);
+                var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
+                if (getCell)
                 {
-                    CurrentCoord = HexCoordinates.FromPosition(hit.point);
-                    var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
-                    if (getCell)
+                    // GameCursor.SetStatus(PointerStatus.Pointer);
+                    if (!EventSystem.current.IsPointerOverGameObject())
                     {
-                        // GameCursor.SetStatus(PointerStatus.Pointer);
-                        if (!EventSystem.current.IsPointerOverGameObject())
-                        {
-                            GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
+                        GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
 
-                            if (Input.GetMouseButtonDown(0))
-                            {
-                                GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
-                            }
-                            else if (Input.GetMouseButtonDown(1))
-                            {
-                                GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
-                            }
+                        if (Input.GetMouseButtonDown(0))
+                        {
+                            GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
+                        }
+                        else if (Input.GetMouseButtonDown(1))
+                        {
+                            GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
                         }
                     }
                 }
             }
-        }
-
-        public void SetGameCursor(GameCursor gameCursor)
-        {
-            GameCursor = gameCursor;
         }
     }
 }

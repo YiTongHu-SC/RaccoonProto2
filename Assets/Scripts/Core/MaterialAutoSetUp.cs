@@ -88,7 +88,7 @@ namespace Raccoon.Core
             _material.SetVector(RectMin, _rectMin);
             _material.SetVector(RectMax, _rectMax);
             _material.SetVector(TexSize, _texSize);
-            _material.SetVector(TexScale, (_rectMax - _rectMin) / _texSize);
+            // _material.SetVector(TexScale, (_rectMax - _rectMin) / _texSize);
         }
 
         private void Reset()
@@ -114,7 +114,7 @@ namespace Raccoon.Core
         public void SetOutline(bool enable)
         {
             SetUpUVScale();
-            _material.SetFloat(OutlineThickness, enable ? 0.03125f : 0);
+            _material.SetFloat(OutlineThickness, enable ? 1 : 0);
         }
     }
 }

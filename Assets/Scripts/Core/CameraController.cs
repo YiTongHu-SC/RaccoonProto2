@@ -81,8 +81,7 @@ namespace Raccoon.Core
 
         private void Update()
         {
-            // 鼠标控制
-
+            if (GameData.Instance.GameManager.IsPaused) return;
             // 滚轮镜头缩放
             float scrollDelta = CameraScaleSpeed * Input.mouseScrollDelta.y;
             if (Mathf.Abs(scrollDelta) > RaccoonMath.Epsilon)

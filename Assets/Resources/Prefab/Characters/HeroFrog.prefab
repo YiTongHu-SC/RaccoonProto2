@@ -46,7 +46,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &1939133805533344701
 Rigidbody2D:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -57,8 +57,8 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -212,6 +212,8 @@ MonoBehaviour:
   CanTriggerClick: 0
   ClickCostStamina: 1
   IsClickCostCoins: 0
+  CurrentWorker: {fileID: 0}
+  IgnoreRain: 1
   MaxStamina: 15
 --- !u!114 &8781898819487099004
 MonoBehaviour:
@@ -371,6 +373,7 @@ SpriteRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -440,7 +443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e479da6d036a4a198006d4a7eef74ae7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  IsUpdate: 0
+  IsUpdate: 1
 --- !u!1 &7947222971734390673
 GameObject:
   m_ObjectHideFlags: 0

@@ -22,7 +22,7 @@ namespace Raccoon.Core
         private float RainTimer { get; set; }
         private float RainDuration { get; set; }
 
-        private void RainStart()
+        public void RainStart()
         {
             RainTimer = 0;
             GameData.Instance.IsOnRain = true;
@@ -32,7 +32,7 @@ namespace Raccoon.Core
             GameEvent.Instance.RainStartEvent.RaiseEvent();
         }
 
-        private void RainStop()
+        public void RainStop()
         {
             GameData.Instance.IsOnRain = false;
             if (_rainVfx)

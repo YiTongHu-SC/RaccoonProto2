@@ -32,6 +32,7 @@ namespace Raccoon.Core
 
             Owner.CanTriggerClick = false;
             Owner.ClickCostStamina = true;
+            PlaceOwner.SetWorkState(WorkState.Done);
         }
 
         public override void Init()
@@ -55,13 +56,11 @@ namespace Raccoon.Core
 
         private void OnGotCoins(long addCoins)
         {
-            if (HasFood) return;
             _currentCoins += addCoins;
         }
 
         private void OnGotFood(long addFoodNum)
         {
-            if (HasFood) return;
             _currentFoodNum += addFoodNum;
             if (_currentFoodNum >= FullFoodNum)
             {
@@ -71,12 +70,11 @@ namespace Raccoon.Core
 
         private void ProduceFood()
         {
-            _currentCoins = 0;
-            _currentFoodNum = 0;
             HasFood = true;
             _home.CanTriggerClick = true;
-            _home.Hero.IsActive = false;
+            _home.Hero.IsBaseActive = false;
             _food = GameData.Instance.SpawnFood(FoodID, Socket);
+            PlaceOwner.ResetWork();
         }
 
         public override void OnTriggerClick()
@@ -84,13 +82,15 @@ namespace Raccoon.Core
             base.OnTriggerClick();
             HasFood = false;
             _home.CanTriggerClick = false;
-            _home.Hero.IsActive = true;
-            if (_food)
-            {
-                _food.DespawnSelf();
-                GameData.Instance.AddCoins(_currentCoins);
-                GameData.Instance.GameUI.ShowAddCoinsDelay(_currentCoins, this.transform.position);
-            }
+            _home.Hero.IsBaseActive = true;
+            _food.DespawnSelf();
+            _currentCoins = (long)(PlaceOwner.CurrentCell.PlaceableData.TotalAnimalFoodPriceMultiplier *
+                                   _currentCoins);
+            GameData.Instance.AddCoins(_currentCoins);
+            GameData.Instance.GameUI.ShowAddCoinsDelay(_currentCoins, this.transform.position);
+            PlaceOwner.SetWorkState(WorkState.Done);
+            _currentCoins = 0;
+            _currentFoodNum = 0;
         }
 
         public override void GetPlaceableParameters(out List<string> output)

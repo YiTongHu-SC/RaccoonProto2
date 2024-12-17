@@ -9,5 +9,6 @@
         public const float ClickTriggerRadius = 0.2f;
         public const float DespawnDelay = 0.3f;
         public const float DespawnDelay2 = 0.3f;
+        public const float CHECK_INTERVAL = 0.3f;
     }
 }

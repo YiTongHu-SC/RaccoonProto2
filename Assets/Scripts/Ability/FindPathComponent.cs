@@ -172,6 +172,7 @@ namespace Raccoon.Ability
 
         public void ResetTarget(Pawn newTarget)
         {
+            if (_currentTarget == newTarget) return;
             _currentTarget?.SetWorker(null);
             _currentTarget = newTarget;
         }

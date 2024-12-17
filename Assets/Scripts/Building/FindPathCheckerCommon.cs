@@ -14,6 +14,11 @@ namespace Raccoon.Core
             _owner = owner;
         }
 
+        /// <summary>
+        /// 检查目标单元格上是否存在合法目标
+        /// </summary>
+        /// <param name="cell"></param>
+        /// <returns></returns>
         public bool TryRegisterTarget(HexCell cell)
         {
             if (!GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork)) return false;
@@ -24,6 +29,10 @@ namespace Raccoon.Core
             return true;
         }
 
+        /// <summary>
+        /// 每帧检查目标合法性
+        /// </summary>
+        /// <returns></returns>
         public bool UpdateTargetState()
         {
             if (_owner.CurrentTarget == null) return false;

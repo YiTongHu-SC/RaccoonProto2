@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Lean.Pool;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -13,6 +14,17 @@ namespace Raccoon.Core
         public List<Pawn> Enemies { get; private set; } = new();
         public bool HasEnemy => Enemies.Count != 0;
         public List<Placeable> Placeables { get; private set; } = new();
+        public int LastCropIndex { get; set; } = 100000;
+        public bool HasPlantTool { get; set; }
+        public PlantCropTool PlantTool { get; set; }
+
+        public void SetPlantTool(PlantCropTool plantTool)
+        {
+            PlantTool = plantTool;
+            PlantTool.SetCurrent(this);
+            PlantTool.OnPlacePawn();
+            HasPlantTool = true;
+        }
 
         public void AddPlaceable(Placeable pawn)
         {
@@ -36,16 +48,28 @@ namespace Raccoon.Core
 
         public void SetPlaceable(Placeable placeable)
         {
+            // 种植作物时，移除当前存在的种植箱
+            if (HasPlantTool)
+            {
+                PlantTool.KillSelf(); // Despawn时会自动调用DetachBuilding
+            }
+
             CurrentPlaceable = placeable;
             CurrentPlaceable.SetCurrent(this);
             CurrentPlaceable.OnPlacePawn();
             IsHolding = true;
+            if (CurrentPlaceable.ItemType == ItemType.Crop)
+            {
+                LastCropIndex = CurrentPlaceable.ItemID;
+            }
         }
 
         public void DetachBuilding()
         {
             IsHolding = false;
             CurrentPlaceable = null;
+            HasPlantTool = false;
+            PlantTool = null;
         }
 
         public bool TryDeleteCell()
@@ -62,6 +86,11 @@ namespace Raccoon.Core
                 CurrentPlaceable.KillSelfDelay(0.1f);
             }
 
+            if (HasPlantTool)
+            {
+                PlantTool.KillSelf();
+            }
+
             GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
             GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
             GameData.Instance.BuildingDataManager.RefreshCellState(Cell);
@@ -73,6 +102,11 @@ namespace Raccoon.Core
             if (IsHolding)
             {
                 CurrentPlaceable.KillSelfDelay(0.1f);
+            }
+
+            if (HasPlantTool)
+            {
+                PlantTool.KillSelf();
             }
 
             GameData.Instance.SpawnFogVfx(Cell.Coord.Position);

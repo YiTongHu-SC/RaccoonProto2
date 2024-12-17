@@ -254,7 +254,7 @@ namespace Raccoon.Core
 
         public ItemData GetItemData(int itemid)
         {
-            return ItemDataDict[itemid];
+            return ItemDataDict.GetValueOrDefault(itemid);
         }
 
         public Sprite GetIconSprite(int itemID)

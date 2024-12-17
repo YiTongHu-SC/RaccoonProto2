@@ -15,7 +15,7 @@ namespace Raccoon.Core
         public override void OnPlace()
         {
             base.OnPlace();
-            _owner.Hero.IsActive = GameData.Instance.LevelDirector.IsOnDayTime;
+            _owner.Hero.IsDayActive = GameData.Instance.LevelDirector.IsOnDayTime;
         }
 
         private void OnEnable()
@@ -26,12 +26,12 @@ namespace Raccoon.Core
 
         private void OnNightStart()
         {
-            _owner.Hero.IsActive = false;
+            _owner.Hero.IsDayActive = false;
         }
 
         private void OnDayStart()
         {
-            _owner.Hero.IsActive = true;
+            _owner.Hero.IsDayActive = true;
         }
 
         private void OnDisable()
