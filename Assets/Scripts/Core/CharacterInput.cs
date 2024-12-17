@@ -94,9 +94,9 @@ namespace Raccoon.Core
 
         public void DoWork()
         {
-            if (GameData.Instance.BuildingDataManager.TryGetWork(_currentCell, out Placeable placeable))
+            if (_findPathComponent.CurrentTarget is Placeable work)
             {
-                if (placeable.WorkState != WorkState.Done)
+                if (!work.IsDead && work.WorkState != WorkState.Done)
                 {
                     MainTrigger = true;
                     return;

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Lean.Pool;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -13,6 +14,17 @@ namespace Raccoon.Core
         public List<Pawn> Enemies { get; private set; } = new();
         public bool HasEnemy => Enemies.Count != 0;
         public List<Placeable> Placeables { get; private set; } = new();
+        public int LastCropIndex { get; private set; } = 100000;
+        public bool HasPlantTool { get; set; }
+        public PlantCropTool PlantTool { get; set; }
+
+        public void SetPlantTool(PlantCropTool plantTool)
+        {
+            PlantTool = plantTool;
+            PlantTool.SetCurrent(this);
+            PlantTool.OnPlacePawn();
+            HasPlantTool = true;
+        }
 
         public void AddPlaceable(Placeable pawn)
         {
@@ -36,10 +48,22 @@ namespace Raccoon.Core
 
         public void SetPlaceable(Placeable placeable)
         {
+            // 种植作物时，移除当前存在的种植箱
+            if (HasPlantTool)
+            {
+                PlantTool.KillSelf(); // Despawn时会自动调用DetachBuilding，所以要前置
+                PlantTool = null;
+                HasPlantTool = false;
+            }
+
             CurrentPlaceable = placeable;
             CurrentPlaceable.SetCurrent(this);
             CurrentPlaceable.OnPlacePawn();
             IsHolding = true;
+            if (CurrentPlaceable.ItemType == ItemType.Crop)
+            {
+                LastCropIndex = CurrentPlaceable.ItemID;
+            }
         }
 
         public void DetachBuilding()

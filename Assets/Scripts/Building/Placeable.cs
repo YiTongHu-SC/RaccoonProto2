@@ -30,7 +30,7 @@ namespace Raccoon.Core
         {
             base.Start();
             InputMode = InputMode.None;
-            CurrentWorker = null;
+            // CurrentWorker = null;
         }
 
         public virtual void SetItemData(int itemId)
