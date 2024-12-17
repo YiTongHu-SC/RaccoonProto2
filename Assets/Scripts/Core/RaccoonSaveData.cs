@@ -45,6 +45,7 @@ namespace Raccoon.Core
         public HexCellState HexCellState;
         public bool IsHoldItem;
         public HoldItem HoldItem;
+        public int LastCropIndex = 100000;
     }
 
     public class HoldItem

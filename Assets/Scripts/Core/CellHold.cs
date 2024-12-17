@@ -14,7 +14,7 @@ namespace Raccoon.Core
         public List<Pawn> Enemies { get; private set; } = new();
         public bool HasEnemy => Enemies.Count != 0;
         public List<Placeable> Placeables { get; private set; } = new();
-        public int LastCropIndex { get; private set; } = 100000;
+        public int LastCropIndex { get; set; } = 100000;
         public bool HasPlantTool { get; set; }
         public PlantCropTool PlantTool { get; set; }
 

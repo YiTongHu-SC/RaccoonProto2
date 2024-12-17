@@ -144,7 +144,8 @@ namespace Raccoon.Core
                 {
                     CellID = cellIndex,
                     HexCellState = hexCell.HexCellArea.HexCellState,
-                    IsHoldItem = hexCell.CellHold.IsHolding
+                    IsHoldItem = hexCell.CellHold.IsHolding,
+                    LastCropIndex = hexCell.CellHold.LastCropIndex
                 };
                 if (hexCellData.IsHoldItem)
                 {
@@ -288,6 +289,7 @@ namespace Raccoon.Core
             {
                 var i = hexCellData.CellID;
                 GameData.Instance.Cells[i].HexCellArea.SetHexState(_gameMapData.HexCellDataList[i].HexCellState);
+                GameData.Instance.Cells[i].CellHold.LastCropIndex = _gameMapData.HexCellDataList[i].LastCropIndex;
                 // set hold item
                 if (hexCellData.IsHoldItem)
                 {
