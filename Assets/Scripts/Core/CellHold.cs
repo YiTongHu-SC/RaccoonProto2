@@ -86,6 +86,11 @@ namespace Raccoon.Core
                 CurrentPlaceable.KillSelfDelay(0.1f);
             }
 
+            if (HasPlantTool)
+            {
+                PlantTool.KillSelf();
+            }
+
             GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
             GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
             GameData.Instance.BuildingDataManager.RefreshCellState(Cell);
@@ -97,6 +102,11 @@ namespace Raccoon.Core
             if (IsHolding)
             {
                 CurrentPlaceable.KillSelfDelay(0.1f);
+            }
+
+            if (HasPlantTool)
+            {
+                PlantTool.KillSelf();
             }
 
             GameData.Instance.SpawnFogVfx(Cell.Coord.Position);
