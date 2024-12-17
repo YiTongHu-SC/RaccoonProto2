@@ -51,9 +51,7 @@ namespace Raccoon.Core
             // 种植作物时，移除当前存在的种植箱
             if (HasPlantTool)
             {
-                PlantTool.KillSelf(); // Despawn时会自动调用DetachBuilding，所以要前置
-                PlantTool = null;
-                HasPlantTool = false;
+                PlantTool.KillSelf(); // Despawn时会自动调用DetachBuilding
             }
 
             CurrentPlaceable = placeable;
@@ -70,6 +68,8 @@ namespace Raccoon.Core
         {
             IsHolding = false;
             CurrentPlaceable = null;
+            HasPlantTool = false;
+            PlantTool = null;
         }
 
         public bool TryDeleteCell()

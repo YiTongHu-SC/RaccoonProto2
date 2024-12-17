@@ -8,8 +8,16 @@ namespace Raccoon.Core
         protected override void WorkDone()
         {
             base.WorkDone();
-            var crop = GameData.Instance.SpawnCrop(CellHold.LastCropIndex);
-            CellHold.SetPlaceable(crop);
+            var price = GameData.Instance.ItemDataManager.GetItemPrice(CellHold.LastCropIndex);
+            if (GameData.Instance.TryCostCoins(price))
+            {
+                var crop = GameData.Instance.SpawnCrop(CellHold.LastCropIndex);
+                CellHold.SetPlaceable(crop);
+            }
+            else
+            {
+                KillSelf();
+            }
         }
     }
 }

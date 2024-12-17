@@ -94,6 +94,14 @@ namespace UI
                     }
 
                     break;
+                case "set_coins":
+                    if (long.TryParse(commandParameters[1], out var result))
+                    {
+                        GameData.Instance.SetCoins(result);
+                        Debug.Log("Coins changed");
+                    }
+
+                    break;
             }
         }
 

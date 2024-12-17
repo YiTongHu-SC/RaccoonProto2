@@ -234,12 +234,12 @@ namespace Raccoon.Core
             DespawnSelf();
         }
 
-        public void KillSelfSilence()
-        {
-            if (IsDead) return;
-            IsDead = true;
-            LeanPool.Despawn(this);
-        }
+        // public void KillSelfSilence()
+        // {
+        //     if (IsDead) return;
+        //     IsDead = true;
+        //     LeanPool.Despawn(this);
+        // }
 
         IEnumerator DelayKillSelfCoro(float delay)
         {
