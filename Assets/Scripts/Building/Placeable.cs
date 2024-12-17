@@ -104,6 +104,7 @@ namespace Raccoon.Core
         protected virtual void WorkDone()
         {
             if (IsDead) return;
+            OnTriggerClick();
             SetWorkState(WorkState.Done);
         }
 

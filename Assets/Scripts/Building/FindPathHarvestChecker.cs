@@ -25,7 +25,7 @@ namespace Raccoon.Core
             if (findWork.WorkState == WorkState.Done ||
                 (findWork.CurrentWorker && findWork.CurrentWorker != _owner.Owner)) return false;
             // 收获筒仓
-            if (findWork.ItemID == 200011)
+            if (findWork.ItemType == ItemType.Building)
             {
                 findWork.SetWorker(_owner.Owner);
                 _owner.ResetTarget(findWork);
@@ -51,7 +51,7 @@ namespace Raccoon.Core
         public bool UpdateTargetState()
         {
             if (_owner.CurrentTarget == null) return false;
-            if (_owner.CurrentTarget is Placeable { ItemID: 200011 })
+            if (_owner.CurrentTarget is Placeable { ItemType: ItemType.Building })
             {
                 return true;
             }

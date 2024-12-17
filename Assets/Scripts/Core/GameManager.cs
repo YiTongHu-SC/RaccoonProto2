@@ -38,6 +38,7 @@ namespace Raccoon.Core
         public bool WorkPermitted { get; set; }
         private float ClickTimer { get; set; }
         public bool IsPaused { get; private set; }
+        public bool IsOnDeleteMode { get; set; }
         public float LoadPlayProgress { get; private set; }
         private float LoadPlayTimer { get; set; }
         private bool IsLoadOver { get; set; }
@@ -81,6 +82,7 @@ namespace Raccoon.Core
         private void FixedUpdate()
         {
             if (IsPaused) return;
+            if (IsOnDeleteMode) return;
             switch (CurrentState)
             {
                 case GameState.Play:
@@ -260,6 +262,7 @@ namespace Raccoon.Core
             public override void Act(float deltaTime = 0)
             {
                 if (Context.IsPaused) return;
+                if (Context.IsOnDeleteMode) return;
                 GameData.Instance.Tick(deltaTime);
             }
         }
