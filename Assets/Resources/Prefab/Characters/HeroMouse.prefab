@@ -110,8 +110,8 @@ GameObject:
   - component: {fileID: 8781898819487099004}
   - component: {fileID: 5263534747770235860}
   - component: {fileID: 3286608987364783697}
-  - component: {fileID: 6519676780172766447}
   - component: {fileID: 4718835646135611005}
+  - component: {fileID: 982437667470885164}
   m_Layer: 6
   m_Name: HeroMouse
   m_TagString: Untagged
@@ -137,7 +137,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &1939133805533344701
 Rigidbody2D:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -148,8 +148,8 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -304,6 +304,7 @@ MonoBehaviour:
   ClickCostStamina: 1
   IsClickCostCoins: 0
   CurrentWorker: {fileID: 0}
+  IgnoreRain: 0
   MaxStamina: 12
 --- !u!114 &8781898819487099004
 MonoBehaviour:
@@ -322,7 +323,7 @@ MonoBehaviour:
   RainBuffMultiplier: 1
   HasMoveSpeedUpMultiplier: 1
   RootMotion: 4
-  MoveSpeed: 0.4
+  MoveSpeed: 0.6
 --- !u!114 &5263534747770235860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -352,18 +353,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e3153f56d9848e19daad7f5b002a54f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &6519676780172766447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2788382148508199756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52001408efb143e0a879c3c55a9c2b0f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &4718835646135611005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -377,6 +366,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 0}
+--- !u!114 &982437667470885164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788382148508199756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 954aa30f5a2b4b2cb2019bec52da52b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5224261050539180891
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,6 +464,7 @@ SpriteRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
