@@ -60,12 +60,11 @@ namespace Raccoon.Core
                     if (itemData.ItemID == GameConfig.Instance.LandID) // 地块单独处理
                     {
                         num = BuildingCounts[itemData.ItemID];
-                        var growLand = _cardPriceData.LandPriceGrow;
-                        return Convert.ToInt64(Mathf.Pow(growLand, num) * itemData.Value);
+                        return Convert.ToInt64(Mathf.Pow(_cardPriceData.LandPriceGrow, num) * itemData.Value);
                     }
                     else
                     {
-                        var grow = 1;
+                        var grow = 1f;
                         num = BuildingCounts[itemData.ItemID] +
                               GameData.Instance.ItemDataManager.BuildingIndex[itemData.ItemID] /
                               _cardPriceData.BaseGrowNum;
@@ -82,7 +81,7 @@ namespace Raccoon.Core
                                 break;
                         }
 
-                        return Convert.ToInt64(itemData.Value + ((float)grow * num * (num + 1) / 2));
+                        return Convert.ToInt64(Mathf.Pow(grow, num) * itemData.Value);
                     }
 
                     break;
