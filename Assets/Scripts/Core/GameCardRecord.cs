@@ -53,14 +53,14 @@ namespace Raccoon.Core
         public long GetPrice(ItemData itemData)
         {
             var num = 0;
-
+            long price = 0;
             switch (itemData.ItemType)
             {
                 case ItemType.Building:
                     if (itemData.ItemID == GameConfig.Instance.LandID) // 地块单独处理
                     {
                         num = BuildingCounts[itemData.ItemID];
-                        return Convert.ToInt64(Mathf.Pow(_cardPriceData.LandPriceGrow, num) * itemData.Value);
+                        price = Convert.ToInt64(Mathf.Pow(_cardPriceData.LandPriceGrow, num) * itemData.Value);
                     }
                     else
                     {
@@ -80,9 +80,10 @@ namespace Raccoon.Core
                                 grow = _cardPriceData.BuildingPriceGrowRare;
                                 break;
                         }
-
-                        return Convert.ToInt64(Mathf.Pow(grow, num) * itemData.Value);
+                        price = Convert.ToInt64(Mathf.Pow(grow, num) * itemData.Value);
                     }
+
+                    return RaccoonMath.KeepSignificantDigits(price);
 
                     break;
                 case ItemType.Crop:
