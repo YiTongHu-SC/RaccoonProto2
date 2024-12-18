@@ -97,27 +97,7 @@ namespace Raccoon.Core
                 // cardType = ItemType.Building;
                 // 随机建筑品质
                 var rndQuality = Random.value;
-                if (rndQuality < UnitCommonWeight && BuildingCommonCount > 0)
-                {
-                    // 普通品质 // PRD-Algorithm
-                    CommonWeight = CardPoolData.CValCommon;
-                    UnCommonWeight += CardPoolData.CValUnCommon;
-                    RareWeight += CardPoolData.CValRare;
-                    int building = GetRandomBuilding(ItemQuality.Common);
-                    UpdateWeights(building, ItemQuality.Common);
-                    return building;
-                }
-                else if (rndQuality < UnitUnCommonWeight + UnitCommonWeight && BuildingUnCommonCount > 0)
-                {
-                    // 稀有品质 // PRD-Algorithm
-                    CommonWeight += CardPoolData.CValCommon;
-                    UnCommonWeight = CardPoolData.CValUnCommon;
-                    RareWeight += CardPoolData.CValRare;
-                    int building = GetRandomBuilding(ItemQuality.UnCommon);
-                    UpdateWeights(building, ItemQuality.UnCommon);
-                    return building;
-                }
-                else if (BuildingRareCommonCount > 0)
+                if (rndQuality < UnitRareWeight && BuildingRareCommonCount > 0)
                 {
                     // 罕见品质 // PRD-Algorithm
                     CommonWeight += CardPoolData.CValCommon;
@@ -127,9 +107,29 @@ namespace Raccoon.Core
                     UpdateWeights(building, ItemQuality.Rare);
                     return building;
                 }
+                else if (rndQuality < UnitCommonWeight + UnitRareWeight && BuildingUnCommonCount > 0)
+                {
+                    // 稀有品质 // PRD-Algorithm
+                    CommonWeight += CardPoolData.CValCommon;
+                    UnCommonWeight = CardPoolData.CValUnCommon;
+                    RareWeight += CardPoolData.CValRare;
+                    int building = GetRandomBuilding(ItemQuality.UnCommon);
+                    UpdateWeights(building, ItemQuality.UnCommon);
+                    return building;
+                }
+                else if (BuildingCommonCount > 0)
+                {
+                    // 普通品质 // PRD-Algorithm
+                    CommonWeight = CardPoolData.CValCommon;
+                    UnCommonWeight += CardPoolData.CValUnCommon;
+                    RareWeight += CardPoolData.CValRare;
+                    int building = GetRandomBuilding(ItemQuality.Common);
+                    UpdateWeights(building, ItemQuality.Common);
+                    return building;
+                }
             }
 
-            return 0;
+            return GameConfig.Instance.LandID;
         }
 
         private int GetRandomBuilding(ItemQuality quality)

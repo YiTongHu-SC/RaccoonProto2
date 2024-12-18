@@ -67,7 +67,6 @@ namespace UI
 
         public void RefreshCards()
         {
-            Debug.Log($"RefreshCards {this.GetHashCode()}");
             ResetPool();
             foreach (var shopCard in _shopCards)
             {
