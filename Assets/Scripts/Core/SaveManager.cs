@@ -27,6 +27,12 @@ namespace Raccoon.Core
         public bool HasSavingData { get; set; }
         private string _dataPath;
 
+        private enum SaveMode
+        {
+            PersistentDataPath,
+            DirectorDataPath
+        }
+
         private void Awake()
         {
             GameData.Instance.RegisterSaveManager(this);
@@ -39,18 +45,29 @@ namespace Raccoon.Core
 
         public void Init()
         {
+            SaveMode mode = SaveMode.PersistentDataPath;
+#if UNITY_EDITOR
+            mode = SaveMode.PersistentDataPath;
+#else
+            mode = SaveMode.DirectorDataPath;
+#endif
             HasSavingData = false;
             _es3Settings.location = ES3.Location.File;
             DefaultSettings.location = ES3.Location.File;
-#if UNITY_EDITOR
-            DefaultSettings.directory = ES3.Directory.PersistentDataPath;
-            _es3Settings.directory = ES3.Directory.PersistentDataPath;
-            _dataPath = RaccoonSaveData.PersistentSavingPath;
-# else
-            _defaultSettings.directory = ES3.Directory.DataPath;
-            _es3Settings.directory = ES3.Directory.DataPath;
-            _dataPath = RaccoonSaveData.SavingDataPath;
-#endif
+            switch (mode)
+            {
+                case SaveMode.PersistentDataPath:
+                    DefaultSettings.directory = ES3.Directory.PersistentDataPath;
+                    _es3Settings.directory = ES3.Directory.PersistentDataPath;
+                    _dataPath = RaccoonSaveData.PersistentSavingPath;
+                    break;
+                case SaveMode.DirectorDataPath:
+                    DefaultSettings.directory = ES3.Directory.DataPath;
+                    _es3Settings.directory = ES3.Directory.DataPath;
+                    _dataPath = RaccoonSaveData.SavingDataPath;
+                    break;
+            }
+
             DefaultSettings.path = $"{_dataPath}{RaccoonSaveData.DefaultSaveFileName}{RaccoonSaveData.SavingFileTail}";
             IsAutoSaving = Load<bool>(RaccoonSaveData.IsAutoSaving, false);
             Save(RaccoonSaveData.FileValidation, GameConfig.Instance.SaveFileVersion);
