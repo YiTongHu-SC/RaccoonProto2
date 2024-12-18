@@ -153,7 +153,7 @@ namespace Raccoon.Core
             {
                 _currentTaskType = TaskType.Card;
             }
-            else if (_cropUnLockIndex < 3)
+            else if (_cropUnLockIndex < 3 || GameData.Instance.GameProcessManager.UnlockedBuildingNum < 3)
             {
                 _currentTaskType = TaskType.Crop;
             }
@@ -317,6 +317,11 @@ namespace Raccoon.Core
                     TaskUnlockCropUI.SetCrop(_currentCropID);
                     break;
             }
+        }
+
+        public void CompleteCurrentTask()
+        {
+            SetStatus(TaskStatus.Complete);
         }
     }
 }

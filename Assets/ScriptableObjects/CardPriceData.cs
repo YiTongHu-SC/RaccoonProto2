@@ -5,12 +5,10 @@ namespace Raccoon
     [CreateAssetMenu(fileName = "CardPriceData", menuName = "Data/CardPriceData", order = 0)]
     public class CardPriceData : ScriptableObject
     {
-        public int MaxShopRefreshPrice;
-        public int ShopRefreshPrice;
-        public int BuildingPriceGrowCommon;
-        public int BuildingPriceGrowUnCommon;
-        public int BuildingPriceGrowRare;
-        public float LandPriceGrow;
+        public float BuildingPriceGrowCommon = 1.4f;
+        public float BuildingPriceGrowUnCommon = 1.4f;
+        public float BuildingPriceGrowRare = 1.4f;
+        public float LandPriceGrow = 1.5f;
         public int BaseGrowNum = 3;
     }
 }

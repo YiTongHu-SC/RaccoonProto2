@@ -30,7 +30,12 @@ Building_Desc_200025,Text,建筑效果描述,附近帐篷内的村民体力恢�
 Building_Desc_200026,Text,建筑效果描述,附近作物生长速度 +{[Par_0]}%，周期性产出蜂蜜,附近作物生長速度 +{[Par_0]}%，周期性產出蜂蜜,"The growth rate of nearby crops increases by {[Par_0]}%, and honey is produced periodically.",近くの作物の成長速度が {[Par_0]}% 増加し、定期的に蜂蜜が生産されます。,주변 작물의 성장 속도가 {[Par_0]}% 증가하고 주기적으로 꿀을 생산합니다.
 Building_Desc_200027,Text,建筑效果描述,工作效率比较高，但只在白天工作,工作效率比較高，但只在白天工作,"The work efficiency is relatively high, but it only works during the day.",作業効率は比較的高いですが、日中のみ作業します。,업무 효율은 상대적으로 높지만 낮 동안에만 일합니다.
 Building_Desc_200028,Text,建筑效果描述,不需要休息，但移动和工作速度很慢,不需要休息，但移動和工作速度很慢,"There's no need to take a break, but the moving and working speeds are very slow.",休憩する必要はありませんが、移動速度と作業速度はとても遅いです。,휴식이 필요하지 않지만 움직임과 작업 속도가 매우 느립니다.
-Building_Desc_200029,Text,建筑效果描述,雨天工作效率 +{[Par_0]}%,雨天工作效率 +{[Par_0]}%,The work efficiency in rainy days increases by {[Par_0]}%.,雨の日の作業効率が {[Par_0]}% 増加します。,비오는 날 업무 효율이 {[Par_0]}% 증가합니다.
+Building_Desc_200029,Text,建筑效果描述,雨天工作效率 +{[Par_0]}%,雨天工作效率 +{[Par_0]}%,The work efficiency in rainy days increases by {[Par_0]}%.,雨の日の作業効率が {[Par_0]}% 増加します,비오는 날 업무 효율이 {[Par_0]}% 증가합니다
+Building_Desc_200030,Text,建筑效果描述,保护附近帐篷内的动物，不受下雨影响,保護附近帳篷內的動物，不受下雨影響,Protect the animals in the nearby tents from the influence of rain,近くのテント内の動物を雨の影響から守ります,주변 텐트 안의 동물을 비의 영향으로부터 보호합니다
+Building_Desc_200031,Text,建筑效果描述,动物产品的价值 +{[Par_0]}%,動物產品的價值 +{[Par_0]}%,The value of animal products increases by {[Par_0]}%,動物製品の価値が {[Par_0]}% 増加します,동물 제품의 가치가 {[Par_0]}% 증가합니다
+Building_Desc_200032,Text,建筑效果描述,按照上一次地块种植的作物种下种子,按照上一次地塊種植的作物種下種子,Plant seeds according to the crops planted on the previous plot,前回の区画で植えた作物に応じて種を蒔きます,이전에 씨뿌린 작물에 따라 씨앗을 뿌립니다
+Building_Desc_200033,Text,建筑效果描述,移动速度很快，只能进行收获工作,移動速度很快，只能進行收穫工作,Move very fast and can only do the harvesting work,移動速度が速く、収穫作業しかできません,"이동 속도가 빠르며, 수확 작업만 할 수 있습니다"
+Building_Desc_200034,Text,建筑效果描述,收获动物产品时价值 +{[Par_0]}%,收穫動物產品時價值 +{[Par_0]}%,The value increases by {[Par_0]}% when harvesting animal products,動物製品を収穫するときに価値が {[Par_0]}% 増加します,동물 제품을 수확할 때 가치가 {[Par_0]}% 증가합니다
 Building_Name_200000,Text,建筑名称,地块,地塊,Land,土地,땅
 Building_Name_200001,Text,建筑名称,打工喵,打工喵,Working Cat,アルバイト猫,일하는 고양이
 Building_Name_200002,Text,建筑名称,喷泉,噴泉,Fountain,噴水,분수
@@ -61,44 +66,89 @@ Building_Name_200026,Text,建筑名称,蜂箱,蜂箱,Beehive,ミツバチの巣�
 Building_Name_200027,Text,建筑名称,奋斗鸡,奮鬥雞,Struggling Chicken,奮闘するニワトリ,분투하는 닭
 Building_Name_200028,Text,建筑名称,大象,大象,Elephant,象,코끼리
 Building_Name_200029,Text,建筑名称,青蛙,青蛙,Frog,カエル,개구리
+Building_Name_200030,Text,建筑名称,雨伞,雨傘,Umbrella,傘,우산
+Building_Name_200031,Text,建筑名称,音乐盒,音樂盒,Music box,オルゴール,음악 상자
+Building_Name_200032,Text,建筑名称,兔子,兔子,Rabbit,兎,토끼
+Building_Name_200033,Text,建筑名称,仓鼠,倉鼠,Hamster,ハムスター,햄스터
+Building_Name_200034,Text,建筑名称,蜜熊,蜜熊,Kinkajou,キンカジュー,꿀곰
 Building_Scope,Text,建筑作用范围,作用范围：{[Scope]},作用範圍：{[Scope]},Scope:{[Scope]},作用範囲：{[Scope]},작용 범위: {[Scope]}
-CardPack_Desc_500000,Text,卡包内容描述,"恭喜通关测试版
-正式版即将推出",恭喜通關（測試版本）,Congratulations on Clearing the Game (Test Version),ゲームクリアおめでとう（テストバージョン）,게임 클리어를 축하합니다 (테스트 버전)
-CardPack_Desc_500001,Text,卡包内容描述,体力不够用么,體力不夠用麼,Is Your Stamina Not Enough?,体力が足りないのですか？,체력이 부족합니까?
-CardPack_Desc_500002,Text,卡包内容描述,扩大你的农场吧！,擴大你的農場吧！,Expand Your Farm!,あなたの農場を拡大しましょう！,당신의 농장을 확대하세요!
-CardPack_Desc_500003,Text,卡包内容描述,劳动光荣,勞動光榮,Labor is Honorable,労働は光栄です,노동은 영광입니다
-CardPack_Desc_500004,Text,卡包内容描述,解锁一个新村民,解鎖一個新村民,Unlock a New Villager,新しい村人をアンロックする,새로운 마을 주민을 해제합니다
-CardPack_Desc_500005,Text,卡包内容描述,磨刀不误砍柴工,磨刀不誤砍柴工,Sharpening the Knife Does Not Delay the Cutting of Firewood,研ぎすぎて薪を切るのを遅らせない,칼을 갈면 나무를 베는 데 지장이 없습니다
-CardPack_Desc_500006,Text,卡包内容描述,解锁一个新村民,解鎖一個新村民,Unlock a New Villager,新しい村人をアンロックする,새로운 마을 주민을 해제합니다
-CardPack_Desc_500007,Text,卡包内容描述,是时候提升售价了,是時候提升售價了,It's Time to Raise the Price,価格を引き上げる時です,가격을 올릴 때입니다
-CardPack_Desc_500008,Text,卡包内容描述,解锁一个新村民,解鎖一個新村民,Unlock a New Villager,新しい村人をアンロックする,새로운 마을 주민을 해제합니다
-CardPack_Desc_500009,Text,卡包内容描述,扩大生产吧！,擴大生產吧！,Expand Production!,生産を拡大しましょう！,생산을 확대하세요!
-CardPack_Desc_500010,Text,卡包内容描述,解锁一个新村民,解鎖一個新村民,Unlock a New Villager,新しい村人をアンロックする,새로운 마을 주민을 해제합니다
-CardPack_Desc_500011,Text,卡包内容描述,钱生钱,錢生錢,Money Makes Money,お金がお金を生む,돈이 돈을 낳습니다
-CardPack_Desc_500012,Text,卡包内容描述,达成一个小目标,達成一個小目標,Achieve a Small Goal,小さな目標を達成する,작은 목표를 달성하세요
-CardPack_Desc_500013,Text,卡包内容描述,解放左键,解放左鍵,Liberate the Left Button,左ボタンを解放する,왼쪽 버튼 해제
-CardPack_Desc_500014,Text,卡包内容描述,测试辘轳描述,測試轆轤描述,Test Windlass Description,テストウィンドラスの説明,테스트 두레 설명
+CardPack_Desc_500000,Text,卡包内容描述,水井,恭喜通關（測試版本）,Congratulations on Clearing the Game (Test Version),ゲームクリアおめでとう（テストバージョン）,게임 클리어를 축하합니다 (테스트 버전)
+CardPack_Desc_500001,Text,卡包内容描述,空地,體力不夠用麼,Is Your Stamina Not Enough?,体力が足りないのですか？,체력이 부족합니까?
+CardPack_Desc_500002,Text,卡包内容描述,打工喵,擴大你的農場吧！,Expand Your Farm!,あなたの農場を拡大しましょう！,당신의 농장을 확대하세요!
+CardPack_Desc_500003,Text,卡包内容描述,火堆,勞動光榮,Labor is Honorable,労働は光栄です,노동은 영광입니다
+CardPack_Desc_500004,Text,卡包内容描述,锤子,解鎖一個新村民,Unlock a New Villager,新しい村人をアンロックする,새로운 마을 주민을 해제합니다
+CardPack_Desc_500005,Text,卡包内容描述,高产猪,磨刀不誤砍柴工,Sharpening the Knife Does Not Delay the Cutting of Firewood,研ぎすぎて薪を切るのを遅らせない,칼을 갈면 나무를 베는 데 지장이 없습니다
+CardPack_Desc_500006,Text,卡包内容描述,广告牌,解鎖一個新村民,Unlock a New Villager,新しい村人をアンロックする,새로운 마을 주민을 해제합니다
+CardPack_Desc_500007,Text,卡包内容描述,风车,是時候提升售價了,It's Time to Raise the Price,価格を引き上げる時です,가격을 올릴 때입니다
+CardPack_Desc_500008,Text,卡包内容描述,酿酒桶,解鎖一個新村民,Unlock a New Villager,新しい村人をアンロックする,새로운 마을 주민을 해제합니다
+CardPack_Desc_500009,Text,卡包内容描述,奋斗鸡,擴大生產吧！,Expand Production!,生産を拡大しましょう！,생산을 확대하세요!
+CardPack_Desc_500010,Text,卡包内容描述,温泉,解鎖一個新村民,Unlock a New Villager,新しい村人をアンロックする,새로운 마을 주민을 해제합니다
+CardPack_Desc_500011,Text,卡包内容描述,望远镜,錢生錢,Money Makes Money,お金がお金を生む,돈이 돈을 낳습니다
+CardPack_Desc_500012,Text,卡包内容描述,高塔,達成一個小目標,Achieve a Small Goal,小さな目標を達成する,작은 목표를 달성하세요
+CardPack_Desc_500013,Text,卡包内容描述,仓鼠,解放左鍵,Liberate the Left Button,左ボタンを解放する,왼쪽 버튼 해제
+CardPack_Desc_500014,Text,卡包内容描述,钻井,測試轆轤描述,Test Windlass Description,テストウィンドラスの説明,테스트 두레 설명
+CardPack_Desc_500015,Text,卡包内容描述,辘轳,,,,
+CardPack_Desc_500016,Text,卡包内容描述,硬币丰碑,,,,
+CardPack_Desc_500017,Text,卡包内容描述,守卫犬,,,,
+CardPack_Desc_500018,Text,卡包内容描述,乌鸦丰碑,,,,
+CardPack_Desc_500019,Text,卡包内容描述,避雷针,,,,
+CardPack_Desc_500020,Text,卡包内容描述,青蛙,,,,
+CardPack_Desc_500021,Text,卡包内容描述,水滴丰碑,,,,
+CardPack_Desc_500022,Text,卡包内容描述,闪电丰碑,,,,
+CardPack_Desc_500023,Text,卡包内容描述,求雨丰碑,,,,
+CardPack_Desc_500024,Text,卡包内容描述,兔子,,,,
+CardPack_Desc_500025,Text,卡包内容描述,存钱罐,,,,
+CardPack_Desc_500026,Text,卡包内容描述,雨伞,,,,
+CardPack_Desc_500027,Text,卡包内容描述,大象,,,,
+CardPack_Desc_500028,Text,卡包内容描述,星星,,,,
+CardPack_Desc_500029,Text,卡包内容描述,奶牛,,,,
+CardPack_Desc_500030,Text,卡包内容描述,粮仓,,,,
+CardPack_Desc_500031,Text,卡包内容描述,蜂箱,,,,
+CardPack_Desc_500032,Text,卡包内容描述,蜜熊,,,,
+CardPack_Desc_500033,Text,卡包内容描述,音乐盒,,,,
+CardPack_Desc_500034,Text,卡包内容描述,喷泉,,,,
 CardPack_Desc_500999,Text,卡包内容描述,"恭喜通关测试版
 正式版即将推出","恭喜通關測試版
 正式版即將推出","Congratulations on clearing the Demo version
 The official version will be launched soon","ベータ版をクリアしたことをお祝いします
 公式版が間もなくリリースされます","베타 버전을 클리어한 것을 축하합니다
 정식 버전이 곧 출시될 예정입니다"
-CardPack_Name_500000,Text,卡包名称,通关游戏！,通關遊戲！,Clear the Game!,ゲームクリア！,게임 클리어!
-CardPack_Name_500001,Text,卡包名称,补充体力,補充體力,Replenish Stamina,体力を補充する,체력 보충
-CardPack_Name_500002,Text,卡包名称,新的开始,新的開始,A New Beginning,新たな始まり,새로운 시작
-CardPack_Name_500003,Text,卡包名称,丰碑,豐碑,Monument,記念碑,훈장
-CardPack_Name_500004,Text,卡包名称,新成员,新成員,New Member,新しいメンバー,새로운 멤버
-CardPack_Name_500005,Text,卡包名称,加速加速,加速加速,Speed Up,スピードアップ,가속 가속
-CardPack_Name_500006,Text,卡包名称,新成员,新成員,New Member,新しいメンバー,새로운 멤버
-CardPack_Name_500007,Text,卡包名称,营销,營銷,Marketing,マーケティング,마케팅
-CardPack_Name_500008,Text,卡包名称,新成员,新成員,New Member,新しいメンバー,새로운 멤버
-CardPack_Name_500009,Text,卡包名称,扩张,擴張,Expansion,拡張,확장
-CardPack_Name_500010,Text,卡包名称,新成员,新成員,New Member,新しいメンバー,새로운 멤버
-CardPack_Name_500011,Text,卡包名称,变有钱,變有錢,Become Rich,お金持ちになる,돈이 많아지다
-CardPack_Name_500012,Text,卡包名称,里程碑,里程碑,Milestone,マイルストーン,획기적인 사건
-CardPack_Name_500013,Text,卡包名称,自动化,自動化,Automation,自動化,자동화
-CardPack_Name_500014,Text,卡包名称,辘轳,轆轤,Windlass,ウィンドラス,두레
+CardPack_Name_500000,Text,卡包名称,水井,通關遊戲！,Clear the Game!,ゲームクリア！,게임 클리어!
+CardPack_Name_500001,Text,卡包名称,空地,補充體力,Replenish Stamina,体力を補充する,체력 보충
+CardPack_Name_500002,Text,卡包名称,打工喵,新的開始,A New Beginning,新たな始まり,새로운 시작
+CardPack_Name_500003,Text,卡包名称,火堆,豐碑,Monument,記念碑,훈장
+CardPack_Name_500004,Text,卡包名称,锤子,新成員,New Member,新しいメンバー,새로운 멤버
+CardPack_Name_500005,Text,卡包名称,高产猪,加速加速,Speed Up,スピードアップ,가속 가속
+CardPack_Name_500006,Text,卡包名称,广告牌,新成員,New Member,新しいメンバー,새로운 멤버
+CardPack_Name_500007,Text,卡包名称,风车,營銷,Marketing,マーケティング,마케팅
+CardPack_Name_500008,Text,卡包名称,酿酒桶,新成員,New Member,新しいメンバー,새로운 멤버
+CardPack_Name_500009,Text,卡包名称,奋斗鸡,擴張,Expansion,拡張,확장
+CardPack_Name_500010,Text,卡包名称,温泉,新成員,New Member,新しいメンバー,새로운 멤버
+CardPack_Name_500011,Text,卡包名称,望远镜,變有錢,Become Rich,お金持ちになる,돈이 많아지다
+CardPack_Name_500012,Text,卡包名称,高塔,里程碑,Milestone,マイルストーン,획기적인 사건
+CardPack_Name_500013,Text,卡包名称,仓鼠,自動化,Automation,自動化,자동화
+CardPack_Name_500014,Text,卡包名称,钻井,轆轤,Windlass,ウィンドラス,두레
+CardPack_Name_500015,Text,卡包名称,辘轳,,,,
+CardPack_Name_500016,Text,卡包名称,硬币丰碑,,,,
+CardPack_Name_500017,Text,卡包名称,守卫犬,,,,
+CardPack_Name_500018,Text,卡包名称,乌鸦丰碑,,,,
+CardPack_Name_500019,Text,卡包名称,避雷针,,,,
+CardPack_Name_500020,Text,卡包名称,青蛙,,,,
+CardPack_Name_500021,Text,卡包名称,水滴丰碑,,,,
+CardPack_Name_500022,Text,卡包名称,闪电丰碑,,,,
+CardPack_Name_500023,Text,卡包名称,求雨丰碑,,,,
+CardPack_Name_500024,Text,卡包名称,兔子,,,,
+CardPack_Name_500025,Text,卡包名称,存钱罐,,,,
+CardPack_Name_500026,Text,卡包名称,雨伞,,,,
+CardPack_Name_500027,Text,卡包名称,大象,,,,
+CardPack_Name_500028,Text,卡包名称,星星,,,,
+CardPack_Name_500029,Text,卡包名称,奶牛,,,,
+CardPack_Name_500030,Text,卡包名称,粮仓,,,,
+CardPack_Name_500031,Text,卡包名称,蜂箱,,,,
+CardPack_Name_500032,Text,卡包名称,蜜熊,,,,
+CardPack_Name_500033,Text,卡包名称,音乐盒,,,,
+CardPack_Name_500034,Text,卡包名称,喷泉,,,,
+CardPack_Name_500999,Text,卡包名称,农场主,農場主,Farmer,農場主,농장주
 Crop_CollectTimes,Text,作物可收获次数,收获次数：{[Value]},收穫次數：{[Value]},Collect Times: {[Value]},収穫回数：{[Value]},수확 횟수: {[Value]}
 Crop_Duration,Text,作物成长所需的时长,收获时间：{[Value]} 秒,收穫時間：{[Value]} 秒,Duration: {[Value]} sec,収穫時間：{[Value]} 秒,수확 시간: {[Value]}초
 Crop_Name_100000,Text,作物名称,萝卜,蘿蔔,Radish,ダイコン,무
@@ -119,6 +169,23 @@ Crop_Name_100014,Text,作物名称,西兰花,西兰花,Broccoli,ブロッコリ�
 Crop_Name_100015,Text,作物名称,南瓜,南瓜,Pumpkin,カボチャ,호박
 Crop_Name_100016,Text,作物名称,蓝莓,蓝莓,Blueberry,ブルーベリー,블루베리
 Crop_Name_100017,Text,作物名称,甜瓜,甜瓜,Melon,メロン,참외
+Crop_Name_100018,Text,作物名称,番茄,番茄,Tomato,トマト,토마토
+Crop_Name_100019,Text,作物名称,小麦,小麥,Wheat,小麦,밀
+Crop_Name_100020,Text,作物名称,杨桃,楊桃,Carambola,スターフルーツ,양도
+Crop_Name_100021,Text,作物名称,葡萄,葡萄,Grape,ぶどう,포도
+Crop_Name_100022,Text,作物名称,山药,山藥,Chinese Yam,山芋,마
+Crop_Name_100023,Text,作物名称,甜菜,甜菜,Beet,ビート,양배추무
+Crop_Name_100024,Text,作物名称,甘蔗,甘蔗,Sugarcane,サトウキビ,사탕수수
+Crop_Name_100025,Text,作物名称,棉花,棉花,Cotton,綿花,목화
+Crop_Name_100026,Text,作物名称,花生,花生,Peanut,ピーナッツ,땅콩
+Crop_Name_100027,Text,作物名称,紫薯,紫薯,Purple Sweet Potato,紫芋,보라고구마
+Crop_Name_100028,Text,作物名称,黄豆,黃豆,Soybean,大豆,콩
+Crop_Name_100029,Text,作物名称,芝麻,芝麻,Sesame,ゴマ,참깨
+Crop_Name_100030,Text,作物名称,莴苣,萵苣,Lettuce,レタス,상추
+Crop_Name_100031,Text,作物名称,芋头,芋頭,Taro,里芋,돼지감자
+Crop_Name_100032,Text,作物名称,油菜花,油菜花,Rapeseed Flower,菜の花,유채꽃
+Crop_Name_100033,Text,作物名称,高粱,高粱,Sorghum,ソルガム,수수
+Crop_Name_100034,Text,作物名称,菠萝,菠蘿,Pineapple,パイナップル,파인애플
 Crop_Num,Text,作物收获时得到果实的数量,果实数量：{[Value]},果實數量：{[Value]},Food Num: {[Value]},果実の数：{[Value]},열매 수량: {[Value]}
 Crop_Value,Text,单个果实的售卖价值,果实价值：{[Value]},果實價值：{[Value]},Food Value: {[Value]},果実の価値：{[Value]},열매 가치: {[Value]}
 Font_Material,TextMeshPFont,TMP字体文件,ARHei SDF,ARHei SDF,ARHei SDF,ARHei SDF,ARHei SDF
@@ -138,8 +205,18 @@ UI_AutoSave,Text,自动存档,自动存档,自動存檔,Auto save,自動保存,�
 UI_ChooseCard,Text,选择卡牌,选择,選擇,Take,選択,선택
 UI_ChooseRewardCard,Text,现在卡牌标题,选择一张奖励卡牌,選擇一張獎勵卡牌,Take a reward card,報酬カードを 1 枚選択します,보상 카드를 한 장 선택합니다
 UI_Collection,Text,收集,收集,收集,Collect,収集,수집
-UI_Connect_Content,Text,玩家公示,请注意，您即将体验的是游戏的测试版本，这意味着它可能包含未完成的功能、bug以及可能影响游戏体验的其他问题。我们的目标是通过您的宝贵意见和反馈来改进游戏，确保最终版本能够满足您的期望,請注意，您即將體驗的是遊戲的測試版本，這意味著它可能包含未完成的功能、bug 以及可能影響遊戲體驗的其他問題。我們的目標是透過您的寶貴意見和反饋來改進遊戲，確保最終版本能夠滿足您的期望,"Please note that what you are about to experience is a test version of the game, which means it may contain unfinished features, bugs, and other issues that could affect the gaming experience. Our goal is to improve the game through your valuable opinions and feedback to ensure that the final version meets your expectations",ご注意ください、あなたが体験するものがゲームのテストバージョンであり、未完成の機能、バグ、その他の游戏体验に影響を及ぼす問題を含む可能性があります。私たちの目標は、あなたの貴重な意見とフィードバックを通じてゲームを改善し、最終バージョンがあなたの期待に応えるようにすることです,"주목해 주세요. 당신이 경험하게 될 것은 게임의 테스트 버전이며, 이는 미완성 기능, 버그 및 게임 경험에 영향을 미칠 수 있는 기타 문제를 포함할 수 있습니다. 우리의 목표는 귀중한 의견과 피드백을 통해 게임을 개선하고 최종 버전이 당신의 기대에 부응하도록 하는 것입니다"
-UI_Connect_Title,Text,标题,感谢试玩《动物农场》Demo,感謝試玩《動物農場》Demo,Thank you for playing the demo version of Animal Farmland,「動物農場」のデモ版を試してくれてありがとう,동물 농장의 데모 버전을 재생해 주셔서 감사합니다.
+UI_Congratulation,Text,,"动物村民们非常感谢你的照顾
+你拥有了这个农场","動物村民們非常感謝你的照顧
+你擁有了這個農場","The animal villagers are very grateful for your care, and you own this farm",動物の村人たちはあなたの世話にとても感謝しており、あなたはこの農場を所有しています,"동물 주민들이 당신의 돌봄에 매우 감사하며, 당신은 이 농장을 소유하게 되었습니다"
+UI_Connect_Content,Text,,"感谢下载《动物农场》正式版
+期待您的宝贵意见反馈，以进一步改善游戏体验。","感謝下載《動物農場》正式版
+期待您的寶貴意見反饋，以進一步改善遊戲體驗","Thank you for downloading the official version of ""Animal Farm""
+We look forward to your valuable feedback to further improve the game experience","「動物農場」の正式版をダウンロードしていただき、ありがとうございます
+皆様の貴重なご意見やフィードバックをお待ちしており、ゲーム体験をさらに改善するために役立てたいと思います","《동물 농장》 정식 버전을 다운로드해 주셔서 감사합니다
+게임 경험을 더욱 개선하기 위해 귀중한 의견과 피드백을 기대합니다"
+UI_Connect_Content_Demo,Text,玩家公示,请注意，您即将体验的是游戏的测试版本，这意味着它可能包含未完成的功能、bug以及可能影响游戏体验的其他问题。我们的目标是通过您的宝贵意见和反馈来改进游戏，确保最终版本能够满足您的期望,請注意，您即將體驗的是遊戲的測試版本，這意味著它可能包含未完成的功能、bug 以及可能影響遊戲體驗的其他問題。我們的目標是透過您的寶貴意見和反饋來改進遊戲，確保最終版本能夠滿足您的期望,"Please note that what you are about to experience is a test version of the game, which means it may contain unfinished features, bugs, and other issues that could affect the gaming experience. Our goal is to improve the game through your valuable opinions and feedback to ensure that the final version meets your expectations",ご注意ください、あなたが体験するものがゲームのテストバージョンであり、未完成の機能、バグ、その他の游戏体验に影響を及ぼす問題を含む可能性があります。私たちの目標は、あなたの貴重な意見とフィードバックを通じてゲームを改善し、最終バージョンがあなたの期待に応えるようにすることです,"주목해 주세요. 당신이 경험하게 될 것은 게임의 테스트 버전이며, 이는 미완성 기능, 버그 및 게임 경험에 영향을 미칠 수 있는 기타 문제를 포함할 수 있습니다. 우리의 목표는 귀중한 의견과 피드백을 통해 게임을 개선하고 최종 버전이 당신의 기대에 부응하도록 하는 것입니다"
+UI_Connect_Title,Text,,感谢下载《动物农场》正式版,,,,
+UI_Connect_Title_Demo,Text,标题,感谢试玩《动物农场》Demo,感謝試玩《動物農場》Demo,Thank you for playing the demo version of Animal Farmland,「動物農場」のデモ版を試してくれてありがとう,동물 농장의 데모 버전을 재생해 주셔서 감사합니다.
 UI_Date,Text,日期,第{[Date]}天,第 {[Date]} 天,Day{[Date]},第 {[Date]} 日,제{[Date]}일
 UI_FullScreen,Text,全屏,全屏,全屏,Full Screen,フルスクリーン,풀스크린
 UI_GetReward,Text,领取任务奖励,领取奖励,領取獎勵,Get,報酬を受け取る,보상을 받습니다
@@ -163,7 +240,7 @@ UI_Res2k,Text,分辨率,"2560, 1440","2560, 1440","2560, 1440","2560, 1440","256
 UI_Res4k,Text,分辨率,"3840, 2160","3840, 2160","3840, 2160","3840, 2160","3840, 2160"
 UI_ResAuto,Text,分辨率,自动分辨率,自動解析度,Auto Resolution,自動解像度,자동 해상도
 UI_SavingData,Text,保存,正在保存 ...,正在保存 ...,Saving ...,保存中 ...,저장 중...
-UI_ShowConnect,Text,,不再显示,不再顯示,"No longer display	",もう表示しない,더 이상 표시 안 함
+UI_ShowConnect,Text,,不再显示,不再顯示,No longer display	,もう表示しない,더 이상 표시 안 함
 UI_Skip,Text,跳过,跳过,跳過,Skip,スキップする,건너뛰다
 UI_StanimaFulled,Text,体力补满提示,体力已补满,體力已補滿,StanimaFulled,体力が完全に回復,체력이완전히채워
 UI_TaskAnnounce,Text,提示,可以解锁新作物啦,可以解鎖新作物啦,New crops can be unlocked now,新しい作物をアンロックできますよ。,새로운 작물을 잠금 해제할 수 있습니다.
