@@ -318,5 +318,10 @@ namespace Raccoon.Core
                     break;
             }
         }
+
+        public void CompleteCurrentTask()
+        {
+            SetStatus(TaskStatus.Complete);
+        }
     }
 }

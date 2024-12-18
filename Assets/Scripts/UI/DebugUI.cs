@@ -102,6 +102,9 @@ namespace UI
                     }
 
                     break;
+                case "complete_task":
+                    GameData.Instance.TaskManager.CompleteCurrentTask();
+                    break;
             }
         }
 
