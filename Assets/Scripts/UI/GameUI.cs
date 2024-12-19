@@ -605,6 +605,7 @@ namespace UI
                     SetState(GameUIPlaceState.Idle);
                     GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     SetItemSlot(true);
+                    SetMainSocketsEnable(true);
                     GameData.Instance.GameManager.IsOnDeleteMode = false;
                     break;
             }
@@ -794,11 +795,15 @@ namespace UI
             }
         }
 
+        /// <summary>
+        /// 进入删除模式
+        /// </summary>
         public void OpenDeleteCell()
         {
             SetState(GameUIPlaceState.Delete);
             _current.PlaceStatus = PlaceStatus.None;
             SetItemSlot(false);
+            SetMainSocketsEnable(false);
         }
 
         IEnumerator ShowCropsDelay(int itemId, long num, Vector3 pos, float delay)
