@@ -31,5 +31,9 @@ namespace UI
             LocalizeTimes.SetParameterValue("Value", loopTimes.ToString());
             LocalizeDuration.SetParameterValue("Value", harvestDuration.ToString());
         }
+
+        public void SetInfo(string title, string content)
+        {
+        }
     }
 }
