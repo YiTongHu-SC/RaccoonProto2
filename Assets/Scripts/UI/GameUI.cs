@@ -52,6 +52,8 @@ namespace UI
         [SerializeField] public Transform DetailSocket;
         [SerializeField] private List<GameObject> MainSockets;
         [SerializeField] public List<ItemControllerUI> ItemControllerUIList;
+        [SerializeField] private PanelSettingUI DeleteModeUI;
+
         private GameUIPlaceState CurrentState { get; set; }
         private List<HexCell> _activeCells;
         private BuildingShow _buildingShow;
@@ -601,12 +603,12 @@ namespace UI
 
                     break;
                 case GameUIPlaceState.Delete:
-                    cellHold.TryDeleteCell();
-                    SetState(GameUIPlaceState.Idle);
-                    GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
-                    SetItemSlot(true);
-                    SetMainSocketsEnable(true);
-                    GameData.Instance.GameManager.IsOnDeleteMode = false;
+                    // 连续删除
+                    if (cellHold.TryDeleteCell())
+                    {
+                        GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
+                    }
+
                     break;
             }
 
@@ -695,9 +697,7 @@ namespace UI
 
                     break;
                 case GameUIPlaceState.Delete:
-                    SetState(GameUIPlaceState.Idle);
-                    SetItemSlot(true);
-                    GameData.Instance.GameManager.IsOnDeleteMode = false;
+                    ExitDeleteCell();
                     break;
             }
         }
@@ -804,6 +804,19 @@ namespace UI
             _current.PlaceStatus = PlaceStatus.None;
             SetItemSlot(false);
             SetMainSocketsEnable(false);
+            DeleteModeUI.Open();
+        }
+
+        /// <summary>
+        /// 退出删除模式
+        /// </summary>
+        public void ExitDeleteCell()
+        {
+            SetState(GameUIPlaceState.Idle);
+            SetItemSlot(true);
+            SetMainSocketsEnable(true);
+            DeleteModeUI.Close();
+            GameData.Instance.GameManager.IsOnDeleteMode = false;
         }
 
         IEnumerator ShowCropsDelay(int itemId, long num, Vector3 pos, float delay)
