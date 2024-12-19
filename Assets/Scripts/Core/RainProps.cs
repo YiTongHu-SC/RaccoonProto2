@@ -45,6 +45,26 @@ namespace Raccoon.Core
 
         private void CheckRainLogic()
         {
+            if (GameData.Instance.LevelDirector.Date < GameConfig.Instance.StartRainDate)
+            {
+                // 前 N 天 不会下雨
+                return;
+            }
+
+            if (GameData.Instance.LevelDirector.Date == GameConfig.Instance.StartRainDate)
+            {
+                // 第 N 天 必定下雨
+                _currentRainVal = RainProbabilityCVal;
+                RainStart();
+                return;
+            }
+
+            if (GameData.Instance.LevelDirector.Date == GameConfig.Instance.StartRainDate + 1)
+            {
+                // 第 N+1 天 不下雨
+                return;
+            }
+
             if (Random.value < _currentRainVal)
             {
                 _currentRainVal = RainProbabilityCVal;
