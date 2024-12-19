@@ -122,7 +122,7 @@ namespace UI
         {
             GameEvent.Instance.ShowTipEvent.EventRaised += ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised += OnTouchCell;
-            GameEvent.Instance.ClickCellEvent0.EventRaised += CheckClickMainTransition;
+            // GameEvent.Instance.ClickCellEvent0.EventRaised += CheckClickMainTransition;
             GameEvent.Instance.ClickCellEvent0.EventRaised += OnPlayerClickMain;
             GameEvent.Instance.ClickCellEvent1.EventRaised += OnPlayerClickDeputy;
             GameEvent.Instance.OnGameInit.EventRaised += OnGameInit;
@@ -133,7 +133,7 @@ namespace UI
         {
             GameEvent.Instance.ShowTipEvent.EventRaised -= ShowTips;
             GameEvent.Instance.TouchCellEvent.EventRaised -= OnTouchCell;
-            GameEvent.Instance.ClickCellEvent0.EventRaised -= CheckClickMainTransition;
+            // GameEvent.Instance.ClickCellEvent0.EventRaised -= CheckClickMainTransition;
             GameEvent.Instance.ClickCellEvent0.EventRaised -= OnPlayerClickMain;
             GameEvent.Instance.ClickCellEvent1.EventRaised -= OnPlayerClickDeputy;
             GameEvent.Instance.OnGameInit.EventRaised -= OnGameInit;
@@ -147,24 +147,6 @@ namespace UI
             }
 
             _activeCells.Clear();
-        }
-
-        private void CheckClickMainTransition(CellHold cellHold)
-        {
-            switch (CurrentState)
-            {
-                case GameUIPlaceState.Idle:
-                    break;
-                case GameUIPlaceState.Crop:
-                    if (cellHold.IsHolding)
-                    {
-                        SetState(GameUIPlaceState.Idle);
-                    }
-
-                    break;
-                case GameUIPlaceState.Build:
-                    break;
-            }
         }
 
         /// <summary>
@@ -531,33 +513,129 @@ namespace UI
 
                     break;
                 case GameUIPlaceState.Crop:
-                    // 放置作物
-                    if (GameConfig.Instance.ClickStamina * RaccoonMath.IntRate <= GameData.Instance.RealStamina)
+                    if (cellHold.IsHolding)
                     {
-                        if (_current.IsPermitted)
+                        _current.PlaceStatus = PlaceStatus.None;
+                        switch (cellHold.CurrentPlaceable.ItemType)
                         {
-                            if (GameData.Instance.TryCostCoins(_current.Cost))
-                            {
-                                GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                                 RaccoonMath.IntRate);
-                                var crop = GameData.Instance.SpawnCrop(_current.ItemData.ItemID);
-                                cellHold.SetPlaceable(crop);
-                                _current.PlaceStatus = PlaceStatus.Done;
-                            }
-                            else
-                            {
-                                _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
-                            }
-                        }
-                        else
-                        {
-                            _current.PlaceStatus = PlaceStatus.AreaNotMatch;
+                            case ItemType.Crop:
+                                var crop = (Crop)cellHold.CurrentPlaceable;
+                                if (crop.WorkState == WorkState.Idle)
+                                {
+                                    switch (crop.PlantState)
+                                    {
+                                        case PlantStatus.Harvest:
+                                            if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                    RaccoonMath.IntRate))
+                                            {
+                                                crop.SetWorkDone();
+                                                // ClosePlaceable();
+                                                GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                            }
+                                            else
+                                            {
+                                                _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                                            }
+
+                                            break;
+                                        default:
+                                            if (GameData.Instance.IsActiveCropGrowAbility)
+                                            {
+                                                if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                        RaccoonMath.IntRate))
+                                                {
+                                                    GameData.Instance.GameManager.WorkPermitted = false;
+                                                    crop.DoWorkPercent();
+                                                    ClosePlaceable();
+                                                    GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                                }
+                                                else
+                                                {
+                                                    _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                                                }
+                                            }
+
+                                            break;
+                                    }
+                                }
+
+                                break;
+                            case ItemType.Building:
+                                SetState(GameUIPlaceState.Idle);
+                                // 显示建筑范围
+                                GameData.Instance.ClosePlaceable();
+                                int addScope = cellHold.CurrentPlaceable.ItemData.CanAddScope
+                                    ? cellHold.Cell.PlaceableData.TotalScope
+                                    : 0;
+                                _activeCells =
+                                    cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope + addScope);
+                                foreach (var cell in GameData.Instance.GameUI._activeCells)
+                                {
+                                    cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
+                                }
+
+                                // 建筑交互
+                                GameData.Instance.GameManager.WorkPermitted = false;
+                                if (cellHold.CurrentPlaceable.CanTriggerClick)
+                                {
+                                    var cost = cellHold.CurrentPlaceable.IsClickCostCoins
+                                        ? cellHold.CurrentPlaceable.ClickCostCoins
+                                        : 0;
+                                    if (cost <= GameData.Instance.Coins)
+                                    {
+                                        var sta = cellHold.CurrentPlaceable.ClickCostStamina
+                                            ? GameConfig.Instance.ClickStamina * RaccoonMath.IntRate
+                                            : 0;
+                                        if (GameData.Instance.TryCostStamina(sta))
+                                        {
+                                            GameData.Instance.TryCostCoins(cost);
+                                            cellHold.CurrentPlaceable.OnTriggerClick();
+                                            GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent();
+                                        }
+                                        else
+                                        {
+                                            _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                                    }
+                                }
+
+                                break;
                         }
                     }
                     else
                     {
-                        // 体力不足
-                        _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                        // 放置作物
+                        if (GameConfig.Instance.ClickStamina * RaccoonMath.IntRate <= GameData.Instance.RealStamina)
+                        {
+                            if (_current.IsPermitted)
+                            {
+                                if (GameData.Instance.TryCostCoins(_current.Cost))
+                                {
+                                    GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
+                                                                     RaccoonMath.IntRate);
+                                    var crop = GameData.Instance.SpawnCrop(_current.ItemData.ItemID);
+                                    cellHold.SetPlaceable(crop);
+                                    _current.PlaceStatus = PlaceStatus.Done;
+                                }
+                                else
+                                {
+                                    _current.PlaceStatus = PlaceStatus.CoinsInsufficient;
+                                }
+                            }
+                            else
+                            {
+                                _current.PlaceStatus = PlaceStatus.AreaNotMatch;
+                            }
+                        }
+                        else
+                        {
+                            // 体力不足
+                            _current.PlaceStatus = PlaceStatus.StaminaInsufficient;
+                        }
                     }
 
                     break;
