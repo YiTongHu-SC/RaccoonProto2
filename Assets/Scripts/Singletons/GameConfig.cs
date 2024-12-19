@@ -29,6 +29,7 @@ namespace Raccoon.Singletons
         public long ClickBirdAddCoins = 100;
         public float RainGrowBuff = 0.15f;
         public float RainDeBuff = 0.8f;
+        public int StartRainDate = 4;
 
         [Header("任务")]
         public int ResentTaskNum = 3;
