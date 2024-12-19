@@ -30,6 +30,9 @@ namespace Raccoon.Singletons
         public float RainGrowBuff = 0.15f;
         public float RainDeBuff = 0.8f;
 
+        [Header("任务")]
+        public int ResentTaskNum = 3;
+
         [Header("相机参数")]
         public int CoordW = 10;
 
