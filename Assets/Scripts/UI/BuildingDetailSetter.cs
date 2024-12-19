@@ -26,5 +26,9 @@ namespace UI
             LocalizeContentParamsManager.SetParameterValue("Par_1", $"{parameters.Parameter1}");
             LocalizeContentParamsManager.SetParameterValue("Par_2", $"{parameters.Parameter2}");
         }
+
+        public void SetInfo(string title, string content)
+        {
+        }
     }
 }

@@ -20,6 +20,7 @@ namespace Raccoon.Singletons
         public HexCell CellPrefab { get; set; }
         public DetailUI CropDetailPrefab { get; set; }
         public DetailUI BuildingDetailPrefab { get; set; }
+        public DetailUI UIDetailPrefab { get; set; }
         public HexGrid GameGrid { get; private set; }
         public GameManager GameManager { get; set; }
         public InputManager InputManager { get; set; }
@@ -158,6 +159,7 @@ namespace Raccoon.Singletons
             CelebrateFireworkVfxPrefab = Resources.Load<PlaceVFX>("Prefab/CelebrateFireworkVfxPrefab");
             CropDetailPrefab = Resources.Load<DetailUI>("Prefab/CropDetailPrefab");
             BuildingDetailPrefab = Resources.Load<DetailUI>("Prefab/BuildingDetailPrefab");
+            UIDetailPrefab = Resources.Load<DetailUI>("Prefab/UIDetailPrefab");
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_0"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_1"));
             CloudPrefabs.Add(Resources.Load<Cloud>("Prefab/Cloud_2"));
@@ -411,6 +413,11 @@ namespace Raccoon.Singletons
         public DetailUI SpawnBuildingDetail()
         {
             return LeanPool.Spawn(BuildingDetailPrefab, GameUI.DetailSocket, false);
+        }
+
+        public DetailUI SpawnShowDetail()
+        {
+            return LeanPool.Spawn(UIDetailPrefab, GameUI.DetailSocket, false);
         }
 
         private bool TryAddPawn(Pawn pawn)
