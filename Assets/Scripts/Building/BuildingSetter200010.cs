@@ -16,7 +16,7 @@ namespace Raccoon.Core
         public void SetBuilding(int itemId)
         {
             var parameters = GameData.Instance.ItemDataManager.GetBuildingParameter(itemId);
-            _bucket.WorkDuration = parameters.Parameter0;
+            _bucket.SetWorkDuration(parameters.Parameter0);
         }
     }
 }
