@@ -52,7 +52,7 @@ namespace UI
 
         private void OnStaminaFull()
         {
-            if (_isStaminaFull) return;
+            // if (_isStaminaFull) return;
             StartCoroutine(ShowTipCoroutine());
         }
 
