@@ -13,11 +13,6 @@ namespace Raccoon.Core
     public class Bucket : Building
     {
         [SerializeField] private long MaxFoodNum = 10;
-
-        [Tooltip("发酵时长")] //
-        [SerializeField]
-        public float WorkDuration;
-
         [SerializeField] private float CoolDown = 0.3f;
         [SerializeField] private float BaseValueMultiplier = 2;
         private Animator _animator;
@@ -29,6 +24,7 @@ namespace Raccoon.Core
         private bool IsCoolDown { get; set; }
         private long CurrentFoodNum { get; set; }
         private float CoolDownTimer { get; set; }
+        private float _workDuration;
 
         protected override void Awake()
         {
@@ -48,13 +44,19 @@ namespace Raccoon.Core
             _animator.SetBool(IsOnWork, false);
         }
 
+        public void SetWorkDuration(float duration)
+        {
+            // 转化为分钟
+            _workDuration = duration * 60f;
+        }
+
         public override void FixedTick(float deltaTime)
         {
             base.FixedTick(deltaTime);
             if (IsWorking)
             {
                 WorkTimer += deltaTime;
-                if (WorkTimer > WorkDuration)
+                if (WorkTimer > _workDuration)
                 {
                     WorkTimer = 0;
                     IsWorking = false;

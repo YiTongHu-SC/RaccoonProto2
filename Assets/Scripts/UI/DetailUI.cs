@@ -25,6 +25,11 @@ namespace UI
             _itemSetter.SetItem(itemData);
         }
 
+        public void SetDetail(string title, string content)
+        {
+            _itemSetter.SetInfo(title, content);
+        }
+
         public void OnSpawn()
         {
             IsAlive = true;
