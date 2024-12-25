@@ -13,6 +13,7 @@ namespace Raccoon.Ability
         public float Startup = 1f;
         public float EndDuration = 1f;
         public float OffsetWidth = 10;
+        public float OffsetHeight = 10;
         private CharacterInput _characterInput;
         private bool OnWork { get; set; }
         private float _timer;
@@ -42,7 +43,7 @@ namespace Raccoon.Ability
             OnWork = false;
             IsBirdSetUp = false;
             IsTriggered = false;
-            _runOutOffset = new Vector2(OffsetWidth * (Random.value - 0.5f), 0);
+            _runOutOffset = new Vector2(OffsetWidth * (Random.value - 0.5f), OffsetHeight);
             _moveComponent.SetMoveSpeed(Random.Range(MinMoveSpeed, MaxMoveSpeed));
         }
 
