@@ -170,6 +170,7 @@ namespace UI
             PanelSettingUI.SetEnable(false);
             CancelButton.SetActive(false);
             GameData.Instance.GameUI.SetMainSocketsEnable(true);
+            GameData.Instance.GameManager.IsOnEditMode = false;
         }
 
         private void OnDisable()
@@ -185,6 +186,7 @@ namespace UI
             SetPanelOpen(false);
             GameData.Instance.GameUI.SetMainSocketsEnable(false);
             CancelButton.SetActive(true);
+            GameData.Instance.GameManager.IsOnEditMode = true;
         }
 
         /// <summary>
@@ -220,6 +222,7 @@ namespace UI
             SetPanelOpen(true);
             CancelButton.SetActive(false);
             GameData.Instance.GameUI.CancelShopSelect();
+            GameData.Instance.GameManager.IsOnEditMode = false;
         }
     }
 }
