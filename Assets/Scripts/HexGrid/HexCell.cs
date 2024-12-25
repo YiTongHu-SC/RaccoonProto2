@@ -27,6 +27,7 @@ namespace Raccoon.Grid
         {
             HexCellArea = LeanPool.Spawn(HexCellAreaPrefab, Socket);
             HexCellArea.ReSetPosition();
+            HexCellArea.SetOwner(this);
             SetPosition(Coord);
             PlaceableData = new PlaceableData();
         }

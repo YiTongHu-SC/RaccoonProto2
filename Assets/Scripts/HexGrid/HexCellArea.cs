@@ -24,6 +24,7 @@ namespace Raccoon.Grid
         [SerializeField] private RandomLandShow ShowStatic;
         [SerializeField] private RandomLandShow ShowDeActive;
 
+        private HexCell _cell;
         private bool IsOnDeActive { get; set; }
         private float _timer;
         private CellPermitShow CellPermitShow { get; set; }
@@ -39,6 +40,11 @@ namespace Raccoon.Grid
         {
             CellPermitShow.SetStatus(PermitStatus.DeActive);
             IsOnDeActive = false;
+        }
+
+        public void SetOwner(HexCell cell)
+        {
+            _cell = cell;
         }
 
         public HexCellState HexCellState { get; private set; }
@@ -106,6 +112,7 @@ namespace Raccoon.Grid
             {
                 IsOnDeActive = false;
                 SetHexState(_lastState);
+                GameData.Instance.BuildingDataManager.RefreshCellState(_cell);
             }
         }
 
