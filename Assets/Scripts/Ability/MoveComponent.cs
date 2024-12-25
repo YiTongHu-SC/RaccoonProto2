@@ -48,7 +48,7 @@ namespace Raccoon.Ability
             }
 
             _moveVector = _moveSpeed * Owner.InputManager.Move.normalized;
-            if (CurrentMoveState == MoveState.Idle && _moveVector.magnitude > RaccoonMath.Epsilon)
+            if (CurrentMoveState != MoveState.Move && _moveVector.magnitude > RaccoonMath.Epsilon)
             {
                 SetMoveState(MoveState.Move);
             }
