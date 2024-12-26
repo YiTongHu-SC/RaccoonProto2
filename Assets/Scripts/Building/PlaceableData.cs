@@ -25,11 +25,17 @@ namespace Raccoon.Core
 
         public Dictionary<Pawn, float> BuildingSpecialParameters { get; private set; } = new();
 
+        /// <summary>
+        /// 已包含高塔buff
+        /// </summary>
         public float TotalPriceMultiplier
         {
             get { return 1f + PriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
         }
 
+        /// <summary>
+        /// 已包含高塔buff
+        /// </summary>
         public float TotalAnimalFoodPriceMultiplier
         {
             get { return 1f + AnimalFoodPriceMultipliers.Values.Sum() * TotalBuildingBuffMultiplier; }
