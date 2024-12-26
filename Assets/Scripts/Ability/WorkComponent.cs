@@ -87,10 +87,11 @@ namespace Raccoon.Ability
             {
                 var currentCell = GameData.Instance.GetCell(Owner.Position);
                 var multiplier = currentCell.PlaceableData.TotalWorkSpeedUpMultiplier;
-                var realWorkForce = Mathf.RoundToInt(RaccoonMath.IntRate * WorkForce * multiplier);
+                var workForce = (int)(RaccoonMath.IntRate * WorkForce);
+                var realWorkForce = Mathf.RoundToInt(workForce * multiplier);
                 var rainBuffMultiplier = GameData.Instance.IsOnRain ? RainBuffMultiplier : 1;
                 work.DoWork((int)(realWorkForce * rainBuffMultiplier));
-                CharacterOwner.AddStamina(-realWorkForce);
+                CharacterOwner.AddStamina(-workForce);
             }
 
             _onDoWork?.ResetComponent();
