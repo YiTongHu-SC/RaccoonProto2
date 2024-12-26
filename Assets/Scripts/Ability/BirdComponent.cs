@@ -136,8 +136,9 @@ namespace Raccoon.Ability
 
             if (GameData.Instance.IsActiveBirdClickBuff)
             {
-                GameData.Instance.AddCoins(GameConfig.Instance.ClickBirdAddCoins);
-                GameData.Instance.GameUI.ShowAddCoinsDelay(GameConfig.Instance.ClickBirdAddCoins,
+                var coins = GameData.Instance.LevelDirector.Date * GameConfig.Instance.ClickBirdAddCoinsPerDay;
+                GameData.Instance.AddCoins(coins);
+                GameData.Instance.GameUI.ShowAddCoinsDelay(coins,
                     this.transform.position + CharacterOwner.ShowTipOffset * Vector3.up);
             }
 

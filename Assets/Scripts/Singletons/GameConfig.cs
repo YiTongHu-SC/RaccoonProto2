@@ -26,7 +26,7 @@ namespace Raccoon.Singletons
         public float RainProbabilityCVal = 0.3f;
         public int MaxEnemyNum = 12;
         public int MaxEnemyDate = 30;
-        public long ClickBirdAddCoins = 100;
+        public long ClickBirdAddCoinsPerDay = 4;
         public float RainGrowBuff = 0.15f;
         public float RainDeBuff = 0.8f;
         public int StartRainDate = 4;
