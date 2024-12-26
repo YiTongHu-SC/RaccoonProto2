@@ -112,7 +112,7 @@ namespace Raccoon.Core
         private void UpdatePlayerInteractive()
         {
             if (GameData.Instance.GameManager.IsPaused) return;
-            if (GameData.Instance.GameManager.IsOnDeleteMode) return;
+            if (GameData.Instance.GameManager.IsOnEditMode) return;
             // SelectItem
             if (Input.GetKeyDown(KeyCode.Alpha0))
             {

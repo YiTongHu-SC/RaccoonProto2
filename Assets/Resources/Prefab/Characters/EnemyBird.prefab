@@ -89,7 +89,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &1939133805533344701
 Rigidbody2D:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -100,8 +100,8 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -291,6 +291,8 @@ MonoBehaviour:
   CanTriggerClick: 0
   ClickCostStamina: 1
   IsClickCostCoins: 0
+  CurrentWorker: {fileID: 0}
+  IgnoreRain: 0
   MaxStamina: 6
 --- !u!114 &8781898819487099004
 MonoBehaviour:
@@ -305,6 +307,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
+  SpeedUpEfficiency: 1
+  RainBuffMultiplier: 1
   HasMoveSpeedUpMultiplier: 0
   RootMotion: 1
   MoveSpeed: 2
@@ -321,7 +325,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2532037112915167519}
-  ClickAddCoins: 100
   MinMoveSpeed: 1.5
   MaxMoveSpeed: 2.5
   BirdWaitOnGround: 5
@@ -489,6 +492,7 @@ SpriteRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:

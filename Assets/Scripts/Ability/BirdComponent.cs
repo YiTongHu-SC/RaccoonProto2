@@ -13,6 +13,7 @@ namespace Raccoon.Ability
         public float Startup = 1f;
         public float EndDuration = 1f;
         public float OffsetWidth = 10;
+        public float OffsetHeight = 10;
         private CharacterInput _characterInput;
         private bool OnWork { get; set; }
         private float _timer;
@@ -42,7 +43,7 @@ namespace Raccoon.Ability
             OnWork = false;
             IsBirdSetUp = false;
             IsTriggered = false;
-            _runOutOffset = new Vector2(OffsetWidth * (Random.value - 0.5f), 0);
+            _runOutOffset = new Vector2(OffsetWidth * (Random.value - 0.5f), OffsetHeight);
             _moveComponent.SetMoveSpeed(Random.Range(MinMoveSpeed, MaxMoveSpeed));
         }
 
@@ -135,8 +136,9 @@ namespace Raccoon.Ability
 
             if (GameData.Instance.IsActiveBirdClickBuff)
             {
-                GameData.Instance.AddCoins(GameConfig.Instance.ClickBirdAddCoins);
-                GameData.Instance.GameUI.ShowAddCoinsDelay(GameConfig.Instance.ClickBirdAddCoins,
+                var coins = GameData.Instance.LevelDirector.Date * GameConfig.Instance.ClickBirdAddCoinsPerDay;
+                GameData.Instance.AddCoins(coins);
+                GameData.Instance.GameUI.ShowAddCoinsDelay(coins,
                     this.transform.position + CharacterOwner.ShowTipOffset * Vector3.up);
             }
 

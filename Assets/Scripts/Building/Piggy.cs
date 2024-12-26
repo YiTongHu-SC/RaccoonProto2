@@ -77,7 +77,7 @@ namespace Raccoon.Core
 
         private void AddCoins()
         {
-            _totalCoins = Convert.ToInt64(FullCoins * CurrentCell.PlaceableData.TotalBuildingBuffMultiplier);
+            _totalCoins = Convert.ToInt64(FullCoins * CurrentCell.PlaceableData.TotalPriceMultiplier);
             GameData.Instance.AddCoins(_totalCoins);
             GameData.Instance.GameUI.ShowAddCoinsDelay(_totalCoins, this.transform.position,
                 GameConfig.Instance.ShowAddDelayFirst);

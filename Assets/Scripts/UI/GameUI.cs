@@ -374,7 +374,7 @@ namespace UI
                     break;
                 case GameUIPlaceState.Delete:
                     ResetActiveCells();
-                    GameData.Instance.GameManager.IsOnDeleteMode = true;
+                    GameData.Instance.GameManager.IsOnEditMode = true;
                     // 更新光标状态
                     GameCursor.SetStatus(PointerStatus.Delete);
                     _activeCells.Add(_touchCell);
@@ -894,7 +894,7 @@ namespace UI
             SetItemSlot(true);
             SetMainSocketsEnable(true);
             DeleteModeUI.Close();
-            GameData.Instance.GameManager.IsOnDeleteMode = false;
+            GameData.Instance.GameManager.IsOnEditMode = false;
         }
 
         IEnumerator ShowCropsDelay(int itemId, long num, Vector3 pos, float delay)

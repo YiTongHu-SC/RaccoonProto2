@@ -24,6 +24,8 @@ namespace Raccoon.Core
             if (!GameData.Instance.BuildingDataManager.TryGetWork(cell, out Placeable findWork)) return false;
             if (findWork.WorkState == WorkState.Done ||
                 (findWork.CurrentWorker && findWork.CurrentWorker != _owner.Owner)) return false;
+            // 排除收获工作
+            if (findWork is Crop { PlantState: PlantStatus.Harvest }) return false;
             findWork.SetWorker(_owner.Owner);
             _owner.ResetTarget(findWork);
             return true;
@@ -39,6 +41,7 @@ namespace Raccoon.Core
             if (_owner.CurrentTarget is Placeable findWork)
             {
                 if (findWork.IsDead) return false;
+                if (findWork is Crop { PlantState: PlantStatus.Harvest }) return false;
                 return findWork.WorkState != WorkState.Done &&
                        (!findWork.CurrentWorker || findWork.CurrentWorker == _owner.Owner);
             }
