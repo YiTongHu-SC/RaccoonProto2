@@ -81,6 +81,10 @@ namespace Raccoon.Singletons
 
         public long ValidateSaveFileVersion = 2024111401;
 
+        public float DefaultBgVolume = .5f;
+        public float DefaultSfxVolume = .5f;
+        public float DefaultEnvVolume = .5f;
+
         // 其他设置
         public Color GreenColor;
 

@@ -28,8 +28,7 @@ namespace UI
                 IgnoreSoundSwitch = false;
             }
         }
-
-
+        
         public void MuteSound()
         {
             EnableSound(!GameData.Instance.SoundManager.IsSfxSoundOn);

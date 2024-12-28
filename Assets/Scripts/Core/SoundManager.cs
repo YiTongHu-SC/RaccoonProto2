@@ -35,8 +35,10 @@ namespace Raccoon.Core
         public StudioEventEmitter OceanBg;
         public bool IsBgSoundOn { get; private set; }
         public bool IsSfxSoundOn { get; private set; }
+        public bool IsEnvSoundOn { get; private set; }
         public float BgVolume { get; private set; }
         public float SfxVolume { get; private set; }
+        public float EnvVolume { get; private set; }
         private float OceanTimer { get; set; }
         private float BgTimer { get; set; }
 
@@ -44,8 +46,13 @@ namespace Raccoon.Core
         {
             IsBgSoundOn = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.IsBgSoundOn, true);
             IsSfxSoundOn = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.IsSfxSoundOn, true);
-            BgVolume = GameData.Instance.SaveManager.Load<float>(RaccoonSaveData.BgVolume, .5f);
-            SfxVolume = GameData.Instance.SaveManager.Load<float>(RaccoonSaveData.SfxVolume, .5f);
+            IsEnvSoundOn = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.IsEnvSoundOn, true);
+            BgVolume = GameData.Instance.SaveManager.Load<float>(RaccoonSaveData.BgVolume,
+                GameConfig.Instance.DefaultBgVolume);
+            SfxVolume = GameData.Instance.SaveManager.Load<float>(RaccoonSaveData.SfxVolume,
+                GameConfig.Instance.DefaultSfxVolume);
+            EnvVolume = GameData.Instance.SaveManager.Load<float>(RaccoonSaveData.EnvVolume,
+                GameConfig.Instance.DefaultEnvVolume);
             PlayMain();
             BgTimer = 0;
         }
@@ -54,8 +61,10 @@ namespace Raccoon.Core
         {
             GameData.Instance.SaveManager.Save(RaccoonSaveData.IsBgSoundOn, IsBgSoundOn);
             GameData.Instance.SaveManager.Save(RaccoonSaveData.IsSfxSoundOn, IsSfxSoundOn);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.IsEnvSoundOn, IsEnvSoundOn);
             GameData.Instance.SaveManager.Save(RaccoonSaveData.BgVolume, BgVolume);
             GameData.Instance.SaveManager.Save(RaccoonSaveData.SfxVolume, SfxVolume);
+            GameData.Instance.SaveManager.Save(RaccoonSaveData.EnvVolume, EnvVolume);
         }
 
         public void SetEnable(bool enable)
@@ -84,41 +93,46 @@ namespace Raccoon.Core
 
         private void PlayThunder()
         {
-            if (!IsBgSoundOn) return;
+            if (!IsEnvSoundOn) return;
             Thunder.Play();
-            Thunder.EventInstance.setVolume(BgVolume);
+            Thunder.EventInstance.setVolume(EnvVolume);
         }
 
         private void Update()
         {
-            if (!IsBgSoundOn) return;
-            OceanTimer += Time.deltaTime * Random.Range(0.8f, 1.2f);
-            if (OceanTimer > OceanInterval)
+            if (IsEnvSoundOn)
             {
-                OceanTimer = 0;
-                Ocean.Play();
-                Ocean.EventInstance.setVolume(BgVolume);
+                OceanTimer += Time.deltaTime * Random.Range(0.8f, 1.2f);
+                if (OceanTimer > OceanInterval)
+                {
+                    OceanTimer = 0;
+                    Ocean.Play();
+                    Ocean.EventInstance.setVolume(EnvVolume);
+                }
             }
 
-            BgTimer += Time.deltaTime;
-            if (BgTimer > PlayMusicInterval)
+            if (IsBgSoundOn)
             {
-                BgTimer = 0;
-                Play.EventInstance.getParameterByName("PlayBackGroundParameter", out float playValue);
-                if (playValue is > 0.5f and < 1.5f)
+                BgTimer += Time.deltaTime;
+                if (BgTimer > PlayMusicInterval)
                 {
-                    if (Random.value > 0.5f)
+                    BgTimer = 0;
+                    Play.EventInstance.getParameterByName("PlayBackGroundParameter", out float playValue);
+                    if (playValue is > 0.5f and < 1.5f)
                     {
-                        Play.EventInstance.setParameterByName("PlayBackGroundParameter", 2);
+                        if (Random.value > 0.5f)
+                        {
+                            Play.EventInstance.setParameterByName("PlayBackGroundParameter", 2);
+                        }
+                        else
+                        {
+                            Play.EventInstance.setParameterByName("PlayBackGroundParameter", 0);
+                        }
                     }
                     else
                     {
-                        Play.EventInstance.setParameterByName("PlayBackGroundParameter", 0);
+                        Play.EventInstance.setParameterByName("PlayBackGroundParameter", 1);
                     }
-                }
-                else
-                {
-                    Play.EventInstance.setParameterByName("PlayBackGroundParameter", 1);
                 }
             }
         }
@@ -152,17 +166,21 @@ namespace Raccoon.Core
 
         private void PlayAmbience()
         {
+            OceanBg.Play();
             Main.Stop();
             Play.Play();
             Rain.Play();
             SetBgVolume(BgVolume);
             SetSfxVolume(SfxVolume);
+            SetEnvVolume(EnvVolume);
             EnableBgSound(IsBgSoundOn);
             EnableSfxSound(IsSfxSoundOn);
+            EnableEnvSound(IsEnvSoundOn);
         }
 
         private void PlayClickAnimal()
         {
+            if (!IsSfxSoundOn) return;
             ClickAnimal.Play();
             ClickAnimal.EventInstance.setVolume(SfxVolume);
         }
@@ -183,8 +201,6 @@ namespace Raccoon.Core
             IsBgSoundOn = isSoundOn;
             Main.EventInstance.setVolume(s);
             Play.EventInstance.setVolume(s);
-            Rain.EventInstance.setVolume(s);
-            OceanBg.EventInstance.setVolume(s);
         }
 
         public void SetBgVolume(float volume)
@@ -192,6 +208,19 @@ namespace Raccoon.Core
             BgVolume = volume;
             Main.EventInstance.setVolume(volume);
             Play.EventInstance.setVolume(volume);
+        }
+
+        public void EnableEnvSound(bool isSoundOn)
+        {
+            var s = isSoundOn ? BgVolume : 0;
+            IsEnvSoundOn = isSoundOn;
+            Rain.EventInstance.setVolume(s);
+            OceanBg.EventInstance.setVolume(s);
+        }
+
+        public void SetEnvVolume(float volume)
+        {
+            EnvVolume = volume;
             Rain.EventInstance.setVolume(volume);
             OceanBg.EventInstance.setVolume(volume);
         }
@@ -214,8 +243,10 @@ namespace Raccoon.Core
             Rain.Stop();
             SetBgVolume(BgVolume);
             SetSfxVolume(SfxVolume);
+            SetEnvVolume(EnvVolume);
             EnableBgSound(IsBgSoundOn);
             EnableSfxSound(IsSfxSoundOn);
+            EnableEnvSound(IsEnvSoundOn);
         }
 
         private void SetRainSound(float rainVal)
