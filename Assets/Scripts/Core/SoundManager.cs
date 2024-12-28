@@ -126,7 +126,9 @@ namespace Raccoon.Core
         private void PlayUI(SoundType soundType)
         {
             if (!IsSfxSoundOn) return;
-            // Debug.Log($"sound play UI {soundType}");
+#if UNITY_EDITOR
+            Debug.Log($"sound play UI {soundType}");
+#endif
             switch (soundType)
             {
                 case SoundType.UI:
@@ -167,7 +169,10 @@ namespace Raccoon.Core
 
         private void PlayPlace()
         {
-            // Debug.Log($"sound PlayPlace");
+#if UNITY_EDITOR
+            Debug.Log($"sound PlayPlace");
+#endif
+            if (!IsSfxSoundOn) return;
             Work.Play();
             Work.EventInstance.setVolume(SfxVolume);
         }
