@@ -41,6 +41,9 @@ namespace Raccoon.Core
         public float EnvVolume { get; private set; }
         private float OceanTimer { get; set; }
         private float BgTimer { get; set; }
+        private bool IsLostFocusBg { get; set; }
+        private bool IsLostFocusSfx { get; set; }
+        private bool IsLostFocusEnv { get; set; }
 
         public void LoadSound()
         {
@@ -55,6 +58,9 @@ namespace Raccoon.Core
                 GameConfig.Instance.DefaultEnvVolume);
             PlayMain();
             BgTimer = 0;
+            IsLostFocusBg = false;
+            IsLostFocusSfx = false;
+            IsLostFocusEnv = false;
         }
 
         public void SaveSound()
@@ -93,6 +99,7 @@ namespace Raccoon.Core
 
         private void PlayThunder()
         {
+            if (GameData.Instance.SaveManager.IsAutoMute && !Application.isFocused) return;
             if (!IsEnvSoundOn) return;
             Thunder.Play();
             Thunder.EventInstance.setVolume(EnvVolume);
@@ -100,6 +107,48 @@ namespace Raccoon.Core
 
         private void Update()
         {
+            // 失去焦点，静音
+            if (GameData.Instance.SaveManager.IsAutoMute && !Application.isFocused)
+            {
+                if (IsEnvSoundOn)
+                {
+                    EnableEnvSound(false);
+                    IsLostFocusEnv = true;
+                }
+
+                if (IsBgSoundOn)
+                {
+                    EnableBgSound(false);
+                    IsLostFocusBg = true;
+                }
+
+                if (IsSfxSoundOn)
+                {
+                    EnableSfxSound(false);
+                    IsLostFocusSfx = true;
+                }
+            }
+
+            // 返回焦点，取消静音
+            if (GameData.Instance.SaveManager.IsAutoMute && Application.isFocused)
+            {
+                if (IsLostFocusEnv)
+                {
+                    EnableEnvSound(true);
+                }
+
+                if (IsLostFocusSfx)
+                {
+                    EnableSfxSound(true);
+                }
+
+                if (IsLostFocusBg)
+                {
+                    EnableBgSound(true);
+                }
+            }
+
+            if (GameData.Instance.SaveManager.IsAutoMute && !Application.isFocused) return;
             if (IsEnvSoundOn)
             {
                 OceanTimer += Time.deltaTime * Random.Range(0.8f, 1.2f);
@@ -139,6 +188,7 @@ namespace Raccoon.Core
 
         private void PlayUI(SoundType soundType)
         {
+            if (GameData.Instance.SaveManager.IsAutoMute && !Application.isFocused) return;
             if (!IsSfxSoundOn) return;
 #if UNITY_EDITOR
             Debug.Log($"sound play UI {soundType}");

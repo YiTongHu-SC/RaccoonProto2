@@ -12,6 +12,7 @@ namespace Raccoon.Core
         public bool IsLoadGameSucceed { get; private set; }
         public bool IsSaveGameSucceed { get; private set; }
         public bool IsAutoSaving { get; private set; }
+        public bool IsAutoMute { get; private set; }
         private UnlockItemData _unlockItemData;
         private GameMapData _gameMapData;
         private TaskSavingData _taskSavingData;
@@ -70,6 +71,7 @@ namespace Raccoon.Core
 
             DefaultSettings.path = $"{_dataPath}{RaccoonSaveData.DefaultSaveFileName}{RaccoonSaveData.SavingFileTail}";
             IsAutoSaving = Load<bool>(RaccoonSaveData.IsAutoSaving, false);
+            IsAutoMute = Load<bool>(RaccoonSaveData.IsAutoSaving, false);
             Save(RaccoonSaveData.FileValidation, GameConfig.Instance.SaveFileVersion);
         }
 
@@ -359,6 +361,12 @@ namespace Raccoon.Core
         {
             IsAutoSaving = toggleAutoSaving;
             Save(RaccoonSaveData.IsAutoSaving, IsAutoSaving);
+        }
+
+        public void SetAutoMute(bool toggleAutoMute)
+        {
+            IsAutoMute = toggleAutoMute;
+            Save(RaccoonSaveData.IsAutoMute, IsAutoMute);
         }
 
         private void OnEnable()
