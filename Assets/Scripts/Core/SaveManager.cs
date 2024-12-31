@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Threading;
 using Raccoon.Singletons;
 using UI;
 using UnityEngine;
@@ -42,6 +44,12 @@ namespace Raccoon.Core
             _es3Settings = new ES3Settings();
             DefaultSettings = new ES3Settings();
             SavingFileDataDict = new Dictionary<long, SavingFileData>();
+        }
+
+        private void Start()
+        {
+            // 强制应用程序使用不随地区变化的文化信息，从而统一小数点的表示
+            Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
         }
 
         public void Init()
