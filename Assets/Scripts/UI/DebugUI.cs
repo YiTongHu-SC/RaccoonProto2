@@ -36,7 +36,7 @@ namespace UI
 
         private void Update()
         {
-#if UNITY_EDITOR
+// #if UNITY_EDITOR
             if (Input.GetKeyDown(KeyCode.G))
             {
                 // GM工具
@@ -71,7 +71,7 @@ namespace UI
                 RunCommand();
                 DebugInputCommand.Clear();
             }
-#endif
+// #endif
         }
 
         private void RunCommand()
