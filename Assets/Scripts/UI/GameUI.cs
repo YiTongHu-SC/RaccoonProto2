@@ -361,8 +361,10 @@ namespace UI
                         ? cellHold.Cell.PlaceableData.TotalScope
                         : 0;
                     _activeCells = _touchCell.GetNeighbours(_current.Scope + addScope);
-                    _current.IsPermitted = !cellHold.IsHolding &&
-                                           _touchCell.HexCellArea.HexCellState == HexCellState.UnLockAble;
+                    _current.IsPermitted =
+                        (cellHold.IsHolding && cellHold.CurrentPlaceable.ItemType != ItemType.Building) ||
+                        (!cellHold.IsHolding &&
+                         _touchCell.HexCellArea.HexCellState is HexCellState.UnLockAble or HexCellState.UnLocked);
 
                     foreach (var cell in _activeCells)
                     {

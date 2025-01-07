@@ -54,6 +54,12 @@ namespace Raccoon.Core
                 PlantTool.KillSelf(); // Despawn时会自动调用DetachBuilding
             }
 
+            // 移除地块上已经存在的Pawn
+            if (CurrentPlaceable != null)
+            {
+                CurrentPlaceable.KillSelf();
+            }
+
             CurrentPlaceable = placeable;
             CurrentPlaceable.SetCurrent(this);
             CurrentPlaceable.OnPlacePawn();
