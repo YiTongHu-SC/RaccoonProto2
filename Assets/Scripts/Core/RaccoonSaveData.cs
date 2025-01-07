@@ -88,9 +88,12 @@ namespace Raccoon.Core
         public const string ScreenHeight = "ScreenHeight";
         public const string IsBgSoundOn = "IsBgSoundOn";
         public const string IsSfxSoundOn = "IsSfxSoundOn";
+        public const string IsEnvSoundOn = "IsEnvSoundOn";
         public const string BgVolume = "BgVolume";
         public const string SfxVolume = "SfxVolume";
+        public const string EnvVolume = "EnvVolume";
         public const string IsAutoOpenConnect = "IsAutoOpenConnect";
+        public const string IsAutoMute = "IsAutoMute";
 
         public static long GetCurrentTimestamp()
         {

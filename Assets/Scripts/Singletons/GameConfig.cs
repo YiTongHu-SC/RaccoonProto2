@@ -81,6 +81,10 @@ namespace Raccoon.Singletons
 
         public long ValidateSaveFileVersion = 2024111401;
 
+        public float DefaultBgVolume = .5f;
+        public float DefaultSfxVolume = .5f;
+        public float DefaultEnvVolume = .5f;
+
         // 其他设置
         public Color GreenColor;
 
@@ -96,14 +100,13 @@ namespace Raccoon.Singletons
         public int LandID = 200000;
         public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
-
-
         public float ShowAddDelayFirst = 0.2f;
         public float ShowAddDelaySecond = 0.5f;
-
         public MapSpriteData MapSpriteData;
         public string CropImagePath;
         public int PreloadNum = 1000;
+        public List<Vector2Int> ScreenSizes = new List<Vector2Int>();
+        public Vector2Int DefaultScreenSize = new Vector2Int(2560, 1440);
 
         [Header("Achievements")]
         public long AchCoins0 = 1000;

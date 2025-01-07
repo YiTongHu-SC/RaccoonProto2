@@ -57,13 +57,11 @@ namespace UI
         private void OnEnable()
         {
             GameEvent.Instance.OnEnterLoadingEvent.EventRaised += OnTransition;
-            // GameEvent.Instance.OnPlayStartEvent.EventRaised += OnTransition;
         }
 
         private void OnDisable()
         {
             GameEvent.Instance.OnEnterLoadingEvent.EventRaised -= OnTransition;
-            // GameEvent.Instance.OnPlayStartEvent.EventRaised -= OnTransition;
         }
     }
 }
