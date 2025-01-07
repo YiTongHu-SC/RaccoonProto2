@@ -51,7 +51,7 @@ MonoBehaviour:
       - "\u4E00\u3064\u306E\u7A7A\u304D\u5730\u3067\u3001\u305D\u306E\u4E0A\u3067\u4F5C\u7269\u3092\u690D\u3048\u308B\u3053\u3068\u304C\u3067\u304D\u307E\u3059"
       - "\uD55C \uACF5\uD130\uB85C, \uADF8 \uC704\uC5D0 \uC791\uBB3C\uC744 \uC2EC\uC744
         \uC218 \uC788\uC2B5\uB2C8\uB2E4"
-      - "Une parcelle inoccup\xE9e o\xF9 des cultures peuvent \xEAtre plant\xE9es"
+      - "Une parcelle libre o\xF9 des cultures peuvent \xEAtre plant\xE9es"
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200001
@@ -93,8 +93,8 @@ MonoBehaviour:
       - "\uB9E4\uCD08 {[Par_0]}\uACE8\uB4DC\uB97C \uC800\uC7A5\uD558\uBA70, \uC6A9\uB7C9\uC740
         {[Par_1]}\uC774\uBA70, \uAC00\uB4DD \uCC28\uBA74 \uB9C8\uC744 \uC0AC\uB78C\uC774
         \uC218\uAC70\uD574 \uAC11\uB2C8\uB2E4"
-      - "Stocke {[Par_0]} pi\xE8ces par seconde, avec une capacit\xE9 de {[Par_1]}.
-        Les villageois viendront collecter lorsque ce sera plein"
+      - "Stocke {[Par_0]} pi\xE8ce par seconde, avec une capacit\xE9 de {[Par_1]}.
+        Les villageois viendront les collecter lorsqu'elle sera pleine"
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200004
@@ -230,8 +230,8 @@ MonoBehaviour:
       - "\uD074\uB9AD\uD558\uBA74 \uCCB4\uB825\uC774 \uC644\uC804\uD788 \uD68C\uBCF5\uB418\uACE0,
         \uC6B0\uBB3C\uBB3C\uC774 \uAC00\uB4DD \uCC28\uB294\uB370 {[Par_0]}\uBD84\uC774
         \uD544\uC694\uD569\uB2C8\uB2E4"
-      - Cliquez pour restaurer toute l'endurance et il faut {[Par_0]} min pour que
-        le puits se remplisse
+      - Cliquez dessus pour restaurer toute votre endurance, il faut {[Par_0]} min
+        pour que le puits se remplisse
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200013
@@ -259,8 +259,8 @@ MonoBehaviour:
       - "\uD074\uB9AD\uD558\uBA74 \uC791\uBB3C\uC758 \uC131\uC7A5\uC744 \uAC00\uC18D\uC2DC\uD0AC
         \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC720\uC77C\uD558\uBA70, \uB2E8 \uD558\uB098\uB9CC
         \uAC74\uC124\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4"
-      - "Cliquez pour acc\xE9l\xE9rer la croissance des cultures. Unique, un seul
-        exemplaire peut \xEAtre construit"
+      - "Cliquez dessus pour acc\xE9l\xE9rer la croissance des cultures. Unique,
+        un seul exemplaire peut \xEAtre construit"
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200015
@@ -274,7 +274,7 @@ MonoBehaviour:
       - "\uD074\uB9AD\uD558\uBA74 {[Par_0]}\uACE8\uB4DC\uAC00 \uCD94\uAC00\uB429\uB2C8\uB2E4.
         \uC720\uC77C\uD558\uBA70, \uB2E8 \uD558\uB098\uB9CC \uAC74\uC124\uD560 \uC218
         \uC788\uC2B5\uB2C8\uB2E4"
-      - "Cliquez pour ajouter {[Par_0]} pi\xE8ces. Unique, un seul exemplaire peut
+      - "Cliquez pour ajouter {[Par_0]} pi\xE8ce. Unique, un seul exemplaire peut
         \xEAtre construit"
       Flags: 000000000000
       Languages_Touch: []
@@ -412,8 +412,7 @@ MonoBehaviour:
       - "\u8FD1\u304F\u306E\u533A\u753B\u304C\u96F7\u306B\u6253\u305F\u308C\u306A\u3044\u3088\u3046\u306B\u4FDD\u8B77\u3057\u307E\u3059\u3002"
       - "\uC8FC\uBCC0\uC758 \uD1A0\uC9C0\uB97C \uBC88\uAC1C\uC5D0 \uB9DE\uC9C0 \uC54A\uB3C4\uB85D
         \uBCF4\uD638\uD569\uB2C8\uB2E4."
-      - "Prot\xE8ge les parcelles \xE0 proximit\xE9 d'\xEAtre frapp\xE9es par la
-        foudre."
+      - "Prot\xE8ge les parcelles \xE0 proximit\xE9 de la foudre."
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200025
@@ -459,7 +458,7 @@ MonoBehaviour:
       - "\u4F5C\u696D\u52B9\u7387\u306F\u6BD4\u8F03\u7684\u9AD8\u3044\u3067\u3059\u304C\u3001\u65E5\u4E2D\u306E\u307F\u4F5C\u696D\u3057\u307E\u3059\u3002"
       - "\uC5C5\uBB34 \uD6A8\uC728\uC740 \uC0C1\uB300\uC801\uC73C\uB85C \uB192\uC9C0\uB9CC
         \uB0AE \uB3D9\uC548\uC5D0\uB9CC \uC77C\uD569\uB2C8\uB2E4."
-      - "L'efficacit\xE9 du travail est relativement \xE9lev\xE9e, mais ne fonctionne
+      - "Son efficacit\xE9 au travail est relativement \xE9lev\xE9e, mais n'est actif
         que la journ\xE9e."
       Flags: 000000000000
       Languages_Touch: []
@@ -474,8 +473,8 @@ MonoBehaviour:
       - "\u4F11\u61A9\u3059\u308B\u5FC5\u8981\u306F\u3042\u308A\u307E\u305B\u3093\u304C\u3001\u79FB\u52D5\u901F\u5EA6\u3068\u4F5C\u696D\u901F\u5EA6\u306F\u3068\u3066\u3082\u9045\u3044\u3067\u3059\u3002"
       - "\uD734\uC2DD\uC774 \uD544\uC694\uD558\uC9C0 \uC54A\uC9C0\uB9CC \uC6C0\uC9C1\uC784\uACFC
         \uC791\uC5C5 \uC18D\uB3C4\uAC00 \uB9E4\uC6B0 \uB290\uB9BD\uB2C8\uB2E4."
-      - "Il n'est pas n\xE9cessaire de faire une pause, mais les vitesses de travail
-        et de d\xE9placement sont tr\xE8s lentes."
+      - "Il n'a pas besoin de faire des pauses, mais ses vitesses de travail et de
+        d\xE9placement sont tr\xE8s lentes."
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200029
@@ -487,7 +486,7 @@ MonoBehaviour:
       - The work efficiency in rainy days increases by {[Par_0]}%.
       - "\u96E8\u306E\u65E5\u306E\u4F5C\u696D\u52B9\u7387\u304C {[Par_0]}% \u5897\u52A0\u3057\u307E\u3059"
       - "\uBE44\uC624\uB294 \uB0A0 \uC5C5\uBB34 \uD6A8\uC728\uC774 {[Par_0]}% \uC99D\uAC00\uD569\uB2C8\uB2E4"
-      - "L'efficacit\xE9 du travail les jours de pluie augmente de {[Par_0]}%."
+      - "L'efficacit\xE9 au travail les jours de pluie augmente de {[Par_0]}%."
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200030
@@ -513,7 +512,7 @@ MonoBehaviour:
       - The value of animal products increases by {[Par_0]}%
       - "\u52D5\u7269\u88FD\u54C1\u306E\u4FA1\u5024\u304C {[Par_0]}% \u5897\u52A0\u3057\u307E\u3059"
       - "\uB3D9\uBB3C \uC81C\uD488\uC758 \uAC00\uCE58\uAC00 {[Par_0]}% \uC99D\uAC00\uD569\uB2C8\uB2E4"
-      - La valeur des produits des animaux augmente de {[Par_0]}%
+      - La valeur des produits animaliers augmente de {[Par_0]}%
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200032
@@ -526,8 +525,8 @@ MonoBehaviour:
       - "\u524D\u56DE\u306E\u533A\u753B\u3067\u690D\u3048\u305F\u4F5C\u7269\u306B\u5FDC\u3058\u3066\u7A2E\u3092\u8494\u304D\u307E\u3059"
       - "\uC774\uC804\uC5D0 \uC528\uBFCC\uB9B0 \uC791\uBB3C\uC5D0 \uB530\uB77C \uC528\uC557\uC744
         \uBFCC\uB9BD\uB2C8\uB2E4"
-      - "S\xE8me des graines en fonction des cultures plant\xE9es sur la parcelle
-        pr\xE9c\xE9dente"
+      - "S\xE8me des graines en fonction des cultures plant\xE9es pr\xE9c\xE9demment
+        sur la parcelle"
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Desc_200033
@@ -540,7 +539,7 @@ MonoBehaviour:
       - "\u79FB\u52D5\u901F\u5EA6\u304C\u901F\u304F\u3001\u53CE\u7A6B\u4F5C\u696D\u3057\u304B\u3067\u304D\u307E\u305B\u3093"
       - "\uC774\uB3D9 \uC18D\uB3C4\uAC00 \uBE60\uB974\uBA70, \uC218\uD655 \uC791\uC5C5\uB9CC
         \uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4"
-      - "Se d\xE9place tr\xE8s rapidement et ne peut effectuer que le travail de
+      - "Se d\xE9place tr\xE8s rapidement mais ne peut effectuer que le travail de
         r\xE9colte"
       Flags: 000000000000
       Languages_Touch: []
@@ -555,8 +554,7 @@ MonoBehaviour:
         {[Par_0]}% \u5897\u52A0\u3057\u307E\u3059"
       - "\uB3D9\uBB3C \uC81C\uD488\uC744 \uC218\uD655\uD560 \uB54C \uAC00\uCE58\uAC00
         {[Par_0]}% \uC99D\uAC00\uD569\uB2C8\uB2E4"
-      - "La valeur augmente de {[Par_0]}% lors de la r\xE9colte des produits des
-        animaux"
+      - "La valeur augmente de {[Par_0]}% lors de la r\xE9colte des produits animaliers"
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Name_200000
@@ -712,7 +710,7 @@ MonoBehaviour:
       - Well
       - "\u4E95\u6238"
       - "\uC6B0\uBB3C"
-      - Puit
+      - Puits
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Name_200013
@@ -832,7 +830,7 @@ MonoBehaviour:
       - Monument for Praying for Rain
       - "\u96E8\u4E5E\u3044\u306E\u8A18\u5FF5\u7891"
       - "\uBE44\uB97C \uBE4C\uB9AC\uB294 \uAE30\uB150\uBE44"
-      - Monument pour prier la pluie
+      - "Monument d'ode \xE0 la pluie"
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Name_200023
@@ -892,7 +890,7 @@ MonoBehaviour:
       - Struggling Chicken
       - "\u596E\u95D8\u3059\u308B\u30CB\u30EF\u30C8\u30EA"
       - "\uBD84\uD22C\uD558\uB294 \uB2ED"
-      - "Poulet en difficult\xE9"
+      - Poulet
       Flags: 000000000000
       Languages_Touch: []
     - Term: Building_Name_200028
@@ -1012,7 +1010,7 @@ MonoBehaviour:
       - Expand your farm.
       - "\u3042\u306A\u305F\u306E\u8FB2\u5834\u3092\u62E1\u5927\u3057\u307E\u3057\u3087\u3046\u3002"
       - "\uB2F9\uC2E0\uC758 \uB18D\uC7A5\uC744 \uD655\uC7A5\uD574 \uBCF4\uC138\uC694."
-      - Agrandissez votre ferme.
+      - Pour agrandir votre ferme.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500002
@@ -1024,7 +1022,7 @@ MonoBehaviour:
       - Unlock the first villager.
       - "\u6700\u521D\u306E\u6751\u4EBA\u3092\u30A2\u30F3\u30ED\u30C3\u30AF\u3057\u307E\u3057\u3087\u3046\u3002"
       - "\uCCAB \uBC88\uC9F8 \uC8FC\uBBFC\uC744 \uC7A0\uAE08 \uD574\uC81C\uD558\uC138\uC694."
-      - "D\xE9bloquez le premier villageois."
+      - "D\xE9bloque le premier villageois."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500003
@@ -1036,7 +1034,7 @@ MonoBehaviour:
       - Walk faster.
       - "\u65E9\u304F\u6B69\u304D\u306A\u3055\u3044\u3002"
       - "\uBE68\uB9AC \uAC78\uC5B4\uC694."
-      - Marchez plus vite.
+      - Pour marcher plus vite.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500004
@@ -1048,7 +1046,7 @@ MonoBehaviour:
       - Grow up quickly.
       - "\u65E9\u304F\u5927\u304D\u304F\u306A\u308C\u3002"
       - "\uBE68\uB9AC \uC790\uB77C\uC694."
-      - Grandissez rapidement.
+      - Pour grandir rapidement.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500005
@@ -1060,7 +1058,7 @@ MonoBehaviour:
       - Work faster.
       - "\u65E9\u304F\u50CD\u304D\u306A\u3055\u3044\u3002"
       - "\uBE68\uB9AC \uC77C\uD574\uC694."
-      - Travaillez plus vite.
+      - Pour travailler plus vite.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500006
@@ -1072,7 +1070,7 @@ MonoBehaviour:
       - Increase the value.
       - "\u4FA1\u5024\u3092\u4E0A\u3052\u308B\u3002"
       - "\uAC00\uCE58\uB97C \uC62C\uB9AC\uC138\uC694."
-      - Augmentez la valeur.
+      - Pour augmenter la valeur.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500007
@@ -1096,7 +1094,7 @@ MonoBehaviour:
       - Increase the value.
       - "\u4FA1\u5024\u3092\u4E0A\u3052\u308B\u3002"
       - "\uAC00\uCE58\uB97C \uC62C\uB9AC\uC138\uC694."
-      - Augmentez la valeur.
+      - Pour augmenter la valeur.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500009
@@ -1158,7 +1156,7 @@ MonoBehaviour:
       - "\u79C1\u305F\u3061\u306E\u5EFA\u7269\u3092\u30A2\u30C3\u30D7\u30B0\u30EC\u30FC\u30C9\u3057\u307E\u3057\u3087\u3046\u3002"
       - "\uC6B0\uB9AC\uC758 \uAC74\uBB3C\uC744 \uC5C5\uADF8\uB808\uC774\uB4DC\uD574
         \uBCF4\uC138\uC694."
-      - "Am\xE9liorez vos b\xE2timents."
+      - "Pour am\xE9liorer vos b\xE2timents."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500014
@@ -1182,7 +1180,7 @@ MonoBehaviour:
       - No longer short of water.
       - "\u3082\u3046\u6C34\u4E0D\u8DB3\u3067\u306F\u306A\u3044\u3002"
       - "\uB354 \uC774\uC0C1 \uBB3C\uC774 \uBD80\uC871\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
-      - Il ne manque plus d'eau.
+      - Pour ne plus manquer d'eau.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500016
@@ -1243,7 +1241,7 @@ MonoBehaviour:
       - Protect our farm.
       - "\u79C1\u305F\u3061\u306E\u8FB2\u5834\u3092\u5B88\u308B\u3002"
       - "\uC6B0\uB9AC\uC758 \uB18D\uC7A5\uC744 \uBCF4\uD638\uD569\uB2C8\uB2E4."
-      - "Prot\xE9gez notre ferme."
+      - "Pour prot\xE9ger la ferme."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500021
@@ -1317,7 +1315,7 @@ MonoBehaviour:
       - Let's accumulate our wealth.
       - "\u79C1\u305F\u3061\u306E\u5BCC\u3092\u84C4\u3048\u307E\u3057\u3087\u3046\u3002"
       - "\uC6B0\uB9AC\uC758 \uC7AC\uC0B0\uC744 \uBAA8\uC74D\uC2DC\uB2E4."
-      - Accumulons notre richesse.
+      - Pour accumuler la richesse.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500027
@@ -1378,7 +1376,7 @@ MonoBehaviour:
       - Store the crops.
       - "\u4F5C\u7269\u3092\u8CAF\u8535\u3059\u308B\u3002"
       - "\uC791\uBB3C\uC744 \uBCF4\uAD00\uD569\uB2C8\uB2E4."
-      - "Stockez les r\xE9coltes."
+      - "Pour stocker les r\xE9coltes."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500032
@@ -1402,7 +1400,7 @@ MonoBehaviour:
       - Harvest animal products.
       - "\u52D5\u7269\u88FD\u54C1\u3092\u53CE\u7A6B\u3059\u308B\u3002"
       - "\uB3D9\uBB3C \uC81C\uD488\uC744 \uC218\uD655\uD569\uB2C8\uB2E4."
-      - "R\xE9coltez les produits des animaux."
+      - "Pour r\xE9colter les produits animaliers."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_500034
@@ -1427,7 +1425,7 @@ MonoBehaviour:
       - Buy it.
       - "\u305D\u308C\u3092\u8CB7\u3046\u3002"
       - "\uADF8\uAC83\uC744 \uC0AC\uC138\uC694."
-      - Achetez-le.
+      - Acheter.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Desc_501999
@@ -1456,7 +1454,7 @@ MonoBehaviour:
       - Replenish stamina.
       - "\u30B9\u30BF\u30DF\u30CA\u3092\u56DE\u5FA9\u3059\u308B\u3002"
       - "\uCCB4\uB825\uC744 \uBCF4\uCDA9\uD569\uB2C8\uB2E4."
-      - "R\xE9g\xE9n\xE9rez votre endurance."
+      - "R\xE9g\xE9n\xE8re votre endurance."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500001
@@ -1492,7 +1490,7 @@ MonoBehaviour:
       - Accelerate.
       - "\u52A0\u901F\u3059\u308B\u3002"
       - "\uAC00\uC18D\uD569\uB2C8\uB2E4."
-      - "Acc\xE9l\xE9rez."
+      - "Acc\xE9l\xE9ration."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500004
@@ -1504,7 +1502,7 @@ MonoBehaviour:
       - Accelerate growth.
       - "\u6210\u9577\u3092\u52A0\u901F\u3059\u308B\u3002"
       - "\uC131\uC7A5\uC744 \uAC00\uC18D\uD654\uD569\uB2C8\uB2E4."
-      - "Acc\xE9l\xE9rez encore."
+      - "Acc\xE9l\xE9ration."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500005
@@ -1516,7 +1514,7 @@ MonoBehaviour:
       - Work.
       - "\u50CD\u304F\u3002"
       - "\uC77C\uC744 \uD569\uB2C8\uB2E4."
-      - Travaillez.
+      - Travail.
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500006
@@ -1552,7 +1550,7 @@ MonoBehaviour:
       - Process.
       - "\u52A0\u5DE5\u3059\u308B\u3002"
       - "\uAC00\uACF5\uD569\uB2C8\uB2E4."
-      - Processus.
+      - "Ing\xE9nierie."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500009
@@ -1576,7 +1574,7 @@ MonoBehaviour:
       - Get up early.
       - "\u65E9\u8D77\u304D\u3059\u308B\u3002"
       - "\uC77C\uCC0D \uC77C\uC5B4\uB098\uC694."
-      - "Levez-vous t\xF4t."
+      - "L\xE8ve t\xF4t."
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500011
@@ -1612,7 +1610,7 @@ MonoBehaviour:
       - Improve
       - "\u5F37\u5316\u3059\u308B"
       - " \uAC15\uD654\uD558\uB2E4"
-      - "Am\xE9liorez"
+      - "Am\xE9lioration"
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500014
@@ -1648,7 +1646,7 @@ MonoBehaviour:
       - Fetch water
       - "\u6C34\u3092\u6C72\u3080"
       - "\uBB3C\uC744 \uAC00\uC838\uC635\uB2C8\uB2E4."
-      - Allez chercher de l'eau
+      - Chercheur d'eau
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500017
@@ -1660,7 +1658,7 @@ MonoBehaviour:
       - Click
       - "\u30AF\u30EA\u30C3\u30AF\u3059\u308B"
       - "\uD074\uB9AD\uD569\uB2C8\uB2E4."
-      - Cliquez
+      - Clic
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500018
@@ -1672,7 +1670,7 @@ MonoBehaviour:
       - Guard
       - "\u5B88\u308B"
       - "\uC9C0\uD0A4\uB2E4"
-      - "Prot\xE9gez"
+      - Protection
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500019
@@ -1696,7 +1694,7 @@ MonoBehaviour:
       - Attract lightning
       - "\u96F7\u3092\u5F15\u304D\u3064\u3051\u308B"
       - "\uBC88\uAC1C\uB97C \uB04C\uC5B4\uB4E4\uC785\uB2C8\uB2E4."
-      - Attirez la foudre
+      - Attirer la foudre
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500021
@@ -1768,7 +1766,7 @@ MonoBehaviour:
       - Save
       - "\u8CAF\u84C4\u3059\u308B"
       - "\uC800\uCD95\uD569\uB2C8\uB2E4."
-      - Sauvegardez
+      - Sauvegarde
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500027
@@ -1816,7 +1814,7 @@ MonoBehaviour:
       - Produce milk
       - "\u725B\u4E73\u3092\u751F\u7523\u3059\u308B"
       - "\uC6B0\uC720\uB97C \uC0DD\uC0B0\uD569\uB2C8\uB2E4."
-      - Produisez du lait
+      - Production de lait
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500031
@@ -1828,7 +1826,7 @@ MonoBehaviour:
       - Have a bumper harvest
       - "\u8C4A\u4F5C\u3092\u53CE\u3081\u308B"
       - "\uD48D\uC791\uC744 \uAC70\uB450\uB2E4"
-      - "Obtenez une r\xE9colte abondante"
+      - "R\xE9colte abondante"
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500032
@@ -1840,7 +1838,7 @@ MonoBehaviour:
       - Keep bees
       - "\u8702\u3092\u98FC\u3046"
       - "\uBC8C\uC744 \uAE30\uB974\uB2E4"
-      - "\xC9levez des abeilles"
+      - "\xC9levage d'abeilles"
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500033
@@ -1852,7 +1850,7 @@ MonoBehaviour:
       - Harvest
       - "\u53CE\u7A6B\u3059\u308B"
       - "\uC218\uD655\uD569\uB2C8\uB2E4."
-      - "R\xE9coltez"
+      - "R\xE9colte"
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500034
@@ -1864,7 +1862,7 @@ MonoBehaviour:
       - Relax
       - "\u30EA\u30E9\u30C3\u30AF\u30B9\u3059\u308B"
       - "\uD734\uC2DD\uC744 \uCDE8\uD558\uB2E4"
-      - Relaxez-vous
+      - Relaxation
       Flags: 000000000000
       Languages_Touch: []
     - Term: CardPack_Name_500999
@@ -1888,7 +1886,7 @@ MonoBehaviour:
       - 'Collect Times: {[Value]}'
       - "\u53CE\u7A6B\u56DE\u6570\uFF1A{[Value]}"
       - "\uC218\uD655 \uD69F\uC218: {[Value]}"
-      - 'Heure de collecte : {[Value]}'
+      - 'Nbre de collecte(s) : {[Value]}'
       Flags: 000000000000
       Languages_Touch: []
     - Term: Crop_Duration
@@ -1900,7 +1898,7 @@ MonoBehaviour:
       - 'Duration: {[Value]} sec'
       - "\u53CE\u7A6B\u6642\u9593\uFF1A{[Value]} \u79D2"
       - "\uC218\uD655 \uC2DC\uAC04: {[Value]}\uCD08"
-      - "Dur\xE9e : {[Value]} sec"
+      - 'Temps de croissance : {[Value]} s'
       Flags: 000000000000
       Languages_Touch: []
     - Term: Crop_Name_100000
@@ -2332,7 +2330,7 @@ MonoBehaviour:
       - 'Food Num: {[Value]}'
       - "\u679C\u5B9F\u306E\u6570\uFF1A{[Value]}"
       - "\uC5F4\uB9E4 \uC218\uB7C9: {[Value]}"
-      - 'Num nourriture : {[Value]}'
+      - 'Nbre de fruit(s) : {[Value]}'
       Flags: 000000000000
       Languages_Touch: []
     - Term: Crop_Value
@@ -2344,7 +2342,7 @@ MonoBehaviour:
       - 'Food Value: {[Value]}'
       - "\u679C\u5B9F\u306E\u4FA1\u5024\uFF1A{[Value]}"
       - "\uC5F4\uB9E4 \uAC00\uCE58: {[Value]}"
-      - 'Valeur nourriture : {[Value]}'
+      - 'Valeur de la nourriture : {[Value]}'
       Flags: 000000000000
       Languages_Touch: []
     - Term: Font_Material
@@ -2536,7 +2534,7 @@ MonoBehaviour:
       - Take
       - "\u9078\u629E"
       - "\uC120\uD0DD"
-      - Prenez
+      - Prendre
       Flags: 000000000000
       Languages_Touch: []
     - Term: UI_ChooseRewardCard
@@ -2560,7 +2558,7 @@ MonoBehaviour:
       - Collect
       - "\u53CE\u96C6"
       - "\uC218\uC9D1"
-      - Collectez
+      - Collecter
       Flags: 000000000000
       Languages_Touch: []
     - Term: UI_Congratulation
@@ -2575,7 +2573,7 @@ MonoBehaviour:
         \uB9E4\uC6B0 \uAC10\uC0AC\uD558\uBA70, \uB2F9\uC2E0\uC740 \uC774 \uB18D\uC7A5\uC744
         \uC18C\uC720\uD558\uAC8C \uB418\uC5C8\uC2B5\uB2C8\uB2E4"
       - "Les villageois animaux sont tr\xE8s reconnaissants des soins que vous leur
-        apportez et cette ferme vous appartient"
+        avez apport\xE9 et cette ferme vous appartient maintenant"
       Flags: 000000000000
       Languages_Touch: []
     - Term: UI_Connect_Content
@@ -2676,8 +2674,8 @@ MonoBehaviour:
       - "\u9078\u629E\u3057\u305F\u5F8C\u306B\u524A\u9664\u30E2\u30FC\u30C9\u306B\u5165\u308A\u3001\u53F3\u30AF\u30EA\u30C3\u30AF\u3067\u7D42\u4E86\u3057\u307E\u3059"
       - "\uC120\uD0DD\uD55C \uD6C4 \uC0AD\uC81C \uBAA8\uB4DC\uB85C \uC9C4\uC785\uD558\uACE0,
         \uC624\uB978\uCABD \uBC84\uD2BC\uC744 \uD074\uB9AD\uD558\uC5EC \uC885\uB8CC\uD569\uB2C8\uB2E4"
-      - "Entrez en mode suppression apr\xE8s avoir s\xE9lectionn\xE9 et quittez ce
-        mode en cliquant sur le bouton droit de la souris"
+      - Entrez en mode suppression, quittez ce mode en cliquant sur le bouton droit
+        de la souris
       Flags: 000000000000
       Languages_Touch: []
     - Term: UI_DeleteTitle
@@ -2702,8 +2700,8 @@ MonoBehaviour:
       - "\u9078\u629E\u3057\u305F\u5F8C\u306B\u8868\u793A\u30E2\u30FC\u30C9\u306B\u5165\u308A\u3001\u53F3\u30AF\u30EA\u30C3\u30AF\u3067\u7D42\u4E86\u3057\u307E\u3059"
       - "\uC120\uD0DD\uD55C \uD6C4 \uBCF4\uAE30 \uBAA8\uB4DC\uB85C \uC9C4\uC785\uD558\uACE0,
         \uC624\uB978\uCABD \uBC84\uD2BC\uC744 \uD074\uB9AD\uD558\uC5EC \uC885\uB8CC\uD569\uB2C8\uB2E4"
-      - "Entrez en mode observation apr\xE8s avoir s\xE9lectionn\xE9 et quittez ce
-        mode en cliquant sur le bouton droit de la souris"
+      - Entrez en mode observation, quittez ce mode en cliquant sur le bouton droit
+        de la souris
       Flags: 000000000000
       Languages_Touch: []
     - Term: UI_DetailTitle
@@ -2836,7 +2834,7 @@ MonoBehaviour:
       - Viewpoint movement
       - "\u8996\u70B9\u79FB\u52D5\uFF08\u3057\u3066\u3093\u3044\u3069\u3046\uFF09"
       - "\uC2DC\uC810 \uC774\uB3D9"
-      - Mouvement du point de vue
+      - "D\xE9placer la cam\xE9ra"
       Flags: 000000000000
       Languages_Touch: []
     - Term: UI_Help_08
@@ -2944,7 +2942,7 @@ MonoBehaviour:
       - Purchase
       - "\u8CFC\u5165"
       - "\uAD6C\uB9E4"
-      - Achetez
+      - Acheter
       Flags: 000000000000
       Languages_Touch: []
     - Term: UI_Res1k
@@ -2995,6 +2993,18 @@ MonoBehaviour:
       - "R\xE9solution automatique"
       Flags: 000000000000
       Languages_Touch: []
+    - Term: UI_ResSmall
+      TermType: 0
+      Description: 
+      Languages:
+      - 1366, 768
+      - 1366, 768
+      - 1366, 768
+      - 1366, 768
+      - 1366, 768
+      - 1366, 768
+      Flags: 000000000000
+      Languages_Touch: []
     - Term: UI_SavingData
       TermType: 0
       Description: "\u4FDD\u5B58"
@@ -3013,7 +3023,7 @@ MonoBehaviour:
       Languages:
       - "\u4E0D\u518D\u663E\u793A"
       - "\u4E0D\u518D\u986F\u793A"
-      - "No longer display\t"
+      - No longer display
       - "\u3082\u3046\u8868\u793A\u3057\u306A\u3044"
       - "\uB354 \uC774\uC0C1 \uD45C\uC2DC \uC548 \uD568"
       - Ne plus afficher
@@ -3066,7 +3076,7 @@ MonoBehaviour:
       - "\u679C\u5B9F\u3092\u53CE\u96C6\u3057\u3066\u3001\u3088\u308A\u591A\u304F\u306E\u4F5C\u7269\u3092\u30A2\u30F3\u30ED\u30C3\u30AF\u3057\u307E\u3057\u3087\u3046"
       - "\uC5F4\uB9E4\uB97C \uBAA8\uC544 \uB354 \uB9CE\uC740 \uC791\uBB3C\uC744 \uC7A0\uAE08
         \uD574\uC81C\uD569\uC2DC\uB2E4"
-      - "Collectez des fruits et d\xE9verrouillez de nouvelles cultures"
+      - "R\xE9coltez et d\xE9verrouillez de nouvelles cultures"
       Flags: 000000000000
       Languages_Touch: []
     - Term: UI_TaskTipComplete
@@ -3175,18 +3185,6 @@ MonoBehaviour:
       - "\u30C1\u30E5\u30FC\u30C8\u30EA\u30A2\u30EB"
       - "\uD29C\uD1A0\uB9AC\uC5BC"
       - Tutoriel
-      Flags: 000000000000
-      Languages_Touch: []
-    - Term: UI_ResSmall
-      TermType: 0
-      Description: 
-      Languages:
-      - 1366, 768
-      - 1366, 768
-      - 1366, 768
-      - 1366, 768
-      - 1366, 768
-      - 1366, 768
       Flags: 000000000000
       Languages_Touch: []
     CaseInsensitiveTerms: 0
