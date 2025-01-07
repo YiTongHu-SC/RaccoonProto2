@@ -684,6 +684,21 @@ namespace UI
                     // 连续删除
                     if (cellHold.TryDeleteCell())
                     {
+                        long refund;
+                        if (cellHold.IsHolding)
+                        {
+                            refund = GameData.Instance.GameCardRecord.GetPrice(cellHold.CurrentPlaceable.ItemData);
+                        }
+                        else
+                        {
+                            refund = GameData.Instance.GameCardRecord.GetPrice(GameConfig.Instance.LandID);
+                        }
+
+                        refund = (long)(0.5f * refund);
+
+                        GameData.Instance.AddCoins(refund);
+                        GameData.Instance.GameUI.ShowAddCoinsDelay(refund, cellHold.Cell.Coord.Position,
+                            GameConfig.Instance.ShowAddDelayFirst);
                         GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     }
 
