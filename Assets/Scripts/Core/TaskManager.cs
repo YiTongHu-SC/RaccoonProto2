@@ -109,6 +109,9 @@ namespace Raccoon.Core
         private void SetStatus(TaskStatus taskStatus)
         {
             CurrentStatus = taskStatus;
+#if UNITY_EDITOR
+            Debug.Log($"SetStatus {CurrentStatus}");
+#endif
             switch (CurrentStatus)
             {
                 case TaskStatus.DeActive:
