@@ -6,6 +6,7 @@ namespace UI
     public class PanelSettingUI : MonoBehaviour
     {
         [SerializeField] private bool InitOpen = false;
+        [SerializeField] private bool IgnoreMainSocket = false;
         [SerializeField] private GameObject Socket;
         private IGameUISocket _gameSocket;
         private bool _isEnable;
@@ -34,6 +35,7 @@ namespace UI
         {
             _isEnable = enable;
             Socket.SetActive(enable);
+            if (IgnoreMainSocket) return;
             _gameSocket.SetMainSocketsEnable(!enable);
         }
     }
