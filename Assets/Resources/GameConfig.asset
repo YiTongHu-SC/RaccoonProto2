@@ -64,6 +64,9 @@ MonoBehaviour:
   InitBoundMax: {x: 20, y: 20}
   SaveFileVersion: 2024122401
   ValidateSaveFileVersion: 2024122401
+  DefaultBgVolume: 0.5
+  DefaultSfxVolume: 0.5
+  DefaultEnvVolume: 0.5
   GreenColor: {r: 0.5028941, g: 0.95699996, b: 0.42783526, a: 1}
   RedColor: {r: 0.8509804, g: 0.26666668, b: 0.13333334, a: 1}
   BlackColor: {r: 0.14899999, g: 0.14899999, b: 0.14899999, a: 1}
@@ -81,6 +84,12 @@ MonoBehaviour:
   MapSpriteData: {fileID: 11400000, guid: 0840dddece8001741b63c2ee195381e9, type: 2}
   CropImagePath: Sprites/Crops
   PreloadNum: 0
+  ScreenSizes:
+  - {x: 1366, y: 768}
+  - {x: 1920, y: 1080}
+  - {x: 2560, y: 1440}
+  - {x: 3840, y: 2160}
+  DefaultScreenSize: {x: 2560, y: 1440}
   AchCoins0: 1000
   AchCoins1: 50000
   AchCoins2: 1000000

@@ -90,8 +90,9 @@ namespace UI
     {
         [SerializeField] private List<Transform> CardSockets;
         [SerializeField] private PanelSettingUI PanelSettingUI;
-        [SerializeField] private GameObject CancelButton;
-
+        [SerializeField] private GameObject ChooseCancelButton;
+        [SerializeField] private GameObject CancelOpenButton;
+        private bool IsRefreshed { get; set; }
         private ShopCardPool _cardPoolCommon;
 
         private bool IsOpen { get; set; }
@@ -107,20 +108,22 @@ namespace UI
         {
             Init();
             SetPanelOpen(true);
-            SetActive(false);
+            IsActive = false;
             SetPanelOpen(false);
-            CancelButton.SetActive(false);
+            ChooseCancelButton.SetActive(false);
+            CancelOpenButton.SetActive(false);
             GameData.Instance.GameUI.SetMainSocketsEnable(true);
         }
 
         private void Init()
         {
+            IsRefreshed = false;
             GameData.Instance.Shop = this;
             HasChooseCard = false;
             _cardPoolCommon = new ShopCardPool(GameData.Instance.RandomCardPoolCommon);
-            for (int i = 2; i < CardSockets.Count; i++)
+            foreach (var t in CardSockets)
             {
-                _cardPoolCommon.CardSockets.Add(CardSockets[i]);
+                _cardPoolCommon.CardSockets.Add(t);
             }
 
             _cardPoolCommon.Init();
@@ -129,6 +132,7 @@ namespace UI
         private void SetPanelOpen(bool enable)
         {
             IsOpen = enable;
+            CancelOpenButton.SetActive(true);
             PanelSettingUI.SetEnable(enable);
             GameData.Instance.CoinsTask.EnableTrigger(!enable);
             GameData.Instance.GameManager.SetPauseGame(enable);
@@ -166,9 +170,10 @@ namespace UI
         private void CloseShop()
         {
             IsOpen = false;
-            SetActive(false);
+            IsActive = false;
             PanelSettingUI.SetEnable(false);
-            CancelButton.SetActive(false);
+            ChooseCancelButton.SetActive(false);
+            CancelOpenButton.SetActive(false);
             GameData.Instance.GameUI.SetMainSocketsEnable(true);
             GameData.Instance.GameManager.IsOnEditMode = false;
         }
@@ -185,7 +190,8 @@ namespace UI
             HasChooseCard = true;
             SetPanelOpen(false);
             GameData.Instance.GameUI.SetMainSocketsEnable(false);
-            CancelButton.SetActive(true);
+            ChooseCancelButton.SetActive(true);
+            CancelOpenButton.SetActive(false);
             GameData.Instance.GameManager.IsOnEditMode = true;
         }
 
@@ -194,10 +200,10 @@ namespace UI
         /// </summary>
         public void RefreshShop()
         {
-            if (IsActive) return;
-            Debug.Log("RefreshShop");
+            if (IsRefreshed) return;
             _cardPoolCommon.RefreshCards();
-            SetActive(true);
+            IsRefreshed = true;
+            IsActive = true;
         }
 
         /// <summary>
@@ -206,21 +212,35 @@ namespace UI
         public void Skip()
         {
             HasChooseCard = false;
+            IsRefreshed = false;
             GameData.Instance.TaskManager.ConfirmReward();
             GameData.Instance.GameUI.SetItemSlot(true);
             CloseShop();
         }
 
-        private void SetActive(bool active)
+        /// <summary>
+        /// 取消打开
+        /// </summary>
+        public void CancelOpen()
         {
-            IsActive = active;
+#if UNITY_EDITOR
+            Debug.Log("Shop cancelled");
+#endif
+            CloseShop();
+            HasChooseCard = false;
+            IsRefreshed = true;
+            IsActive = true;
+            GameData.Instance.GameUI.SetItemSlot(true);
+            GameData.Instance.GameManager.SetPauseGame(false);
+            GameData.Instance.TaskManager.CompleteCurrentTask();
         }
 
         public void CancelChoose()
         {
             HasChooseCard = false;
             SetPanelOpen(true);
-            CancelButton.SetActive(false);
+            ChooseCancelButton.SetActive(false);
+            CancelOpenButton.SetActive(true);
             GameData.Instance.GameUI.CancelShopSelect();
             GameData.Instance.GameManager.IsOnEditMode = false;
         }

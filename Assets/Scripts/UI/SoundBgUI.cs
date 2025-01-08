@@ -1,5 +1,4 @@
-﻿using System;
-using Raccoon.Core;
+﻿using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
 using UnityEngine.UI;

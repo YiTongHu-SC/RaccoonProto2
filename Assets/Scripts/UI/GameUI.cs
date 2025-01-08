@@ -177,11 +177,11 @@ namespace UI
             switch (CurrentState)
             {
                 case GameUIPlaceState.Idle:
+                    ResetActiveCells();
                     // 闲置状态下 鼠标悬浮
                     if (cellHold.IsHolding)
                     {
                         cellHold.CurrentPlaceable.SetOutline(true);
-                        // 更新光标状态
                         switch (cellHold.CurrentPlaceable.ItemType)
                         {
                             case ItemType.Crop:
@@ -215,6 +215,9 @@ namespace UI
 
                                 break;
                             case ItemType.Building:
+                                // 悬浮显示建筑范围
+                                ShowPermitCells(cellHold);
+                                // 更新指针状态
                                 if (!cellHold.CurrentPlaceable.IsDead && cellHold.CurrentPlaceable.CanTriggerClick)
                                 {
                                     GameCursor.SetStatus(PointerStatus.Grow);
@@ -238,7 +241,6 @@ namespace UI
                     // 详情
                     if (!GameData.Instance.IsOnDetail) return;
                     GameCursor.SetStatus(PointerStatus.Check);
-                    ResetActiveCells();
                     // 显示详情信息
                     if (EventSystem.current.IsPointerOverGameObject())
                     {
@@ -323,6 +325,19 @@ namespace UI
                                 }
 
                                 break;
+                            case ItemType.Building:
+                                ShowPermitCells(cellHold);
+                                // 更新指针状态
+                                if (!cellHold.CurrentPlaceable.IsDead && cellHold.CurrentPlaceable.CanTriggerClick)
+                                {
+                                    GameCursor.SetStatus(PointerStatus.Grow);
+                                }
+                                else
+                                {
+                                    GameCursor.SetStatus(PointerStatus.Pointer);
+                                }
+
+                                break;
                             default:
                                 GameCursor.SetStatus(PointerStatus.Pointer);
                                 break;
@@ -361,8 +376,10 @@ namespace UI
                         ? cellHold.Cell.PlaceableData.TotalScope
                         : 0;
                     _activeCells = _touchCell.GetNeighbours(_current.Scope + addScope);
-                    _current.IsPermitted = !cellHold.IsHolding &&
-                                           _touchCell.HexCellArea.HexCellState == HexCellState.UnLockAble;
+                    _current.IsPermitted =
+                        (cellHold.IsHolding && cellHold.CurrentPlaceable.ItemType != ItemType.Building) ||
+                        (!cellHold.IsHolding &&
+                         _touchCell.HexCellArea.HexCellState is HexCellState.UnLockAble or HexCellState.UnLocked);
 
                     foreach (var cell in _activeCells)
                     {
@@ -466,18 +483,6 @@ namespace UI
 
                                 break;
                             case ItemType.Building:
-                                // 显示建筑范围
-                                GameData.Instance.ClosePlaceable();
-                                int addScope = cellHold.CurrentPlaceable.ItemData.CanAddScope
-                                    ? cellHold.Cell.PlaceableData.TotalScope
-                                    : 0;
-                                _activeCells =
-                                    cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope + addScope);
-                                foreach (var cell in GameData.Instance.GameUI._activeCells)
-                                {
-                                    cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
-                                }
-
                                 // 建筑交互
                                 GameData.Instance.GameManager.WorkPermitted = false;
                                 if (cellHold.CurrentPlaceable.CanTriggerClick)
@@ -513,6 +518,7 @@ namespace UI
 
                     break;
                 case GameUIPlaceState.Crop:
+                    // 种植模式
                     if (cellHold.IsHolding)
                     {
                         _current.PlaceStatus = PlaceStatus.None;
@@ -525,6 +531,7 @@ namespace UI
                                     switch (crop.PlantState)
                                     {
                                         case PlantStatus.Harvest:
+                                            // 收获
                                             if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
                                                     RaccoonMath.IntRate))
                                             {
@@ -539,6 +546,7 @@ namespace UI
 
                                             break;
                                         default:
+                                            // 加速作物
                                             if (GameData.Instance.IsActiveCropGrowAbility)
                                             {
                                                 if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
@@ -561,7 +569,7 @@ namespace UI
 
                                 break;
                             case ItemType.Building:
-                                SetState(GameUIPlaceState.Idle);
+                                // SetState(GameUIPlaceState.Idle);
                                 // 显示建筑范围
                                 GameData.Instance.ClosePlaceable();
                                 int addScope = cellHold.CurrentPlaceable.ItemData.CanAddScope
@@ -684,12 +692,28 @@ namespace UI
                     // 连续删除
                     if (cellHold.TryDeleteCell())
                     {
+                        long refund;
+                        if (cellHold.IsHolding)
+                        {
+                            refund = GameData.Instance.GameCardRecord.GetPrice(cellHold.CurrentPlaceable.ItemData);
+                        }
+                        else
+                        {
+                            refund = GameData.Instance.GameCardRecord.GetPrice(GameConfig.Instance.LandID);
+                        }
+
+                        refund = (long)(0.5f * refund);
+
+                        GameData.Instance.AddCoins(refund);
+                        GameData.Instance.GameUI.ShowAddCoinsDelay(refund, cellHold.Cell.Coord.Position,
+                            GameConfig.Instance.ShowAddDelayFirst);
                         GameEvent.Instance.PlaceDoneEvent.RaiseEvent();
                     }
 
                     break;
             }
 
+            // 点击后返回一个点击状态，根据点击状态反馈
             switch (_current.PlaceStatus)
             {
                 case PlaceStatus.Done:
@@ -870,6 +894,19 @@ namespace UI
             if (_detailUI)
             {
                 _detailUI.KillSelf();
+            }
+        }
+
+        private void ShowPermitCells(CellHold cellHold)
+        {
+            int addScope = cellHold.CurrentPlaceable.ItemData.CanAddScope
+                ? cellHold.Cell.PlaceableData.TotalScope
+                : 0;
+            _activeCells =
+                cellHold.Cell.GetNeighbours(cellHold.CurrentPlaceable.ItemData.Scope + addScope);
+            foreach (var cell in GameData.Instance.GameUI._activeCells)
+            {
+                cell.HexCellArea.SetPermitShow(PermitStatus.Permitted);
             }
         }
 

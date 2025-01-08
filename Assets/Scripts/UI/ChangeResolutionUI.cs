@@ -25,10 +25,11 @@ namespace UI
         {
             _isFullScreen = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.FullScreen, true);
             _resolutionOption = GameData.Instance.SaveManager.Load<int>(RaccoonSaveData.ResolutionOption, 0);
+            Debug.Log($"Load _resolutionOption : {_resolutionOption}");
             if (_resolutionOption == 0)
             {
-                _width = Screen.width;
-                _height = Screen.height;
+                _width = Screen.currentResolution.width;
+                _height = Screen.currentResolution.height;
             }
             else
             {
@@ -50,34 +51,29 @@ namespace UI
         public void SetRes()
         {
             _resolutionOption = DropdownUI.value;
-            switch (_resolutionOption)
+            if (_resolutionOption == 0)
             {
-                case 0:
-                    // 自适应分辨率
-                    _width = Screen.width;
-                    _height = Screen.height;
-                    Debug.Log($"Set Resolution Auto FullScreen {_isFullScreen}");
-                    break;
-                case 1:
-                    // 3840 * 2160
-                    _width = 3840;
-                    _height = 2160;
-                    Debug.Log($"Set Resolution 3840 * 2160 FullScreen {_isFullScreen}");
-                    break;
-                case 2:
-                    // 2560 * 1440
-                    _width = 2560;
-                    _height = 1440;
-                    Debug.Log($"Set Resolution 2560 * 1440 FullScreen {_isFullScreen}");
-                    break;
-                case 3:
-                    // 1920 * 1080
-                    _width = 1920;
-                    _height = 1080;
-                    Debug.Log($"Set Resolution 1920 * 1080 FullScreen {_isFullScreen}");
-                    break;
+                _width = _isFullScreen ? GameConfig.Instance.DefaultScreenSize.x : Screen.currentResolution.width;
+                _height = _isFullScreen ? GameConfig.Instance.DefaultScreenSize.y : Screen.currentResolution.height;
+            }
+            else
+            {
+                _resolutionOption -= 1;
+                if (_isFullScreen)
+                {
+                    _width = GameConfig.Instance.ScreenSizes[_resolutionOption].x;
+                    _height = GameConfig.Instance.ScreenSizes[_resolutionOption].y;
+                }
+                else
+                {
+                    _width = Mathf.Min(GameConfig.Instance.ScreenSizes[_resolutionOption].x,
+                        Screen.currentResolution.width);
+                    _height = Mathf.Min(GameConfig.Instance.ScreenSizes[_resolutionOption].y,
+                        Screen.currentResolution.height);
+                }
             }
 
+            Debug.Log($"Set {_resolutionOption} {_width},{_height} FullScreen {_isFullScreen}");
             PerformSetResolution();
         }
 
@@ -91,6 +87,7 @@ namespace UI
             {
                 Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
                 Screen.SetResolution(_width, _height, true);
+                Debug.Log($"Set Resolution {_width},{_height} FullScreen {_isFullScreen}");
             }
             else
             {

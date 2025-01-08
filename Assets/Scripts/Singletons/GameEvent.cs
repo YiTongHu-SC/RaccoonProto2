@@ -45,6 +45,7 @@ namespace Raccoon.Singletons
         public LongEventChannelSo UpdateProduceCoinsEvent;
         public VoidEventChannelSo ResetAchievementStatEvent;
         public VoidEventChannelSo OnClickAnimalEvent;
+        // public VoidEventChannelSo OnClickDeleteEvent;
 
         public override void Init()
         {
@@ -89,6 +90,7 @@ namespace Raccoon.Singletons
             UpdateProduceCoinsEvent = Resources.Load<LongEventChannelSo>("EventChannels/UpdateProduceCoinsEvent");
             ResetAchievementStatEvent = Resources.Load<VoidEventChannelSo>("EventChannels/ResetAchievementStatEvent");
             OnClickAnimalEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnClickAnimalEvent");
+            // OnClickDeleteEvent = Resources.Load<VoidEventChannelSo>("EventChannels/OnClickDeleteEvent");
         }
 
 #if UNITY_EDITOR
