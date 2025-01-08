@@ -162,6 +162,7 @@ namespace UI
         {
             if (!HasChooseCard) return;
             HasChooseCard = false;
+            IsRefreshed = false;
             GameData.Instance.TaskManager.ConfirmReward();
             GameData.Instance.GameUI.SetItemSlot(true);
             CloseShop();
@@ -200,10 +201,10 @@ namespace UI
         /// </summary>
         public void RefreshShop()
         {
+            IsActive = true;
             if (IsRefreshed) return;
             _cardPoolCommon.RefreshCards();
             IsRefreshed = true;
-            IsActive = true;
         }
 
         /// <summary>
