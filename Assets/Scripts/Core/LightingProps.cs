@@ -21,6 +21,7 @@ namespace Raccoon.Core
 
         public void Tick(float deltaTime)
         {
+            if (GameData.Instance.SaveManager.IsZenMode) return;
             if (!GameData.Instance.IsOnRain) return;
             LightingTimer += deltaTime;
             if (LightingTimer > LightingDuration)

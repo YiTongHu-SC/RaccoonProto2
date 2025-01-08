@@ -71,6 +71,7 @@ namespace Raccoon.Core
 
         private void OnNightStart()
         {
+            if (GameData.Instance.SaveManager.IsZenMode) return;
             var rnd = Random.value;
 
             if (rnd < EnemyProbability)

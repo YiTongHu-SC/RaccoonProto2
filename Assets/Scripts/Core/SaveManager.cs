@@ -28,6 +28,8 @@ namespace Raccoon.Core
         private WorldPropData _worldPropData;
         public Dictionary<long, SavingFileData> SavingFileDataDict { get; private set; }
         public bool HasSavingData { get; set; }
+        public bool IsZenMode { get; set; }
+
         private string _dataPath;
 
         private enum SaveMode
@@ -79,7 +81,8 @@ namespace Raccoon.Core
 
             DefaultSettings.path = $"{_dataPath}{RaccoonSaveData.DefaultSaveFileName}{RaccoonSaveData.SavingFileTail}";
             IsAutoSaving = Load<bool>(RaccoonSaveData.IsAutoSaving, false);
-            IsAutoMute = Load<bool>(RaccoonSaveData.IsAutoSaving, false);
+            IsAutoMute = Load<bool>(RaccoonSaveData.IsAutoMute, false);
+            IsZenMode = Load<bool>(RaccoonSaveData.IsZenMode, false);
             Save(RaccoonSaveData.FileValidation, GameConfig.Instance.SaveFileVersion);
         }
 
@@ -375,6 +378,12 @@ namespace Raccoon.Core
         {
             IsAutoMute = toggleAutoMute;
             Save(RaccoonSaveData.IsAutoMute, IsAutoMute);
+        }
+
+        public void SetZenMode(bool toggleZenMode)
+        {
+            IsZenMode = toggleZenMode;
+            Save(RaccoonSaveData.IsZenMode, IsZenMode);
         }
 
         private void OnEnable()
