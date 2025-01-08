@@ -62,6 +62,12 @@ namespace UI
             _button.Select();
         }
 
+        public void OnDelete()
+        {
+            OnSelect();
+            Owner.ShowConfirmDelete();
+        }
+
         public void DeleteFile()
         {
             GameData.Instance.SaveManager.RemoveFile(_savingID);

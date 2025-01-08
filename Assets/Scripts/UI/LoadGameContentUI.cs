@@ -12,8 +12,11 @@ namespace UI
     public class LoadGameContentUI : MonoBehaviour
     {
         [SerializeField] private float ContentHeight;
+
         [SerializeField] private float ContentHeightAddon;
-        [SerializeField] private Button StartGameButton;
+
+        // [SerializeField] private Button StartGameButton;
+        [SerializeField] private PanelSettingUI ConfirmDeletePanel;
         private RectTransform _rectTransform;
         private List<LoadGameSocketUI> _loadGameSocketUis;
         private LoadGameSocketUI _selectSaving;
@@ -63,6 +66,17 @@ namespace UI
         public void SelectSaving(LoadGameSocketUI socketUI)
         {
             _selectSaving = socketUI;
+        }
+
+        public void ShowConfirmDelete()
+        {
+            ConfirmDeletePanel.Open();
+        }
+
+        public void ConfirmDelete()
+        {
+            _selectSaving.DeleteFile();
+            ConfirmDeletePanel.Close();
         }
     }
 }
