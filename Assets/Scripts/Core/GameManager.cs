@@ -1,14 +1,21 @@
-﻿using System.Collections;
+﻿#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
+#define DISABLESTEAMWORKS
+#endif
+
+using System.Collections;
 using FMOD;
 using I2.Loc;
 using Matrix.Tools;
 using Raccoon.Grid;
 using Raccoon.Singletons;
-using Steamworks;
 using UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Debug = UnityEngine.Debug;
+
+#if !DISABLESTEAMWORKS
+using Steamworks;
+#endif
 
 namespace Raccoon.Core
 {
@@ -152,10 +159,13 @@ namespace Raccoon.Core
             {
 #if UNITY_EDITOR
                 Debug.Log("First Load Game");
+
+#if !DISABLESTEAMWORKS
                 if (SteamManager.Initialized)
                 {
                     Debug.Log($"check game lang: {SteamApps.GetCurrentGameLanguage()}");
                 }
+#endif
 
                 // Save Game Settings
                 Debug.Log("Set ResolutionOption Parameters");
@@ -165,6 +175,8 @@ namespace Raccoon.Core
                 GameData.Instance.SaveManager.Save(RaccoonSaveData.ResolutionOption, 0);
                 // Set Language
                 string language = "English";
+
+#if !DISABLESTEAMWORKS
                 if (SteamManager.Initialized)
                 {
                     switch (SteamApps.GetCurrentGameLanguage())
@@ -189,6 +201,7 @@ namespace Raccoon.Core
                             break;
                     }
                 }
+#endif
 
                 if (LocalizationManager.HasLanguage(language))
                 {
