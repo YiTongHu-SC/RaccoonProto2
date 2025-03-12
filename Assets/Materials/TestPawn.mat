@@ -13,10 +13,10 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _SAMPLECORNERS_ON
+  m_InvalidKeywords:
   - _USEFIXEDPOS
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -72,8 +72,13 @@ Material:
     - _WindStrength: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _MainColor: {r: 1, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 1, g: 1, b: 1, a: 1}
+    - _RectMax: {r: 0, g: 0, b: 0, a: 0}
+    - _RectMin: {r: 0, g: 0, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _TexScale: {r: 1, g: 1, b: 0, a: 0}
+    - _TexSize: {r: 0, g: 0, b: 0, a: 0}
     - _Vector2: {r: 0, g: 0, b: 0, a: 0}
     - _WindMovement: {r: 0.3, g: 0.3, b: 0, a: 0}
   m_BuildTextureStacks: []
