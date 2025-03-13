@@ -15,10 +15,6 @@ namespace Raccoon.Tool
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.K))
-            {
-                _animator.SetTrigger(Bounce);
-            }
         }
     }
 }

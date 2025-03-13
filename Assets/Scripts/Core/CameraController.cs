@@ -83,68 +83,12 @@ namespace Raccoon.Core
         {
             if (GameData.Instance.GameManager.IsPaused) return;
             // 滚轮镜头缩放
-            float scrollDelta = CameraScaleSpeed * Input.mouseScrollDelta.y;
+            float scrollDelta = 0;
             if (Mathf.Abs(scrollDelta) > RaccoonMath.Epsilon)
             {
                 MainCamera.orthographicSize += scrollDelta;
                 MainCamera.orthographicSize =
                     Mathf.Clamp(MainCamera.orthographicSize, CameraMinScale, CameraMaxScale);
-            }
-
-            // 移动地图
-            // 鼠标右键按住、鼠标中键按住移动地图
-            if (UseAbsMovePos && (Input.GetMouseButtonDown(2) || Input.GetMouseButtonDown(1)))
-            {
-                MouseMoveOrigin = MainCamera.ScreenToWorldPoint(Input.mousePosition);
-            }
-
-            if (Input.GetMouseButton(2) || Input.GetMouseButton(1))
-            {
-                if (UseAbsMovePos)
-                {
-                    var mouseTarget = MainCamera.ScreenToWorldPoint(Input.mousePosition);
-                    transform.position += (MouseMoveOrigin - mouseTarget) * (CameraMoveSpeed0 * Time.deltaTime);
-                }
-                else
-                {
-                    var moveX = -Input.GetAxis("Mouse X") * CameraMoveSpeed0 * Time.deltaTime;
-                    var moveY = -Input.GetAxis("Mouse Y") * CameraMoveSpeed0 * Time.deltaTime;
-                    transform.position += moveX * Vector3.right + moveY * Vector3.up;
-                }
-            }
-            // 方向键控制镜头移动
-
-            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
-            {
-                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.up;
-            }
-
-            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
-            {
-                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.down;
-            }
-
-            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
-            {
-                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.left;
-            }
-
-            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
-            {
-                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.right;
-            }
-
-            // 空格，将镜头移动到中心
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                if (SpaceHardMove)
-                {
-                    transform.position = CameraOrigin;
-                }
-                else
-                {
-                    transform.DOMove(CameraOrigin, 0.8f);
-                }
             }
 
             // 相机位置限制

@@ -842,8 +842,8 @@ namespace UI
         private void ShowTips(string content)
         {
             var tip = LeanPool.Spawn(GameData.Instance.TipUIPrefab, this.transform, false);
-            var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition + 20 * Vector3.up);
-            tip.SetPos(mousePos);
+            // var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition + 20 * Vector3.up);
+            // tip.SetPos(mousePos);
             tip.SetContent(content);
         }
 

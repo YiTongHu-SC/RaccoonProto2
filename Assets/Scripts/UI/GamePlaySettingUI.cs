@@ -42,10 +42,6 @@ namespace UI
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
-            {
-                OpenSettings();
-            }
         }
 
         public void OnReturnMain()
