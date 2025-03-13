@@ -3,8 +3,7 @@ using UnityEngine.Events;
 
 namespace Matrix.Events
 {
-    [CreateAssetMenu(fileName = "Vec3EventChannelSo", menuName = "Events/Vec3EventChannelSo", order = 0)]
-    public class Vec3EventChannelSo : ScriptableObject
+    public class Vec3EventChannel
     {
         public UnityAction<Vector3> EventRaised;
 

@@ -3,8 +3,7 @@ using UnityEngine.Events;
 
 namespace Matrix.Events
 {
-    [CreateAssetMenu(fileName = "Int2EventChannelSo", menuName = "Events/Int2EventChannelSo", order = 0)]
-    public class Int2EventChannelSo : ScriptableObject
+    public class Int2EventChannel
     {
         public UnityAction<int, int> EventRaised;
 

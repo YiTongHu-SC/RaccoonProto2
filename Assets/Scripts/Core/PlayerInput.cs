@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
 using UI;
@@ -40,18 +41,33 @@ namespace Raccoon.Core
             var rightItem1 = defaultMap.FindAction("RightItem1");
             var leftItem2 = defaultMap.FindAction("LeftItem2");
             var rightItem2 = defaultMap.FindAction("RightItem2");
-            PointAction = defaultMap.FindAction("Point");
-            clickInput.performed += OnPlayerClick;
-            primaryPressDown.performed += PrimaryPressDownOnPerformed;
-            primaryReleaseUp.performed += PrimaryReleaseUpOnPerformed;
-            secondaryPressDown.performed += SecondaryPressDownOnPerformed;
-            secondaryReleaseUp.performed += SecondaryReleaseUpOnPerformed;
-            leftItem1.performed += LeftItemOnPerformed1;
-            rightItem1.performed += RightItemOnPerformed1;
-            leftItem2.performed += LeftItemOnPerformed2;
-            rightItem2.performed += RightItemOnPerformed2;
             var chooseItem = defaultMap.FindAction("ChooseItem");
-            chooseItem.performed += ChooseItemOnPerformed;
+            var mouseZoomAction = defaultMap.FindAction("MouseZoom");
+            PointAction = defaultMap.FindAction("Point");
+
+            // 使用扩展方法订阅事件
+            clickInput.SubscribePerformed(OnPlayerClick);
+            primaryPressDown.SubscribePerformed(PrimaryPressDownOnPerformed);
+            primaryReleaseUp.SubscribePerformed(PrimaryReleaseUpOnPerformed);
+            secondaryPressDown.SubscribePerformed(SecondaryPressDownOnPerformed);
+            secondaryReleaseUp.SubscribePerformed(SecondaryReleaseUpOnPerformed);
+            leftItem1.SubscribePerformed(LeftItemOnPerformed1);
+            rightItem1.SubscribePerformed(RightItemOnPerformed1);
+            leftItem2.SubscribePerformed(LeftItemOnPerformed2);
+            rightItem2.SubscribePerformed(RightItemOnPerformed2);
+            chooseItem.SubscribePerformed(ChooseItemOnPerformed);
+            mouseZoomAction.SubscribePerformed(ZoomActionOnPerformed);
+        }
+
+        /// <summary>
+        /// 缩放 TODO: 移动端实现双指缩放
+        /// </summary>
+        /// <param name="context"></param>
+        private void ZoomActionOnPerformed(InputAction.CallbackContext context)
+        {
+            if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
+            var delta = context.ReadValue<Vector2>().y;
+            GameEvent.Instance.ZoomEvent.RaiseEvent(delta);
         }
 
         private void RightItemOnPerformed2(InputAction.CallbackContext obj)

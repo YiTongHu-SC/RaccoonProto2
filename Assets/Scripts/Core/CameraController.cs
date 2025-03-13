@@ -71,26 +71,36 @@ namespace Raccoon.Core
         {
             GameEvent.Instance.CellUpdateEvent.EventRaised += UpdateGameViewScope;
             GameEvent.Instance.OnPlayStartEvent.EventRaised += CameraMainStart;
+            GameEvent.Instance.ZoomEvent.EventRaised += Zoom;
         }
+
 
         private void OnDisable()
         {
             GameEvent.Instance.CellUpdateEvent.EventRaised -= UpdateGameViewScope;
             GameEvent.Instance.OnPlayStartEvent.EventRaised -= CameraMainStart;
+            GameEvent.Instance.ZoomEvent.EventRaised -= Zoom;
         }
 
-        private void Update()
+        /// <summary>
+        /// 相机缩放
+        /// </summary>
+        /// <param name="delta"></param>
+        private void Zoom(float delta)
         {
             if (GameData.Instance.GameManager.IsPaused) return;
-            // 滚轮镜头缩放
-            float scrollDelta = 0;
+            float scrollDelta = CameraScaleSpeed * delta;
             if (Mathf.Abs(scrollDelta) > RaccoonMath.Epsilon)
             {
                 MainCamera.orthographicSize += scrollDelta;
                 MainCamera.orthographicSize =
                     Mathf.Clamp(MainCamera.orthographicSize, CameraMinScale, CameraMaxScale);
             }
+        }
 
+        private void Update()
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
             // 相机位置限制
             // camera position restriction
             // soft restriction

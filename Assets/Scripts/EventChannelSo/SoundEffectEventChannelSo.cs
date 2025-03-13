@@ -1,11 +1,9 @@
 ﻿using Raccoon.Core;
-using UnityEngine;
 using UnityEngine.Events;
 
 namespace Matrix.Events
 {
-    [CreateAssetMenu(fileName = "SoundEffectEventChannelSo", menuName = "Events/SoundEffectEventChannelSo", order = 0)]
-    public class SoundEffectEventChannelSo : ScriptableObject
+    public class SoundEffectEventChannelSo
     {
         public UnityAction<SoundType> EventRaised;
 
