@@ -35,7 +35,7 @@ namespace Raccoon.Core
         private List<PawnComponent> PawnComponents { get; set; }
         public Vector2 Position => Controller.Position;
         public Vector2 OffsetPos => Position + PosOffset * Vector2.up;
-        private bool IsVisible { get; set; }
+        protected bool IsVisible { get; set; }
 
         private static readonly Vector3 Left = new(-1, 1, 1);
         private static readonly Vector3 Right = new(1, 1, 1);
