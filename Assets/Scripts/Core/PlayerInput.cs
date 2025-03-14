@@ -17,7 +17,7 @@ namespace Raccoon.Core
         [SerializeField] private LayerMask HitTriggerMask; // HitBox
         public GameCursor GameCursor { get; private set; }
         public HexCoordinates CurrentCoord { get; private set; }
-        private Vector2 InputPos => PointAction.ReadValue<Vector2>(); // 指针位置，跨平台
+        public Vector2 InputPos => PointAction.ReadValue<Vector2>(); // 指针位置，跨平台
         private List<Pawn> _touchedPawns;
         private Vector2 PointerOffset { get; set; }
         private InputAction PointAction { get; set; }
@@ -47,6 +47,7 @@ namespace Raccoon.Core
             var rightItem2 = defaultMap.FindAction("RightItem2");
             var chooseItem = defaultMap.FindAction("ChooseItem");
             var mouseZoomAction = defaultMap.FindAction("MouseZoom");
+            var centerAction = defaultMap.FindAction("Center");
             MoveActionW = defaultMap.FindAction("MoveW");
             MoveActionA = defaultMap.FindAction("MoveA");
             MoveActionS = defaultMap.FindAction("MoveS");
@@ -65,6 +66,13 @@ namespace Raccoon.Core
             rightItem2.SubscribePerformed(RightItemOnPerformed2);
             chooseItem.SubscribePerformed(ChooseItemOnPerformed);
             mouseZoomAction.SubscribePerformed(ZoomActionOnPerformed);
+            centerAction.SubscribePerformed(CenterActionOnPerformed);
+        }
+
+        private void CenterActionOnPerformed(InputAction.CallbackContext obj)
+        {
+            if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
+            GameEvent.Instance.CenteredEvent.RaiseEvent();
         }
 
         /// <summary>
@@ -192,6 +200,7 @@ namespace Raccoon.Core
 
         private void SecondaryPressDownOnPerformed(InputAction.CallbackContext context)
         {
+            GameEvent.Instance.PressSecondaryEvent.RaiseEvent();
             GameCursor.SetPress(true);
             // 地块交互
             if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
@@ -213,6 +222,7 @@ namespace Raccoon.Core
 
         private void SecondaryReleaseUpOnPerformed(InputAction.CallbackContext context)
         {
+            GameEvent.Instance.ReleaseSecondaryEvent.RaiseEvent();
             GameCursor.SetPress(false);
         }
 

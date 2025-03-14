@@ -9,49 +9,57 @@ namespace Raccoon.Singletons
     [CreateAssetMenu(fileName = "GameEvent", menuName = "Singleton/GameEvent", order = 0)]
     public class GameEvent : SingletonScriptableObject<GameEvent>
     {
-        public VoidEventChannel CellUpdateEvent;
-        public VoidEventChannel OnPlayStartEvent;
-        public VoidEventChannel OnEnterLoadingEvent;
-        public VoidEventChannel GameStartEnterEvent;
-        public CellHoldEventChannel TouchCellEvent;
-        public CellHoldEventChannel ClickCellEvent0;
-        public CellHoldEventChannel ClickCellEvent1;
-        public StrEventChannel ShowTipEvent;
-        public IntLongEventChannel GetFoodEvent;
-        public IntEventChannel ItemUnlockEvent;
-        public VoidEventChannel ChooseCardEvent;
-        public VoidEventChannel PlaceDoneEvent;
-        public VoidEventChannel DayStartEvent;
-        public VoidEventChannel NightStartEvent;
-        public VoidEventChannel OnPurchaseCardPack;
-        public VoidEventChannel OnPlayPlaceEvent;
-        public SoundEffectEventChannelSo SoundEffectEvent;
-        public VoidEventChannel OnStaminaRunOut;
-        public VoidEventChannel OnStaminaFull;
-        public CellHoldEventChannel OnPawnDespawn;
-        public VoidEventChannel OnGameInit;
-        public VoidEventChannel OnGameSaving;
-        public VoidEventChannel OnEnterMainEvent;
-        public VoidEventChannel RainStartEvent;
-        public VoidEventChannel RainStopEvent;
-        public VoidEventChannel ThunderEvent;
-        public VoidEventChannel OnTaskOpenEvent;
-        public IntEventChannel UpdateBuildingsEvent;
-        public IntEventChannel UpdateUnLockItemsEvent;
-        public IntEventChannel UpdateCollectAnimalsEvent;
-        public VoidEventChannel UpdateTouchAnimalEvent;
-        public VoidEventChannel UpdateAttackBirdEvent;
-        public LongEventChannel UpdateCoinsEvent;
-        public LongEventChannel UpdateProduceCoinsEvent;
-        public VoidEventChannel ResetAchievementStatEvent;
-        public VoidEventChannel OnClickAnimalEvent;
+        public VoidEventChannel CellUpdateEvent { get; private set; }
+        public VoidEventChannel OnPlayStartEvent { get; private set; }
+        public VoidEventChannel OnEnterLoadingEvent { get; private set; }
+        public VoidEventChannel GameStartEnterEvent { get; private set; }
+        public CellHoldEventChannel TouchCellEvent { get; private set; }
+        public CellHoldEventChannel ClickCellEvent0 { get; private set; }
+        public CellHoldEventChannel ClickCellEvent1 { get; private set; }
+        public StrEventChannel ShowTipEvent { get; private set; }
+        public IntLongEventChannel GetFoodEvent { get; private set; }
+        public IntEventChannel ItemUnlockEvent { get; private set; }
+        public VoidEventChannel ChooseCardEvent { get; private set; }
+        public VoidEventChannel PlaceDoneEvent { get; private set; }
+        public VoidEventChannel DayStartEvent { get; private set; }
+        public VoidEventChannel NightStartEvent { get; private set; }
+        public VoidEventChannel OnPurchaseCardPack { get; private set; }
+        public VoidEventChannel OnPlayPlaceEvent { get; private set; }
+        public SoundEffectEventChannelSo SoundEffectEvent { get; private set; }
+        public VoidEventChannel OnStaminaRunOut { get; private set; }
+        public VoidEventChannel OnStaminaFull { get; private set; }
+        public CellHoldEventChannel OnPawnDespawn { get; private set; }
+        public VoidEventChannel OnGameInit { get; private set; }
+        public VoidEventChannel OnGameSaving { get; private set; }
+        public VoidEventChannel OnEnterMainEvent { get; private set; }
+        public VoidEventChannel RainStartEvent { get; private set; }
+        public VoidEventChannel RainStopEvent { get; private set; }
+        public VoidEventChannel ThunderEvent { get; private set; }
+        public VoidEventChannel OnTaskOpenEvent { get; private set; }
+        public IntEventChannel UpdateBuildingsEvent { get; private set; }
+        public IntEventChannel UpdateUnLockItemsEvent { get; private set; }
+        public IntEventChannel UpdateCollectAnimalsEvent { get; private set; }
+        public VoidEventChannel UpdateTouchAnimalEvent { get; private set; }
+        public VoidEventChannel UpdateAttackBirdEvent { get; private set; }
+        public LongEventChannel UpdateCoinsEvent { get; private set; }
+        public LongEventChannel UpdateProduceCoinsEvent { get; private set; }
+        public VoidEventChannel ResetAchievementStatEvent { get; private set; }
+        public VoidEventChannel OnClickAnimalEvent { get; private set; }
         public FloatEventChannelSo ZoomEvent { get; private set; }
-        public VoidEventChannel MoveEventW;
-        public VoidEventChannel MoveEventA;
-        public VoidEventChannel MoveEventS;
-        public VoidEventChannel MoveEventD;
+        public VoidEventChannel CenteredEvent { get; private set; }
+
+        public VoidEventChannel MoveEventW { get; private set; }
+        public VoidEventChannel MoveEventA { get; private set; }
+        public VoidEventChannel MoveEventS { get; private set; }
+        public VoidEventChannel MoveEventD { get; private set; }
+        public VoidEventChannel PressSecondaryEvent { get; private set; }
+        public VoidEventChannel ReleaseSecondaryEvent { get; private set; }
+
         public override void Init()
         {
+            CenteredEvent = new VoidEventChannel();
+            PressSecondaryEvent = new VoidEventChannel();
+            ReleaseSecondaryEvent = new VoidEventChannel();
             MoveEventW = new VoidEventChannel();
             MoveEventA = new VoidEventChannel();
             MoveEventS = new VoidEventChannel();
