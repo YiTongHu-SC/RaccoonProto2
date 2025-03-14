@@ -56,7 +56,7 @@ namespace Raccoon.Core
             Controller = GetComponent<PawnController>();
             TryGetComponent(out _behaviourTreeOwner);
             ModelSetUps = new List<ISetMaterial>();
-            foreach (var materialAutoSetUp in _model.GetComponentsInChildren<MaterialAutoSetUp>())
+            foreach (var materialAutoSetUp in _model.GetComponentsInChildren<ISetMaterial>())
             {
                 ModelSetUps.Add(materialAutoSetUp);
             }
