@@ -1,12 +1,19 @@
-﻿using System;
+﻿#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
+#define DISABLESTEAMWORKS
+#endif
+
+using System;
 using System.Collections.Generic;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using Raccoon.Tool;
-using SteamWork;
-using Steamworks;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+#if !DISABLESTEAMWORKS
+using SteamWork;
+using Steamworks;
+#endif
 
 namespace UI
 {
