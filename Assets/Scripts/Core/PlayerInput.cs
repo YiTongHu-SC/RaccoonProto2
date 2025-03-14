@@ -48,6 +48,7 @@ namespace Raccoon.Core
             var chooseItem = defaultMap.FindAction("ChooseItem");
             var mouseZoomAction = defaultMap.FindAction("MouseZoom");
             var centerAction = defaultMap.FindAction("Center");
+            var escAction = defaultMap.FindAction("Esc");
             MoveActionW = defaultMap.FindAction("MoveW");
             MoveActionA = defaultMap.FindAction("MoveA");
             MoveActionS = defaultMap.FindAction("MoveS");
@@ -67,6 +68,13 @@ namespace Raccoon.Core
             chooseItem.SubscribePerformed(ChooseItemOnPerformed);
             mouseZoomAction.SubscribePerformed(ZoomActionOnPerformed);
             centerAction.SubscribePerformed(CenterActionOnPerformed);
+            escAction.SubscribePerformed(EscActionOnPerformed);
+        }
+
+        private void EscActionOnPerformed(InputAction.CallbackContext obj)
+        {
+            if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
+            GameEvent.Instance.EscEvent.RaiseEvent();
         }
 
         private void CenterActionOnPerformed(InputAction.CallbackContext obj)

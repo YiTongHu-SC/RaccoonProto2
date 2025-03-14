@@ -1,4 +1,5 @@
-﻿using Raccoon.Singletons;
+﻿using System;
+using Raccoon.Singletons;
 using TMPro;
 using UnityEngine;
 
@@ -40,13 +41,19 @@ namespace UI
             GameData.Instance.GameUI.SetMainSocketsEnable(!enable);
         }
 
-        private void Update()
-        {
-        }
-
         public void OnReturnMain()
         {
             GameData.Instance.GameManager.ReturnMain();
+        }
+
+        private void OnEnable()
+        {
+            GameEvent.Instance.EscEvent.EventRaised += OpenSettings;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.EscEvent.EventRaised -= OpenSettings;
         }
     }
 }
