@@ -6,6 +6,7 @@ using Raccoon.Tool;
 using SteamWork;
 using Steamworks;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace UI
 {
@@ -36,6 +37,42 @@ namespace UI
 
         private void Update()
         {
+#if UNITY_EDITOR
+            if (Keyboard.current.gKey.wasPressedThisFrame)
+            {
+                // GM工具
+                OpenGm();
+            }
+
+            // if (Input.GetKeyDown(KeyCode.H))
+            // {
+            //     // 打开测试工具栏
+            //     IsOpenDebugItem = !IsOpenDebugItem;
+            //     if (DebugBuildingUIAnimator)
+            //     {
+            //         DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
+            //     }
+            // }
+
+            if (Keyboard.current.mKey.wasPressedThisFrame)
+            {
+                // 自动刷新全局地图
+                GameEvent.Instance.GameStartEnterEvent.RaiseEvent();
+            }
+
+            if (Keyboard.current.uKey.wasPressedThisFrame)
+            {
+                // 隐藏所有UI
+                var open = !GameData.Instance.GameUI.IsMainSocketOn;
+                GameData.Instance.GameUI.SetMainSocketsEnable(open);
+            }
+
+            if (Keyboard.current.enterKey.wasPressedThisFrame)
+            {
+                RunCommand();
+                DebugInputCommand.Clear();
+            }
+#endif
         }
 
         private void RunCommand()
