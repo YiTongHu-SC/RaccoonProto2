@@ -177,11 +177,14 @@ namespace Raccoon.Core
             if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
             {
                 // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                if (!EventSystem.current.IsPointerOverGameObject())
-                {
-                    hitBox.OnTriggerHitBox(null);
-                    GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // 触发点击
-                }
+                // TODO: 需要检测是否点击到了UI
+                // if (!EventSystem.current.IsPointerOverGameObject())
+                // {
+                //     hitBox.OnTriggerHitBox(null);
+                //     GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // 触发点击
+                // }
+                hitBox.OnTriggerHitBox(null);
+                GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // 触发点击
             }
 
             // 鼠标地块交互
@@ -193,10 +196,12 @@ namespace Raccoon.Core
                 if (getCell)
                 {
                     // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    if (!EventSystem.current.IsPointerOverGameObject())
-                    {
-                        GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
-                    }
+                    // TODO: 需要检测是否点击到了UI
+                    // if (!EventSystem.current.IsPointerOverGameObject())
+                    // {
+                    //     GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
+                    // }
+                    GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
                 }
             }
         }
@@ -220,10 +225,11 @@ namespace Raccoon.Core
                 if (getCell)
                 {
                     // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    if (!EventSystem.current.IsPointerOverGameObject())
-                    {
-                        GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
-                    }
+                    // if (!EventSystem.current.IsPointerOverGameObject())
+                    // {
+                    //     GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
+                    // }
+                    GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
                 }
             }
         }
@@ -336,11 +342,13 @@ namespace Raccoon.Core
             var findCol = Physics2D.OverlapCircle(mousePos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
             if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
             {
-                if (!EventSystem.current.IsPointerOverGameObject())
-                {
-                    hitBox.Owner.SetOutline(true); // 显示描边
-                    _touchedPawns.Add(hitBox.Owner); // 记录物体，下一帧如果没有点击，则清除描边
-                }
+                // if (!EventSystem.current.IsPointerOverGameObject())
+                // {
+                //     hitBox.Owner.SetOutline(true); // 显示描边
+                //     _touchedPawns.Add(hitBox.Owner); // 记录物体，下一帧如果没有点击，则清除描边
+                // }
+                hitBox.Owner.SetOutline(true); // 显示描边
+                _touchedPawns.Add(hitBox.Owner); // 记录物体，下一帧如果没有点击，则清除描边
             }
 
             // 鼠标地块交互
@@ -352,10 +360,11 @@ namespace Raccoon.Core
                 if (getCell)
                 {
                     // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    if (!EventSystem.current.IsPointerOverGameObject())
-                    {
-                        GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
-                    }
+                    // if (!EventSystem.current.IsPointerOverGameObject())
+                    // {
+                    //     GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
+                    // }
+                    GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
                 }
             }
         }
