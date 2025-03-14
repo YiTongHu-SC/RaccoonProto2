@@ -448,7 +448,7 @@ namespace UI
                                     {
                                         case PlantStatus.Harvest:
                                             if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                    RaccoonMath.IntRate))
+                                                                                 RaccoonMath.IntRate))
                                             {
                                                 crop.SetWorkDone();
                                                 ClosePlaceable();
@@ -464,7 +464,7 @@ namespace UI
                                             if (GameData.Instance.IsActiveCropGrowAbility)
                                             {
                                                 if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                        RaccoonMath.IntRate))
+                                                                                     RaccoonMath.IntRate))
                                                 {
                                                     GameData.Instance.GameManager.WorkPermitted = false;
                                                     crop.DoWorkPercent();
@@ -533,7 +533,7 @@ namespace UI
                                         case PlantStatus.Harvest:
                                             // 收获
                                             if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                    RaccoonMath.IntRate))
+                                                                                 RaccoonMath.IntRate))
                                             {
                                                 crop.SetWorkDone();
                                                 // ClosePlaceable();
@@ -550,7 +550,7 @@ namespace UI
                                             if (GameData.Instance.IsActiveCropGrowAbility)
                                             {
                                                 if (GameData.Instance.TryCostStamina(GameConfig.Instance.ClickStamina *
-                                                        RaccoonMath.IntRate))
+                                                                                     RaccoonMath.IntRate))
                                                 {
                                                     GameData.Instance.GameManager.WorkPermitted = false;
                                                     crop.DoWorkPercent();
@@ -842,8 +842,8 @@ namespace UI
         private void ShowTips(string content)
         {
             var tip = LeanPool.Spawn(GameData.Instance.TipUIPrefab, this.transform, false);
-            // var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(Input.mousePosition + 20 * Vector3.up);
-            // tip.SetPos(mousePos);
+            var mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(GameData.Instance.GamePlayerInput.InputPos + 20 * Vector2.up);
+            tip.SetPos(mousePos);
             tip.SetContent(content);
         }
 
