@@ -9,7 +9,6 @@ namespace Raccoon.Core
 {
     public class CameraController : MonoBehaviour
     {
-        [SerializeField] private bool UseAbsMovePos = true;
         [SerializeField] private bool SpaceHardMove = false;
         [SerializeField] public Camera UICamera;
         [SerializeField] public Camera MainCamera;
@@ -31,6 +30,7 @@ namespace Raccoon.Core
         public Vector2 GameViewMaxPosHardGlobal;
         public Volume GamePostProcessingVolume;
         private VolumeProfile _volumeProfile;
+        private bool IsMoveMap { get; set; }
 
         private float CameraSize
         {
@@ -48,6 +48,7 @@ namespace Raccoon.Core
 
         private void Start()
         {
+            IsMoveMap = false;
             CameraOrigin = transform.position;
             CameraScaleSpeed = GameConfig.Instance.CameraScaleSpeed;
             CameraMinScale = GameConfig.Instance.CameraMinScale;
@@ -71,80 +72,103 @@ namespace Raccoon.Core
         {
             GameEvent.Instance.CellUpdateEvent.EventRaised += UpdateGameViewScope;
             GameEvent.Instance.OnPlayStartEvent.EventRaised += CameraMainStart;
+            GameEvent.Instance.ZoomEvent.EventRaised += Zoom;
+            GameEvent.Instance.MoveEventW.EventRaised += OnMoveW;
+            GameEvent.Instance.MoveEventA.EventRaised += OnMoveA;
+            GameEvent.Instance.MoveEventS.EventRaised += OnMoveS;
+            GameEvent.Instance.MoveEventD.EventRaised += OnMoveD;
+            GameEvent.Instance.CenteredEvent.EventRaised += OnCenter;
+            GameEvent.Instance.PressSecondaryEvent.EventRaised += PressSecondary;
+            GameEvent.Instance.ReleaseSecondaryEvent.EventRaised += ReleaseSecondary;
         }
+
 
         private void OnDisable()
         {
             GameEvent.Instance.CellUpdateEvent.EventRaised -= UpdateGameViewScope;
             GameEvent.Instance.OnPlayStartEvent.EventRaised -= CameraMainStart;
+            GameEvent.Instance.ZoomEvent.EventRaised -= Zoom;
+            GameEvent.Instance.MoveEventW.EventRaised -= OnMoveW;
+            GameEvent.Instance.MoveEventA.EventRaised -= OnMoveA;
+            GameEvent.Instance.MoveEventS.EventRaised -= OnMoveS;
+            GameEvent.Instance.MoveEventD.EventRaised -= OnMoveD;
+            GameEvent.Instance.CenteredEvent.EventRaised -= OnCenter;
+            GameEvent.Instance.PressSecondaryEvent.EventRaised -= PressSecondary;
+            GameEvent.Instance.ReleaseSecondaryEvent.EventRaised -= ReleaseSecondary;
         }
 
-        private void Update()
+        private void PressSecondary()
+        {
+            IsMoveMap = true;
+            MouseMoveOrigin = MainCamera.ScreenToWorldPoint(GameData.Instance.GamePlayerInput.InputPos);
+        }
+
+        private void ReleaseSecondary()
+        {
+            IsMoveMap = false;
+        }
+
+        private void OnCenter()
+        {
+            if (SpaceHardMove)
+            {
+                transform.position = CameraOrigin;
+            }
+            else
+            {
+                transform.DOMove(CameraOrigin, 0.8f);
+            }
+        }
+
+        private void OnMoveW()
+        {
+            Debug.Log("OnMoveW");
+            transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.up;
+        }
+
+        private void OnMoveA()
+        {
+            Debug.Log("OnMoveA");
+            transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.left;
+        }
+
+        private void OnMoveS()
+        {
+            Debug.Log("OnMoveS");
+            transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.down;
+        }
+
+        private void OnMoveD()
+        {
+            Debug.Log("OnMoveD");
+            transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.right;
+        }
+
+        /// <summary>
+        /// 相机缩放
+        /// </summary>
+        /// <param name="delta"></param>
+        private void Zoom(float delta)
         {
             if (GameData.Instance.GameManager.IsPaused) return;
-            // 滚轮镜头缩放
-            float scrollDelta = CameraScaleSpeed * Input.mouseScrollDelta.y;
+            float scrollDelta = CameraScaleSpeed * delta;
             if (Mathf.Abs(scrollDelta) > RaccoonMath.Epsilon)
             {
                 MainCamera.orthographicSize += scrollDelta;
                 MainCamera.orthographicSize =
                     Mathf.Clamp(MainCamera.orthographicSize, CameraMinScale, CameraMaxScale);
             }
+        }
 
+        private void Update()
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
             // 移动地图
             // 鼠标右键按住、鼠标中键按住移动地图
-            if (UseAbsMovePos && (Input.GetMouseButtonDown(2) || Input.GetMouseButtonDown(1)))
+            if (IsMoveMap)
             {
-                MouseMoveOrigin = MainCamera.ScreenToWorldPoint(Input.mousePosition);
-            }
-
-            if (Input.GetMouseButton(2) || Input.GetMouseButton(1))
-            {
-                if (UseAbsMovePos)
-                {
-                    var mouseTarget = MainCamera.ScreenToWorldPoint(Input.mousePosition);
-                    transform.position += (MouseMoveOrigin - mouseTarget) * (CameraMoveSpeed0 * Time.deltaTime);
-                }
-                else
-                {
-                    var moveX = -Input.GetAxis("Mouse X") * CameraMoveSpeed0 * Time.deltaTime;
-                    var moveY = -Input.GetAxis("Mouse Y") * CameraMoveSpeed0 * Time.deltaTime;
-                    transform.position += moveX * Vector3.right + moveY * Vector3.up;
-                }
-            }
-            // 方向键控制镜头移动
-
-            if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
-            {
-                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.up;
-            }
-
-            if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
-            {
-                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.down;
-            }
-
-            if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
-            {
-                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.left;
-            }
-
-            if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
-            {
-                transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.right;
-            }
-
-            // 空格，将镜头移动到中心
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                if (SpaceHardMove)
-                {
-                    transform.position = CameraOrigin;
-                }
-                else
-                {
-                    transform.DOMove(CameraOrigin, 0.8f);
-                }
+                var mouseTarget = MainCamera.ScreenToWorldPoint(GameData.Instance.GamePlayerInput.InputPos);
+                transform.position += (MouseMoveOrigin - mouseTarget) * (CameraMoveSpeed0 * Time.deltaTime);
             }
 
             // 相机位置限制

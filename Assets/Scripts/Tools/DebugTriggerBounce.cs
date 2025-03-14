@@ -1,7 +1,7 @@
-﻿using System;
-using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
-namespace Raccoon.Tool
+namespace Tools
 {
     public class DebugTriggerBounce : MonoBehaviour
     {
@@ -15,7 +15,7 @@ namespace Raccoon.Tool
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.K))
+            if (Keyboard.current.kKey.wasPressedThisFrame)
             {
                 _animator.SetTrigger(Bounce);
             }

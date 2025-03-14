@@ -1,10 +1,11 @@
-﻿using UnityEngine;
+﻿using Core;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Raccoon.Core
 {
     [ExecuteAlways]
-    public class MaterialAutoSetUp : MonoBehaviour
+    public class MaterialAutoSetUp : MonoBehaviour, ISetMaterial
     {
         [SerializeField] private bool IsUpdate;
         public float AlphaVal { get; private set; }

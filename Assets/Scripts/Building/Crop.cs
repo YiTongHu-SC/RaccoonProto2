@@ -88,17 +88,14 @@ namespace Raccoon.Core
                     MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{0}"];
                     SeedImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{0}"];
                     SetVisibility(false);
-                    SeedImage.gameObject.SetActive(true);
                     break;
                 case PlantStatus.Grow:
                     SetVisibility(true);
-                    SeedImage.gameObject.SetActive(false);
                     MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{1}"];
                     TriggerBounce();
                     break;
                 case PlantStatus.Ripe:
                     SetVisibility(true);
-                    SeedImage.gameObject.SetActive(false);
                     CurrentProgress = GrowVal;
                     MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{2}"];
                     TriggerBounce();
@@ -106,7 +103,6 @@ namespace Raccoon.Core
                     break;
                 case PlantStatus.Harvest:
                     SetVisibility(true);
-                    SeedImage.gameObject.SetActive(false);
                     MainImage.sprite = GameData.Instance.ItemDataManager.CropSpriteDict[$"{ItemID}_{3}"];
                     TriggerBounce();
                     break;
@@ -221,6 +217,13 @@ namespace Raccoon.Core
 
             var val = (int)(RealWorkLoad * CropData.ClickPercent);
             OverrideWork(val);
+        }
+
+        public override void SetVisibility(bool visible)
+        {
+            IsVisible = visible;
+            MainImage.enabled = visible;
+            SeedImage.enabled = !visible;
         }
     }
 }

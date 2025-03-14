@@ -104,22 +104,22 @@ namespace Raccoon.Grid
 
         private void Update()
         {
-#if UNITY_EDITOR
-            if (Input.GetMouseButtonDown(0) && ShowDebugColor)
-            {
-                HandleInput();
-            }
-#endif
+// #if UNITY_EDITOR
+//             if (Input.GetMouseButtonDown(0) && ShowDebugColor)
+//             {
+//                 HandleInput();
+//             }
+// #endif
         }
 
-        private void HandleInput()
-        {
-            Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
-            if (Physics.Raycast(inputRay, out var hit, 100, _backLayerMask.value))
-            {
-                TouchCell(hit.point);
-            }
-        }
+        // private void HandleInput()
+        // {
+        //     Ray inputRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+        //     if (Physics.Raycast(inputRay, out var hit, 100, _backLayerMask.value))
+        //     {
+        //         TouchCell(hit.point);
+        //     }
+        // }
 
         private void TouchCell(Vector3 position)
         {

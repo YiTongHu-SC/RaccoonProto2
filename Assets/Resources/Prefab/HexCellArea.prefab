@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3444352496945236633}
   - component: {fileID: 8770220642492738279}
-  - component: {fileID: 7274523964899582276}
   m_Layer: 8
   m_Name: Show
   m_TagString: Untagged
@@ -52,6 +51,7 @@ SpriteRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -87,19 +87,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &7274523964899582276
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 375260163927091557}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e479da6d036a4a198006d4a7eef74ae7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsUpdate: 0
 --- !u!1 &392492564591829131
 GameObject:
   m_ObjectHideFlags: 0
@@ -110,7 +97,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1905866993199599032}
   - component: {fileID: 2911241398059175199}
-  - component: {fileID: 7240584806963965693}
   m_Layer: 8
   m_Name: Show
   m_TagString: Untagged
@@ -152,6 +138,7 @@ SpriteRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -187,19 +174,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &7240584806963965693
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 392492564591829131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e479da6d036a4a198006d4a7eef74ae7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsUpdate: 0
 --- !u!1 &522431328716915920
 GameObject:
   m_ObjectHideFlags: 0
@@ -355,7 +329,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1028090766559523287}
   - component: {fileID: 6673123263824525735}
-  - component: {fileID: 1295590123140885536}
   m_Layer: 8
   m_Name: Show
   m_TagString: Untagged
@@ -397,6 +370,7 @@ SpriteRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -432,19 +406,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1295590123140885536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3571516890301969014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e479da6d036a4a198006d4a7eef74ae7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsUpdate: 0
 --- !u!1 &5669193284616622210
 GameObject:
   m_ObjectHideFlags: 0
@@ -500,7 +461,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6033330534018373881}
   - component: {fileID: 5235474080085319659}
-  - component: {fileID: 6924762891565091233}
   m_Layer: 8
   m_Name: Show
   m_TagString: Untagged
@@ -542,6 +502,7 @@ SpriteRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -577,19 +538,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &6924762891565091233
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5702671277568831293}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e479da6d036a4a198006d4a7eef74ae7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsUpdate: 0
 --- !u!1 &5950141666184830232
 GameObject:
   m_ObjectHideFlags: 0
@@ -600,7 +548,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5715427135094731953}
   - component: {fileID: 6168005764560430438}
-  - component: {fileID: 7847468831300213236}
   m_Layer: 8
   m_Name: Show
   m_TagString: Untagged
@@ -642,6 +589,7 @@ SpriteRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -677,19 +625,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &7847468831300213236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5950141666184830232}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e479da6d036a4a198006d4a7eef74ae7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsUpdate: 0
 --- !u!1 &6446065009099439828
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,22 +14,20 @@ namespace Raccoon.Core
         [SerializeField] private float SwitchColorDuration = 3;
         private SpriteRenderer _mainSprite;
         private float _speed;
-        private MaterialAutoSetUp _materialAutoSetUp;
         private bool IsOnBlack { get; set; }
 
         public float Alpha
         {
-            get => _materialAutoSetUp.AlphaVal;
-            set => _materialAutoSetUp.SetAlpha(value);
+            get => _mainSprite.color.a;
+            set => SetAlpha(value);
         }
 
         private void Awake()
         {
             _mainSprite = GetComponent<SpriteRenderer>();
-            _materialAutoSetUp = GetComponent<MaterialAutoSetUp>();
             IsOnBlack = false;
             _mainSprite.color = Color0;
-            _materialAutoSetUp.SetAlpha(InitAlpha);
+            SetAlpha(InitAlpha);
         }
 
         public void OnSpawn()
@@ -73,6 +71,13 @@ namespace Raccoon.Core
         {
             IsOnBlack = true;
             _mainSprite.DOColor(Color1, SwitchColorDuration);
+        }
+
+        private void SetAlpha(float a)
+        {
+            var c = _mainSprite.color;
+            c.a = a;
+            _mainSprite.color = c;
         }
     }
 }

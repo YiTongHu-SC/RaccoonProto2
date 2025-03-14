@@ -59,6 +59,7 @@ namespace Raccoon.Core
             SoundManager = GetComponentInChildren<SoundManager>();
             InputManager = GetComponent<InputManager>();
             StateMachine = new StateMachine<GameManager, GameState, GameTransition>(this);
+            GameEvent.Instance.Init();
         }
 
         private void Start()
@@ -128,7 +129,6 @@ namespace Raccoon.Core
 
             public override void Enter()
             {
-                GameEvent.Instance.Init();
                 Context.SoundManager.gameObject.SetActive(true);
                 Context.SoundManager.SetEnable(true);
                 GameData.Instance.LoadDataMain();

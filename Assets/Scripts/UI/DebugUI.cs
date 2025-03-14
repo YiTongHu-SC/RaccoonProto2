@@ -1,18 +1,12 @@
-﻿#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
-#define DISABLESTEAMWORKS
-#endif
-
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using Raccoon.Tool;
-using UnityEngine;
-
-#if !DISABLESTEAMWORKS
 using SteamWork;
 using Steamworks;
-#endif
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace UI
 {
@@ -44,7 +38,7 @@ namespace UI
         private void Update()
         {
 #if UNITY_EDITOR
-            if (Input.GetKeyDown(KeyCode.G))
+            if (Keyboard.current.gKey.wasPressedThisFrame)
             {
                 // GM工具
                 OpenGm();
@@ -60,20 +54,20 @@ namespace UI
             //     }
             // }
 
-            if (Input.GetKeyDown(KeyCode.M))
+            if (Keyboard.current.mKey.wasPressedThisFrame)
             {
                 // 自动刷新全局地图
                 GameEvent.Instance.GameStartEnterEvent.RaiseEvent();
             }
 
-            if (Input.GetKeyDown(KeyCode.U))
+            if (Keyboard.current.uKey.wasPressedThisFrame)
             {
                 // 隐藏所有UI
                 var open = !GameData.Instance.GameUI.IsMainSocketOn;
                 GameData.Instance.GameUI.SetMainSocketsEnable(open);
             }
 
-            if (Input.GetKeyDown(KeyCode.Return))
+            if (Keyboard.current.enterKey.wasPressedThisFrame)
             {
                 RunCommand();
                 DebugInputCommand.Clear();

@@ -51,7 +51,7 @@ namespace UI
         private void UpdatePos()
         {
             // 跟随指针位置
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasRectTransform, Input.mousePosition,
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasRectTransform, GameData.Instance.GamePlayerInput.InputPos,
                 GameData.Instance.UICamera, out var pos);
             _rectTransform.anchoredPosition = pos;
         }
@@ -61,9 +61,10 @@ namespace UI
         /// </summary>
         private void UpdatePivot()
         {
-            if (Input.mousePosition.y < GameConfig.Instance.DetailPosLimit.y * Screen.height)
+            var inputPos = GameData.Instance.GamePlayerInput.InputPos;
+            if (inputPos.y < GameConfig.Instance.DetailPosLimit.y * Screen.height)
             {
-                if (Input.mousePosition.x < GameConfig.Instance.DetailPosLimit.x * Screen.width)
+                if (inputPos.x < GameConfig.Instance.DetailPosLimit.x * Screen.width)
                 {
                     _rectTransform.pivot = new Vector2(-0.05f, -0.05f);
                 }
@@ -74,7 +75,7 @@ namespace UI
             }
             else
             {
-                if (Input.mousePosition.x < GameConfig.Instance.DetailPosLimit.x * Screen.width)
+                if (inputPos.x < GameConfig.Instance.DetailPosLimit.x * Screen.width)
                 {
                     _rectTransform.pivot = new Vector2(-0.05f, 1.05f);
                 }
