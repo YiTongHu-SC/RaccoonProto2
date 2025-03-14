@@ -21,6 +21,10 @@ namespace Raccoon.Core
         private List<Pawn> _touchedPawns;
         private Vector2 PointerOffset { get; set; }
         private InputAction PointAction { get; set; }
+        private InputAction MoveActionW { get; set; }
+        private InputAction MoveActionA { get; set; }
+        private InputAction MoveActionS { get; set; }
+        private InputAction MoveActionD { get; set; }
 
         private void Awake()
         {
@@ -43,6 +47,10 @@ namespace Raccoon.Core
             var rightItem2 = defaultMap.FindAction("RightItem2");
             var chooseItem = defaultMap.FindAction("ChooseItem");
             var mouseZoomAction = defaultMap.FindAction("MouseZoom");
+            MoveActionW = defaultMap.FindAction("MoveW");
+            MoveActionA = defaultMap.FindAction("MoveA");
+            MoveActionS = defaultMap.FindAction("MoveS");
+            MoveActionD = defaultMap.FindAction("MoveD");
             PointAction = defaultMap.FindAction("Point");
 
             // 使用扩展方法订阅事件
@@ -77,7 +85,7 @@ namespace Raccoon.Core
 
         private void LeftItemOnPerformed2(InputAction.CallbackContext obj)
         {
-            GameData.Instance.GameUI.ItemControllerUIList[1].TurnRight();
+            GameData.Instance.GameUI.ItemControllerUIList[1].TurnLeft();
         }
 
         private void RightItemOnPerformed1(InputAction.CallbackContext obj)
@@ -234,7 +242,36 @@ namespace Raccoon.Core
             {
                 case GameState.Play:
                     UpdateGameInteractive();
+                    UpdateMapMove();
                     break;
+            }
+        }
+
+        private void UpdateMapMove()
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            var moveValueW = MoveActionW.ReadValue<float>();
+            if (moveValueW > 0.5f)
+            {
+                GameEvent.Instance.MoveEventW.RaiseEvent();
+            }
+
+            var moveValueA = MoveActionA.ReadValue<float>();
+            if (moveValueA > 0.5f)
+            {
+                GameEvent.Instance.MoveEventA.RaiseEvent();
+            }
+
+            var moveValueS = MoveActionS.ReadValue<float>();
+            if (moveValueS > 0.5f)
+            {
+                GameEvent.Instance.MoveEventS.RaiseEvent();
+            }
+
+            var moveValueD = MoveActionD.ReadValue<float>();
+            if (moveValueD > 0.5f)
+            {
+                GameEvent.Instance.MoveEventD.RaiseEvent();
             }
         }
 
@@ -242,18 +279,18 @@ namespace Raccoon.Core
         {
             if (!Camera.main) return;
             if (!GameCursor) return;
-            var mousePos = Vector3.zero;
+            Vector3 mousePos;
             switch (GameData.Instance.GameManager.CurrentState)
             {
                 case GameState.Main:
                     mousePos = Camera.main.ScreenToWorldPoint(InputPos + PointerOffset);
+                    GameCursor.UpdatePosition(mousePos); // 鼠标指针跟随
                     break;
                 case GameState.Play:
                     mousePos = GameData.Instance.UICamera.ScreenToWorldPoint(InputPos + PointerOffset);
+                    GameCursor.UpdatePosition(mousePos); // 鼠标指针跟随
                     break;
             }
-
-            GameCursor.UpdatePosition(mousePos); // 鼠标指针跟随
         }
 
         public void SetGameCursor(GameCursor gameCursor)

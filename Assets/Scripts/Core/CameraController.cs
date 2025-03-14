@@ -72,6 +72,10 @@ namespace Raccoon.Core
             GameEvent.Instance.CellUpdateEvent.EventRaised += UpdateGameViewScope;
             GameEvent.Instance.OnPlayStartEvent.EventRaised += CameraMainStart;
             GameEvent.Instance.ZoomEvent.EventRaised += Zoom;
+            GameEvent.Instance.MoveEventW.EventRaised += OnMoveW;
+            GameEvent.Instance.MoveEventA.EventRaised += OnMoveA;
+            GameEvent.Instance.MoveEventS.EventRaised += OnMoveS;
+            GameEvent.Instance.MoveEventD.EventRaised += OnMoveD;
         }
 
 
@@ -80,6 +84,34 @@ namespace Raccoon.Core
             GameEvent.Instance.CellUpdateEvent.EventRaised -= UpdateGameViewScope;
             GameEvent.Instance.OnPlayStartEvent.EventRaised -= CameraMainStart;
             GameEvent.Instance.ZoomEvent.EventRaised -= Zoom;
+            GameEvent.Instance.MoveEventW.EventRaised -= OnMoveW;
+            GameEvent.Instance.MoveEventA.EventRaised -= OnMoveA;
+            GameEvent.Instance.MoveEventS.EventRaised -= OnMoveS;
+            GameEvent.Instance.MoveEventD.EventRaised -= OnMoveD;
+        }
+
+        private void OnMoveW()
+        {
+            Debug.Log("OnMoveW");
+            transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.up;
+        }
+
+        private void OnMoveA()
+        {
+            Debug.Log("OnMoveA");
+            transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.left;
+        }
+
+        private void OnMoveS()
+        {
+            Debug.Log("OnMoveS");
+            transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.down;
+        }
+
+        private void OnMoveD()
+        {
+            Debug.Log("OnMoveD");
+            transform.position += Time.deltaTime * CameraMoveSpeed1 * Vector3.right;
         }
 
         /// <summary>

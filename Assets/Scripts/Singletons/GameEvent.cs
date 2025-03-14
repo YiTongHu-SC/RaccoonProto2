@@ -46,11 +46,17 @@ namespace Raccoon.Singletons
         public VoidEventChannel ResetAchievementStatEvent;
         public VoidEventChannel OnClickAnimalEvent;
         public FloatEventChannelSo ZoomEvent { get; private set; }
-
+        public VoidEventChannel MoveEventW;
+        public VoidEventChannel MoveEventA;
+        public VoidEventChannel MoveEventS;
+        public VoidEventChannel MoveEventD;
         public override void Init()
         {
+            MoveEventW = new VoidEventChannel();
+            MoveEventA = new VoidEventChannel();
+            MoveEventS = new VoidEventChannel();
+            MoveEventD = new VoidEventChannel();
             ZoomEvent = new FloatEventChannelSo();
-            // Load In Assets
             CellUpdateEvent = new VoidEventChannel();
             OnPlayStartEvent = new VoidEventChannel();
             OnEnterLoadingEvent = new VoidEventChannel();
