@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Core;
 using Lean.Pool;
 using NodeCanvas.BehaviourTrees;
 using Raccoon.Ability;
@@ -26,7 +27,7 @@ namespace Raccoon.Core
         public bool ClickCostStamina = true;
         public bool IsClickCostCoins = false;
         private Transform _model;
-        private List<MaterialAutoSetUp> ModelSetUps { get; set; }
+        private List<ISetMaterial> ModelSetUps { get; set; }
         private Vector3 _modelScale;
         private bool _faceRight;
         public PawnController Controller { get; private set; }
@@ -54,7 +55,7 @@ namespace Raccoon.Core
             _modelScale = _model.localScale;
             Controller = GetComponent<PawnController>();
             TryGetComponent(out _behaviourTreeOwner);
-            ModelSetUps = new List<MaterialAutoSetUp>();
+            ModelSetUps = new List<ISetMaterial>();
             foreach (var materialAutoSetUp in _model.GetComponentsInChildren<MaterialAutoSetUp>())
             {
                 ModelSetUps.Add(materialAutoSetUp);
