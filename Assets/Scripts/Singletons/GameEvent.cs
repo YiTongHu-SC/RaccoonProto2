@@ -55,9 +55,11 @@ namespace Raccoon.Singletons
         public VoidEventChannel PressSecondaryEvent { get; private set; }
         public VoidEventChannel ReleaseSecondaryEvent { get; private set; }
         public VoidEventChannel EscEvent { get; private set; }
+        public VoidEventChannel ToggleGameDebugEvent { get; private set; }
 
         public override void Init()
         {
+            ToggleGameDebugEvent = new VoidEventChannel();
             EscEvent = new VoidEventChannel();
             CenteredEvent = new VoidEventChannel();
             PressSecondaryEvent = new VoidEventChannel();

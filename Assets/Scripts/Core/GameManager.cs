@@ -1,10 +1,13 @@
 ﻿using System.Collections;
+using Core.Input;
 using FMOD;
 using I2.Loc;
 using Matrix.Tools;
 using Raccoon.Grid;
 using Raccoon.Singletons;
+#if UNITY_STANDALONE
 using Steamworks;
+#endif
 using UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -150,7 +153,7 @@ namespace Raccoon.Core
             var firstLoadGame = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.FirstLoadGame, true);
             if (!firstLoadGame)
             {
-#if UNITY_EDITOR
+#if UNITY_EDITOR && UNITY_STANDALONE
                 Debug.Log("First Load Game");
                 if (SteamManager.Initialized)
                 {
@@ -165,6 +168,7 @@ namespace Raccoon.Core
                 GameData.Instance.SaveManager.Save(RaccoonSaveData.ResolutionOption, 0);
                 // Set Language
                 string language = "English";
+#if UNITY_STANDALONE
                 if (SteamManager.Initialized)
                 {
                     switch (SteamApps.GetCurrentGameLanguage())
@@ -189,7 +193,7 @@ namespace Raccoon.Core
                             break;
                     }
                 }
-
+#endif
                 if (LocalizationManager.HasLanguage(language))
                 {
                     LocalizationManager.CurrentLanguage = language;

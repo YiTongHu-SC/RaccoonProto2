@@ -1,4 +1,6 @@
-﻿using Steamworks;
+﻿#if UNITY_STANDALONE
+using Steamworks;
+#endif
 using UnityEngine;
 
 namespace SteamWork
@@ -7,8 +9,7 @@ namespace SteamWork
     {
         void Start()
         {
-#if UNITY_EDITOR
-
+#if UNITY_EDITOR && UNITY_STANDALONE
             if (SteamManager.Initialized)
             {
                 string name = SteamFriends.GetPersonaName();

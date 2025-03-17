@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Raccoon.Singletons;
+#if UNITY_STANDALONE
 using Steamworks;
+#endif
 using UnityEngine;
 
 // This is a port of StatsAndAchievements.cpp from SpaceWar, the official Steamworks Example.
@@ -31,7 +33,7 @@ namespace SteamWork
             COLLECT_ANIMALS,
             DRIVE_AWAY_BIRDS
         };
-
+#if UNITY_STANDALONE
         public bool HasDebugGUI;
 
         protected Callback<UserStatsReceived_t> UserStatsReceived;
@@ -562,5 +564,6 @@ namespace SteamWork
                 IsAchieved = false;
             }
         }
+#endif
     }
 }
