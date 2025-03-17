@@ -23,10 +23,6 @@ namespace UI
         [SerializeField] private List<GameDebugInputData> DebugInputData;
         [SerializeField] private GameDebugInputData DebugInputCommand;
         private bool _isOnGm;
-
-        private static readonly int IsOpen = Animator.StringToHash("IsOpen");
-
-        // private bool IsOpenDebugItem { get; set; }
         private IGameUISocket _gameUISocket;
 
         private void Awake()
@@ -42,24 +38,33 @@ namespace UI
             CloseGm();
         }
 
+        private void OnEnable()
+        {
+            GameEvent.Instance.ToggleGameDebugEvent.EventRaised += ToggleGameDebug;
+        }
+
+        private void OnDisable()
+        {
+            GameEvent.Instance.ToggleGameDebugEvent.EventRaised -= ToggleGameDebug;
+        }
+
+        private void ToggleGameDebug()
+        {
+#if UNITY_EDITOR
+            if (_isOnGm)
+            {
+                CloseGm();
+            }
+            else
+            {
+                OpenGm();
+            }
+#endif
+        }
+
         private void Update()
         {
 #if UNITY_EDITOR
-            if (Keyboard.current.gKey.wasPressedThisFrame)
-            {
-                // GM工具
-                OpenGm();
-            }
-
-            // if (Input.GetKeyDown(KeyCode.H))
-            // {
-            //     // 打开测试工具栏
-            //     IsOpenDebugItem = !IsOpenDebugItem;
-            //     if (DebugBuildingUIAnimator)
-            //     {
-            //         DebugBuildingUIAnimator.SetBool(IsOpen, IsOpenDebugItem);
-            //     }
-            // }
 
             if (Keyboard.current.mKey.wasPressedThisFrame)
             {
@@ -67,12 +72,12 @@ namespace UI
                 GameEvent.Instance.GameStartEnterEvent.RaiseEvent();
             }
 
-            if (Keyboard.current.uKey.wasPressedThisFrame)
-            {
-                // 隐藏所有UI
-                var open = !GameData.Instance.GameUI.IsMainSocketOn;
-                GameData.Instance.GameUI.SetMainSocketsEnable(open);
-            }
+            // if (Keyboard.current.cKey.wasPressedThisFrame)
+            // {
+            //     // 隐藏所有UI
+            //     var open = !GameData.Instance.GameUI.IsMainSocketOn;
+            //     GameData.Instance.GameUI.SetMainSocketsEnable(open);
+            // }
 
             if (Keyboard.current.enterKey.wasPressedThisFrame)
             {

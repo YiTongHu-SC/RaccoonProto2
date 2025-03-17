@@ -11,6 +11,7 @@ namespace SteamWork
     [RequireComponent(typeof(SteamStatsAndAchievements))]
     public class AchievementClient : MonoBehaviour
     {
+#if UNITY_STANDALONE
         private SteamStatsAndAchievements _statsAndAchievements;
 
         private void Awake()
@@ -22,6 +23,7 @@ namespace SteamWork
         {
             _statsAndAchievements.OnGameStateChange(EClientGameState.EClientGameActive);
         }
+#endif
     }
 }
 

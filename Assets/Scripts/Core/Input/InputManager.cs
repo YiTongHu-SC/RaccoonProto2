@@ -1,7 +1,7 @@
-﻿using System;
+﻿using Raccoon.Core;
 using UnityEngine;
 
-namespace Raccoon.Core
+namespace Core.Input
 {
     public enum InputMode
     {

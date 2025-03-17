@@ -18,7 +18,7 @@ namespace SteamWork
         private SteamStatsAndAchievements _statsAndAchievements;
         private long _coins;
         private long _coinsProduce;
-
+#if UNITY_STANDALONE
         private void Awake()
         {
             _statsAndAchievements = GetComponent<SteamStatsAndAchievements>();
@@ -57,6 +57,7 @@ namespace SteamWork
                 _statsAndAchievements.UpdateProduceCoins(_coinsProduce);
             }
         }
+#endif
     }
 }
 

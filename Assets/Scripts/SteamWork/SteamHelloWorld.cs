@@ -1,4 +1,4 @@
-﻿#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
+#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
 #define DISABLESTEAMWORKS
 # endif
 
@@ -13,8 +13,7 @@ namespace SteamWork
     {
         void Start()
         {
-#if UNITY_EDITOR
-
+#if UNITY_EDITOR && UNITY_STANDALONE
             if (SteamManager.Initialized)
             {
                 string name = SteamFriends.GetPersonaName();

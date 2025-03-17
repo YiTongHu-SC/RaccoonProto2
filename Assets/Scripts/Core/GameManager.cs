@@ -1,8 +1,9 @@
-﻿#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
+#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
 #define DISABLESTEAMWORKS
 #endif
 
 using System.Collections;
+using Core.Input;
 using FMOD;
 using I2.Loc;
 using Matrix.Tools;
@@ -157,7 +158,7 @@ namespace Raccoon.Core
             var firstLoadGame = GameData.Instance.SaveManager.Load<bool>(RaccoonSaveData.FirstLoadGame, true);
             if (!firstLoadGame)
             {
-#if UNITY_EDITOR
+#if UNITY_EDITOR && UNITY_STANDALONE
                 Debug.Log("First Load Game");
 
 #if !DISABLESTEAMWORKS
