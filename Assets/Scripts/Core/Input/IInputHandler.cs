@@ -10,5 +10,6 @@ namespace Core.Input
         public void Subscribe(PlayerInputAction action, Action<InputAction.CallbackContext> callback);
         public void Unsubscribe(Action<InputAction.CallbackContext> callback);
         public Vector2 MousePosition { get; }
+        public bool CheckIsPointOverUI();
     }
 }

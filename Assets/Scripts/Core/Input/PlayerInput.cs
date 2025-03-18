@@ -5,7 +5,6 @@ using Raccoon.Singletons;
 using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace Core.Input
 {
@@ -115,13 +114,12 @@ namespace Core.Input
             var findCol = Physics2D.OverlapCircle(mousePos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
             if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
             {
-                // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                // TODO: 需要检测是否点击到了UI
-                // if (!EventSystem.current.IsPointerOverGameObject())
-                // {
-                //     hitBox.OnTriggerHitBox(null);
-                //     GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // 触发点击
-                // }
+                if (Adapter.CheckIsPointOverUI())
+                {
+                    Debug.Log("Press UI");
+                    return;
+                }
+
                 hitBox.OnTriggerHitBox(null);
                 GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // 触发点击
             }
@@ -134,12 +132,12 @@ namespace Core.Input
                 var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                 if (getCell)
                 {
-                    // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    // TODO: 需要检测是否点击到了UI
-                    // if (!EventSystem.current.IsPointerOverGameObject())
-                    // {
-                    //     GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
-                    // }
+                    if (Adapter.CheckIsPointOverUI())
+                    {
+                        Debug.Log("Press UI");
+                        return;
+                    }
+
                     GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
                 }
             }
@@ -264,11 +262,12 @@ namespace Core.Input
                 var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                 if (getCell)
                 {
-                    // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    // if (!EventSystem.current.IsPointerOverGameObject())
-                    // {
-                    //     GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
-                    // }
+                    if (Adapter.CheckIsPointOverUI())
+                    {
+                        Debug.Log("Press UI");
+                        return;
+                    }
+
                     GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
                 }
             }
@@ -283,11 +282,14 @@ namespace Core.Input
 
         private void Init()
         {
+#if UNITY_STANDALONE // 只有需要指针的平台需要有偏移
             // var offsetUnit = new Vector2(1, -1);
             // PointerOffset = GameConfig.Instance.PointerOffsetScale
             //                 * (Screen.width * Screen.height) * 1e-6f
             //                 * offsetUnit;
+# elif (UNITY_ANDROID || Unity_Editor) // 移动端平台 
             PointerOffset = Vector2.zero; // 安卓版本没有指针，OffsetPos为0
+#endif
             Cursor.visible = false;
         }
 
@@ -380,11 +382,12 @@ namespace Core.Input
             var findCol = Physics2D.OverlapCircle(mousePos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
             if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
             {
-                // if (!EventSystem.current.IsPointerOverGameObject())
-                // {
-                //     hitBox.Owner.SetOutline(true); // 显示描边
-                //     _touchedPawns.Add(hitBox.Owner); // 记录物体，下一帧如果没有点击，则清除描边
-                // }
+                if (Adapter.CheckIsPointOverUI())
+                {
+                    Debug.Log("Press UI");
+                    return;
+                }
+
                 hitBox.Owner.SetOutline(true); // 显示描边
                 _touchedPawns.Add(hitBox.Owner); // 记录物体，下一帧如果没有点击，则清除描边
             }
@@ -397,11 +400,12 @@ namespace Core.Input
                 var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                 if (getCell)
                 {
-                    // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    // if (!EventSystem.current.IsPointerOverGameObject())
-                    // {
-                    //     GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
-                    // }
+                    if (Adapter.CheckIsPointOverUI())
+                    {
+                        Debug.Log("Press UI");
+                        return;
+                    }
+
                     GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
                 }
             }
