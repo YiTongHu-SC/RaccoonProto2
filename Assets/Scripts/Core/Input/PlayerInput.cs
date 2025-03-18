@@ -5,6 +5,7 @@ using Raccoon.Singletons;
 using UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace Core.Input
 {
@@ -32,16 +33,14 @@ namespace Core.Input
         [SerializeField] private LayerMask HitTriggerMask; // HitBox
         public GameCursor GameCursor { get; private set; }
         public HexCoordinates CurrentCoord { get; private set; }
-        public Vector2 InputPos => PointAction.ReadValue<Vector2>(); // 指针位置，跨平台
+        public Vector2 InputPos => Adapter.MousePosition; // 指针位置，跨平台
         private List<Pawn> _touchedPawns;
         private Vector2 PointerOffset { get; set; }
-        private InputAction PointAction { get; set; }
         private InputAction MoveActionW { get; set; }
         private InputAction MoveActionA { get; set; }
         private InputAction MoveActionS { get; set; }
         private InputAction MoveActionD { get; set; }
         private IInputHandler Adapter { get; set; }
-        public Vector2 MousePosition => Adapter.MousePosition;
 
         private void Awake()
         {
@@ -110,6 +109,7 @@ namespace Core.Input
             if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
             if (GameData.Instance.GameManager.IsPaused) return;
             if (!Camera.main) return;
+            UpdateGameInteractive();
             var mousePos = Camera.main.ScreenToWorldPoint(InputPos + PointerOffset);
             mousePos.z = 0;
             var findCol = Physics2D.OverlapCircle(mousePos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
@@ -153,7 +153,6 @@ namespace Core.Input
             MoveActionA = defaultMap.FindAction("MoveA");
             MoveActionS = defaultMap.FindAction("MoveS");
             MoveActionD = defaultMap.FindAction("MoveD");
-            PointAction = defaultMap.FindAction("Point");
 
             // 使用扩展方法订阅事件
         }
@@ -284,10 +283,11 @@ namespace Core.Input
 
         private void Init()
         {
-            var offsetUnit = new Vector2(1, -1);
-            PointerOffset = GameConfig.Instance.PointerOffsetScale
-                            * (Screen.width * Screen.height) * 1e-6f
-                            * offsetUnit;
+            // var offsetUnit = new Vector2(1, -1);
+            // PointerOffset = GameConfig.Instance.PointerOffsetScale
+            //                 * (Screen.width * Screen.height) * 1e-6f
+            //                 * offsetUnit;
+            PointerOffset = Vector2.zero; // 安卓版本没有指针，OffsetPos为0
             Cursor.visible = false;
         }
 

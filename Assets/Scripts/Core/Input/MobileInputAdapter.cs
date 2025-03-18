@@ -23,7 +23,7 @@ namespace Core.Input
         private InputAction _zoomAction;
         private InputAction _startMoveMapAction;
         private InputAction _closeUI;
-        public Vector2 MousePosition => _pointAction.ReadValue<Vector2>();
+        public Vector2 MousePosition => Touchscreen.current.primaryTouch.position.ReadValue();
 
         public void Initialize()
         {

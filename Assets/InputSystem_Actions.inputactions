@@ -6,6 +6,15 @@
             "id": "7d40d1fe-2391-4838-bbea-e07763b829c7",
             "actions": [
                 {
+                    "name": "Select",
+                    "type": "Button",
+                    "id": "29bc1fee-8ce1-4d8a-aac5-61af01c928c7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Point",
                     "type": "PassThrough",
                     "id": "29567270-c8b8-4ffb-87e6-d990698dfea8",
@@ -22,15 +31,6 @@
                     "processors": "",
                     "interactions": "Press",
                     "initialStateCheck": true
-                },
-                {
-                    "name": "Select",
-                    "type": "Button",
-                    "id": "29bc1fee-8ce1-4d8a-aac5-61af01c928c7",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 },
                 {
                     "name": "GameDebug",
@@ -443,12 +443,12 @@
                 },
                 {
                     "name": "Select",
-                    "type": "Button",
+                    "type": "PassThrough",
                     "id": "2a524181-4f73-4925-b6b6-f0612c285ef7",
-                    "expectedControlType": "",
+                    "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
                 },
                 {
                     "name": "GameDebug",
@@ -705,17 +705,6 @@
                 },
                 {
                     "name": "",
-                    "id": "7c4296d9-14ca-4a9a-a769-c71eb9cf97c7",
-                    "path": "<Touchscreen>/touch*/press",
-                    "interactions": "Press",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Select",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "a4ffbb57-b48d-433b-a983-7a62138196ca",
                     "path": "<Mouse>/leftButton",
                     "interactions": "Press(behavior=1)",
@@ -854,6 +843,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "CloseUI",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e977fc46-435b-4b6c-a064-9c11beffdabb",
+                    "path": "<Touchscreen>/Press",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Select",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
