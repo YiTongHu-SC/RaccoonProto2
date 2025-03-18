@@ -19,6 +19,7 @@ namespace UI
 {
     public class DebugUI : MonoBehaviour
     {
+#if UNITY_EDITOR
         [SerializeField] private GameObject MainSocket;
         [SerializeField] private List<GameDebugInputData> DebugInputData;
         [SerializeField] private GameDebugInputData DebugInputCommand;
@@ -163,5 +164,6 @@ namespace UI
         {
             GameEvent.Instance.ResetAchievementStatEvent.RaiseEvent();
         }
+#endif
     }
 }
