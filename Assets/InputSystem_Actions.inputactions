@@ -424,9 +424,18 @@
             "id": "3767825a-752b-4555-9d0d-9286050262f0",
             "actions": [
                 {
-                    "name": "Point",
+                    "name": "Point1",
                     "type": "PassThrough",
                     "id": "66c5504a-b82a-4da9-8015-3d78cca2d9cf",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Point2",
+                    "type": "PassThrough",
+                    "id": "7aba3e30-1d8a-400e-8afc-61c74f660b53",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
@@ -496,42 +505,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "TurnLeftItem1",
-                    "type": "Button",
-                    "id": "b9bff603-160d-4ad8-b459-56494b6715ba",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "TurnRightItem1",
-                    "type": "Button",
-                    "id": "53358c50-42c3-4998-a854-c48fc9270991",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "TurnLeftItem2",
-                    "type": "Button",
-                    "id": "2a3c5278-768b-470b-9a0d-8e29f844595e",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "TurnRightItem2",
-                    "type": "Button",
-                    "id": "68965c3e-9be6-400d-bfe2-c91b0ded5798",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "Zoom",
                     "type": "Button",
                     "id": "95679bba-268a-4319-8a0d-f6e1cbb49dbd",
@@ -557,42 +530,36 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "TouchMove",
+                    "type": "PassThrough",
+                    "id": "3d0e6fb5-4122-467d-96cf-068d586010fd",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Point2Press",
+                    "type": "Button",
+                    "id": "58c86a81-494b-43e2-b1b0-a00f000feb96",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Point2Release",
+                    "type": "Button",
+                    "id": "d401f8a0-2600-4b92-9231-a4489b6352bd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press(behavior=1)",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
-                {
-                    "name": "",
-                    "id": "f9821298-606e-444a-ac24-8138c94eaacf",
-                    "path": "<Mouse>/position",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Point",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a42ea905-85de-4517-8936-c0023f884b48",
-                    "path": "<Pen>/position",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Point",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "27276adc-bb92-4afc-9604-b38365524ad7",
-                    "path": "<Touchscreen>/touch*/position",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Touch",
-                    "action": "Point",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
                 {
                     "name": "",
                     "id": "66c9c030-79d8-4be9-9e83-b14baf9cf493",
@@ -771,50 +738,6 @@
                 },
                 {
                     "name": "",
-                    "id": "1e48005f-6cea-4f21-95c3-32adf959c20a",
-                    "path": "<Keyboard>/r",
-                    "interactions": "Press",
-                    "processors": "",
-                    "groups": "",
-                    "action": "TurnLeftItem1",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "fd962360-10b9-4411-aafb-45238c03201b",
-                    "path": "<Keyboard>/t",
-                    "interactions": "Press",
-                    "processors": "",
-                    "groups": "",
-                    "action": "TurnRightItem1",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "287d73cd-bc7a-4d7d-ab9c-2c92d91b0c91",
-                    "path": "<Keyboard>/u",
-                    "interactions": "Press",
-                    "processors": "",
-                    "groups": "",
-                    "action": "TurnLeftItem2",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "89b18dad-e0b3-4d44-965d-730e6a47be28",
-                    "path": "<Keyboard>/i",
-                    "interactions": "Press",
-                    "processors": "",
-                    "groups": "",
-                    "action": "TurnRightItem2",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "c3d94410-edfc-49c9-b823-d1197b4742aa",
                     "path": "<Mouse>/scroll",
                     "interactions": "",
@@ -854,6 +777,61 @@
                     "processors": "",
                     "groups": "",
                     "action": "Select",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ce22cacf-8a3c-4756-9e1e-38b81f752c0b",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TouchMove",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "303ec115-4870-4137-ac95-20d252ec1dcd",
+                    "path": "<Touchscreen>/touch0/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8ed335c5-57e6-4a34-baba-0d0c5bb62187",
+                    "path": "<Touchscreen>/touch1/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a64e71f3-1695-4f5c-beac-d3b3fa92b610",
+                    "path": "<Touchscreen>/touch1/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point2Press",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "266fe9c0-d0df-4e4f-9957-176f3b6ecc83",
+                    "path": "<Touchscreen>/touch1/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point2Release",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -24,7 +24,7 @@ namespace Core.Input
         private InputAction _turnRightItem2Action;
         private InputAction _chooseItemAction;
         private InputAction _zoomAction;
-        private InputAction _startMoveMapAction;
+        private InputAction _centerMapAction;
         private InputAction _closeUI;
         public Vector2 MousePosition => _pointAction.ReadValue<Vector2>();
 
@@ -45,8 +45,25 @@ namespace Core.Input
             _turnRightItem2Action = _actionMap.FindAction("TurnRightItem2");
             _chooseItemAction = _actionMap.FindAction("ChooseItem");
             _zoomAction = _actionMap.FindAction("Zoom");
-            _startMoveMapAction = _actionMap.FindAction("CenterMap");
+            _centerMapAction = _actionMap.FindAction("CenterMap");
             _closeUI = _actionMap.FindAction("CloseUI");
+        }
+
+        public void Subscribe(PlayerInputAction action, Action<Vector2> callback)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Subscribe(PlayerInputAction action, Action<float> callback)
+        {
+            switch (action)
+            {
+                case PlayerInputAction.Zoom:
+                    _zoomAction.performed += context => callback(context.ReadValue<Vector2>().y);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(action), action, null);
+            }
         }
 
         /// <summary>
@@ -64,6 +81,10 @@ namespace Core.Input
 
             // 过滤有效UI（如忽略透明区域）
             return results.Count > 0 && results.Any(r => r.gameObject.layer == LayerMask.NameToLayer("UI"));
+        }
+
+        public void Tick(float deltaTime)
+        {
         }
 
         public void Subscribe(PlayerInputAction action, Action<InputAction.CallbackContext> callback)
@@ -108,7 +129,7 @@ namespace Core.Input
                     _zoomAction.performed += callback;
                     break;
                 case PlayerInputAction.CenterMap:
-                    _startMoveMapAction.performed += callback;
+                    _centerMapAction.performed += callback;
                     break;
                 case PlayerInputAction.CloseUI:
                     _closeUI.performed += callback;

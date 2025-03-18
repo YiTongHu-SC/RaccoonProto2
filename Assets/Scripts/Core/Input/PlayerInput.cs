@@ -170,11 +170,11 @@ namespace Core.Input
         /// <summary>
         /// 缩放 TODO: 移动端实现双指缩放
         /// </summary>
-        /// <param name="context"></param>
-        private void ZoomActionOnPerformed(InputAction.CallbackContext context)
+        /// <param name="delta"></param>
+        private void ZoomActionOnPerformed(float delta)
         {
             if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
-            var delta = context.ReadValue<Vector2>().y;
+            if (Mathf.Abs(delta) < RaccoonMath.Epsilon) return;
             GameEvent.Instance.ZoomEvent.RaiseEvent(delta);
         }
 
@@ -296,6 +296,7 @@ namespace Core.Input
         public void Update()
         {
             Cursor.visible = false;
+            Adapter.Tick(Time.deltaTime);
             UpdateCursorPos();
             switch (GameData.Instance.GameManager.CurrentState)
             {

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Raccoon.Core;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.EventSystems;
@@ -11,7 +12,6 @@ namespace Core.Input
     public class MobileInputAdapter : IInputHandler
     {
         private InputActionMap _actionMap;
-        private InputAction _pointAction;
         private InputAction _selectAction;
         private InputAction _gameDebugAction;
         private InputAction _releaseAction;
@@ -23,10 +23,17 @@ namespace Core.Input
         private InputAction _turnLeftItem2Action;
         private InputAction _turnRightItem2Action;
         private InputAction _chooseItemAction;
-        private InputAction _zoomAction;
         private InputAction _startMoveMapAction;
         private InputAction _closeUI;
+        private InputAction _pointAction1;
+        private InputAction _pointAction2;
+        private InputAction _point2Press;
+        private InputAction _point2Release;
+        private Action<float> _zoomAction;
+        private float _zoomPointInterval;
+        private bool IsOnZoom { get; set; }
         public Vector2 MousePosition => Touchscreen.current.primaryTouch.position.ReadValue();
+        private const float ZoomSpeed = 0.01f;
 
         /// <summary>
         /// 手动打射线检测是否点击了UI，代替EventSystem.current.IsPointerOverGameObject()
@@ -45,29 +52,60 @@ namespace Core.Input
             return results.Count > 0 && results.Any(r => r.gameObject.layer == LayerMask.NameToLayer("UI"));
         }
 
+        public void Tick(float deltaTime)
+        {
+            if (IsOnZoom)
+            {
+                ZoomUpdate();
+            }
+        }
+
         public void Initialize()
         {
             _actionMap = InputSystem.actions.FindActionMap("Mobile");
             Assert.IsNotNull(_actionMap, "Mobile action map not found");
-            _pointAction = _actionMap.FindAction("Point");
+            _pointAction1 = _actionMap.FindAction("Point1");
+            _pointAction2 = _actionMap.FindAction("Point2");
+            _point2Press = _actionMap.FindAction("Point2Press");
+            _point2Release = _actionMap.FindAction("Point2Release");
             _selectAction = _actionMap.FindAction("Select");
             _gameDebugAction = _actionMap.FindAction("GameDebug");
             _releaseAction = _actionMap.FindAction("Release");
             _secondaryPressAction = _actionMap.FindAction("SecondaryPressDown");
             _secondaryReleaseAction = _actionMap.FindAction("SecondaryReleaseUp");
             _returnAction = _actionMap.FindAction("ReturnAction");
-            _turnLeftItem1Action = _actionMap.FindAction("TurnLeftItem1");
-            _turnRightItem1Action = _actionMap.FindAction("TurnRightItem1");
-            _turnLeftItem2Action = _actionMap.FindAction("TurnLeftItem2");
-            _turnRightItem2Action = _actionMap.FindAction("TurnRightItem2");
-            _chooseItemAction = _actionMap.FindAction("ChooseItem");
-            _zoomAction = _actionMap.FindAction("Zoom");
-            _startMoveMapAction = _actionMap.FindAction("CenterMap");
+            // _turnLeftItem1Action = _actionMap.FindAction("TurnLeftItem1");
+            // _turnRightItem1Action = _actionMap.FindAction("TurnRightItem1");
+            // _turnLeftItem2Action = _actionMap.FindAction("TurnLeftItem2");
+            // _turnRightItem2Action = _actionMap.FindAction("TurnRightItem2");
+            // _chooseItemAction = _actionMap.FindAction("ChooseItem");
+            // _startMoveMapAction = _actionMap.FindAction("CenterMap");
             _closeUI = _actionMap.FindAction("CloseUI");
+            _point2Press.performed += ZoomStart;
+            _point2Release.performed += ZoomEnd;
+        }
+
+        public void Subscribe(PlayerInputAction action, Action<Vector2> callback)
+        {
+            Debug.Log($"Subscribe {action}");
+        }
+
+        public void Subscribe(PlayerInputAction action, Action<float> callback)
+        {
+            Debug.Log($"Subscribe {action}");
+            switch (action)
+            {
+                case PlayerInputAction.Zoom:
+                    _zoomAction += callback;
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(action), action, null);
+            }
         }
 
         public void Subscribe(PlayerInputAction action, Action<InputAction.CallbackContext> callback)
         {
+            Debug.Log($"Subscribe {action}");
             switch (action)
             {
                 case PlayerInputAction.Select:
@@ -89,25 +127,25 @@ namespace Core.Input
                     _returnAction.performed += callback;
                     break;
                 case PlayerInputAction.TurnLeftItem1:
-                    _turnLeftItem1Action.performed += callback;
+                    // _turnLeftItem1Action.performed += callback;
                     break;
                 case PlayerInputAction.TurnRightItem1:
-                    _turnRightItem1Action.performed += callback;
+                    // _turnRightItem1Action.performed += callback;
                     break;
                 case PlayerInputAction.TurnLeftItem2:
-                    _turnLeftItem2Action.performed += callback;
+                    // _turnLeftItem2Action.performed += callback;
                     break;
                 case PlayerInputAction.TurnRightItem2:
-                    _turnRightItem2Action.performed += callback;
+                    // _turnRightItem2Action.performed += callback;
                     break;
                 case PlayerInputAction.ChooseItem:
-                    _chooseItemAction.performed += callback;
+                    // _chooseItemAction.performed += callback;
                     break;
                 case PlayerInputAction.Zoom:
-                    _zoomAction.performed += callback;
+                    // _zoomAction.performed += callback;
                     break;
                 case PlayerInputAction.CenterMap:
-                    _startMoveMapAction.performed += callback;
+                    // _startMoveMapAction.performed += callback;
                     break;
                 case PlayerInputAction.CloseUI:
                     _closeUI.performed += callback;
@@ -117,9 +155,30 @@ namespace Core.Input
             }
         }
 
-        public void Unsubscribe(Action<InputAction.CallbackContext> callback)
+        private void ZoomStart(InputAction.CallbackContext callbackContext)
         {
-            throw new NotImplementedException();
+            IsOnZoom = true;
+            var point1 = _pointAction1.ReadValue<Vector2>();
+            var point2 = _pointAction2.ReadValue<Vector2>();
+            _zoomPointInterval = (point1 - point2).magnitude;
+        }
+
+        private void ZoomEnd(InputAction.CallbackContext callbackContext)
+        {
+            IsOnZoom = false;
+        }
+
+        private void ZoomUpdate()
+        {
+            var point1 = _pointAction1.ReadValue<Vector2>();
+            var point2 = _pointAction2.ReadValue<Vector2>();
+            var zoomPointIntervalNew = (point1 - point2).magnitude;
+            var delta = zoomPointIntervalNew - _zoomPointInterval;
+            if (Mathf.Abs(delta) > RaccoonMath.Epsilon)
+            {
+                _zoomPointInterval = zoomPointIntervalNew;
+                _zoomAction?.Invoke(ZoomSpeed * delta);
+            }
         }
     }
 }
