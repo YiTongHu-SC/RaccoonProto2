@@ -80,7 +80,9 @@ namespace Core.Input
         /// <param name="ctx"></param>
         private void OnRelease(InputAction.CallbackContext ctx)
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             GameCursor.SetPress(false);
+#endif
         }
 
         /// <summary>
@@ -89,7 +91,9 @@ namespace Core.Input
         /// <param name="ctx"></param>
         private void OnGameDebug(InputAction.CallbackContext ctx)
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             GameEvent.Instance.ToggleGameDebugEvent.RaiseEvent();
+#endif
         }
 
         /// <summary>
@@ -99,7 +103,9 @@ namespace Core.Input
         private void OnPlayerSelect(InputAction.CallbackContext ctx)
         {
             Debug.Log("OnPlayerSelect");
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             GameCursor.SetPress(true);
+#endif
             // 检测可点击物体
             if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
             if (GameData.Instance.GameManager.IsPaused) return;
@@ -328,6 +334,7 @@ namespace Core.Input
 
         private void UpdateCursorPos()
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             if (!Camera.main) return;
             if (!GameCursor) return;
             Vector3 mousePos;
@@ -342,11 +349,15 @@ namespace Core.Input
                     GameCursor.UpdatePosition(mousePos); // 鼠标指针跟随
                     break;
             }
+#endif
         }
 
         public void SetGameCursor(GameCursor gameCursor)
         {
             GameCursor = gameCursor;
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            gameCursor.gameObject.SetActive(false);
+#endif
         }
 
         /// <summary>
