@@ -78,8 +78,9 @@ namespace Raccoon.Core
             GameEvent.Instance.MoveEventS.EventRaised += OnMoveS;
             GameEvent.Instance.MoveEventD.EventRaised += OnMoveD;
             GameEvent.Instance.CenteredEvent.EventRaised += OnCenter;
-            GameEvent.Instance.PressSecondaryEvent.EventRaised += PressSecondary;
-            GameEvent.Instance.ReleaseSecondaryEvent.EventRaised += ReleaseSecondary;
+            GameEvent.Instance.StartMoveMapEvent.EventRaised += StartMoveMap;
+            GameEvent.Instance.EndMoveMapEvent.EventRaised += EndMoveMap;
+            GameEvent.Instance.UpdateMoveMapEvent.EventRaised += UpdateMoveMap;
         }
 
 
@@ -93,17 +94,29 @@ namespace Raccoon.Core
             GameEvent.Instance.MoveEventS.EventRaised -= OnMoveS;
             GameEvent.Instance.MoveEventD.EventRaised -= OnMoveD;
             GameEvent.Instance.CenteredEvent.EventRaised -= OnCenter;
-            GameEvent.Instance.PressSecondaryEvent.EventRaised -= PressSecondary;
-            GameEvent.Instance.ReleaseSecondaryEvent.EventRaised -= ReleaseSecondary;
+            GameEvent.Instance.StartMoveMapEvent.EventRaised -= StartMoveMap;
+            GameEvent.Instance.EndMoveMapEvent.EventRaised -= EndMoveMap;
+            GameEvent.Instance.UpdateMoveMapEvent.EventRaised -= UpdateMoveMap;
         }
 
-        private void PressSecondary()
+        private void UpdateMoveMap(Vector2 pos)
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            // 移动地图
+            if (IsMoveMap)
+            {
+                var mouseTarget = MainCamera.ScreenToWorldPoint(GameData.Instance.GamePlayerInput.InputPos);
+                transform.position += (MouseMoveOrigin - mouseTarget) * (CameraMoveSpeed0 * Time.deltaTime);
+            }
+        }
+
+        private void StartMoveMap(Vector2 pos)
         {
             IsMoveMap = true;
-            MouseMoveOrigin = MainCamera.ScreenToWorldPoint(GameData.Instance.GamePlayerInput.InputPos);
+            MouseMoveOrigin = MainCamera.ScreenToWorldPoint(pos);
         }
 
-        private void ReleaseSecondary()
+        private void EndMoveMap()
         {
             IsMoveMap = false;
         }
@@ -163,14 +176,6 @@ namespace Raccoon.Core
         private void Update()
         {
             if (GameData.Instance.GameManager.IsPaused) return;
-            // 移动地图
-            // 鼠标右键按住、鼠标中键按住移动地图
-            if (IsMoveMap)
-            {
-                var mouseTarget = MainCamera.ScreenToWorldPoint(GameData.Instance.GamePlayerInput.InputPos);
-                transform.position += (MouseMoveOrigin - mouseTarget) * (CameraMoveSpeed0 * Time.deltaTime);
-            }
-
             // 相机位置限制
             // camera position restriction
             // soft restriction

@@ -56,9 +56,15 @@ namespace Raccoon.Singletons
         public VoidEventChannel ReleaseSecondaryEvent { get; private set; }
         public VoidEventChannel EscEvent { get; private set; }
         public VoidEventChannel ToggleGameDebugEvent { get; private set; }
+        public Vec2EventChannel StartMoveMapEvent { get; private set; }
+        public VoidEventChannel EndMoveMapEvent { get; private set; }
+        public Vec2EventChannel UpdateMoveMapEvent { get; private set; }
 
         public override void Init()
         {
+            UpdateMoveMapEvent = new Vec2EventChannel();
+            EndMoveMapEvent = new VoidEventChannel();
+            StartMoveMapEvent = new Vec2EventChannel();
             ToggleGameDebugEvent = new VoidEventChannel();
             EscEvent = new VoidEventChannel();
             CenteredEvent = new VoidEventChannel();

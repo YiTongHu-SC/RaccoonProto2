@@ -26,6 +26,8 @@ namespace Core.Input
         private InputAction _zoomAction;
         private InputAction _centerMapAction;
         private InputAction _closeUI;
+
+
         public Vector2 MousePosition => _pointAction.ReadValue<Vector2>();
 
         public void Initialize()
@@ -47,6 +49,11 @@ namespace Core.Input
             _zoomAction = _actionMap.FindAction("Zoom");
             _centerMapAction = _actionMap.FindAction("CenterMap");
             _closeUI = _actionMap.FindAction("CloseUI");
+        }
+
+        public void Subscribe(PlayerInputAction action, Action callback)
+        {
+            throw new NotImplementedException();
         }
 
         public void Subscribe(PlayerInputAction action, Action<Vector2> callback)

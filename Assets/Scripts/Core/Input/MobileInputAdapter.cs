@@ -23,7 +23,8 @@ namespace Core.Input
         private InputAction _turnLeftItem2Action;
         private InputAction _turnRightItem2Action;
         private InputAction _chooseItemAction;
-        private InputAction _startMoveMapAction;
+        private Action<Vector2> _startMoveMapAction;
+        private Action<Vector2> _updateMoveMapAction;
         private InputAction _closeUI;
         private InputAction _pointAction1;
         private InputAction _pointAction2;
@@ -32,8 +33,9 @@ namespace Core.Input
         private Action<float> _zoomAction;
         private float _zoomPointInterval;
         private bool IsOnZoom { get; set; }
+
         public Vector2 MousePosition => Touchscreen.current.primaryTouch.position.ReadValue();
-        private const float ZoomSpeed = 0.01f;
+        private const float ZoomSpeed = 0.003f;
 
         /// <summary>
         /// 手动打射线检测是否点击了UI，代替EventSystem.current.IsPointerOverGameObject()
@@ -74,20 +76,36 @@ namespace Core.Input
             _secondaryPressAction = _actionMap.FindAction("SecondaryPressDown");
             _secondaryReleaseAction = _actionMap.FindAction("SecondaryReleaseUp");
             _returnAction = _actionMap.FindAction("ReturnAction");
-            // _turnLeftItem1Action = _actionMap.FindAction("TurnLeftItem1");
-            // _turnRightItem1Action = _actionMap.FindAction("TurnRightItem1");
-            // _turnLeftItem2Action = _actionMap.FindAction("TurnLeftItem2");
-            // _turnRightItem2Action = _actionMap.FindAction("TurnRightItem2");
-            // _chooseItemAction = _actionMap.FindAction("ChooseItem");
-            // _startMoveMapAction = _actionMap.FindAction("CenterMap");
             _closeUI = _actionMap.FindAction("CloseUI");
             _point2Press.performed += ZoomStart;
             _point2Release.performed += ZoomEnd;
         }
 
+        public void Subscribe(PlayerInputAction action, Action callback)
+        {
+            Debug.Log($"Subscribe {action}");
+            switch (action)
+            {
+                case PlayerInputAction.EndMoveMap:
+                    _point2Release.performed += context => callback();
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(action), action, null);
+            }
+        }
+
         public void Subscribe(PlayerInputAction action, Action<Vector2> callback)
         {
             Debug.Log($"Subscribe {action}");
+            switch (action)
+            {
+                case PlayerInputAction.StartMoveMap:
+                    _startMoveMapAction += callback;
+                    break;
+                case PlayerInputAction.MoveMap:
+                    _updateMoveMapAction += callback;
+                    break;
+            }
         }
 
         public void Subscribe(PlayerInputAction action, Action<float> callback)
@@ -161,6 +179,9 @@ namespace Core.Input
             var point1 = _pointAction1.ReadValue<Vector2>();
             var point2 = _pointAction2.ReadValue<Vector2>();
             _zoomPointInterval = (point1 - point2).magnitude;
+            // 移动地图
+            var center = 0.5f * (point1 + point2);
+            _startMoveMapAction?.Invoke(center);
         }
 
         private void ZoomEnd(InputAction.CallbackContext callbackContext)
@@ -174,10 +195,12 @@ namespace Core.Input
             var point2 = _pointAction2.ReadValue<Vector2>();
             var zoomPointIntervalNew = (point1 - point2).magnitude;
             var delta = zoomPointIntervalNew - _zoomPointInterval;
+            var center = 0.5f * (point1 + point2);
+            _updateMoveMapAction?.Invoke(center);
             if (Mathf.Abs(delta) > RaccoonMath.Epsilon)
             {
                 _zoomPointInterval = zoomPointIntervalNew;
-                _zoomAction?.Invoke(ZoomSpeed * delta);
+                _zoomAction?.Invoke(-ZoomSpeed * delta);
             }
         }
     }

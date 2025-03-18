@@ -23,7 +23,10 @@ namespace Core.Input
         ChooseItem,
         Zoom,
         CenterMap,
-        CloseUI
+        CloseUI,
+        StartMoveMap,
+        EndMoveMap,
+        MoveMap
     }
 
     public class PlayerInput : InputManager
@@ -63,6 +66,27 @@ namespace Core.Input
             InputRouter.RegisterAction(PlayerInputAction.CenterMap, CenterActionOnPerformed);
             InputRouter.RegisterAction(PlayerInputAction.ReturnAction, ReturnActionOnPerformed);
             InputRouter.RegisterAction(PlayerInputAction.CloseUI, CloseUI);
+            InputRouter.RegisterAction(PlayerInputAction.StartMoveMap, StartMoveMap);
+            InputRouter.RegisterAction(PlayerInputAction.EndMoveMap, EndMoveMap);
+            InputRouter.RegisterAction(PlayerInputAction.MoveMap, MoveMap);
+        }
+
+        private void MoveMap(Vector2 pos)
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            GameEvent.Instance.UpdateMoveMapEvent.RaiseEvent(pos);
+        }
+
+        private void EndMoveMap()
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            GameEvent.Instance.EndMoveMapEvent.RaiseEvent();
+        }
+
+        private void StartMoveMap(Vector2 pos)
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            GameEvent.Instance.StartMoveMapEvent.RaiseEvent(pos);
         }
 
         private void CloseUI(InputAction.CallbackContext arg0)

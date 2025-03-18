@@ -27,5 +27,10 @@ namespace Core.Input
         {
             _currentAdapter.Subscribe(action, context => execute(context));
         }
+
+        public static void RegisterAction(PlayerInputAction action, UnityAction execute)
+        {
+            _currentAdapter.Subscribe(action, () => execute());
+        }
     }
 }
