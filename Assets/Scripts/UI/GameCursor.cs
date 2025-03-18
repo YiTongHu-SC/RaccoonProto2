@@ -36,18 +36,24 @@ namespace UI
 
         public void SetStatus(PointerStatus pointerStatus)
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             PointerStatus = pointerStatus;
             _cursorAnimator.SetInteger(PointerNum, (int)PointerStatus);
+#endif
         }
 
         public void UpdatePosition(Vector2 pos)
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             transform.position = pos;
+#endif
         }
 
         public void SetPress(bool enable)
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             _cursorAnimator.SetBool(PressOn, enable);
+#endif
         }
     }
 }

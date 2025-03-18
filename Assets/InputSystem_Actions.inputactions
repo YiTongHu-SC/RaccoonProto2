@@ -6,6 +6,15 @@
             "id": "7d40d1fe-2391-4838-bbea-e07763b829c7",
             "actions": [
                 {
+                    "name": "Select",
+                    "type": "Button",
+                    "id": "29bc1fee-8ce1-4d8a-aac5-61af01c928c7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Point",
                     "type": "PassThrough",
                     "id": "29567270-c8b8-4ffb-87e6-d990698dfea8",
@@ -22,15 +31,6 @@
                     "processors": "",
                     "interactions": "Press",
                     "initialStateCheck": true
-                },
-                {
-                    "name": "Select",
-                    "type": "Button",
-                    "id": "29bc1fee-8ce1-4d8a-aac5-61af01c928c7",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 },
                 {
                     "name": "GameDebug",
@@ -421,21 +421,48 @@
         },
         {
             "name": "Mobile",
-            "id": "6d2f91dc-79e2-4348-8fce-7150bd721adf",
+            "id": "3767825a-752b-4555-9d0d-9286050262f0",
             "actions": [
                 {
-                    "name": "Point",
+                    "name": "Point1",
                     "type": "PassThrough",
-                    "id": "f9b72021-e0f7-497f-9ba1-f9a8b78de719",
+                    "id": "66c5504a-b82a-4da9-8015-3d78cca2d9cf",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "Point2",
+                    "type": "PassThrough",
+                    "id": "7aba3e30-1d8a-400e-8afc-61c74f660b53",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "ChooseItem",
+                    "type": "Value",
+                    "id": "64a4582f-835e-4b1f-acdf-382ed3c0b34f",
+                    "expectedControlType": "Integer",
+                    "processors": "",
+                    "interactions": "Press",
+                    "initialStateCheck": true
                 },
                 {
                     "name": "Select",
+                    "type": "PassThrough",
+                    "id": "2a524181-4f73-4925-b6b6-f0612c285ef7",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "GameDebug",
                     "type": "Button",
-                    "id": "b4cdfdd9-bd6c-4181-8d27-ff84893987f1",
+                    "id": "e5e57301-e682-4b4c-839e-4e0861ee8f97",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -444,38 +471,308 @@
                 {
                     "name": "Release",
                     "type": "Button",
-                    "id": "5268d84b-4688-45ed-8d3c-f3bb06a48fe6",
+                    "id": "f4945d6f-6ed7-4529-81bf-31b0a9580110",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
                 },
                 {
-                    "name": "GameDebug",
+                    "name": "SecondaryPressDown",
                     "type": "Button",
-                    "id": "76de8a89-1fbc-4439-85c2-bb40cb24c2c7",
+                    "id": "2aa5e8bb-8bd0-4b79-97a6-1088f55f01f9",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "SecondaryReleaseUp",
+                    "type": "Button",
+                    "id": "8ebcf30a-2640-4355-966e-15c530701205",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ReturnAction",
+                    "type": "Button",
+                    "id": "b09f8f2e-7558-4f2e-b6da-5e2846dba675",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Zoom",
+                    "type": "Button",
+                    "id": "95679bba-268a-4319-8a0d-f6e1cbb49dbd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CenterMap",
+                    "type": "Button",
+                    "id": "c63fdc78-f865-4474-a319-26d760338752",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "CloseUI",
+                    "type": "Button",
+                    "id": "9ea860d3-0605-49f2-acd3-2ea912d0beb1",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "TouchMove",
+                    "type": "PassThrough",
+                    "id": "3d0e6fb5-4122-467d-96cf-068d586010fd",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Point2Press",
+                    "type": "Button",
+                    "id": "58c86a81-494b-43e2-b1b0-a00f000feb96",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Point2Release",
+                    "type": "Button",
+                    "id": "d401f8a0-2600-4b92-9231-a4489b6352bd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press(behavior=1)",
                     "initialStateCheck": false
                 }
             ],
             "bindings": [
                 {
                     "name": "",
-                    "id": "08772dbb-e22f-4572-be0b-16be3ebce149",
-                    "path": "<Touchscreen>/{Point}",
+                    "id": "66c9c030-79d8-4be9-9e83-b14baf9cf493",
+                    "path": "<Keyboard>/0",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "Point",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "992e11d2-c325-4ab6-a8ec-fcd84f64e473",
+                    "id": "a0e4fa02-f721-467d-a268-21b9aec08dbc",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "bb5de923-1b2b-4982-a9d3-d077822e6dee",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "771f6a95-08ff-4822-8a03-4274233a7bfd",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f686b15d-fc74-4c4d-8137-dc749e6dca40",
+                    "path": "<Keyboard>/4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "32b2c939-daf6-4e60-81a0-55be7d0a67d3",
+                    "path": "<Keyboard>/5",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d920a7c8-b789-4755-8ddc-9fafe82b3955",
+                    "path": "<Keyboard>/6",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b82c83e4-0b6d-4af0-832b-0bede2c1259a",
+                    "path": "<Keyboard>/7",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7bc5c153-cc63-4c0f-978f-317f0ba265c3",
+                    "path": "<Keyboard>/8",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a884afa6-154e-4027-a202-c39d122a6a07",
+                    "path": "<Keyboard>/9",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ChooseItem",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a4ffbb57-b48d-433b-a983-7a62138196ca",
                     "path": "<Mouse>/leftButton",
+                    "interactions": "Press(behavior=1)",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Release",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0999dcce-6254-44e4-90f4-16e8e780858c",
+                    "path": "<Keyboard>/g",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "GameDebug",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2a22d60f-ce51-495c-8e63-41847d455bbd",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SecondaryPressDown",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d562e380-a270-4ea4-bf42-5f206d85ee63",
+                    "path": "<Mouse>/middleButton",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SecondaryPressDown",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "10af0d7f-2976-453a-ae47-ca982b0bfed2",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "Press(behavior=1)",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SecondaryReleaseUp",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "79ea57f2-ff0f-47ac-ac27-3c30b4dbe734",
+                    "path": "*/{Back}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ReturnAction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c3d94410-edfc-49c9-b823-d1197b4742aa",
+                    "path": "<Mouse>/scroll",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Zoom",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cf112ca4-7e84-4825-a407-13a51e431742",
+                    "path": "<Keyboard>/space",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CenterMap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "eed041c8-1821-42f8-97dd-a82a009ae666",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CloseUI",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e977fc46-435b-4b6c-a064-9c11beffdabb",
+                    "path": "<Touchscreen>/Press",
                     "interactions": "Press",
                     "processors": "",
                     "groups": "",
@@ -485,12 +782,56 @@
                 },
                 {
                     "name": "",
-                    "id": "a38814fb-2a5f-4330-8e8e-365cdb0cb7ea",
-                    "path": "<Mouse>/leftButton",
-                    "interactions": "Press(behavior=1)",
+                    "id": "ce22cacf-8a3c-4756-9e1e-38b81f752c0b",
+                    "path": "",
+                    "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Release",
+                    "action": "TouchMove",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "303ec115-4870-4137-ac95-20d252ec1dcd",
+                    "path": "<Touchscreen>/touch0/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8ed335c5-57e6-4a34-baba-0d0c5bb62187",
+                    "path": "<Touchscreen>/touch1/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a64e71f3-1695-4f5c-beac-d3b3fa92b610",
+                    "path": "<Touchscreen>/touch1/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point2Press",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "266fe9c0-d0df-4e4f-9957-176f3b6ecc83",
+                    "path": "<Touchscreen>/touch1/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point2Release",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

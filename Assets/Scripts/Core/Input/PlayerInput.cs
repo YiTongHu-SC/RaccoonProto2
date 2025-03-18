@@ -23,7 +23,10 @@ namespace Core.Input
         ChooseItem,
         Zoom,
         CenterMap,
-        CloseUI
+        CloseUI,
+        StartMoveMap,
+        EndMoveMap,
+        MoveMap
     }
 
     public class PlayerInput : InputManager
@@ -32,16 +35,14 @@ namespace Core.Input
         [SerializeField] private LayerMask HitTriggerMask; // HitBox
         public GameCursor GameCursor { get; private set; }
         public HexCoordinates CurrentCoord { get; private set; }
-        public Vector2 InputPos => PointAction.ReadValue<Vector2>(); // 指针位置，跨平台
+        public Vector2 InputPos => Adapter.MousePosition; // 指针位置，跨平台
         private List<Pawn> _touchedPawns;
         private Vector2 PointerOffset { get; set; }
-        private InputAction PointAction { get; set; }
         private InputAction MoveActionW { get; set; }
         private InputAction MoveActionA { get; set; }
         private InputAction MoveActionS { get; set; }
         private InputAction MoveActionD { get; set; }
         private IInputHandler Adapter { get; set; }
-        public Vector2 MousePosition => Adapter.MousePosition;
 
         private void Awake()
         {
@@ -65,6 +66,27 @@ namespace Core.Input
             InputRouter.RegisterAction(PlayerInputAction.CenterMap, CenterActionOnPerformed);
             InputRouter.RegisterAction(PlayerInputAction.ReturnAction, ReturnActionOnPerformed);
             InputRouter.RegisterAction(PlayerInputAction.CloseUI, CloseUI);
+            InputRouter.RegisterAction(PlayerInputAction.StartMoveMap, StartMoveMap);
+            InputRouter.RegisterAction(PlayerInputAction.EndMoveMap, EndMoveMap);
+            InputRouter.RegisterAction(PlayerInputAction.MoveMap, MoveMap);
+        }
+
+        private void MoveMap(Vector2 pos)
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            GameEvent.Instance.UpdateMoveMapEvent.RaiseEvent(pos);
+        }
+
+        private void EndMoveMap()
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            GameEvent.Instance.EndMoveMapEvent.RaiseEvent();
+        }
+
+        private void StartMoveMap(Vector2 pos)
+        {
+            if (GameData.Instance.GameManager.IsPaused) return;
+            GameEvent.Instance.StartMoveMapEvent.RaiseEvent(pos);
         }
 
         private void CloseUI(InputAction.CallbackContext arg0)
@@ -80,7 +102,9 @@ namespace Core.Input
         /// <param name="ctx"></param>
         private void OnRelease(InputAction.CallbackContext ctx)
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             GameCursor.SetPress(false);
+#endif
         }
 
         /// <summary>
@@ -89,7 +113,9 @@ namespace Core.Input
         /// <param name="ctx"></param>
         private void OnGameDebug(InputAction.CallbackContext ctx)
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             GameEvent.Instance.ToggleGameDebugEvent.RaiseEvent();
+#endif
         }
 
         /// <summary>
@@ -99,23 +125,25 @@ namespace Core.Input
         private void OnPlayerSelect(InputAction.CallbackContext ctx)
         {
             Debug.Log("OnPlayerSelect");
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             GameCursor.SetPress(true);
+#endif
             // 检测可点击物体
             if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
             if (GameData.Instance.GameManager.IsPaused) return;
             if (!Camera.main) return;
+            UpdateGameInteractive();
             var mousePos = Camera.main.ScreenToWorldPoint(InputPos + PointerOffset);
             mousePos.z = 0;
             var findCol = Physics2D.OverlapCircle(mousePos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
             if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
             {
-                // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                // TODO: 需要检测是否点击到了UI
-                // if (!EventSystem.current.IsPointerOverGameObject())
-                // {
-                //     hitBox.OnTriggerHitBox(null);
-                //     GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // 触发点击
-                // }
+                if (Adapter.CheckIsPointOverUI())
+                {
+                    Debug.Log("Press UI");
+                    return;
+                }
+
                 hitBox.OnTriggerHitBox(null);
                 GameEvent.Instance.OnPlayPlaceEvent.RaiseEvent(); // 触发点击
             }
@@ -128,12 +156,12 @@ namespace Core.Input
                 var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                 if (getCell)
                 {
-                    // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    // TODO: 需要检测是否点击到了UI
-                    // if (!EventSystem.current.IsPointerOverGameObject())
-                    // {
-                    //     GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
-                    // }
+                    if (Adapter.CheckIsPointOverUI())
+                    {
+                        Debug.Log("Press UI");
+                        return;
+                    }
+
                     GameEvent.Instance.ClickCellEvent0.RaiseEvent(cellHold);
                 }
             }
@@ -147,7 +175,6 @@ namespace Core.Input
             MoveActionA = defaultMap.FindAction("MoveA");
             MoveActionS = defaultMap.FindAction("MoveS");
             MoveActionD = defaultMap.FindAction("MoveD");
-            PointAction = defaultMap.FindAction("Point");
 
             // 使用扩展方法订阅事件
         }
@@ -167,11 +194,11 @@ namespace Core.Input
         /// <summary>
         /// 缩放 TODO: 移动端实现双指缩放
         /// </summary>
-        /// <param name="context"></param>
-        private void ZoomActionOnPerformed(InputAction.CallbackContext context)
+        /// <param name="delta"></param>
+        private void ZoomActionOnPerformed(float delta)
         {
             if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
-            var delta = context.ReadValue<Vector2>().y;
+            if (Mathf.Abs(delta) < RaccoonMath.Epsilon) return;
             GameEvent.Instance.ZoomEvent.RaiseEvent(delta);
         }
 
@@ -259,11 +286,12 @@ namespace Core.Input
                 var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                 if (getCell)
                 {
-                    // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    // if (!EventSystem.current.IsPointerOverGameObject())
-                    // {
-                    //     GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
-                    // }
+                    if (Adapter.CheckIsPointOverUI())
+                    {
+                        Debug.Log("Press UI");
+                        return;
+                    }
+
                     GameEvent.Instance.ClickCellEvent1.RaiseEvent(cellHold);
                 }
             }
@@ -278,16 +306,21 @@ namespace Core.Input
 
         private void Init()
         {
-            var offsetUnit = new Vector2(1, -1);
-            PointerOffset = GameConfig.Instance.PointerOffsetScale
-                            * (Screen.width * Screen.height) * 1e-6f
-                            * offsetUnit;
+#if UNITY_STANDALONE // 只有需要指针的平台需要有偏移
+            // var offsetUnit = new Vector2(1, -1);
+            // PointerOffset = GameConfig.Instance.PointerOffsetScale
+            //                 * (Screen.width * Screen.height) * 1e-6f
+            //                 * offsetUnit;
+# elif (UNITY_ANDROID || Unity_Editor) // 移动端平台 
+            PointerOffset = Vector2.zero; // 安卓版本没有指针，OffsetPos为0
+#endif
             Cursor.visible = false;
         }
 
         public void Update()
         {
             Cursor.visible = false;
+            Adapter.Tick(Time.deltaTime);
             UpdateCursorPos();
             switch (GameData.Instance.GameManager.CurrentState)
             {
@@ -328,6 +361,7 @@ namespace Core.Input
 
         private void UpdateCursorPos()
         {
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             if (!Camera.main) return;
             if (!GameCursor) return;
             Vector3 mousePos;
@@ -342,11 +376,15 @@ namespace Core.Input
                     GameCursor.UpdatePosition(mousePos); // 鼠标指针跟随
                     break;
             }
+#endif
         }
 
         public void SetGameCursor(GameCursor gameCursor)
         {
             GameCursor = gameCursor;
+#if PLATFORM_ANDROID && !UNITY_EDITOR
+            gameCursor.gameObject.SetActive(false);
+#endif
         }
 
         /// <summary>
@@ -369,11 +407,12 @@ namespace Core.Input
             var findCol = Physics2D.OverlapCircle(mousePos, RaccoonMath.ClickTriggerRadius, HitTriggerMask);
             if (findCol && findCol.gameObject.TryGetComponent(out HitBox hitBox))
             {
-                // if (!EventSystem.current.IsPointerOverGameObject())
-                // {
-                //     hitBox.Owner.SetOutline(true); // 显示描边
-                //     _touchedPawns.Add(hitBox.Owner); // 记录物体，下一帧如果没有点击，则清除描边
-                // }
+                if (Adapter.CheckIsPointOverUI())
+                {
+                    Debug.Log("Press UI");
+                    return;
+                }
+
                 hitBox.Owner.SetOutline(true); // 显示描边
                 _touchedPawns.Add(hitBox.Owner); // 记录物体，下一帧如果没有点击，则清除描边
             }
@@ -386,11 +425,12 @@ namespace Core.Input
                 var getCell = GameData.Instance.BuildingDataManager.TryGetCellHold(CurrentCoord, out var cellHold);
                 if (getCell)
                 {
-                    // TODO: 这里用IsPointerOverGameObject来检测是否点击了UI，PC端可以这样做，但移动端上会失效
-                    // if (!EventSystem.current.IsPointerOverGameObject())
-                    // {
-                    //     GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
-                    // }
+                    if (Adapter.CheckIsPointOverUI())
+                    {
+                        Debug.Log("Press UI");
+                        return;
+                    }
+
                     GameEvent.Instance.TouchCellEvent.RaiseEvent(cellHold);
                 }
             }

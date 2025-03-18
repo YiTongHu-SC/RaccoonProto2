@@ -1,3 +1,9 @@
+#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
+#define DISABLESTEAMWORKS
+# endif
+
+#if !DISABLESTEAMWORKS
+
 using System;
 using System.Collections.Generic;
 using Raccoon.Singletons;
@@ -567,3 +573,5 @@ namespace SteamWork
 #endif
     }
 }
+
+#endif

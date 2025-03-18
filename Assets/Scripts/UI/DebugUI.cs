@@ -1,18 +1,25 @@
-﻿using System;
+﻿#if !(UNITY_STANDALONE_WIN || UNITY_STANDALONE_LINUX || UNITY_STANDALONE_OSX || STEAMWORKS_WIN || STEAMWORKS_LIN_OSX)
+#define DISABLESTEAMWORKS
+#endif
+
+using System;
 using System.Collections.Generic;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using Raccoon.Tool;
-#if UNITY_STANDALONE
-using Steamworks;
-#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+#if !DISABLESTEAMWORKS
+using SteamWork;
+using Steamworks;
+#endif
 
 namespace UI
 {
     public class DebugUI : MonoBehaviour
     {
+#if UNITY_EDITOR
         [SerializeField] private GameObject MainSocket;
         [SerializeField] private List<GameDebugInputData> DebugInputData;
         [SerializeField] private GameDebugInputData DebugInputCommand;
@@ -157,5 +164,6 @@ namespace UI
         {
             GameEvent.Instance.ResetAchievementStatEvent.RaiseEvent();
         }
+#endif
     }
 }
