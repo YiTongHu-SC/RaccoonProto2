@@ -26,9 +26,12 @@ namespace Core.Input
         private InputAction _zoomAction;
         private InputAction _centerMapAction;
         private InputAction _closeUI;
-
-
+        private InputAction _moveAction;
+        private InputAction _startMoveMapAction;
+        private InputAction _endMoveMapAction;
+        private Action<Vector2> _updateMoveMapAction;
         public Vector2 MousePosition => _pointAction.ReadValue<Vector2>();
+        private bool IsOnMoveMap { get; set; }
 
         public void Initialize()
         {
@@ -49,16 +52,43 @@ namespace Core.Input
             _zoomAction = _actionMap.FindAction("Zoom");
             _centerMapAction = _actionMap.FindAction("CenterMap");
             _closeUI = _actionMap.FindAction("CloseUI");
+            _startMoveMapAction = _actionMap.FindAction("StartMoveMap");
+            _endMoveMapAction = _actionMap.FindAction("EndMoveMap");
+            _startMoveMapAction.performed += StartMoveMap;
+            _endMoveMapAction.performed += EndMoveMap;
+        }
+
+        private void EndMoveMap(InputAction.CallbackContext obj)
+        {
+            IsOnMoveMap = false;
+        }
+
+        private void StartMoveMap(InputAction.CallbackContext obj)
+        {
+            IsOnMoveMap = true;
         }
 
         public void Subscribe(PlayerInputAction action, Action callback)
         {
-            throw new NotImplementedException();
+            switch (action)
+            {
+                case PlayerInputAction.EndMoveMap:
+                    _endMoveMapAction.performed += context => callback();
+                    break;
+            }
         }
 
         public void Subscribe(PlayerInputAction action, Action<Vector2> callback)
         {
-            throw new NotImplementedException();
+            switch (action)
+            {
+                case PlayerInputAction.StartMoveMap:
+                    _startMoveMapAction.performed += context => callback(MousePosition);
+                    break;
+                case PlayerInputAction.MoveMap:
+                    _updateMoveMapAction += callback;
+                    break;
+            }
         }
 
         public void Subscribe(PlayerInputAction action, Action<float> callback)
@@ -92,6 +122,10 @@ namespace Core.Input
 
         public void Tick(float deltaTime)
         {
+            if (IsOnMoveMap)
+            {
+                _updateMoveMapAction?.Invoke(MousePosition);
+            }
         }
 
         public void Subscribe(PlayerInputAction action, Action<InputAction.CallbackContext> callback)
@@ -144,11 +178,6 @@ namespace Core.Input
                 default:
                     throw new ArgumentOutOfRangeException(nameof(action), action, null);
             }
-        }
-
-        public void Unsubscribe(Action<InputAction.CallbackContext> callback)
-        {
-            throw new NotImplementedException();
         }
     }
 }
