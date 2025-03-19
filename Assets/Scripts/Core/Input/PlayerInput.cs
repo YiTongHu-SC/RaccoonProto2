@@ -27,7 +27,8 @@ namespace Core.Input
         CloseUI,
         StartMoveMap,
         EndMoveMap,
-        MoveMap
+        MoveMap,
+        CancelSelectItem
     }
 
     public class PlayerInput : InputManager
@@ -71,6 +72,12 @@ namespace Core.Input
             InputRouter.RegisterAction(PlayerInputAction.StartMoveMap, StartMoveMap);
             InputRouter.RegisterAction(PlayerInputAction.EndMoveMap, EndMoveMap);
             InputRouter.RegisterAction(PlayerInputAction.MoveMap, MoveMap);
+            InputRouter.RegisterAction(PlayerInputAction.CancelSelectItem, CancelSelectItem);
+        }
+
+        private void CancelSelectItem()
+        {
+            GameEvent.Instance.ClickCellEvent1.RaiseEvent(new CellHold());
         }
 
         private void MoveMap(Vector2 pos)
