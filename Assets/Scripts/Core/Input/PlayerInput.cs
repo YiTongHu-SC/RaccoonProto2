@@ -304,6 +304,7 @@ namespace Core.Input
 
         private void SecondaryPressDownOnPerformed(InputAction.CallbackContext context)
         {
+            Debug.Log("Perform Secondary");
             GameEvent.Instance.PressSecondaryEvent.RaiseEvent();
             GameCursor.SetPress(true);
             // 地块交互
@@ -328,6 +329,7 @@ namespace Core.Input
 
         private void SecondaryReleaseUpOnPerformed(InputAction.CallbackContext context)
         {
+            Debug.Log("Release Secondary");
             GameEvent.Instance.ReleaseSecondaryEvent.RaiseEvent();
             GameCursor.SetPress(false);
         }

@@ -126,8 +126,8 @@ namespace UI
             GameEvent.Instance.ClickCellEvent0.EventRaised += OnPlayerClickMain;
             GameEvent.Instance.ClickCellEvent1.EventRaised += OnPlayerClickDeputy;
             GameEvent.Instance.OnGameInit.EventRaised += OnGameInit;
+            GameEvent.Instance.ReleaseSecondaryEvent.EventRaised += CloseDetail;
         }
-
 
         private void OnDisable()
         {
@@ -137,6 +137,7 @@ namespace UI
             GameEvent.Instance.ClickCellEvent0.EventRaised -= OnPlayerClickMain;
             GameEvent.Instance.ClickCellEvent1.EventRaised -= OnPlayerClickDeputy;
             GameEvent.Instance.OnGameInit.EventRaised -= OnGameInit;
+            GameEvent.Instance.ReleaseSecondaryEvent.EventRaised -= CloseDetail;
         }
 
         private void ResetActiveCells()
