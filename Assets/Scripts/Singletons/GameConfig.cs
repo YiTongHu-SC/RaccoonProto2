@@ -86,6 +86,7 @@ namespace Raccoon.Singletons
         public float DefaultEnvVolume = .5f;
 
         // 其他设置
+        public float TwoFingerDetectDelay = 0.1f;
         public Color GreenColor;
 
         public Color RedColor;
@@ -100,6 +101,7 @@ namespace Raccoon.Singletons
         public int LandID = 200000;
         public float EnterPlayDuration = 0.5f;
         public int MaxStaminaCount { get; private set; }
+
         public float ShowAddDelayFirst = 0.2f;
         public float ShowAddDelaySecond = 0.5f;
         public MapSpriteData MapSpriteData;

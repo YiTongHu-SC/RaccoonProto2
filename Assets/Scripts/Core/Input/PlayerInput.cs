@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using Raccoon.Core;
 using Raccoon.Grid;
 using Raccoon.Singletons;
@@ -43,6 +44,7 @@ namespace Core.Input
         private InputAction MoveActionS { get; set; }
         private InputAction MoveActionD { get; set; }
         private IInputHandler Adapter { get; set; }
+        private bool IsTriggerSelectMap { get; set; }
 
         private void Awake()
         {
@@ -81,12 +83,14 @@ namespace Core.Input
         {
             if (GameData.Instance.GameManager.IsPaused) return;
             GameEvent.Instance.EndMoveMapEvent.RaiseEvent();
+            IsTriggerSelectMap = false;
         }
 
         private void StartMoveMap(Vector2 pos)
         {
             if (GameData.Instance.GameManager.IsPaused) return;
             GameEvent.Instance.StartMoveMapEvent.RaiseEvent(pos);
+            IsTriggerSelectMap = true;
         }
 
         private void CloseUI(InputAction.CallbackContext arg0)
@@ -125,6 +129,31 @@ namespace Core.Input
         private void OnPlayerSelect(InputAction.CallbackContext ctx)
         {
             Debug.Log("OnPlayerSelect");
+            StartCoroutine(DelayPerformPlayerSelect(GameConfig.Instance.TwoFingerDetectDelay));
+        }
+
+        IEnumerator DelayPerformPlayerSelect(float delay)
+        {
+            var timer = 0f;
+            while (timer < delay)
+            {
+                if (IsTriggerSelectMap)
+                {
+                    yield break;
+                }
+
+                timer += Time.deltaTime;
+                yield return null;
+            }
+
+            if (GameData.Instance.GameManager.CurrentState == GameState.Play)
+            {
+                OnPerformPlayerSelect();
+            }
+        }
+
+        private void OnPerformPlayerSelect()
+        {
 #if !PLATFORM_ANDROID || UNITY_EDITOR
             GameCursor.SetPress(true);
 #endif
@@ -315,6 +344,7 @@ namespace Core.Input
             PointerOffset = Vector2.zero; // 安卓版本没有指针，OffsetPos为0
 #endif
             Cursor.visible = false;
+            IsTriggerSelectMap = false;
         }
 
         public void Update()
