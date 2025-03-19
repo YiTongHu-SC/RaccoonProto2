@@ -105,7 +105,7 @@ namespace Raccoon.Core
             // 移动地图
             if (IsMoveMap)
             {
-                var mouseTarget = MainCamera.ScreenToWorldPoint(GameData.Instance.GamePlayerInput.InputPos);
+                var mouseTarget = MainCamera.ScreenToWorldPoint(pos);
                 transform.position += (MouseMoveOrigin - mouseTarget) * (CameraMoveSpeed0 * Time.deltaTime);
             }
         }
