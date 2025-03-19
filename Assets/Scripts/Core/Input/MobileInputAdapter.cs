@@ -32,6 +32,7 @@ namespace Core.Input
         private InputAction _point2Release;
         private Action<float> _zoomAction;
         private float _zoomPointInterval;
+        private Action _cancelItemAction;
         private bool IsOnZoom { get; set; }
 
         public Vector2 MousePosition => Touchscreen.current.primaryTouch.position.ReadValue();
@@ -88,6 +89,9 @@ namespace Core.Input
             {
                 case PlayerInputAction.EndMoveMap:
                     _point2Release.performed += context => callback();
+                    break;
+                case PlayerInputAction.CancelSelectItem:
+                    _cancelItemAction += callback;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(action), action, null);
@@ -175,6 +179,7 @@ namespace Core.Input
 
         private void ZoomStart(InputAction.CallbackContext callbackContext)
         {
+            _cancelItemAction?.Invoke();
             IsOnZoom = true;
             var point1 = _pointAction1.ReadValue<Vector2>();
             var point2 = _pointAction2.ReadValue<Vector2>();

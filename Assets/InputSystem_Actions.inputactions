@@ -545,7 +545,7 @@
                     "id": "2aa5e8bb-8bd0-4b79-97a6-1088f55f01f9",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Hold",
                     "initialStateCheck": false
                 },
                 {
@@ -554,7 +554,7 @@
                     "id": "8ebcf30a-2640-4355-966e-15c530701205",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Press(behavior=1)",
                     "initialStateCheck": false
                 },
                 {
@@ -756,20 +756,9 @@
                 },
                 {
                     "name": "",
-                    "id": "2a22d60f-ce51-495c-8e63-41847d455bbd",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "Press",
-                    "processors": "",
-                    "groups": "",
-                    "action": "SecondaryPressDown",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "d562e380-a270-4ea4-bf42-5f206d85ee63",
-                    "path": "<Mouse>/middleButton",
-                    "interactions": "Press",
+                    "path": "<Touchscreen>/Press",
+                    "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "SecondaryPressDown",
@@ -779,8 +768,8 @@
                 {
                     "name": "",
                     "id": "10af0d7f-2976-453a-ae47-ca982b0bfed2",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "Press(behavior=1)",
+                    "path": "<Touchscreen>/Press",
+                    "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "SecondaryReleaseUp",
