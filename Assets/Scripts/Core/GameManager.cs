@@ -53,6 +53,8 @@ namespace Raccoon.Core
         public bool IsStartNewGame { get; private set; }
         public float PlayDuration;
 
+        public GraphicQualityManager GraphicQualityManager { get; private set; }
+
         private delegate void DoDelay();
 
         private void Awake()
@@ -60,6 +62,7 @@ namespace Raccoon.Core
             SoundManager = GetComponentInChildren<SoundManager>();
             InputManager = GetComponent<InputManager>();
             StateMachine = new StateMachine<GameManager, GameState, GameTransition>(this);
+            GraphicQualityManager = new GraphicQualityManager();
             GameEvent.Instance.Init();
         }
 
@@ -174,6 +177,7 @@ namespace Raccoon.Core
                 GameData.Instance.SaveManager.Save(RaccoonSaveData.FirstLoadGame, false);
                 GameData.Instance.SaveManager.Save(RaccoonSaveData.FullScreen, true);
                 GameData.Instance.SaveManager.Save(RaccoonSaveData.ResolutionOption, 0);
+                GameData.Instance.SaveManager.Save(RaccoonSaveData.GraphicsQuality, 0);
                 // Set Language
                 string language = "English";
 
@@ -209,6 +213,10 @@ namespace Raccoon.Core
                     LocalizationManager.CurrentLanguage = language;
                 }
             }
+
+            //从配置中修改画质选项
+            var graphicQuality = GameData.Instance.SaveManager.Load<int>(RaccoonSaveData.GraphicsQuality, 0);
+            GraphicQualityManager.SetQualityLevel((GraphicQuality)graphicQuality);
 
             SoundManager.LoadSound();
         }

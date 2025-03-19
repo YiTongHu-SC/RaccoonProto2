@@ -95,6 +95,7 @@ namespace Raccoon.Core
         public const string IsAutoOpenConnect = "IsAutoOpenConnect";
         public const string IsAutoMute = "IsAutoMute";
         public const string IsZenMode = "IsZenMode";
+        public const string GraphicsQuality = "Graphics Quality";
 
         public static long GetCurrentTimestamp()
         {
