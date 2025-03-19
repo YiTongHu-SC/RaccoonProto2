@@ -22,14 +22,17 @@ namespace Raccoon.Core
                 case GraphicQuality.LOW:
                     targetLevel = 0;
                     Application.targetFrameRate = 30;
+                    QualitySettings.vSyncCount = 0;
                     break;
                 case GraphicQuality.MID:
                     targetLevel = 2;
                     Application.targetFrameRate = 60;
+                    QualitySettings.vSyncCount = 1;
                     break;
                 case GraphicQuality.ULTRA:
                     targetLevel = 5;
                     Application.targetFrameRate = -1;
+                    QualitySettings.vSyncCount = 1;
                     break;
             }
 
