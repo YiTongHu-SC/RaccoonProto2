@@ -10,6 +10,7 @@ namespace UI
         [SerializeField] private Button KeyboardHelp;
         [SerializeField] private GameObject MouseHelpSocket;
         [SerializeField] private GameObject KeyboardHelpSocket;
+        [SerializeField] private GameObject TapHelpSocket;
 
         private void Start()
         {
@@ -21,6 +22,7 @@ namespace UI
             MouseHelp.Select();
             MouseHelpSocket.SetActive(true);
             KeyboardHelpSocket.SetActive(false);
+            TapHelpSocket.SetActive(false);
         }
 
         public void OpenKeyBoardHelp()
@@ -28,6 +30,14 @@ namespace UI
             KeyboardHelp.Select();
             MouseHelpSocket.SetActive(false);
             KeyboardHelpSocket.SetActive(true);
+            TapHelpSocket.SetActive(false);
+        }
+
+        public void OpenTapHelp()
+        {
+            MouseHelpSocket.SetActive(false);
+            KeyboardHelpSocket.SetActive(false);
+            TapHelpSocket.SetActive(true);
         }
     }
 }
