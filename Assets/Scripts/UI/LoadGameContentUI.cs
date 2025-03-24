@@ -66,6 +66,12 @@ namespace UI
         public void SelectSaving(LoadGameSocketUI socketUI)
         {
             _selectSaving = socketUI;
+            foreach (var loadGameUi in _loadGameSocketUis)
+            {
+                loadGameUi.SetCheckShow(false);
+            }
+
+            _selectSaving.SetCheckShow(true);
         }
 
         public void ShowConfirmDelete()

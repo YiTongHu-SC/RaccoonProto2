@@ -14,7 +14,7 @@ namespace UI
         [SerializeField] private TextMeshProUGUI DurationTimeText;
         [SerializeField] private TextMeshProUGUI CreateTimeText;
         [SerializeField] private TextMeshProUGUI SavingTimeText;
-
+        [SerializeField] private GameObject CheckImage;
         public bool IsAlive { get; private set; }
         private long _savingID;
         private Button _button;
@@ -79,6 +79,11 @@ namespace UI
             if (!IsAlive) return;
             IsAlive = false;
             LeanPool.Despawn(this);
+        }
+
+        public void SetCheckShow(bool isShow)
+        {
+            CheckImage.SetActive(isShow);
         }
     }
 }
