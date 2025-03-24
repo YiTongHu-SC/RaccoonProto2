@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using Raccoon.Core;
 using Raccoon.Singletons;
 using UnityEngine;
@@ -187,7 +188,14 @@ namespace UI
 
         private void ChooseCard()
         {
-            if (!IsOpen) return;
+            // 这里延迟一点再关闭，防止在同一帧内将建筑放到地面上了
+            StartCoroutine(ChooseCardDelay());
+        }
+
+        IEnumerator ChooseCardDelay()
+        {
+            yield return new WaitForSeconds(0.1f);
+            if (!IsOpen) yield break;
             HasChooseCard = true;
             SetPanelOpen(false);
             GameData.Instance.GameUI.SetMainSocketsEnable(false);
