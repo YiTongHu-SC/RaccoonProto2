@@ -41,6 +41,7 @@ namespace Raccoon.Core
             if (_owner.CurrentTarget is Placeable findWork)
             {
                 if (findWork.IsDead) return false;
+                if (findWork is Building && findWork == _owner.Owner.Home) return false;
                 if (findWork is Crop { PlantState: PlantStatus.Harvest }) return false;
                 return findWork.WorkState != WorkState.Done &&
                        (!findWork.CurrentWorker || findWork.CurrentWorker == _owner.Owner);
