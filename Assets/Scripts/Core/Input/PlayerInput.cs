@@ -228,7 +228,7 @@ namespace Core.Input
         }
 
         /// <summary>
-        /// 缩放 TODO: 移动端实现双指缩放
+        /// 缩放 移动端实现双指缩放
         /// </summary>
         /// <param name="delta"></param>
         private void ZoomActionOnPerformed(float delta)
@@ -436,7 +436,7 @@ namespace Core.Input
             // 先清除上次的描边
             foreach (var pawn in _touchedPawns)
             {
-                pawn.SetOutline(false); // TODO: pawn 在设置Outline 时，用到了MaterialAuoSetup脚本，所以需要重新实现一个
+                pawn.SetOutline(false);
             }
 
             _touchedPawns.Clear();
