@@ -33,6 +33,8 @@ namespace Raccoon.Grid
 
         private GameData _gameData;
         private GameConfig _gameConfig;
+        private GameManager _gameManager;
+        private BuildingDataManager _buildingDataManager;
 
         private void Awake()
         {
@@ -45,6 +47,8 @@ namespace Raccoon.Grid
             IsOnDeActive = false;
             _gameData = GameData.Instance;
             _gameConfig = GameConfig.Instance;
+            _gameManager = _gameData.GameManager;
+            _buildingDataManager = _gameData.BuildingDataManager;
         }
 
         public void SetOwner(HexCell cell)
@@ -111,13 +115,13 @@ namespace Raccoon.Grid
 
         private void FixedUpdate()
         {
-            if (_gameData.GameManager.IsPaused || !IsOnDeActive) return;
+            if (_gameManager.IsPaused || !IsOnDeActive) return;
             _timer += Time.fixedDeltaTime;
             if (_timer > _gameConfig.HexCellDeActiveDuration)
             {
                 IsOnDeActive = false;
                 SetHexState(_lastState);
-                _gameData.BuildingDataManager.RefreshCellState(_cell);
+                _buildingDataManager.RefreshCellState(_cell);
             }
         }
 
