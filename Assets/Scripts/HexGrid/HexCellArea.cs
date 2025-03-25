@@ -31,6 +31,11 @@ namespace Raccoon.Grid
         public PermitStatus CellPermitStatus => CellPermitShow.PermitStatus;
         private HexCellState _lastState;
 
+        private GameData _gameData;
+        private GameConfig _gameConfig;
+        private GameManager _gameManager;
+        private BuildingDataManager _buildingDataManager;
+
         private void Awake()
         {
             CellPermitShow = GetComponentInChildren<CellPermitShow>();
@@ -40,6 +45,10 @@ namespace Raccoon.Grid
         {
             CellPermitShow.SetStatus(PermitStatus.DeActive);
             IsOnDeActive = false;
+            _gameData = GameData.Instance;
+            _gameConfig = GameConfig.Instance;
+            _gameManager = _gameData.GameManager;
+            _buildingDataManager = _gameData.BuildingDataManager;
         }
 
         public void SetOwner(HexCell cell)
@@ -106,13 +115,13 @@ namespace Raccoon.Grid
 
         private void FixedUpdate()
         {
-            if (GameData.Instance.GameManager.IsPaused || !IsOnDeActive) return;
+            if (_gameManager.IsPaused || !IsOnDeActive) return;
             _timer += Time.fixedDeltaTime;
-            if (_timer > GameConfig.Instance.HexCellDeActiveDuration)
+            if (_timer > _gameConfig.HexCellDeActiveDuration)
             {
                 IsOnDeActive = false;
                 SetHexState(_lastState);
-                GameData.Instance.BuildingDataManager.RefreshCellState(_cell);
+                _buildingDataManager.RefreshCellState(_cell);
             }
         }
 

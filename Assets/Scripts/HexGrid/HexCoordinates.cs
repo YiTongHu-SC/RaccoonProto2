@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Raccoon.Grid
 {
     [Serializable]
-    public struct HexCoordinates
+    public struct HexCoordinates : IEquatable<HexCoordinates>
     {
         [SerializeField] private int x, y;
         public Vector3 Position { get; set; }
@@ -88,14 +88,24 @@ namespace Raccoon.Grid
             return new HexCoordinates(iX, iY);
         }
 
+        // 实现 IEquatable<HexCoordinates> 接口
+        public bool Equals(HexCoordinates other)
+        {
+            return X == other.X && Y == other.Y && Z == other.Z;
+        }
+
+        // 重写 object.Equals
         public override bool Equals(object obj)
         {
-            if (obj is HexCoordinates coord)
-            {
-                return coord.X == this.X && coord.Y == this.Y && coord.Z == this.Z;
-            }
+            // 直接调用类型安全的 Equals(HexCoordinates) 方法
+            return obj is HexCoordinates other && Equals(other);
+        }
 
-            return false;
+        // 重写 GetHashCode
+        public override int GetHashCode()
+        {
+            // 使用 C# 7.0+ 的 ValueTuple 哈希算法（高效且简洁）
+            return (X, Y, Z).GetHashCode();
         }
     }
 }
