@@ -51,6 +51,7 @@ namespace Raccoon.Core
         public bool UpdateTargetState()
         {
             if (_owner.CurrentTarget == null) return false;
+            if (_owner.CurrentTarget is Building && _owner.CurrentTarget == _owner.Owner.Home) return false;
             if (_owner.CurrentTarget is Placeable { ItemType: ItemType.Building })
             {
                 return true;
