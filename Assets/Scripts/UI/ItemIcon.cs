@@ -150,6 +150,9 @@ namespace UI
             }
         }
 
+        /// <summary>
+        /// 显示详情, 在EventTrigger中实现的
+        /// </summary>
         public void ShowDetail()
         {
             if (_unlockStatus == ItemUnlockStatus.Locked) return;
