@@ -7,6 +7,7 @@ namespace UI
     public class OverlayLoadingUI : MonoBehaviour
     {
         [SerializeField] private GameObject Socket;
+        [SerializeField] private LoadingShowTip LoadingShowTip;
 
         private void Start()
         {
@@ -46,6 +47,8 @@ namespace UI
         {
             yield return new WaitForSeconds(delay);
             SetPanelActive(true);
+            var index = Random.Range(0, GameConfig.Instance.Tips.Count);
+            LoadingShowTip.ShowTip(GameConfig.Instance.Tips[index]);
         }
     }
 }
