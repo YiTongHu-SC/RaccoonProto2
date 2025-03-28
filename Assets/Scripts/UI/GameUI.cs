@@ -67,6 +67,7 @@ namespace UI
         private Animator ItemSlotAnimator { get; set; }
         public bool IsMainSocketOn { get; set; }
         private GameCursor GameCursor => GameData.Instance.GamePlayerInput.GameCursor;
+        private bool IsOnPhotoMode { get; set; }
 
         private void Awake()
         {
@@ -76,6 +77,7 @@ namespace UI
 
         private void Start()
         {
+            IsOnPhotoMode = false;
             _current = new PlaceData()
             {
                 CardData = new CardData(),
@@ -126,6 +128,7 @@ namespace UI
             GameEvent.Instance.ClickCellEvent0.EventRaised += OnPlayerClickMain;
             GameEvent.Instance.ClickCellEvent1.EventRaised += OnPlayerClickDeputy;
             GameEvent.Instance.OnGameInit.EventRaised += OnGameInit;
+            GameEvent.Instance.ClickCellEvent0.EventRaised += ExitPhotoMode;
         }
 
 
@@ -137,6 +140,7 @@ namespace UI
             GameEvent.Instance.ClickCellEvent0.EventRaised -= OnPlayerClickMain;
             GameEvent.Instance.ClickCellEvent1.EventRaised -= OnPlayerClickDeputy;
             GameEvent.Instance.OnGameInit.EventRaised -= OnGameInit;
+            GameEvent.Instance.ClickCellEvent0.EventRaised -= ExitPhotoMode;
         }
 
         private void ResetActiveCells()
@@ -970,6 +974,41 @@ namespace UI
             {
                 ItemControllerUIList[1].SelectItem(index - 5);
             }
+        }
+
+        /// <summary>
+        /// 拍摄模式，隐藏界面UI
+        /// </summary>
+        public void EnterPhotoMode()
+        {
+            Debug.Log("EnterPhotoMode");
+            StartCoroutine(EnterPhotoModeCoro());
+        }
+
+        IEnumerator EnterPhotoModeCoro()
+        {
+            yield return new WaitForSeconds(0.1f);
+            IsOnPhotoMode = true;
+            SetMainSocketsEnable(false);
+            SetItemSlot(false);
+        }
+
+        /// <summary>
+        /// 退出拍摄模式
+        /// </summary>
+        private void ExitPhotoMode(CellHold arg0)
+        {
+            if (!IsOnPhotoMode) return;
+            Debug.Log("ExitPhotoMode");
+            StartCoroutine(ExitPhotoModeCoro());
+        }
+
+        IEnumerator ExitPhotoModeCoro()
+        {
+            yield return new WaitForSeconds(0.1f);
+            IsOnPhotoMode = false;
+            SetMainSocketsEnable(true);
+            SetItemSlot(true);
         }
     }
 }
