@@ -149,10 +149,10 @@ namespace UI
             GameEvent.Instance.OnPurchaseCardPack.EventRaised -= OnPurchaseCardPack;
         }
 
-        public void EnableTrigger(bool enable)
-        {
-            TaskButton.interactable = enable;
-        }
+        // public void EnableTrigger(bool enable)
+        // {
+        //     TaskButton.interactable = enable;
+        // }
 
         public CoinsTaskData GetCoinsTaskData()
         {

@@ -135,7 +135,7 @@ namespace UI
             IsOpen = enable;
             CancelOpenButton.SetActive(true);
             PanelSettingUI.SetEnable(enable);
-            GameData.Instance.CoinsTask.EnableTrigger(!enable);
+            // GameData.Instance.CoinsTask.EnableTrigger(!enable);
             GameData.Instance.GameManager.SetPauseGame(enable);
         }
 
