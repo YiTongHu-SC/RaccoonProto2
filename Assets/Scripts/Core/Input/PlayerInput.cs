@@ -51,6 +51,16 @@ namespace Core.Input
         {
             _touchedPawns = new List<Pawn>();
             GameData.Instance.RegisterInput(this);
+        }
+
+        private void Start()
+        {
+            Init();
+            var defaultMap = InputSystem.actions.FindActionMap("UI");
+            MoveActionW = defaultMap.FindAction("MoveW");
+            MoveActionA = defaultMap.FindAction("MoveA");
+            MoveActionS = defaultMap.FindAction("MoveS");
+            MoveActionD = defaultMap.FindAction("MoveD");
             Adapter = InputConfigLoader.LoadPlatformAdapter(Application.platform);
             Adapter.Initialize();
             InputRouter.SetAdapter(Adapter);
@@ -73,6 +83,7 @@ namespace Core.Input
             InputRouter.RegisterAction(PlayerInputAction.EndMoveMap, EndMoveMap);
             InputRouter.RegisterAction(PlayerInputAction.MoveMap, MoveMap);
             InputRouter.RegisterAction(PlayerInputAction.CancelSelectItem, CancelSelectItem);
+            // 使用扩展方法订阅事件
         }
 
         private void CancelSelectItem()
@@ -203,17 +214,6 @@ namespace Core.Input
             }
         }
 
-        private void Start()
-        {
-            Init();
-            var defaultMap = InputSystem.actions.FindActionMap("UI");
-            MoveActionW = defaultMap.FindAction("MoveW");
-            MoveActionA = defaultMap.FindAction("MoveA");
-            MoveActionS = defaultMap.FindAction("MoveS");
-            MoveActionD = defaultMap.FindAction("MoveD");
-
-            // 使用扩展方法订阅事件
-        }
 
         private void ReturnActionOnPerformed(InputAction.CallbackContext obj)
         {
@@ -313,7 +313,9 @@ namespace Core.Input
         {
             Debug.Log("Perform Secondary");
             GameEvent.Instance.PressSecondaryEvent.RaiseEvent();
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             GameCursor.SetPress(true);
+#endif
             // 地块交互
             if (GameData.Instance.GameManager.CurrentState != GameState.Play) return;
             var inputRay = GameData.Instance.MainCamera.ScreenPointToRay(InputPos + PointerOffset);
@@ -338,7 +340,9 @@ namespace Core.Input
         {
             Debug.Log("Release Secondary");
             GameEvent.Instance.ReleaseSecondaryEvent.RaiseEvent();
+#if !PLATFORM_ANDROID || UNITY_EDITOR
             GameCursor.SetPress(false);
+#endif
         }
 
 
