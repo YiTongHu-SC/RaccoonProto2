@@ -9,12 +9,12 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: MainBgSky
   m_Shader: {fileID: -6465566751694194690, guid: 4ca7154788e76794caac7cab61bd349a, type: 3}
-  m_Parent: {fileID: 0}
+  m_Parent: {fileID: 2100000, guid: 08ab6840c8ae3544f99a5f26912a5a41, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 1
+  m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -22,29 +22,10 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_Lightmaps:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_LightmapsInd:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - unity_ShadowMasks:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+    m_TexEnvs: []
     m_Ints: []
-    m_Floats:
-    - _Blend: 1
+    m_Floats: []
     m_Colors:
-    - _Color0: {r: 0, g: 0.172198, b: 0.759, a: 1}
-    - _Color1: {r: 1, g: 0.40227616, b: 0, a: 1}
     - _ColorBottom: {r: 0.5289804, g: 0.62402815, b: 0.92156863, a: 1}
     - _ColorTop: {r: 0.60400003, g: 0.48185784, b: 0.28992003, a: 1}
   m_BuildTextureStacks: []
