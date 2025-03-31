@@ -63,5 +63,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Convert Excel files to JSON format.")
     parser.add_argument("config_path", help="Path to the configuration file")
     args = parser.parse_args()
-
+    print("python tool for converting xlsx to json.")
     convert_excel_to_json(args.config_path)

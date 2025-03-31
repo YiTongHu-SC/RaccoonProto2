@@ -17,10 +17,16 @@ pipevn install
 - 将所有配置路径下的excel文件转化为可以直接序列化的json文件，并输出到指定路径
 
 ``` bash
-pipenv run python excel2json.py ./config/config.ini
+pipenv run python excel_to_json_tool.py ./config/config.ini
 ```
 
-- 配置文件例子
+- windows下可选，执行run.bat文件
+
+```shell
+.\run.bat
+```
+
+## 配置文件例子
 
 ``` ini
 [path]
