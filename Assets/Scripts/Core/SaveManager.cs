@@ -57,7 +57,11 @@ namespace Raccoon.Core
         public void Init()
         {
             SaveMode mode = SaveMode.PersistentDataPath;
-
+#if UNITY_EDITOR || UNITY_ANDROID || PLATFORM_ANDROID
+            mode = SaveMode.PersistentDataPath;
+#else
+            mode = SaveMode.DirectorDataPath;
+#endif
             HasSavingData = false;
             _es3Settings.location = ES3.Location.File;
             DefaultSettings.location = ES3.Location.File;
